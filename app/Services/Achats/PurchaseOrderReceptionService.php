@@ -8,6 +8,7 @@ use App\Models\PurchaseOrder;
 use App\Services\Achats\Exceptions\TransitionInvalidePurchaseOrderException;
 use App\Services\Alerts\AlertEngine;
 use App\Services\Alerts\Generators\SupplierAlertGenerator;
+use App\Services\Executive\Support\ExecutiveSummaryCacheVersion;
 use Carbon\CarbonImmutable;
 
 /**
@@ -30,10 +31,13 @@ use Carbon\CarbonImmutable;
  */
 final class PurchaseOrderReceptionService
 {
-    public function __construct(private readonly AlertEngine $alertEngine) {}
+    public function __construct(
+        private readonly AlertEngine $alertEngine,
+        private readonly ExecutiveSummaryCacheVersion $cacheVersion,
+    ) {}
 
     /**
-     * @param  array<int, array{purchase_order_line_id: int, quantite_recue: float|string, incident?: bool, motif_incident?: ?string}>  $lignes
+     * @param  array<int, array{purchase_order_line_id: int, quantite_recue: float|string, incident?: bool, motif_incident?: ?string, prix_unitaire_recu?: float|string|null}>  $lignes
      */
     public function receptionner(PurchaseOrder $purchaseOrder, array $lignes, ?string $dateReceptionReelle = null): void
     {
@@ -64,11 +68,15 @@ final class PurchaseOrderReceptionService
 
             $incident = (bool) ($donneesLigne['incident'] ?? false);
             $quantiteAjoutee = max(0.0, (float) $donneesLigne['quantite_recue']);
+            $prixRecu = $donneesLigne['prix_unitaire_recu'] ?? null;
 
             $ligne->update([
                 'quantite_recue' => (float) $ligne->quantite_recue + $quantiteAjoutee,
                 'incident' => $incident,
                 'motif_incident' => $incident ? ($donneesLigne['motif_incident'] ?? null) : null,
+                // Never overwrites an already-recorded price with a blank
+                // one on a later, partial reception of the same line.
+                'prix_unitaire_recu' => ($prixRecu !== null && $prixRecu !== '') ? (float) $prixRecu : $ligne->prix_unitaire_recu,
             ]);
         }
 
@@ -93,5 +101,12 @@ final class PurchaseOrderReceptionService
         if ($company !== null && $purchaseOrder->supplier_id !== null) {
             $this->alertEngine->executer($company, new SupplierAlertGenerator, [$purchaseOrder->supplier_id]);
         }
+
+        // A received price just landed on `purchase_order_lines` — Agent
+        // Exécutif's cached résumé, App\Services\Roi\RoiSummaryService and
+        // App\Services\Achats\PrixAchatAnalyzer all read from it, so this
+        // reception must invalidate the same shared cache version every
+        // other data-changing event already bumps.
+        $this->cacheVersion->invalider($purchaseOrder->company_id);
     }
 }

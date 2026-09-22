@@ -113,6 +113,11 @@ class CompanySettings extends Model
     // le client ne les a pas renseignés, les indicateurs qui en dépendent
     // affichent "non disponible", jamais une estimation inventée.
 
+    // Phase 2 §1 — App\Services\Alerts\Generators\SupplierAlertGenerator :
+    // écart entre le prix commandé et le prix reçu sur une ligne au-delà
+    // duquel une alerte Vigilance est levée sur le fournisseur.
+    public const DEFAUT_SEUIL_ECART_PRIX_FOURNISSEUR_POURCENTAGE = 10;
+
     /**
      * @var list<string>
      */
@@ -141,6 +146,7 @@ class CompanySettings extends Model
         'seuil_commande_urgente_jours',
         'majoration_commande_urgente_dh',
         'cout_par_livraison_dh',
+        'seuil_ecart_prix_fournisseur_pourcentage',
     ];
 
     protected function casts(): array
@@ -168,6 +174,7 @@ class CompanySettings extends Model
             'seuil_commande_urgente_jours' => 'integer',
             'majoration_commande_urgente_dh' => 'float',
             'cout_par_livraison_dh' => 'float',
+            'seuil_ecart_prix_fournisseur_pourcentage' => 'integer',
         ];
     }
 
@@ -203,6 +210,7 @@ class CompanySettings extends Model
             'seuil_commande_urgente_jours' => self::DEFAUT_SEUIL_COMMANDE_URGENTE_JOURS,
             'majoration_commande_urgente_dh' => null,
             'cout_par_livraison_dh' => null,
+            'seuil_ecart_prix_fournisseur_pourcentage' => self::DEFAUT_SEUIL_ECART_PRIX_FOURNISSEUR_POURCENTAGE,
         ]);
     }
 }

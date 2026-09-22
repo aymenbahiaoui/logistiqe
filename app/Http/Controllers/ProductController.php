@@ -128,6 +128,7 @@ class ProductController extends Controller
             ],
             'perissable' => ['sometimes', 'boolean'],
             'duree_vie_jours' => ['nullable', 'integer', 'min:1'],
+            'conditionnement_multiple' => ['nullable', 'numeric', 'min:0'],
         ];
     }
 
@@ -155,6 +156,7 @@ class ProductController extends Controller
             'supplier_id.exists' => 'Le fournisseur sélectionné est invalide.',
             'duree_vie_jours.integer' => 'La durée de vie doit être un nombre entier de jours.',
             'duree_vie_jours.min' => 'La durée de vie doit être supérieure à 0.',
+            'conditionnement_multiple.numeric' => 'Le multiple de conditionnement doit être un nombre.',
         ];
     }
 
@@ -177,6 +179,7 @@ class ProductController extends Controller
             'actif' => (bool) $product->actif,
             'perissable' => (bool) $product->perissable,
             'dureeVieJours' => $product->duree_vie_jours,
+            'conditionnementMultiple' => $product->conditionnement_multiple !== null ? (float) $product->conditionnement_multiple : null,
         ];
     }
 }

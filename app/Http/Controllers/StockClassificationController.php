@@ -11,6 +11,8 @@ use App\Models\PurchaseOrderLine;
 use App\Models\StockClassification;
 use App\Models\StorageZone;
 use App\Models\Supplier;
+use App\Services\Achats\ConditionnementRounder;
+use App\Services\Achats\PrixAchatAnalyzer;
 use App\Services\Forecasting\Support\FrenchDateFormatter;
 use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
@@ -32,6 +34,11 @@ use Inertia\Response;
  */
 class StockClassificationController extends Controller
 {
+    public function __construct(
+        private readonly ConditionnementRounder $conditionnementRounder,
+        private readonly PrixAchatAnalyzer $prixAchatAnalyzer,
+    ) {}
+
     public function index(Request $request): Response
     {
         $companyId = $request->user()->company_id;
@@ -151,8 +158,25 @@ class StockClassificationController extends Controller
         }
 
         $supplier = Supplier::findOrFail($stockClassification->fournisseur_suggere_id);
+        $product = Product::findOrFail($stockClassification->product_id);
 
-        DB::transaction(function () use ($stockClassification, $supplier): void {
+        // Phase 2 §2 — rounded up to the product's packaging multiple
+        // (colis/palette) when one is configured; untouched otherwise.
+        $quantite = $this->conditionnementRounder->arrondir(
+            (float) $stockClassification->quantite_suggeree,
+            $product->conditionnement_multiple !== null ? (float) $product->conditionnement_multiple : null,
+        );
+
+        // Phase 2 §1 — pre-filled from the last price actually paid to this
+        // supplier for this product, falling back to the product's current
+        // purchase price; stays fully editable afterwards on the Achats page.
+        $prixUnitaire = $this->prixAchatAnalyzer->dernierPrixConnu(
+            $stockClassification->company_id,
+            $product->id,
+            $supplier->id,
+        ) ?? (float) $product->prix_achat;
+
+        DB::transaction(function () use ($stockClassification, $supplier, $quantite, $prixUnitaire): void {
             $purchaseOrder = PurchaseOrder::where('company_id', $stockClassification->company_id)
                 ->where('supplier_id', $supplier->id)
                 ->where('statut', PurchaseOrderStatus::Brouillon->value)
@@ -174,8 +198,9 @@ class StockClassificationController extends Controller
                     'product_id' => $stockClassification->product_id,
                 ],
                 [
-                    'quantite_commandee' => $stockClassification->quantite_suggeree,
+                    'quantite_commandee' => $quantite,
                     'quantite_recue' => 0,
+                    'prix_unitaire_commande' => $prixUnitaire,
                 ],
             );
         });

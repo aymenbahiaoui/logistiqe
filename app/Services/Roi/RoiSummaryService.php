@@ -10,8 +10,10 @@ use App\Models\Customer;
 use App\Models\Delivery;
 use App\Models\DlcLossHistoryEntry;
 use App\Models\PurchaseOrder;
+use App\Models\PurchaseOrderLine;
 use App\Models\RoiGain;
 use App\Models\Supplier;
+use App\Services\Achats\PrixAchatAnalyzer;
 use App\Services\Executive\Support\ExecutiveSummaryCacheVersion;
 use App\Services\Logistics\Confidence;
 use App\Services\Roi\Results\RoiGainDetailResult;
@@ -48,6 +50,7 @@ final class RoiSummaryService
         private readonly ExecutiveSummaryCacheVersion $cacheVersion,
         private readonly DeliveryPlanner $deliveryPlanner,
         private readonly CommandeUrgenteClassifier $commandeUrgenteClassifier,
+        private readonly PrixAchatAnalyzer $prixAchatAnalyzer,
     ) {}
 
     public function resumer(int $companyId, ?CarbonImmutable $dateReference = null): RoiSummaryResult
@@ -285,7 +288,7 @@ final class RoiSummaryService
     }
 
     /**
-     * @return array{delai_annonce_moyen_jours: ?float, delai_constate_moyen_jours: ?float, taux_commandes_urgentes_pourcentage: ?float, evolution_prix_achat_disponible: bool, evolution_prix_achat_raison: ?string}
+     * @return array{delai_annonce_moyen_jours: ?float, delai_constate_moyen_jours: ?float, taux_commandes_urgentes_pourcentage: ?float, evolution_prix_achat_disponible: bool, evolution_prix_achat_raison: ?string, evolution_prix_achat_pourcentage: ?float}
      */
     private function kpiAchats(int $companyId, CarbonImmutable $activation, CarbonImmutable $dateReference): array
     {
@@ -311,14 +314,17 @@ final class RoiSummaryService
             $tauxUrgence = ($urgentes / $commandesActuelles->count()) * 100.0;
         }
 
+        $evolutionPrix = $this->evolutionPrixAchatMoyenne($companyId, $dateReference);
+
         return [
             'delai_annonce_moyen_jours' => $delaiAnnonceMoyen > 0.0 ? $delaiAnnonceMoyen : null,
             'delai_constate_moyen_jours' => $delaiConstateMoyen,
             'taux_commandes_urgentes_pourcentage' => $tauxUrgence,
-            'evolution_prix_achat_disponible' => false,
-            'evolution_prix_achat_raison' => 'Le prix payé par commande n\'est pas conservé aujourd\'hui sur '
-                .'les lignes de commande fournisseur (purchase_order_lines n\'a pas de colonne de prix '
-                .'unitaire) — seul le prix d\'achat courant du produit est connu, sans historique.',
+            'evolution_prix_achat_disponible' => $evolutionPrix !== null,
+            'evolution_prix_achat_raison' => $evolutionPrix !== null ? null
+                : 'Pas assez de commandes avec un prix renseigné sur au moins deux mois distincts — les prix '
+                    .'ne sont conservés que depuis la mise en place de ce suivi, jamais reconstitués rétroactivement.',
+            'evolution_prix_achat_pourcentage' => $evolutionPrix,
         ];
     }
 
@@ -330,7 +336,44 @@ final class RoiSummaryService
             'taux_commandes_urgentes_pourcentage' => null,
             'evolution_prix_achat_disponible' => false,
             'evolution_prix_achat_raison' => 'Société non encore activée.',
+            'evolution_prix_achat_pourcentage' => null,
         ];
+    }
+
+    /**
+     * Phase 2 §1 — company-wide average price-evolution %, across every
+     * product with at least two distinct months of real price data
+     * (App\Services\Achats\PrixAchatAnalyzer). Null when none qualify yet —
+     * never a fabricated 0%. Bounded to products that genuinely have priced
+     * lines (one query), never the whole catalogue.
+     */
+    private function evolutionPrixAchatMoyenne(int $companyId, CarbonImmutable $dateReference): ?float
+    {
+        $productIds = PurchaseOrderLine::where('company_id', $companyId)
+            ->where(function ($q) {
+                $q->whereNotNull('prix_unitaire_recu')->orWhereNotNull('prix_unitaire_commande');
+            })
+            ->distinct()
+            ->pluck('product_id');
+
+        if ($productIds->isEmpty()) {
+            return null;
+        }
+
+        $variations = [];
+        foreach ($productIds as $productId) {
+            $evolution = $this->prixAchatAnalyzer->evolutionProduit($companyId, $productId, null, $dateReference);
+
+            if ($evolution->disponible && $evolution->variationRecentePourcentage !== null) {
+                $variations[] = $evolution->variationRecentePourcentage;
+            }
+        }
+
+        if ($variations === []) {
+            return null;
+        }
+
+        return round(array_sum($variations) / count($variations), 1);
     }
 
     /**

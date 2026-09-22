@@ -6,9 +6,11 @@ use App\Enums\AlertLevel;
 use App\Models\Company;
 use App\Models\CompanySettings;
 use App\Models\PurchaseOrder;
+use App\Models\PurchaseOrderLine;
 use App\Models\Supplier;
 use App\Services\Alerts\AlertCandidate;
 use App\Services\Alerts\AlertGenerator;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 /**
@@ -55,8 +57,11 @@ final class SupplierAlertGenerator implements AlertGenerator
             $query->whereIn('id', $perimetre);
         }
 
-        $seuil = CompanySettings::forCompany($company->id)->seuil_retards_recurrents_fournisseur
+        $settings = CompanySettings::forCompany($company->id);
+        $seuil = $settings->seuil_retards_recurrents_fournisseur
             ?? CompanySettings::DEFAUT_SEUIL_RETARDS_RECURRENTS_FOURNISSEUR;
+        $seuilEcartPrix = $settings->seuil_ecart_prix_fournisseur_pourcentage
+            ?? CompanySettings::DEFAUT_SEUIL_ECART_PRIX_FOURNISSEUR_POURCENTAGE;
 
         $candidats = [];
 
@@ -66,9 +71,84 @@ final class SupplierAlertGenerator implements AlertGenerator
             if ($candidat !== null) {
                 $candidats[] = $candidat;
             }
+
+            $candidatPrix = $this->evaluerEcartPrix($supplier, $seuilEcartPrix);
+
+            if ($candidatPrix !== null) {
+                $candidats[] = $candidatPrix;
+            }
         }
 
         return $candidats;
+    }
+
+    /**
+     * Phase 2 §1 — the biggest ordered-vs-received price gap among this
+     * supplier's receptions in the last 90 days, when it clears the
+     * configured threshold. One candidate at most per supplier per run
+     * (the worst offender), rather than one per line — consistent with
+     * every other AlertCandidate in this generator being per-supplier, not
+     * per-order/per-line.
+     */
+    private function evaluerEcartPrix(Supplier $supplier, int $seuilPourcentage): ?AlertCandidate
+    {
+        if ($seuilPourcentage <= 0) {
+            return null;
+        }
+
+        $depuis = Carbon::now()->subDays(90)->toDateString();
+
+        $pire = PurchaseOrderLine::where('company_id', $supplier->company_id)
+            ->whereNotNull('prix_unitaire_commande')
+            ->whereNotNull('prix_unitaire_recu')
+            ->where('prix_unitaire_commande', '>', 0)
+            ->whereHas('purchaseOrder', fn ($q) => $q->where('supplier_id', $supplier->id)
+                ->whereDate('date_reception_reelle', '>=', $depuis))
+            ->with('product:id,reference,designation')
+            ->get()
+            ->map(fn (PurchaseOrderLine $ligne): array => [
+                'ligne' => $ligne,
+                'ecart' => abs(((float) $ligne->prix_unitaire_recu - (float) $ligne->prix_unitaire_commande) / (float) $ligne->prix_unitaire_commande) * 100.0,
+            ])
+            ->filter(fn (array $d): bool => $d['ecart'] >= $seuilPourcentage)
+            ->sortByDesc('ecart')
+            ->first();
+
+        if ($pire === null) {
+            return null;
+        }
+
+        /** @var PurchaseOrderLine $ligne */
+        $ligne = $pire['ligne'];
+        $ecart = $pire['ecart'];
+        $produit = $ligne->product;
+        $libelleProduit = $produit?->designation ?? 'un produit';
+
+        return new AlertCandidate(
+            type: 'ecart_prix_fournisseur',
+            niveau: AlertLevel::Vigilance,
+            alertableType: Supplier::class,
+            alertableId: $supplier->id,
+            titre: sprintf('Fournisseur %s : écart de prix sur %s.', $supplier->nom, $libelleProduit),
+            explication: sprintf(
+                'Le prix reçu (%s DH) diffère de %s%% du prix commandé (%s DH) pour %s — au-delà du seuil '.
+                    'configuré de %d%%.',
+                number_format((float) $ligne->prix_unitaire_recu, 2, ',', ' '),
+                number_format($ecart, 1, ',', ' '),
+                number_format((float) $ligne->prix_unitaire_commande, 2, ',', ' '),
+                $libelleProduit,
+                $seuilPourcentage,
+            ),
+            actionRecommandee: 'Vérifier la facture auprès du fournisseur et, si l\'écart est confirmé, '.
+                'renégocier ou mettre à jour le prix de référence.',
+            echeance: null,
+            donnees: [
+                'productId' => $produit?->id,
+                'prixCommandeDh' => (float) $ligne->prix_unitaire_commande,
+                'prixRecuDh' => (float) $ligne->prix_unitaire_recu,
+                'ecartPourcentage' => round($ecart, 1),
+            ],
+        );
     }
 
     private function evaluerFournisseur(Supplier $supplier, int $seuil): ?AlertCandidate

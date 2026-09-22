@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@inertiajs/react";
+import { Link, Deferred } from "@inertiajs/react";
 import { X } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
@@ -47,6 +47,7 @@ export default function FournisseurDetail({
   incidents,
   purchaseOrderStatusLabels,
   commandes,
+  evolutionPrix,
 }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
@@ -181,6 +182,36 @@ export default function FournisseurDetail({
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Conditions de commande</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
+                <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  Minimum de commande
+                </p>
+                <p className="text-lg font-semibold text-slate-900 dark:text-white">
+                  {fournisseur.montantMinimumCommande !== null ? `${fournisseur.montantMinimumCommande.toLocaleString("fr-FR")} DH` : "—"}
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
+                <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  Minimum de commande (quantité)
+                </p>
+                <p className="text-lg font-semibold text-slate-900 dark:text-white">
+                  {fournisseur.quantiteMinimumCommande !== null ? fournisseur.quantiteMinimumCommande : "—"}
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
+                <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  Franco de port
+                </p>
+                <p className="text-lg font-semibold text-slate-900 dark:text-white">
+                  {fournisseur.francoDePortDh !== null ? `${fournisseur.francoDePortDh.toLocaleString("fr-FR")} DH` : "—"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Fiabilité</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
               {fiabiliteStats.map((kpi) => (
@@ -224,6 +255,16 @@ export default function FournisseurDetail({
                 </tbody>
               </table>
             </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Évolution des prix</h2>
+            <Deferred
+              data="evolutionPrix"
+              fallback={<div className="h-16 animate-pulse rounded-lg bg-slate-100 dark:bg-white/5" />}
+            >
+              <EvolutionPrixTable produits={evolutionPrix ?? []} />
+            </Deferred>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
@@ -321,5 +362,36 @@ export default function FournisseurDetail({
 
       <Footer />
     </div>
+  );
+}
+
+function EvolutionPrixTable({ produits }) {
+  const disponibles = produits.filter((p) => p.disponible);
+
+  if (disponibles.length === 0) {
+    return (
+      <p className="text-sm text-slate-400 dark:text-slate-500">
+        Pas assez d'historique de prix pour ce fournisseur pour le moment — les prix ne sont conservés que
+        depuis la mise en place de ce suivi.
+      </p>
+    );
+  }
+
+  return (
+    <ul className="divide-y divide-slate-100 dark:divide-white/10">
+      {disponibles.map((p) => (
+        <li key={p.productId} className="py-2.5 flex items-center justify-between gap-3">
+          <span className="text-sm text-slate-700 dark:text-slate-200">{p.productNom}</span>
+          <span
+            className={`text-sm font-semibold whitespace-nowrap ${
+              p.hausseDurable ? "text-amber-600 dark:text-amber-400" : "text-slate-500 dark:text-slate-400"
+            }`}
+          >
+            {p.variationPourcentage > 0 ? "+" : ""}
+            {p.variationPourcentage}%
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }

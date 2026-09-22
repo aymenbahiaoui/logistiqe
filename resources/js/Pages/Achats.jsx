@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm } from "@inertiajs/react";
+import { useForm, Deferred } from "@inertiajs/react";
 import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
@@ -63,7 +63,7 @@ const primaryButtonClass =
 const secondaryButtonClass =
   "inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors";
 
-export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderStatusLabels }) {
+export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderStatusLabels, evolutionPrix }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
@@ -134,6 +134,16 @@ export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderS
               </table>
             </div>
           </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Évolution des prix</h2>
+            <Deferred
+              data="evolutionPrix"
+              fallback={<div className="h-16 animate-pulse rounded-lg bg-slate-100 dark:bg-white/5" />}
+            >
+              <EvolutionPrixListe produits={evolutionPrix ?? []} />
+            </Deferred>
+          </div>
         </main>
       </div>
 
@@ -142,8 +152,32 @@ export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderS
   );
 }
 
+function EvolutionPrixListe({ produits }) {
+  if (produits.length === 0) {
+    return (
+      <p className="text-sm text-slate-400 dark:text-slate-500">
+        Aucune hausse de prix durable détectée pour le moment.
+      </p>
+    );
+  }
+
+  return (
+    <ul className="divide-y divide-slate-100 dark:divide-white/10">
+      {produits.map((p) => (
+        <li key={p.productId} className="py-2.5 flex items-center justify-between gap-3">
+          <span className="text-sm text-slate-700 dark:text-slate-200">{p.productNom}</span>
+          <span className="text-sm font-semibold text-amber-600 dark:text-amber-400 whitespace-nowrap">
+            +{p.variationPourcentage}%
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
   const [receptionOuverte, setReceptionOuverte] = useState(false);
+  const [prixOuvert, setPrixOuvert] = useState(false);
 
   const envoyerForm = useForm({});
   const confirmerForm = useForm({});
@@ -151,6 +185,16 @@ function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
 
   const envoyer = (e) => {
     e.preventDefault();
+    // Blocage souple : le minimum non atteint n'empêche jamais l'envoi, mais
+    // ne doit pas passer inaperçu — l'utilisateur passe outre sciemment.
+    if (po.minimumAtteint === false) {
+      const manque = [po.montantManquantDh, po.quantiteManquante ? `${po.quantiteManquante} unité(s)` : null]
+        .filter(Boolean)
+        .join(" · ");
+      if (!window.confirm(`Le minimum de commande n'est pas atteint (manque ${manque}). Envoyer quand même ?`)) {
+        return;
+      }
+    }
     envoyerForm.post(route("achats.envoyer", po.id), { preserveScroll: true });
   };
 
@@ -181,6 +225,13 @@ function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
               {po.pourcentageMinimum}% du minimum de commande
             </div>
           )}
+          {po.minimumAtteint === false && (
+            <div className="text-[11px] font-normal text-amber-600 dark:text-amber-400">
+              {po.montantManquantDh && `Manque ${po.montantManquantDh}`}
+              {po.montantManquantDh && po.quantiteManquante ? " · " : ""}
+              {po.quantiteManquante && `Manque ${po.quantiteManquante} unité(s)`}
+            </div>
+          )}
         </td>
         <td className="py-2.5 text-right">
           <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${statusStyles[po.status]}`}>
@@ -193,6 +244,11 @@ function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
             {po.status === "brouillon" && (
               <button onClick={envoyer} disabled={envoyerForm.processing} className={primaryButtonClass}>
                 Envoyer
+              </button>
+            )}
+            {po.status === "brouillon" && (
+              <button onClick={() => setPrixOuvert((o) => !o)} className={secondaryButtonClass}>
+                Modifier le prix
               </button>
             )}
             {po.status === "envoyee" && (
@@ -223,7 +279,84 @@ function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
           </td>
         </tr>
       )}
+      {prixOuvert && (
+        <tr className="border-t border-slate-100 dark:border-white/5">
+          <td colSpan={6} className="py-3">
+            <PrixForm po={po} onDone={() => setPrixOuvert(false)} />
+          </td>
+        </tr>
+      )}
+      {po.minimumAtteint === false && po.produitsSuggeres.length > 0 && (
+        <tr className="border-t border-slate-100 dark:border-white/5">
+          <td colSpan={6} className="pb-2 text-[11px] text-slate-400 dark:text-slate-500">
+            Produits à ajouter pour atteindre le minimum (stock faible chez ce fournisseur) :{" "}
+            {po.produitsSuggeres.map((p) => p.designation).join(", ")}
+          </td>
+        </tr>
+      )}
     </>
+  );
+}
+
+function PrixForm({ po, onDone }) {
+  const form = useForm({
+    lignes: po.lines.map((l) => ({
+      purchase_order_line_id: l.id,
+      prix_unitaire_commande: l.prixUnitaireCommande ?? "",
+      remise_pourcentage: l.remisePourcentage ?? "",
+    })),
+  });
+
+  const setLigne = (index, champ, valeur) => {
+    const lignes = form.data.lignes.map((ligne, i) => (i === index ? { ...ligne, [champ]: valeur } : ligne));
+    form.setData("lignes", lignes);
+  };
+
+  const soumettre = (e) => {
+    e.preventDefault();
+    form.post(route("achats.modifier-prix", po.id), {
+      preserveScroll: true,
+      onSuccess: () => onDone(),
+    });
+  };
+
+  return (
+    <form onSubmit={soumettre} className="space-y-3 rounded-xl border border-slate-200 dark:border-white/10 p-3">
+      <div className="space-y-2">
+        {po.lines.map((l, i) => (
+          <div key={l.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 dark:border-white/10 p-2">
+            <span className="text-xs text-slate-600 dark:text-slate-300 min-w-[140px]">{l.product}</span>
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              value={form.data.lignes[i].prix_unitaire_commande}
+              onChange={(e) => setLigne(i, "prix_unitaire_commande", e.target.value)}
+              className={`${inputClass} w-28`}
+              placeholder="Prix unitaire"
+            />
+            <input
+              type="number"
+              min="0"
+              max="100"
+              step="0.01"
+              value={form.data.lignes[i].remise_pourcentage}
+              onChange={(e) => setLigne(i, "remise_pourcentage", e.target.value)}
+              className={`${inputClass} w-24`}
+              placeholder="Remise %"
+            />
+          </div>
+        ))}
+      </div>
+      <div className="flex gap-2">
+        <button type="submit" disabled={form.processing} className={primaryButtonClass}>
+          Enregistrer le prix
+        </button>
+        <button type="button" onClick={onDone} className={secondaryButtonClass}>
+          Annuler
+        </button>
+      </div>
+    </form>
   );
 }
 
@@ -235,6 +368,7 @@ function ReceptionForm({ po, onDone }) {
       quantite_recue: l.quantiteRestante,
       incident: false,
       motif_incident: "",
+      prix_unitaire_recu: l.prixUnitaireRecu ?? l.prixUnitaireCommande ?? "",
     })),
   });
 
@@ -279,6 +413,15 @@ function ReceptionForm({ po, onDone }) {
               onChange={(e) => setLigne(i, "quantite_recue", e.target.value)}
               className={`${inputClass} w-28`}
               placeholder="Qté reçue"
+            />
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              value={form.data.lignes[i].prix_unitaire_recu}
+              onChange={(e) => setLigne(i, "prix_unitaire_recu", e.target.value)}
+              className={`${inputClass} w-28`}
+              placeholder="Prix reçu"
             />
             <label className="flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
               <input

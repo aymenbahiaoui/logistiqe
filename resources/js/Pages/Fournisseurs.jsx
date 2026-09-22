@@ -47,6 +47,9 @@ export default function Fournisseurs({ fournisseurs }) {
     contact: "",
     delai_annonce_jours: "",
     conditions_paiement: "",
+    montant_minimum_commande: "",
+    quantite_minimum_commande: "",
+    franco_de_port_dh: "",
   });
 
   const soumettreAjout = (e) => {
@@ -148,6 +151,45 @@ export default function Fournisseurs({ fournisseurs }) {
                     <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.conditions_paiement}</p>
                   )}
                 </div>
+                <div>
+                  <input
+                    type="number"
+                    min="0"
+                    value={ajoutForm.data.montant_minimum_commande}
+                    onChange={(e) => ajoutForm.setData("montant_minimum_commande", e.target.value)}
+                    placeholder="Minimum de commande (DH)"
+                    className={`${inputClass} w-48`}
+                  />
+                  {ajoutForm.errors.montant_minimum_commande && (
+                    <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.montant_minimum_commande}</p>
+                  )}
+                </div>
+                <div>
+                  <input
+                    type="number"
+                    min="0"
+                    value={ajoutForm.data.quantite_minimum_commande}
+                    onChange={(e) => ajoutForm.setData("quantite_minimum_commande", e.target.value)}
+                    placeholder="Minimum de commande (quantité)"
+                    className={`${inputClass} w-52`}
+                  />
+                  {ajoutForm.errors.quantite_minimum_commande && (
+                    <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.quantite_minimum_commande}</p>
+                  )}
+                </div>
+                <div>
+                  <input
+                    type="number"
+                    min="0"
+                    value={ajoutForm.data.franco_de_port_dh}
+                    onChange={(e) => ajoutForm.setData("franco_de_port_dh", e.target.value)}
+                    placeholder="Franco de port (DH)"
+                    className={`${inputClass} w-44`}
+                  />
+                  {ajoutForm.errors.franco_de_port_dh && (
+                    <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.franco_de_port_dh}</p>
+                  )}
+                </div>
                 <div className="flex gap-2 pt-0.5">
                   <button type="submit" disabled={ajoutForm.processing} className={primaryButtonClass}>
                     Créer
@@ -205,6 +247,9 @@ function FournisseurRow({ fournisseur }) {
     contact: fournisseur.contact || "",
     delai_annonce_jours: fournisseur.delaiAnnonceJours,
     conditions_paiement: fournisseur.conditionsPaiement || "",
+    montant_minimum_commande: fournisseur.montantMinimumCommande ?? "",
+    quantite_minimum_commande: fournisseur.quantiteMinimumCommande ?? "",
+    franco_de_port_dh: fournisseur.francoDePortDh ?? "",
     actif: fournisseur.actif,
   });
 
@@ -266,6 +311,45 @@ function FournisseurRow({ fournisseur }) {
               />
               {editForm.errors.conditions_paiement && (
                 <p className="text-[11px] text-red-500 mt-1">{editForm.errors.conditions_paiement}</p>
+              )}
+            </div>
+            <div>
+              <input
+                type="number"
+                min="0"
+                value={editForm.data.montant_minimum_commande}
+                onChange={(e) => editForm.setData("montant_minimum_commande", e.target.value)}
+                placeholder="Minimum de commande (DH)"
+                className={`${inputClass} w-48`}
+              />
+              {editForm.errors.montant_minimum_commande && (
+                <p className="text-[11px] text-red-500 mt-1">{editForm.errors.montant_minimum_commande}</p>
+              )}
+            </div>
+            <div>
+              <input
+                type="number"
+                min="0"
+                value={editForm.data.quantite_minimum_commande}
+                onChange={(e) => editForm.setData("quantite_minimum_commande", e.target.value)}
+                placeholder="Minimum de commande (quantité)"
+                className={`${inputClass} w-52`}
+              />
+              {editForm.errors.quantite_minimum_commande && (
+                <p className="text-[11px] text-red-500 mt-1">{editForm.errors.quantite_minimum_commande}</p>
+              )}
+            </div>
+            <div>
+              <input
+                type="number"
+                min="0"
+                value={editForm.data.franco_de_port_dh}
+                onChange={(e) => editForm.setData("franco_de_port_dh", e.target.value)}
+                placeholder="Franco de port (DH)"
+                className={`${inputClass} w-44`}
+              />
+              {editForm.errors.franco_de_port_dh && (
+                <p className="text-[11px] text-red-500 mt-1">{editForm.errors.franco_de_port_dh}</p>
               )}
             </div>
             <label className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 pt-2">

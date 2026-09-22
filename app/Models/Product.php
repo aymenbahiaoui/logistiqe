@@ -24,6 +24,7 @@ class Product extends Model
         'gamme',
         'marque',
         'unite',
+        'conditionnement_multiple',
         'prix_achat',
         'prix_vente',
         'supplier_id',
@@ -35,6 +36,7 @@ class Product extends Model
     protected function casts(): array
     {
         return [
+            'conditionnement_multiple' => 'decimal:3',
             'prix_achat' => 'decimal:2',
             'prix_vente' => 'decimal:2',
             'actif' => 'boolean',

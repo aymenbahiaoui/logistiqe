@@ -7,8 +7,11 @@ use App\Models\Product;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderLine;
 use App\Models\Supplier;
+use App\Services\Achats\PrixAchatAnalyzer;
+use App\Services\Achats\Results\PrixEvolutionResult;
 use App\Services\Achats\SupplierLeadTimeEstimator;
 use App\Services\Logistics\SupplierReliabilityScorer;
+use Carbon\CarbonImmutable;
 use DateTimeImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -72,6 +75,7 @@ class SupplierController extends Controller
         Supplier $supplier,
         SupplierReliabilityScorer $reliabilityScorer,
         SupplierLeadTimeEstimator $leadTimeEstimator,
+        PrixAchatAnalyzer $prixAchatAnalyzer,
     ): Response {
         $companyId = $request->user()->company_id;
 
@@ -132,6 +136,15 @@ class SupplierController extends Controller
                 'designation' => $p->designation,
                 'prixAchat' => (float) $p->prix_achat,
             ])->values()->all(),
+            // Phase 2 §1 — deferred: one App\Services\Achats\PrixAchatAnalyzer
+            // call per product supplied by this fournisseur (bounded by
+            // $produits, already scoped to this supplier — never the whole
+            // catalogue).
+            'evolutionPrix' => Inertia::defer(fn () => $produits->map(fn (Product $p) => [
+                'productId' => $p->id,
+                'productNom' => $p->designation,
+                ...$this->presentEvolution($prixAchatAnalyzer->evolutionProduit($companyId, $p->id, $supplier->id, CarbonImmutable::now())),
+            ])->values()->all()),
             'delaiAnnonceJours' => $supplier->delai_annonce_jours,
             'delaiReelConstateJours' => $delaiReelConstate !== null ? round($delaiReelConstate, 1) : null,
             'echantillonMinimumDelai' => SupplierLeadTimeEstimator::SEUIL_ECHANTILLON_FIABLE,
@@ -162,6 +175,20 @@ class SupplierController extends Controller
                 ])->values()->all(),
             ])->values()->all(),
         ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function presentEvolution(PrixEvolutionResult $evolution): array
+    {
+        return [
+            'disponible' => $evolution->disponible,
+            'raisonIndisponible' => $evolution->raisonIndisponible,
+            'evolutionMensuelle' => $evolution->evolutionMensuelle,
+            'variationPourcentage' => $evolution->variationRecentePourcentage,
+            'hausseDurable' => $evolution->hausseDurable,
+        ];
     }
 
     /**
@@ -219,6 +246,9 @@ class SupplierController extends Controller
             'contact' => ['nullable', 'string', 'max:255'],
             'delai_annonce_jours' => ['required', 'integer', 'min:0'],
             'conditions_paiement' => ['nullable', 'string', 'max:255'],
+            'montant_minimum_commande' => ['nullable', 'numeric', 'min:0'],
+            'quantite_minimum_commande' => ['nullable', 'numeric', 'min:0'],
+            'franco_de_port_dh' => ['nullable', 'numeric', 'min:0'],
         ];
     }
 
@@ -235,6 +265,9 @@ class SupplierController extends Controller
             'delai_annonce_jours.integer' => "Le délai d'annonce doit être un nombre entier de jours.",
             'delai_annonce_jours.min' => "Le délai d'annonce doit être positif.",
             'conditions_paiement.max' => 'Les conditions de paiement ne peuvent pas dépasser 255 caractères.',
+            'montant_minimum_commande.numeric' => 'Le montant minimum de commande doit être un nombre.',
+            'quantite_minimum_commande.numeric' => 'La quantité minimum de commande doit être un nombre.',
+            'franco_de_port_dh.numeric' => 'Le franco de port doit être un nombre.',
         ];
     }
 
@@ -249,6 +282,9 @@ class SupplierController extends Controller
             'contact' => $supplier->contact,
             'delaiAnnonceJours' => $supplier->delai_annonce_jours,
             'conditionsPaiement' => $supplier->conditions_paiement,
+            'montantMinimumCommande' => $supplier->montant_minimum_commande !== null ? (float) $supplier->montant_minimum_commande : null,
+            'quantiteMinimumCommande' => $supplier->quantite_minimum_commande !== null ? (float) $supplier->quantite_minimum_commande : null,
+            'francoDePortDh' => $supplier->franco_de_port_dh !== null ? (float) $supplier->franco_de_port_dh : null,
             'actif' => (bool) $supplier->actif,
         ];
     }

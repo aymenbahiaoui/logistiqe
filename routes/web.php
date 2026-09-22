@@ -94,6 +94,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/{purchaseOrder}/confirmer', [AchatController::class, 'confirmer'])->name('confirmer');
         Route::post('/{purchaseOrder}/recevoir', [AchatController::class, 'recevoir'])->name('recevoir');
         Route::post('/{purchaseOrder}/annuler', [AchatController::class, 'annuler'])->name('annuler');
+        Route::post('/{purchaseOrder}/modifier-prix', [AchatController::class, 'modifierPrix'])->name('modifier-prix');
     });
 
     Route::prefix('livraisons')->name('livraisons.')->middleware('feature:transport')->group(function () {

@@ -139,6 +139,7 @@ class RoiController extends Controller
                     ? round($achats['taux_commandes_urgentes_pourcentage'], 1) : null,
                 'evolutionPrixAchatDisponible' => $achats['evolution_prix_achat_disponible'],
                 'evolutionPrixAchatRaison' => $achats['evolution_prix_achat_raison'],
+                'evolutionPrixAchatPourcentage' => $achats['evolution_prix_achat_pourcentage'],
             ],
             'transport' => [
                 'nombreLivraisons' => $transport['nombre_livraisons'],

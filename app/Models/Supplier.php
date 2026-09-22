@@ -22,6 +22,8 @@ class Supplier extends Model
         'delai_annonce_jours',
         'conditions_paiement',
         'montant_minimum_commande',
+        'quantite_minimum_commande',
+        'franco_de_port_dh',
         'actif',
     ];
 
@@ -31,6 +33,8 @@ class Supplier extends Model
             'actif' => 'boolean',
             'delai_annonce_jours' => 'integer',
             'montant_minimum_commande' => 'decimal:2',
+            'quantite_minimum_commande' => 'decimal:3',
+            'franco_de_port_dh' => 'decimal:2',
         ];
     }
 

@@ -22,6 +22,9 @@ class PurchaseOrderLine extends Model
         'quantite_recue',
         'incident',
         'motif_incident',
+        'prix_unitaire_commande',
+        'prix_unitaire_recu',
+        'remise_pourcentage',
     ];
 
     protected function casts(): array
@@ -30,6 +33,9 @@ class PurchaseOrderLine extends Model
             'quantite_commandee' => 'decimal:3',
             'quantite_recue' => 'decimal:3',
             'incident' => 'boolean',
+            'prix_unitaire_commande' => 'decimal:2',
+            'prix_unitaire_recu' => 'decimal:2',
+            'remise_pourcentage' => 'decimal:2',
         ];
     }
 
