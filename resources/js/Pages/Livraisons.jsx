@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "@inertiajs/react";
-import { Truck, X, ChevronUp, ChevronDown, Printer } from "lucide-react";
+import { Truck, X, ChevronUp, ChevronDown, Printer, PackageSearch } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
@@ -242,6 +242,12 @@ export default function Livraisons({
 }
 
 function Tournee({ tournee, deliveryLineStatusLabels }) {
+  const demarrerForm = useForm({});
+  const terminerForm = useForm({});
+
+  const demarrer = () => demarrerForm.post(route("livraisons.picking.demarrer", tournee.id), { preserveScroll: true });
+  const terminer = () => terminerForm.post(route("livraisons.picking.terminer", tournee.id), { preserveScroll: true });
+
   return (
     <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -251,16 +257,40 @@ function Tournee({ tournee, deliveryLineStatusLabels }) {
           <span className="ml-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
             Remplissage : {tournee.tauxRemplissage.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} % ({tournee.quantiteTotale} / {tournee.capacite})
           </span>
+          {tournee.pickingEnCours && (
+            <span className="ml-2 inline-flex items-center gap-1 text-[11px] font-normal text-amber-600 dark:text-amber-400">
+              <PackageSearch className="h-3 w-3" />
+              Préparation en cours
+            </span>
+          )}
+          {!tournee.pickingEnCours && tournee.pickingDerniereDureeLabel && (
+            <span className="ml-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
+              Dernière préparation : {tournee.pickingDerniereDureeLabel}
+            </span>
+          )}
         </div>
-        <a
-          href={route("livraisons.feuille-de-route", tournee.id)}
-          target="_blank"
-          rel="noreferrer"
-          className={secondaryButtonClass}
-        >
-          <Printer className="h-3.5 w-3.5" />
-          Feuille de route
-        </a>
+        <div className="flex items-center gap-2">
+          {tournee.pickingEnCours ? (
+            <button onClick={terminer} disabled={terminerForm.processing} className={secondaryButtonClass}>
+              <PackageSearch className="h-3.5 w-3.5" />
+              Terminer la préparation
+            </button>
+          ) : (
+            <button onClick={demarrer} disabled={demarrerForm.processing} className={secondaryButtonClass}>
+              <PackageSearch className="h-3.5 w-3.5" />
+              Démarrer la préparation
+            </button>
+          )}
+          <a
+            href={route("livraisons.feuille-de-route", tournee.id)}
+            target="_blank"
+            rel="noreferrer"
+            className={secondaryButtonClass}
+          >
+            <Printer className="h-3.5 w-3.5" />
+            Feuille de route
+          </a>
+        </div>
       </div>
 
       <div className="overflow-x-auto">

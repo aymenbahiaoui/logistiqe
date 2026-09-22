@@ -66,7 +66,7 @@ class DeliveryController extends Controller
         $companyId = $request->user()->company_id;
 
         $livraisons = Delivery::where('company_id', $companyId)
-            ->with(['vehicle', 'storageZone', 'lines' => fn ($q) => $q->orderBy('ordre'), 'lines.customer', 'lines.sale'])
+            ->with(['vehicle', 'storageZone', 'lines' => fn ($q) => $q->orderBy('ordre'), 'lines.customer', 'lines.sale', 'pickingSessions' => fn ($q) => $q->orderByDesc('debut')])
             ->orderByDesc('date_livraison')
             ->get();
 
@@ -331,6 +331,9 @@ class DeliveryController extends Controller
         $quantiteTotale = (float) $delivery->lines->sum(fn (DeliveryLine $ligne) => (float) ($ligne->sale?->quantite ?? 0));
         $capacite = (float) ($delivery->vehicle?->capacite ?? 0);
 
+        $sessionOuverte = $delivery->pickingSessions->firstWhere('fin', null);
+        $derniereSessionTerminee = $delivery->pickingSessions->first(fn ($s) => $s->fin !== null);
+
         return [
             'id' => $delivery->id,
             'ref' => '#EXP-'.$delivery->id,
@@ -342,6 +345,8 @@ class DeliveryController extends Controller
             'quantiteTotale' => $quantiteTotale,
             'capacite' => $capacite,
             'tauxRemplissage' => $capacite > 0 ? ($quantiteTotale / $capacite) * 100.0 : 0.0,
+            'pickingEnCours' => $sessionOuverte !== null,
+            'pickingDerniereDureeLabel' => $derniereSessionTerminee !== null ? $this->dureeLabel($derniereSessionTerminee->dureeSecondes()) : null,
             'lines' => $delivery->lines->map(fn (DeliveryLine $ligne) => [
                 'id' => $ligne->id,
                 'ordre' => $ligne->ordre,
@@ -352,6 +357,17 @@ class DeliveryController extends Controller
                 'motif' => $ligne->motif,
             ])->values()->all(),
         ];
+    }
+
+    private function dureeLabel(?int $secondes): ?string
+    {
+        if ($secondes === null) {
+            return null;
+        }
+
+        $minutes = intdiv($secondes, 60);
+
+        return $minutes > 0 ? "{$minutes} min" : "{$secondes} s";
     }
 
     /**

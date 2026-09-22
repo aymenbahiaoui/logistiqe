@@ -10,6 +10,7 @@ use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\DlcController;
 use App\Http\Controllers\ForecastController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\PickingSessionController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoiController;
@@ -104,6 +105,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/lignes/{deliveryLine}/monter', [DeliveryController::class, 'monter'])->name('lignes.monter');
         Route::post('/lignes/{deliveryLine}/descendre', [DeliveryController::class, 'descendre'])->name('lignes.descendre');
         Route::get('/{delivery}/feuille-de-route', [DeliveryController::class, 'feuilleDeRoute'])->name('feuille-de-route');
+        Route::post('/{delivery}/picking/demarrer', [PickingSessionController::class, 'demarrer'])->name('picking.demarrer');
+        Route::post('/{delivery}/picking/terminer', [PickingSessionController::class, 'terminer'])->name('picking.terminer');
     });
 
     Route::prefix('analyses')->name('analyses.')->group(function () {

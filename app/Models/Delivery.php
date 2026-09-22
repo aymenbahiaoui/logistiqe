@@ -57,4 +57,12 @@ class Delivery extends Model
     {
         return $this->hasMany(DeliveryLine::class);
     }
+
+    /**
+     * @return HasMany<PickingSession, Delivery>
+     */
+    public function pickingSessions(): HasMany
+    {
+        return $this->hasMany(PickingSession::class);
+    }
 }

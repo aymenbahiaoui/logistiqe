@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Enums\StorageZoneType;
 use App\Models\StorageZone;
+use App\Services\Entrepot\PickingStatsService;
 use App\Services\Entrepot\ReimplantationRecommender;
+use App\Services\Entrepot\Results\PickingStatsResult;
 use App\Services\Entrepot\Results\ReimplantationRecommendation;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
@@ -46,6 +48,7 @@ class StorageZoneController extends Controller
 {
     public function __construct(
         private readonly ReimplantationRecommender $recommender,
+        private readonly PickingStatsService $pickingStats,
     ) {}
 
     public function index(Request $request): Response
@@ -68,6 +71,12 @@ class StorageZoneController extends Controller
             // (see resources/js/Pages/Forecast.jsx for the frontend half).
             'recommandationsReimplantation' => Inertia::defer(
                 fn () => $this->presentRecommandations($this->recommender->recommander($company))
+            ),
+            // Deferred for the same reason as above: it scans every
+            // completed PickingSession in the rolling window (see
+            // App\Services\Entrepot\PickingStatsService).
+            'kpiEntrepot' => Inertia::defer(
+                fn () => $this->presentKpiEntrepot($this->pickingStats->resume($company))
             ),
         ]);
     }
@@ -191,5 +200,22 @@ class StorageZoneController extends Controller
             'zoneRecommandeeNom' => $r->zoneRecommandeeNom,
             'explication' => $r->explication,
         ], $recommandations);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function presentKpiEntrepot(PickingStatsResult $stats): array
+    {
+        return [
+            'nombreSessions' => $stats->nombreSessions,
+            'tempsMoyenParLigneSecondes' => $stats->tempsMoyenParLigneSecondes,
+            'tempsMoyenParUniteSecondes' => $stats->tempsMoyenParUniteSecondes,
+            'tempsMoyenParCommandeSecondes' => $stats->tempsMoyenParCommandeSecondes,
+            'parPreparateur' => $stats->parPreparateur,
+            'parZone' => $stats->parZone,
+            'zoneLaPlusLenteNom' => $stats->zoneLaPlusLenteNom,
+            'zoneLaPlusLenteTempsParLigneSecondes' => $stats->zoneLaPlusLenteTempsParLigneSecondes,
+        ];
     }
 }

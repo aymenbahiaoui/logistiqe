@@ -108,7 +108,90 @@ function ChampsZone({ form, typeOptions }) {
   );
 }
 
-export default function ZonesStockage({ zones, typeOptions, recommandationsReimplantation }) {
+function formatDuree(secondes) {
+  if (secondes === null || secondes === undefined) return "—";
+  if (secondes < 60) return `${secondes.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} s`;
+  return `${(secondes / 60).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} min`;
+}
+
+function KpiEntrepot({ kpi }) {
+  if (!kpi || kpi.nombreSessions === 0) {
+    return (
+      <p className="py-6 text-center text-slate-400 dark:text-slate-500">
+        Aucune session de préparation terminée pour le moment.
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
+          <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">Temps moyen / ligne</p>
+          <p className="text-lg font-semibold text-slate-900 dark:text-white">{formatDuree(kpi.tempsMoyenParLigneSecondes)}</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
+          <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">Temps moyen / unité</p>
+          <p className="text-lg font-semibold text-slate-900 dark:text-white">{formatDuree(kpi.tempsMoyenParUniteSecondes)}</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
+          <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">Temps moyen / commande</p>
+          <p className="text-lg font-semibold text-slate-900 dark:text-white">{formatDuree(kpi.tempsMoyenParCommandeSecondes)}</p>
+        </div>
+      </div>
+
+      {kpi.zoneLaPlusLenteNom && (
+        <p className="text-[11px] text-amber-600 dark:text-amber-400">
+          Signal de réimplantation : la zone « {kpi.zoneLaPlusLenteNom} » est la plus lente à préparer
+          ({formatDuree(kpi.zoneLaPlusLenteTempsParLigneSecondes)} / ligne en moyenne) — à examiner en priorité.
+        </p>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <h3 className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Par préparateur</h3>
+          <table className="w-full text-sm">
+            <tbody>
+              {kpi.parPreparateur.map((p, i) => (
+                <tr key={`${p.nom}-${i}`} className="border-t border-slate-100 dark:border-white/5">
+                  <td className="py-1.5 text-slate-700 dark:text-slate-200">{p.nom}</td>
+                  <td className="py-1.5 text-right text-slate-400 dark:text-slate-500">{p.nombreSessions} session(s)</td>
+                  <td className="py-1.5 text-right text-slate-500 dark:text-slate-400">{formatDuree(p.tempsMoyenParLigneSecondes)} / ligne</td>
+                </tr>
+              ))}
+              {kpi.parPreparateur.length === 0 && (
+                <tr>
+                  <td className="py-3 text-center text-slate-400 dark:text-slate-500">Aucune donnée.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Par zone</h3>
+          <table className="w-full text-sm">
+            <tbody>
+              {kpi.parZone.map((z, i) => (
+                <tr key={`${z.nom}-${i}`} className="border-t border-slate-100 dark:border-white/5">
+                  <td className="py-1.5 text-slate-700 dark:text-slate-200">{z.nom}</td>
+                  <td className="py-1.5 text-right text-slate-400 dark:text-slate-500">{z.nombreSessions} session(s)</td>
+                  <td className="py-1.5 text-right text-slate-500 dark:text-slate-400">{formatDuree(z.tempsMoyenParLigneSecondes)} / ligne</td>
+                </tr>
+              ))}
+              {kpi.parZone.length === 0 && (
+                <tr>
+                  <td className="py-3 text-center text-slate-400 dark:text-slate-500">Aucune donnée.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function ZonesStockage({ zones, typeOptions, recommandationsReimplantation, kpiEntrepot }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [ajoutOuvert, setAjoutOuvert] = useState(false);
 
@@ -212,6 +295,22 @@ export default function ZonesStockage({ zones, typeOptions, recommandationsReimp
               }
             >
               <RecommandationsReimplantation recommandations={recommandationsReimplantation ?? []} />
+            </Deferred>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">KPI entrepôt — préparation des commandes</h2>
+            <Deferred
+              data="kpiEntrepot"
+              fallback={
+                <div className="animate-pulse space-y-2">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="h-10 rounded-lg bg-slate-100 dark:bg-white/5" />
+                  ))}
+                </div>
+              }
+            >
+              <KpiEntrepot kpi={kpiEntrepot} />
             </Deferred>
           </div>
         </main>
