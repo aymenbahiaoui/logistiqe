@@ -1,0 +1,88 @@
+FONCTIONNALITÉS RÉELLEMENT PROPULSÉES PAR L'IA (LLM)
+=======================================================
+
+Vérifié directement dans le code (pas une supposition) : dans tout le projet,
+UN SEUL point d'intégration appelle réellement un modèle de langage (LLM).
+Tout le reste appelé "Agent Prévision", "Agent Stock", "Agent DLC", etc. est
+du calcul statistique/déterministe en PHP pur — aucun modèle ML, aucun appel
+LLM. Ne pas confondre le nom marketing "agent" avec de l'IA générative.
+
+-------------------------------------------------------------------------
+1. LA SEULE FONCTIONNALITÉ IA RÉELLE : la synthèse narrative du tableau de bord
+-------------------------------------------------------------------------
+
+Fichier central : app/Services/Narrative/NarrativeService.php
+Méthode appelée : NarrativeService::raconter()
+Seul appelant dans toute l'application : app/Services/Executive/ExecutiveSummaryService.php
+Résultat affiché : le paragraphe "Synthèse narrative" du tableau de bord
+(resources/js/Pages/LogisticsDashboard.jsx), du type :
+  "Les ventes de la gamme A diminuent depuis six semaines. Le stock
+   représente encore cinq mois de ventes..."
+
+Chaîne technique complète :
+- app/Services/Narrative/PromptBuilder.php
+    Construit le prompt envoyé au LLM à partir de chiffres DÉJÀ CALCULÉS
+    par le moteur PHP (jamais l'inverse). Le LLM ne reçoit que des faits
+    figés, ne recalcule rien, n'invente aucun chiffre.
+- app/Services/Narrative/Clients/AnthropicClient.php
+    Le client HTTP réel vers l'API Anthropic (Claude). Implémente
+    l'interface app/Services/Narrative/Contracts/LlmClient.php.
+    Modèle utilisé : configurable via ANTHROPIC_MODEL dans .env
+    (actuellement "claude-sonnet-5" dans ce projet).
+    Clé API : ANTHROPIC_API_KEY dans .env — jamais exposée au frontend,
+    aucun appel LLM ne part de React/JS.
+- app/Services/Narrative/CoutEstimator.php
+    Estime le coût de l'appel (centimes) à partir du nombre de tokens.
+- app/Models/NarrativeUsageLog.php (table narrative_usage_logs)
+    Journal d'audit : un log par appel (réussi ou en échec), avec agent,
+    modèle, tokens entrée/sortie, coût estimé — utilisé pour la
+    facturation par société (App\Services\Plans\QuotaTracker).
+
+Garde-fous (vérifiés dans le code) :
+- Fallback obligatoire : si la clé API est absente, si le LLM est
+  désactivé (ANTHROPIC_NARRATIVE_ENABLED=false), si l'appel échoue, ou si
+  le plan de la société n'inclut pas la fonctionnalité (Essential exclu),
+  un générateur de texte par gabarits (app/Services/Executive/NarrativeComposer.php)
+  produit une formulation correcte À PARTIR DES MÊMES FAITS. L'application
+  ne dépend jamais du LLM pour être utilisable.
+- Mise en cache : la narration est mise en cache par empreinte SHA-256 du
+  contexte (mêmes faits = même texte = pas de second appel payant).
+- Quota par plan : App\Enums\Plan::limiteAppelsIaParMois() (0 pour
+  Essential, 500 pour Business, illimité pour Advanced).
+
+Où ça apparaît dans l'app : UNIQUEMENT le bloc "Synthèse narrative" du
+tableau de bord principal (/dashboard). Nulle part ailleurs dans
+l'application un LLM n'est appelé.
+
+-------------------------------------------------------------------------
+2. CE QUI N'EST **PAS** DE L'IA, MALGRÉ LE NOM "AGENT"
+-------------------------------------------------------------------------
+
+Tous les autres modules ("agents") du produit sont des calculs
+déterministes en PHP pur, sans apprentissage automatique ni LLM :
+
+- Agent Prévision (app/Services/Forecasting/DemandForecaster.php)
+    Moyenne mobile pondérée + lissage exponentiel simple + coefficient de
+    saisonnalité — des formules statistiques classiques, pas un modèle
+    entraîné.
+- Agent Stock (app/Services/Inventory/StockClassifier.php)
+    Classification par règles fixes (seuils de couverture, rotation ABC).
+- Agent DLC (app/Services/Dlc/DlcRiskAnalyzer.php)
+    Ratio jours restants / jours nécessaires, comparé à des seuils
+    configurables.
+- Agent Approvisionnement (app/Services/Logistics/SupplierReliabilityScorer.php,
+  ReorderPointCalculator.php)
+    Formules de point de commande et de score de fiabilité fournisseur.
+- Agent Entrepôt (app/Services/Entrepot/*), Agent Transport (app/Services/Transport/*)
+    Règles de tri/regroupement, détection FIFO par comparaison de dates.
+- Agent Exécutif (app/Services/Executive/ExecutiveSummaryService.php)
+    Agrégation de KPI déjà calculés par les autres services — SEUL ce
+    module appelle en plus NarrativeService pour habiller le résultat en
+    phrase française (voir section 1).
+
+En résumé : sur l'ensemble du produit, l'IA générative (LLM) sert
+uniquement à REFORMULER en français des chiffres déjà calculés par du
+code déterministe — jamais à décider, classifier, prévoir ou calculer quoi
+que ce soit. C'est une contrainte explicite du cahier des charges
+(prompt 15 de plan.txt : "Le LLM ne fait QUE reformuler... Il n'invente
+jamais un chiffre, ne recalcule rien, et ne décide d'aucune action.").

@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\AlertLevel;
+use App\Enums\AlertStatus;
+use App\Models\Concerns\BelongsToCompany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
+class Alert extends Model
+{
+    use BelongsToCompany, HasFactory;
+
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'company_id',
+        'type',
+        'agent_emetteur',
+        'niveau',
+        'alertable_type',
+        'alertable_id',
+        'titre',
+        'explication',
+        'action_recommandee',
+        'echeance',
+        'statut',
+        'premiere_detection_le',
+        'derniere_detection_le',
+        'motif_ignoree',
+        'reportee_jusqu_au',
+        'derniere_donnees',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'niveau' => AlertLevel::class,
+            'statut' => AlertStatus::class,
+            'echeance' => 'date',
+            'premiere_detection_le' => 'datetime',
+            'derniere_detection_le' => 'datetime',
+            'reportee_jusqu_au' => 'date',
+            'derniere_donnees' => 'array',
+        ];
+    }
+
+    /**
+     * Full audit trail of every automatic and user-triggered transition this
+     * alert went through (see App\Services\Alerts\AlertEngine).
+     *
+     * @return HasMany<AlertHistoryEntry, Alert>
+     */
+    public function historique(): HasMany
+    {
+        return $this->hasMany(AlertHistoryEntry::class);
+    }
+
+    /**
+     * The entity this alert concerns (a StockItem, a Delivery, etc.).
+     *
+     * @return MorphTo<Model, Alert>
+     */
+    public function alertable(): MorphTo
+    {
+        return $this->morphTo();
+    }
+}

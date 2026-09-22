@@ -1,0 +1,477 @@
+0. Règles permanentes — à mettre dans CLAUDE.md avant tout
+Crée ce fichier à la racine du projet. Claude Code le lit automatiquement à chaque session, ça évite de répéter les contraintes.
+
+# Règles du projet — Intelligence Logistique
+
+## Stack
+- Laravel (dernière version stable) + Inertia.js + React.
+- AUCUNE API REST. Aucune route `/api`. Aucun `axios`, `fetch` ou `useEffect` de chargement.
+- Les données arrivent UNIQUEMENT via les props Inertia retournées par les contrôleurs.
+- Les mutations passent par `useForm` / `router.post|put|delete` puis un `redirect()->back()` côté serveur.
+- Rafraîchissement ciblé : `router.reload({ only: ['alertes'] })` + `Inertia::defer()` pour les calculs lourds.
+
+## Design — INTERDICTION ABSOLUE DE MODIFIER
+- Le frontend React est terminé et validé. Thème sombre bleu/cyan, interface en français.
+- Tu ne modifies JAMAIS : le JSX structurel, les classes CSS/Tailwind, les couleurs, les espacements,
+  la typographie, les icônes, l'ordre des éléments, les libellés visibles.
+- Tu as le droit UNIQUEMENT de : remplacer une donnée en dur par une prop, ajouter un `map()` sur une
+  liste existante, brancher un `useForm` sur un formulaire existant, ajouter un état vide/chargement
+  qui réutilise les classes déjà présentes dans le composant.
+- Si une donnée réelle ne rentre pas dans le design existant : tu t'arrêtes, tu m'expliques le conflit,
+  tu proposes 2 options. Tu ne redessines rien de ta propre initiative.
+
+## Langue
+- Interface, libellés, messages de validation, noms d'alertes : français.
+- Code, noms de classes, variables, migrations, commits : anglais.
+
+## Qualité
+- Toute logique métier vit dans des classes de `app/Services` ou `app/Support`, jamais dans un contrôleur.
+- Les contrôleurs : valider, appeler un service, retourner `Inertia::render()`. Rien d'autre.
+- Un test Pest/PHPUnit par règle de calcul métier.
+- Avant d'écrire du code, tu listes les fichiers que tu vas créer ou modifier et tu attends ma validation.
+Prompt 1 — Audit du frontend existant
+Contexte : j'ai un frontend React déjà construit pour une plateforme de pilotage logistique.
+Le backend Laravel est vide, je vais le construire autour de ce frontend sans y toucher.
+
+Ta mission : NE MODIFIE AUCUN FICHIER. Produis uniquement un document d'audit
+`docs/frontend-inventory.md` contenant :
+
+1. La liste de toutes les pages React (chemin du fichier + route attendue + titre affiché).
+2. Pour chaque page : la liste exhaustive des données qu'elle affiche, avec pour chacune
+   le nom de la variable actuelle, son type, un exemple de valeur en dur trouvé dans le code,
+   et le composant exact où elle est utilisée.
+3. La liste de tous les formulaires et boutons d'action (page, champs, action métier supposée).
+4. La liste des données mockées / en dur / importées d'un fichier de fixtures.
+5. Les composants réutilisables (cartes KPI, tableaux, badges d'alerte, graphiques) avec leur
+   signature de props actuelle.
+6. Une proposition de contrat de props Inertia par page, sous forme de schéma TypeScript-like,
+   en respectant STRICTEMENT les noms et structures que le frontend attend déjà.
+
+Termine par une section "Questions bloquantes" : tout ce qui est ambigu dans le frontend
+et que tu ne peux pas deviner.
+Prompt 2 — Fondations Laravel + Inertia
+Installe et configure le socle backend, sans toucher au design.
+
+1. Laravel + Inertia côté serveur (middleware HandleInertiaRequests, gestion des erreurs,
+   page de chargement conservant le thème sombre existant).
+2. Authentification par session (Laravel Breeze/Fortify en mode Inertia React, SANS ses vues) :
+   login, logout, mot de passe oublié. Réutilise mes composants et mon style existants pour
+   les écrans d'auth, ou crée les écrans manquants en copiant EXACTEMENT les classes et le
+   style des écrans déjà présents.
+3. Multi-société : table `companies`, chaque utilisateur appartient à une société, rôles
+   `owner` / `manager` / `operator`. Global scope automatique sur tous les modèles métier à venir
+   pour filtrer par `company_id`. Une fuite de données entre sociétés est un bug critique.
+4. Données partagées Inertia (`share`) : utilisateur, société, rôle, plan d'abonnement
+   (essential | business | advanced), compteur d'alertes non lues, messages flash.
+5. `routes/web.php` avec toutes les routes des pages identifiées dans l'audit, pointant vers
+   des contrôleurs qui retournent pour l'instant les mêmes données en dur que le frontend.
+
+Objectif de ce prompt : l'application tourne de bout en bout avec les données actuelles,
+mais elles transitent désormais par Inertia. Le rendu visuel doit être strictement identique
+à avant. Je dois pouvoir vérifier ça écran par écran.
+Prompt 3 — Modèle de données
+Crée le schéma de base de données complet (migrations + modèles Eloquent + factories + relations),
+multi-société, pour une plateforme de pilotage logistique destinée à des TPE/PME.
+
+Entités :
+- products : référence, désignation, gamme, marque, unité, prix d'achat, prix de vente,
+  fournisseur principal, actif, périssable (bool), durée de vie en jours.
+- stock_items : produit, zone de stockage, quantité disponible, quantité réservée, lot, DLC.
+- stock_movements : entrée / sortie / ajustement / transfert, quantité, motif, date, source.
+- sales : date, produit, quantité, montant, client, ville/zone, canal.
+- customers : nom, ville, zone, adresse, coordonnées GPS optionnelles.
+- suppliers : nom, contact, délai annoncé en jours, conditions de paiement, actif.
+- purchase_orders + lignes : fournisseur, date commande, date promise, date réelle de réception,
+  statut, quantités commandées / reçues.
+- storage_zones : nom, type (réception, picking, réserve, expédition), priorité.
+- vehicles : nom, capacité, type.
+- deliveries + lignes : date, véhicule, zone, ordre de tournée, statut.
+- alerts : type, agent émetteur, niveau (normal | vigilance | action_requise), entité concernée
+  (morph), titre, explication, action recommandée, échéance, statut (ouverte | traitée | ignorée).
+- data_imports : fichier, type, mapping de colonnes, lignes OK/KO, statut, auteur.
+
+Contraintes :
+- Toutes les tables métier ont `company_id` + index composites utiles aux requêtes de calcul.
+- Les quantités en `decimal`, jamais en float. Les montants en entier (centimes) ou decimal(12,2),
+  choisis et documente.
+- Soft deletes sur products, suppliers, customers.
+- Factories réalistes + un seeder de démo marocain : ~120 produits, 8 fournisseurs,
+  6 mois d'historique de ventes, villes marocaines (Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir).
+- Aucun changement côté React dans ce prompt.
+Prompt 4 — Import Excel / CSV
+Implémente le module d'import de données, pierre angulaire du produit : l'utilisateur doit pouvoir
+démarrer avec ses fichiers Excel existants, sans ERP.
+
+Parcours (en Inertia, multi-étapes sur une même page, sans API) :
+1. Upload d'un fichier .xlsx / .csv + choix du type de données (produits, ventes, stocks,
+   commandes, fournisseurs, clients).
+2. Lecture de l'en-tête et des 10 premières lignes, détection automatique des colonnes par
+   correspondance floue de noms français et anglais (ex. "Désignation", "Libellé", "Product name").
+3. Écran de mapping : l'utilisateur corrige l'association colonne → champ. Le mapping est
+   mémorisé par société et par type pour les imports suivants.
+4. Validation ligne par ligne, avec rapport clair : lignes valides, lignes rejetées + motif précis,
+   doublons détectés. Aucune donnée n'est écrite tant que l'utilisateur n'a pas confirmé.
+5. Import réel en job de queue, avec suivi de progression via `router.reload({ only: ['import'] })`
+   en polling, ou la fonctionnalité de polling d'Inertia v2 si disponible.
+
+Contraintes :
+- Gros fichiers en lecture chunkée, jamais tout en mémoire.
+- Un import peut être relancé et doit être idempotent (clé naturelle : référence produit + date).
+- Toute l'UI réutilise les composants et classes existants du projet. Si un écran manque,
+  tu le construis en recopiant le style des écrans voisins, sans inventer de nouveau style.
+Prompt 5 — Moteur de calcul logistique (cœur du produit)
+Crée le moteur de calcul métier, en PHP pur, testé, indépendant de HTTP et d'Eloquent autant que possible.
+
+Dans `app/Services/Logistics`, implémente des classes à responsabilité unique :
+- SalesVelocityCalculator : ventes moyennes par jour sur 7 / 30 / 90 jours, avec pondération
+  récente et exclusion des jours sans activité si l'historique est trop court.
+- StockCoverageCalculator : couverture en jours = stock disponible / vitesse de vente.
+- RotationCalculator : taux de rotation, classification ABC par contribution au CA.
+- ReorderPointCalculator : point de commande = (vitesse × délai fournisseur) + stock de sécurité,
+  stock de sécurité basé sur la variabilité des ventes et la fiabilité du fournisseur.
+- SupplierReliabilityScorer : écart entre délai annoncé et délai réellement constaté,
+  taux de commandes en retard, incidents.
+
+Règles obligatoires :
+- Chaque calcul doit fonctionner en mode dégradé quand l'historique est faible (< 30 jours) :
+  dans ce cas on retombe sur des règles simples de couverture, et le résultat expose un indicateur
+  de confiance (faible | moyenne | élevée) que l'interface pourra afficher.
+- Chaque méthode retourne un objet de résultat typé (valeur, unité, confiance, explication en
+  français lisible par un dirigeant de TPE), jamais un tableau anonyme.
+- Aucune division par zéro silencieuse.
+- Tests Pest exhaustifs : cas nominal, historique vide, produit neuf, ventes saisonnières,
+  stock à zéro, fournisseur sans historique.
+Prompt 6 — Agent Prévision
+Implémente l'Agent Prévision (Demand Intelligence) par-dessus le moteur de calcul existant.
+
+Version standard (aucune donnée avancée requise) :
+- Prévision de ventes par produit, gamme et marque sur 30 / 60 / 90 jours.
+- Méthode : moyenne mobile pondérée + lissage exponentiel simple, plus un coefficient de
+  saisonnalité déduit de l'historique année précédente quand il existe (sinon coefficient = 1).
+- Détection d'écart : comparaison ventes réalisées vs prévision vs même période N-1.
+- Détection de sous-performance : baisse significative et durable des ventes d'un produit
+  ou d'une gamme (définis le seuil, rends-le configurable par société).
+
+Sorties attendues, formulées comme dans le business plan :
+- "Risque de rupture dans 45 jours. Stock actuel insuffisant par rapport aux ventes prévisionnelles.
+  Commande recommandée : 1 500 unités avant le 15 octobre."
+- "Les ventes de la gamme A diminuent depuis six semaines."
+
+Technique :
+- Résultats persistés dans une table `forecasts` (produit, horizon, valeur, méthode, confiance,
+  calculé_le) pour ne pas recalculer à chaque affichage.
+- Commande artisan `forecast:run {--company=}` et job planifié quotidien.
+- La page Prévision affiche les données via props Inertia, avec `Inertia::defer()` sur les séries
+  lourdes pour ne pas bloquer le premier rendu.
+- Zéro modification du design.
+Prompt 7 — Agent Stock
+Implémente l'Agent Stock (Inventory Intelligence).
+
+Classification obligatoire de chaque référence, exactement dans ces catégories :
+- Stock normal → surveillance
+- Stock faible → alerte
+- Risque de rupture → proposition de commande chiffrée
+- Surstock → réduction des prochains achats
+- Rotation faible → action commerciale recommandée
+- DLC proche → déstockage recommandé
+
+Chaque classification doit produire : le statut, la raison en une phrase compréhensible par un
+dirigeant non technique, l'action recommandée, et l'échéance d'action.
+
+Fonctionnalités :
+- Tableau des références filtrable par statut, gamme, fournisseur, zone.
+- Proposition de commande : quantité suggérée, fournisseur suggéré, date limite de passation,
+  coût estimé. L'utilisateur peut l'accepter, ce qui crée un brouillon de commande fournisseur.
+- Recalcul à la demande et recalcul automatique après chaque import ou mouvement de stock.
+
+Contraintes : la logique de seuils est configurable par société (table `company_settings`),
+avec des valeurs par défaut raisonnables pour une TPE qui n'a rien paramétré.
+Le design existant ne bouge pas.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Prompt 8 — Système d'alertes
+Implémente le système d'alertes transversal, alimenté par tous les agents.
+
+Règles produit (non négociables) :
+- Trois niveaux seulement : Normal, Vigilance, Action requise. Pas de score, pas de pourcentage
+  de criticité exposé à l'utilisateur.
+- Chaque alerte répond à trois questions, dans cet ordre :
+  Quel est le problème ? Pourquoi est-ce important ? Quelle action est recommandée ?
+- Chaque alerte porte une échéance d'intervention ("avant le 15 octobre", "cette semaine").
+
+Technique :
+- Interface `AlertGenerator` implémentée par chaque agent, orchestrée par un `AlertEngine`.
+- Déduplication : une même situation sur une même entité ne crée pas une nouvelle alerte chaque
+  nuit, elle met à jour l'existante (première détection, dernière détection, évolution).
+- Résolution automatique quand la situation disparaît, avec trace dans l'historique.
+- Actions utilisateur : marquer traitée, ignorer avec motif, reporter. Tout en `router.post`, pas d'API.
+- Le badge d'alertes du layout est alimenté par les données partagées Inertia.
+- Journal d'alertes consultable avec filtres agent / niveau / statut / période.
+
+Écris les tests couvrant : création, déduplication, résolution automatique, réouverture.
+
+
+
+
+
+
+
+
+
+
+Prompt 9 — Agent Exécutif / tableau de bord
+Implémente l'Agent Exécutif : la page d'accueil du dirigeant, qui doit répondre en un coup d'œil à
+"ce qui fonctionne, ce qui pose problème, ce qui nécessite une décision".
+
+Contenu (à mapper EXACTEMENT sur les blocs déjà présents dans mon dashboard React — n'ajoute
+aucun bloc, n'en supprime aucun, ne change aucune couleur) :
+- KPI de tête : chiffre d'affaires période, taux de rupture, taux de surstock, rotation moyenne,
+  couverture moyenne, pertes DLC évitées.
+- Comparaison avec la période précédente pour chaque KPI (variation + sens).
+- Top alertes Action requise, triées par échéance puis par impact financier estimé.
+- Synthèse narrative automatique en français, du type :
+  "Les ventes de la gamme A diminuent depuis six semaines. Le stock représente encore cinq mois de
+   ventes. 18 % des produits concernés approchent de leur seuil DLC.
+   Action recommandée : accélérer les ventes avant de renouveler la commande."
+
+Technique :
+- Un `ExecutiveSummaryService` qui agrège les autres agents, sans requête N+1.
+- Résultats mis en cache par société et par période, invalidés après import ou recalcul.
+- `Inertia::defer()` sur les blocs les plus coûteux, avec les squelettes de chargement stylés
+  comme le reste de l'interface.
+
+
+
+
+
+
+_______
+
+
+
+
+- Sélecteur de période branché sur l'URL via `router.get` + `only`, pour garder des liens partageables.
+
+
+
+Prompt 10 — DLC et prévention des pertes
+Implémente le module de prévention des pertes pour les produits périssables.
+Il ne s'active que si la société a au moins un produit marqué périssable — sinon il reste
+totalement invisible dans l'interface.
+
+Logique :
+- Rapprocher, pour chaque lot, la DLC et la vitesse de rotation réelle, et estimer la quantité
+  qui ne sera pas écoulée avant expiration.
+- Escalade progressive des recommandations, dans cet ordre exact :
+  vente normale renforcée → promotion → déstockage → liquidation.
+  Le passage d'un niveau au suivant dépend du ratio jours restants / jours nécessaires à l'écoulement.
+- Valoriser la perte potentielle en dirhams : c'est l'argument ROI principal du produit.
+
+Livrables :
+- Page de suivi DLC : lots triés par urgence, quantité à risque, valeur à risque, action recommandée.
+- Alimentation du système d'alertes avec le niveau adéquat.
+- KPI "pertes évitées" : écart entre la valeur à risque détectée et la valeur réellement perdue,
+  historisé mois par mois.
+
+
+
+Prompt 11 — Agent Approvisionnement & Fournisseurs
+Implémente l'agent Approvisionnement et le suivi de performance fournisseur.
+
+Fonctionnalités :
+- Fiche fournisseur : prix, délai annoncé, délai réellement constaté, incidents, retours qualité,
+  historique complet des commandes.
+- Score de fiabilité calculé (pas saisi) : ponctualité, conformité des quantités, stabilité des prix.
+  Affiche toujours le détail du calcul, jamais un score opaque.
+- Alerte type : "Fournisseur X : retards récurrents sur les trois dernières commandes."
+- Cycle de vie des commandes fournisseurs : brouillon → envoyée → confirmée → partiellement reçue
+  → reçue, avec enregistrement des écarts quantité et date à la réception.
+- Les propositions de commande issues de l'Agent Stock alimentent directement le brouillon,
+  regroupées par fournisseur pour limiter les frais et atteindre les minimums de commande.
+
+Contraintes :
+- Le délai réellement constaté doit alimenter en retour le calcul du point de commande
+  de l'Agent Stock : la boucle doit être fermée.
+- Ce module n'est pas un ERP : pas de facturation, pas de comptabilité.
+
+
+Prompt 12 — Agent Entrepôt
+Implémente l'Agent Entrepôt en version standard, utilisable SANS WMS ni cartographie numérique.
+
+Version standard :
+- L'utilisateur déclare simplement ses zones : Zone A, Zone B, réception, picking, réserve, expédition.
+- L'IA analyse les rotations et recommande :
+  produits à forte rotation → proximité de la préparation ;
+  produits à faible rotation → zones secondaires ;
+  produits anciens → priorité de sortie en FIFO.
+- Sortie concrète : une liste de mouvements de réimplantation recommandés
+  ("Déplacer la référence X de Zone C vers Zone A"), avec le gain attendu expliqué en une phrase.
+- Contrôle FIFO : alerte si un lot récent est pické avant un lot plus ancien du même produit.
+
+Prépare, sans l'implémenter, l'extension avancée (emplacements précis, slotting dynamique,
+optimisation des parcours de picking) : laisse les points d'extension propres dans le code
+et documente-les dans `docs/roadmap-technique.md`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Prompt 13 — Agent Transport
+Implémente l'Agent Transport en version standard, sans GPS ni flotte connectée.
+
+Entrées minimales : commandes à livrer, adresses ou zones, véhicules disponibles, capacité approximative.
+
+Logique :
+- Regroupement des livraisons par zone géographique.
+- Affectation aux véhicules en respectant la capacité, avec taux de remplissage affiché.
+- Proposition d'un ordre de tournée cohérent (heuristique du plus proche voisin sur les zones,
+  ou ordre manuel réorganisable par glisser-déposer si le composant existe déjà dans mon frontend).
+- Feuille de route imprimable par véhicule et par jour.
+- Suivi simple : livrée / non livrée / reportée, avec motif.
+
+Contraintes :
+- Aucune dépendance à un service de cartographie payant dans cette version.
+- Les zones et villes viennent des adresses clients déjà importées.
+- Les points d'extension (ETA, suivi temps réel, optimisation kilométrique) sont documentés,
+  pas codés.
+
+
+
+
+
+
+
+
+  
+Prompt 14 — Intelligence géographique
+Implémente l'analyse géographique commerciale, à partir des seules adresses, villes ou zones
+présentes dans les commandes clients. Aucune cartographie exhaustive n'est requise.
+
+Analyses :
+- Zones les plus actives, zones en croissance, zones en recul.
+- Concentration du chiffre d'affaires par zone (et risque de dépendance à une zone unique).
+- Zones à faible densité de clients = potentiel commercial non exploité.
+- Croisement avec le transport : coût de livraison par zone rapporté au CA de la zone.
+
+Rendu :
+- Utilise STRICTEMENT le composant de visualisation déjà présent dans mon frontend.
+  Si aucun composant de carte n'existe, n'en ajoute pas : présente les résultats sous forme de
+  tableau et de barres en réutilisant mes composants existants, et signale-le moi.
+- Tout est calculé côté Laravel et passé en props.
+
+
+Prompt 15 — Couche IA narrative
+Ajoute la couche de langage naturel par-dessus les agents, avec des garde-fous stricts.
+
+Principe non négociable :
+- Tous les chiffres, seuils, classifications et recommandations proviennent du moteur de calcul PHP.
+- Le LLM ne fait QUE reformuler, prioriser et expliquer. Il n'invente jamais un chiffre,
+  ne recalcule rien, et ne décide d'aucune action.
+
+Implémentation :
+- Un `NarrativeService` qui reçoit un objet de résultat structuré et retourne un texte français
+  court, concret, destiné à un dirigeant de TPE. Ton professionnel, zéro jargon anglais.
+- Fallback obligatoire : si l'appel LLM échoue ou est désactivé, un générateur de texte par
+  gabarits produit une formulation correcte. L'application ne doit jamais dépendre du LLM
+  pour être utilisable.
+- Mise en cache des narrations par empreinte du contexte, pour ne pas payer deux fois le même texte.
+- Clé API en variable d'environnement, jamais exposée au frontend. Aucun appel LLM depuis React.
+- Journalisation des coûts par société (nombre d'appels, tokens) en vue de la facturation.
+
+
+Prompt 16 — Plans, droits et limitation de fonctionnalités
+Implémente le modèle commercial à trois niveaux, en contrôlant l'accès côté serveur.
+
+- Essential (TPE) : stocks, ventes, alertes, prévision simple, fournisseurs, tableau de bord.
+- Business (PME) : + prévisions avancées, DLC, approvisionnements, entrepôt, transport,
+  recommandations IA.
+- Advanced (entreprises structurées) : + intégrations, automatisations, agents avancés.
+
+Technique :
+- Un `FeatureGate` unique consulté par les contrôleurs ET partagé aux props Inertia, pour que le
+  frontend puisse masquer ou griser un élément sans jamais être la seule barrière.
+- Toute route ou action d'une fonctionnalité non incluse renvoie une redirection avec message,
+  jamais une erreur brute.
+- Limites quantitatives par plan (nombre de produits, imports par mois, appels IA) avec compteurs
+  et messages clairs à l'approche de la limite.
+- Un utilisateur qui change de plan ne perd jamais ses données, seulement l'accès aux écrans.
+- Les écrans de blocage réutilisent le style existant. N'invente pas de page marketing.
+
+
+Prompt 17 — Automatisation, performance et fiabilité
+Finalise l'infrastructure d'exécution.
+
+- Planificateur : recalcul nocturne complet par société (prévisions, classifications stock, DLC,
+  scores fournisseurs, alertes), décalé pour ne pas tout lancer à la même minute.
+- Files d'attente pour tous les traitements longs : imports, recalculs, narrations IA.
+  Jobs idempotents, réessayables, avec `failed_jobs` surveillé.
+- Cache : résultats d'agrégation par société et par période, invalidation explicite après
+  import, mouvement de stock ou changement de paramétrage. Jamais de cache par durée arbitraire
+  sur une donnée que l'utilisateur vient de modifier.
+- Performance : aucune requête N+1 sur les pages de liste, index vérifiés sur tous les filtres
+  utilisés, pagination serveur avec `withQueryString()`.
+- Journal d'audit : qui a importé, modifié un paramètre, traité une alerte, validé une commande.
+- Commande `php artisan logistics:health` qui vérifie l'état des données d'une société
+  (fraîcheur des imports, produits sans historique, fournisseurs sans délai) et alimente
+  un écran "qualité des données".
+
+  
+Prompt 18 — Tests, démo et recette
+Sécurise l'ensemble avant toute démonstration client.
+
+1. Tests de fonctionnalité Inertia sur chaque page : statut 200, composant rendu attendu,
+   présence et forme des props critiques (`assertInertia`).
+2. Tests d'isolation multi-société : un utilisateur de la société A ne voit ni ne modifie
+   jamais une donnée de la société B. Couvre chaque contrôleur.
+3. Tests métier : les scénarios du business plan doivent passer, notamment
+   "rupture détectée à 45 jours avec quantité et date de commande recommandées".
+4. Un seeder de démonstration complet, cohérent et marocain, avec un scénario visible :
+   une gamme en baisse, un fournisseur en retard, des lots proches de la DLC, un surstock.
+   La démo doit produire des alertes intéressantes dès la première connexion.
+5. Un fichier `docs/recette.md` : checklist manuelle écran par écran, avec le résultat attendu.
+
+Conclus en listant ce qui reste non couvert et les risques connus.
+Ordre d'exécution conseillé
+Étape	Prompts	Résultat
+Socle	0 → 2	Le frontend actuel tourne sous Inertia, à l'identique
+Données	3 → 4	Vraies données en base, import Excel fonctionnel
+Cœur	5 → 9	MVP vendable : prévision, stock, alertes, tableau de bord
+Extension	10 → 14	DLC, fournisseurs, entrepôt, transport, géographie
+Produit	15 → 18	IA narrative, plans, fiabilité, recette
+Les prompts 1 à 9 correspondent à la Phase 1 du business plan. Ne cherche pas à tout construire avant de montrer quelque chose : le MVP s'arrête au prompt 9, et il est déjà démontrable.
+
+Trois réflexes pendant la construction
+Après chaque prompt, relance la page concernée et compare visuellement avec l'avant. Le jour où le design bouge sans que tu l'aies demandé, arrête et reviens en arrière tout de suite.
+Commit à chaque prompt terminé, avec le numéro du prompt dans le message. Ça rend chaque étape réversible.
+Si Claude Code propose de « refactoriser » ou « améliorer » un composant React existant, refuse. C'est la principale cause de dérive du design sur ce type de projet.
