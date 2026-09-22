@@ -118,6 +118,26 @@ class CompanySettings extends Model
     // duquel une alerte Vigilance est levée sur le fournisseur.
     public const DEFAUT_SEUIL_ECART_PRIX_FOURNISSEUR_POURCENTAGE = 10;
 
+    // Phase 2 §6 — App\Services\Alerts\AlertEngine : une entité ne pèse pas
+    // assez pour justifier une alerte si elle représente moins de ce % du CA
+    // (sur les signaux qui exposent un montant en jeu) ET moins de ce nombre
+    // de clients (sur les signaux qui exposent un nombre de clients) — voir
+    // AlertEngine::estMateriel() pour la règle exacte (un seul signal
+    // disponible suffit à rendre l'alerte matérielle).
+    public const DEFAUT_SEUIL_MATERIALITE_ALERTE_DH_POURCENTAGE = 2.0;
+
+    public const DEFAUT_SEUIL_MATERIALITE_ALERTE_CLIENTS = 5;
+
+    // Nombre maximal de NOUVELLES alertes affichées comme "nouvelles" par
+    // jour — le reste reste consultable dans le journal, juste sans
+    // l'étiquette "nouveau" (voir App\Services\Alerts\AlertNouveauteRanker).
+    public const DEFAUT_PLAFOND_NOUVELLES_ALERTES_JOUR = 10;
+
+    // Nombre d'alertes du même type détectées le même jour à partir duquel
+    // App\Http\Controllers\AlertController les regroupe en une seule entrée
+    // dépliable dans le journal.
+    public const DEFAUT_SEUIL_REGROUPEMENT_ALERTES = 4;
+
     /**
      * @var list<string>
      */
@@ -147,6 +167,10 @@ class CompanySettings extends Model
         'majoration_commande_urgente_dh',
         'cout_par_livraison_dh',
         'seuil_ecart_prix_fournisseur_pourcentage',
+        'seuil_materialite_alerte_dh_pourcentage',
+        'seuil_materialite_alerte_clients',
+        'plafond_nouvelles_alertes_jour',
+        'seuil_regroupement_alertes',
     ];
 
     protected function casts(): array
@@ -175,6 +199,10 @@ class CompanySettings extends Model
             'majoration_commande_urgente_dh' => 'float',
             'cout_par_livraison_dh' => 'float',
             'seuil_ecart_prix_fournisseur_pourcentage' => 'integer',
+            'seuil_materialite_alerte_dh_pourcentage' => 'float',
+            'seuil_materialite_alerte_clients' => 'integer',
+            'plafond_nouvelles_alertes_jour' => 'integer',
+            'seuil_regroupement_alertes' => 'integer',
         ];
     }
 
@@ -211,6 +239,10 @@ class CompanySettings extends Model
             'majoration_commande_urgente_dh' => null,
             'cout_par_livraison_dh' => null,
             'seuil_ecart_prix_fournisseur_pourcentage' => self::DEFAUT_SEUIL_ECART_PRIX_FOURNISSEUR_POURCENTAGE,
+            'seuil_materialite_alerte_dh_pourcentage' => self::DEFAUT_SEUIL_MATERIALITE_ALERTE_DH_POURCENTAGE,
+            'seuil_materialite_alerte_clients' => self::DEFAUT_SEUIL_MATERIALITE_ALERTE_CLIENTS,
+            'plafond_nouvelles_alertes_jour' => self::DEFAUT_PLAFOND_NOUVELLES_ALERTES_JOUR,
+            'seuil_regroupement_alertes' => self::DEFAUT_SEUIL_REGROUPEMENT_ALERTES,
         ]);
     }
 }

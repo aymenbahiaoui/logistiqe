@@ -7,6 +7,9 @@ use App\Enums\AlertStatus;
 use App\Models\Alert;
 use App\Models\AlertHistoryEntry;
 use App\Models\Company;
+use App\Models\CompanySettings;
+use App\Models\Sale;
+use App\Services\Logistics\Confidence;
 use Carbon\CarbonImmutable;
 
 /**
@@ -50,6 +53,21 @@ use Carbon\CarbonImmutable;
  * after one stock movement) must NEVER auto-resolve some other,
  * un-recomputed product's still-valid alert just because this run didn't
  * mention it.
+ *
+ * ## Matérialité (Phase 2 §6) — the anti-noise gate
+ *
+ * Every candidate is filtered through `estMateriel()` BEFORE the per-
+ * candidate loop below, so a candidate that fails the gate never reaches
+ * `creer()`/`mettreAJour()` AND never enters `$clesTraitees` — meaning if it
+ * used to be material and no longer is, its existing alert is auto-resolved
+ * by `resoudreDisparues()` exactly like a genuinely-disappeared situation,
+ * which is the correct behaviour (a situation that stopped being material
+ * IS a situation that's over, from this feature's point of view). See
+ * `estMateriel()` for the exact rule — deliberately an "any available
+ * signal clears the bar" rule, not "every signal must clear it": a
+ * dependency risk on very few clients must never be suppressed just because
+ * its client count is low, since a low client count is often exactly what
+ * makes it a genuine risk, not a symptom of it being noise.
  */
 final class AlertEngine
 {
@@ -59,13 +77,16 @@ final class AlertEngine
         'action_requise' => 2,
     ];
 
+    /** Trailing window used to compute "% of company CA" for the materiality gate. */
+    private const FENETRE_CA_JOURS = 90;
+
     /**
      * @param  array<int, int>|null  $perimetre
      */
     public function executer(Company $company, AlertGenerator $generator, ?array $perimetre = null): void
     {
         $maintenant = CarbonImmutable::now();
-        $candidats = $generator->genererAlertes($company, $perimetre);
+        $candidats = $this->filtrerParMaterialite($company, $generator->genererAlertes($company, $perimetre));
 
         $clesTraitees = [];
 
@@ -107,6 +128,98 @@ final class AlertEngine
             'survenu_le' => CarbonImmutable::now(),
             'auteur_id' => $auteurId,
         ]);
+    }
+
+    /**
+     * @param  list<AlertCandidate>  $candidats
+     * @return list<AlertCandidate>
+     */
+    private function filtrerParMaterialite(Company $company, array $candidats): array
+    {
+        if ($candidats === []) {
+            return [];
+        }
+
+        $settings = CompanySettings::forCompany($company->id);
+        $seuilCaPourcentage = (float) $settings->seuil_materialite_alerte_dh_pourcentage;
+        $seuilClients = (int) $settings->seuil_materialite_alerte_clients;
+
+        $besoinCa = false;
+        foreach ($candidats as $candidat) {
+            if ($candidat->montantEnJeuDh !== null) {
+                $besoinCa = true;
+                break;
+            }
+        }
+
+        $caTotal = $besoinCa
+            ? (float) Sale::where('company_id', $company->id)
+                ->where('date_vente', '>=', CarbonImmutable::now()->subDays(self::FENETRE_CA_JOURS)->toDateString())
+                ->sum('montant')
+            : 0.0;
+
+        return array_values(array_filter(
+            $candidats,
+            fn (AlertCandidate $c): bool => $this->estMateriel($c, $seuilCaPourcentage, $seuilClients, $caTotal),
+        ));
+    }
+
+    /**
+     * Deux règles indépendantes, dans cet ordre :
+     *
+     * 1. Confiance : une alerte dont le calcul sous-jacent est explicitement
+     *    Confidence::Faible est toujours écartée, quels que soient les
+     *    autres signaux. Seuls les générateurs à l'échelle d'un AGRÉGAT
+     *    (une zone géographique, une gamme entière — GeographieAlertGenerator,
+     *    SalesUnderperformanceAlertGenerator) peuplent ce champ : pour ces
+     *    deux-là, une confiance faible provient typiquement du même manque
+     *    de données (peu de clients, peu d'historique) qui rend aussi
+     *    l'entité peu matérielle — les deux signaux sont corrélés, un veto
+     *    n'exclut donc pas les cas "gros enjeu mais incertain". Les
+     *    générateurs par PRODUIT (Stock/DLC/Prévision) ne peuplent jamais ce
+     *    champ : leur confiance dépend souvent de facteurs sans rapport
+     *    avec la gravité du produit lui-même (ex. historique fournisseur
+     *    encore mince pour une société toute neuve) — un veto y aurait
+     *    supprimé des ruptures de stock bien réelles, voir l'historique de
+     *    ce fichier.
+     * 2. Matérialité (CA/clients) : survit dès qu'AU MOINS UN signal
+     *    disponible est positif — voir le docblock de classe. Une
+     *    dépendance à très peu de clients ne doit jamais être supprimée
+     *    simplement parce que son nombre de clients est faible, si son
+     *    poids en CA est réel.
+     *
+     * Un candidat sans aucun signal de matérialité disponible (la plupart
+     * des types d'alerte n'en ont aucun — voir AlertCandidate) n'est jamais
+     * filtré sur cet axe : on ne peut pas être plus strict que ce qui est
+     * mesurable.
+     */
+    private function estMateriel(AlertCandidate $candidat, float $seuilCaPourcentage, int $seuilClients, float $caTotal): bool
+    {
+        if ($candidat->confiance === Confidence::Faible) {
+            return false;
+        }
+
+        $signaux = [];
+
+        // caTotal <= 0.0 (aucune vente sur la fenêtre — société toute
+        // neuve, ou historique pas encore importé) : on ne PEUT PAS juger
+        // le % de CA, ce n'est pas la même chose que juger qu'il est trop
+        // faible. Le signal est alors simplement omis, jamais compté contre
+        // le candidat — sans quoi une société sans historique de ventes
+        // verrait toutes ses alertes chiffrées supprimées par construction.
+        if ($candidat->montantEnJeuDh !== null && $caTotal > 0.0) {
+            $signaux[] = (($candidat->montantEnJeuDh / $caTotal) * 100.0) >= $seuilCaPourcentage;
+        }
+
+        if ($candidat->nombreClientsConcernes !== null) {
+            $signaux[] = $candidat->nombreClientsConcernes >= $seuilClients;
+        }
+
+        if ($signaux === []) {
+            return true;
+        }
+
+        return in_array(true, $signaux, true);
     }
 
     /**
@@ -164,6 +277,8 @@ final class AlertEngine
             'premiere_detection_le' => $maintenant,
             'derniere_detection_le' => $maintenant,
             'derniere_donnees' => $candidat->donnees,
+            'montant_en_jeu_dh' => $candidat->montantEnJeuDh,
+            'nombre_clients_concernes' => $candidat->nombreClientsConcernes,
         ]);
 
         $this->consignerEvenement($alert, 'creee', $candidat->donnees);
@@ -182,6 +297,8 @@ final class AlertEngine
             'echeance' => $candidat->echeance,
             'derniere_detection_le' => $maintenant,
             'derniere_donnees' => $candidat->donnees,
+            'montant_en_jeu_dh' => $candidat->montantEnJeuDh,
+            'nombre_clients_concernes' => $candidat->nombreClientsConcernes,
         ]);
         $alert->save();
 
@@ -206,6 +323,8 @@ final class AlertEngine
             // docblock ("Réouverture").
             'derniere_detection_le' => $maintenant,
             'derniere_donnees' => $candidat->donnees,
+            'montant_en_jeu_dh' => $candidat->montantEnJeuDh,
+            'nombre_clients_concernes' => $candidat->nombreClientsConcernes,
         ]);
         $alert->save();
 

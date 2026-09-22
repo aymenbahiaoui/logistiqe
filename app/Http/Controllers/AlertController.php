@@ -5,11 +5,15 @@ namespace App\Http\Controllers;
 use App\Enums\AlertLevel;
 use App\Enums\AlertStatus;
 use App\Models\Alert;
+use App\Models\CompanySettings;
 use App\Services\Alerts\AlertEngine;
+use App\Services\Alerts\AlertNouveauteRanker;
 use App\Services\Forecasting\Support\FrenchDateFormatter;
+use Carbon\CarbonImmutable;
 use DateTimeImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -38,7 +42,33 @@ use Inertia\Response;
  */
 class AlertController extends Controller
 {
-    public function __construct(private readonly AlertEngine $alertEngine) {}
+    /**
+     * French labels for the alert types that can plausibly be grouped
+     * (Phase 2 §6) — only used to make a collapsed group's title readable;
+     * falls back to the raw type string for anything unmapped.
+     *
+     * @var array<string, string>
+     */
+    private const LIBELLES_TYPE = [
+        'stock_faible' => 'stock faible',
+        'stock_risque_rupture' => 'risque de rupture (stock)',
+        'surstock' => 'surstock',
+        'rotation_faible' => 'rotation faible',
+        'risque_rupture' => 'risque de rupture (prévision)',
+        'sous_performance' => 'sous-performance',
+        'sous_performance_commerciale' => 'sous-performance commerciale',
+        'dlc_risque' => 'risque DLC',
+        'retards_recurrents_fournisseur' => 'retards fournisseur récurrents',
+        'ecart_prix_fournisseur' => 'écart de prix fournisseur',
+        'fifo_violation' => 'violation FIFO',
+        'ecart_prevision' => 'écart de prévision',
+        'geographie_zone' => 'zone géographique',
+    ];
+
+    public function __construct(
+        private readonly AlertEngine $alertEngine,
+        private readonly AlertNouveauteRanker $nouveauteRanker,
+    ) {}
 
     public function index(Request $request): Response
     {
@@ -76,8 +106,11 @@ class AlertController extends Controller
 
         $alertes = $query->orderByDesc('derniere_detection_le')->orderByDesc('id')->limit(200)->get();
 
+        $estNouvelle = $this->nouveauteRanker->marquer($companyId, $alertes);
+        $seuilRegroupement = (int) CompanySettings::forCompany($companyId)->seuil_regroupement_alertes;
+
         return Inertia::render('AlertsJournal', [
-            'alertes' => $alertes->map(fn (Alert $alert): array => $this->presentAlert($alert))->values()->all(),
+            'alertes' => $this->grouperEtPresenter($alertes, $estNouvelle, $seuilRegroupement),
             'filtres' => $filtres,
             'filtreOptions' => [
                 'agents' => Alert::where('company_id', $companyId)->distinct()->orderBy('agent_emetteur')
@@ -135,9 +168,10 @@ class AlertController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function presentAlert(Alert $alert): array
+    private function presentAlert(Alert $alert, bool $estNouvelle = false): array
     {
         return [
+            'grouped' => false,
             'id' => $alert->id,
             'type' => $alert->type,
             'agentEmetteur' => $alert->agent_emetteur,
@@ -153,6 +187,83 @@ class AlertController extends Controller
             'reporteeJusquAu' => $alert->reportee_jusqu_au?->format('Y-m-d'),
             'premiereDetectionLe' => $alert->premiere_detection_le?->format('Y-m-d H:i'),
             'derniereDetectionLe' => $alert->derniere_detection_le?->format('Y-m-d H:i'),
+            'estNouvelle' => $estNouvelle,
+        ];
+    }
+
+    /**
+     * Phase 2 §6 — same-type/same-day alerts collapse into one journal entry
+     * with an expandable detail once their count reaches the configured
+     * threshold (never for a single alert, or a handful — only genuinely
+     * repetitive noise); everything else renders exactly as before, one row
+     * each. Never touches the underlying `alerts` rows: purely a read-time
+     * presentation choice.
+     *
+     * @param  Collection<int, Alert>  $alertes
+     * @param  array<int, bool>  $estNouvelle
+     * @return list<array<string, mixed>>
+     */
+    private function grouperEtPresenter(Collection $alertes, array $estNouvelle, int $seuilRegroupement): array
+    {
+        $aujourdhui = CarbonImmutable::now()->toDateString();
+
+        /** @var list<array{tri: string, entree: array<string, mixed>}> $entrees */
+        $entrees = [];
+
+        foreach ($alertes->groupBy('type') as $type => $groupe) {
+            $creesAujourdhui = $groupe->filter(
+                fn (Alert $a): bool => $a->premiere_detection_le !== null && $a->premiere_detection_le->toDateString() === $aujourdhui
+            );
+
+            if ($creesAujourdhui->count() >= $seuilRegroupement) {
+                $entrees[] = [
+                    'tri' => (string) ($creesAujourdhui->max(fn (Alert $a) => $a->derniere_detection_le?->format('Y-m-d H:i:s')) ?? ''),
+                    'entree' => $this->presentGroupe((string) $type, $creesAujourdhui, $estNouvelle),
+                ];
+
+                $reste = $groupe->reject(fn (Alert $a): bool => $creesAujourdhui->contains('id', $a->id));
+            } else {
+                $reste = $groupe;
+            }
+
+            foreach ($reste as $alerte) {
+                $entrees[] = [
+                    'tri' => (string) ($alerte->derniere_detection_le?->format('Y-m-d H:i:s') ?? ''),
+                    'entree' => $this->presentAlert($alerte, $estNouvelle[$alerte->id] ?? false),
+                ];
+            }
+        }
+
+        usort($entrees, fn (array $a, array $b): int => $b['tri'] <=> $a['tri']);
+
+        return array_map(fn (array $e): array => $e['entree'], $entrees);
+    }
+
+    /**
+     * @param  Collection<int, Alert>  $membres
+     * @param  array<int, bool>  $estNouvelle
+     * @return array<string, mixed>
+     */
+    private function presentGroupe(string $type, Collection $membres, array $estNouvelle): array
+    {
+        $rang = fn (Alert $a): int => match ($a->niveau) {
+            AlertLevel::ActionRequise => 2,
+            AlertLevel::Vigilance => 1,
+            AlertLevel::Normal => 0,
+        };
+
+        $plusSevere = $membres->sortByDesc($rang)->first();
+
+        return [
+            'grouped' => true,
+            'id' => sprintf('groupe-%s-%s', $type, CarbonImmutable::now()->toDateString()),
+            'type' => $type,
+            'niveau' => $plusSevere->niveau->value,
+            'niveauLabel' => $this->labelNiveau($plusSevere->niveau),
+            'titre' => sprintf('%d alertes : %s', $membres->count(), self::LIBELLES_TYPE[$type] ?? $type),
+            'count' => $membres->count(),
+            'detail' => $membres->map(fn (Alert $a) => $this->presentAlert($a, $estNouvelle[$a->id] ?? false))->values()->all(),
+            'estNouvelle' => $membres->contains(fn (Alert $a) => $estNouvelle[$a->id] ?? false),
         ];
     }
 

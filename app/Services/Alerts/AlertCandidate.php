@@ -3,6 +3,7 @@
 namespace App\Services\Alerts;
 
 use App\Enums\AlertLevel;
+use App\Services\Logistics\Confidence;
 use DateTimeInterface;
 
 /**
@@ -27,6 +28,13 @@ use DateTimeInterface;
  * candidate (e.g. ['stockActuel' => ..., 'joursAvantRupture' => ...]), used
  * by AlertEngine to detect a meaningful "évolution" between two detections
  * for the alert_history log — never just a bare timestamp.
+ *
+ * $montantEnJeuDh / $nombreClientsConcernes / $confiance (Phase 2 §6) are the
+ * UNIFORM materiality signals App\Services\Alerts\AlertEngine's central gate
+ * reads — every generator populates whichever of these it genuinely has in
+ * scope (never invented): a per-lot/per-supplier fact with no CA or client
+ * concept simply leaves them null, which the gate treats as "not gateable on
+ * that axis", never as "insignificant". See AlertEngine::estMateriel().
  */
 final readonly class AlertCandidate
 {
@@ -43,5 +51,8 @@ final readonly class AlertCandidate
         public ?string $actionRecommandee,
         public ?DateTimeInterface $echeance,
         public ?array $donnees = null,
+        public ?float $montantEnJeuDh = null,
+        public ?int $nombreClientsConcernes = null,
+        public ?Confidence $confiance = null,
     ) {}
 }

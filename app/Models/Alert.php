@@ -34,6 +34,8 @@ class Alert extends Model
         'motif_ignoree',
         'reportee_jusqu_au',
         'derniere_donnees',
+        'montant_en_jeu_dh',
+        'nombre_clients_concernes',
     ];
 
     protected function casts(): array
@@ -46,6 +48,8 @@ class Alert extends Model
             'derniere_detection_le' => 'datetime',
             'reportee_jusqu_au' => 'date',
             'derniere_donnees' => 'array',
+            'montant_en_jeu_dh' => 'decimal:2',
+            'nombre_clients_concernes' => 'integer',
         ];
     }
 

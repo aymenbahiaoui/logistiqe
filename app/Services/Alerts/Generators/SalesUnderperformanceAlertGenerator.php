@@ -80,6 +80,9 @@ final class SalesUnderperformanceAlertGenerator implements AlertGenerator
                 'impactEstimeDh' => $recommandation->impactEstimeDh,
                 'nombreClientsARelancer' => count($recommandation->clientsARelancer),
             ],
+            montantEnJeuDh: $recommandation->impactEstimeDh,
+            nombreClientsConcernes: $recommandation->clientsARelancer !== [] ? count($recommandation->clientsARelancer) : null,
+            confiance: $situation->confiance,
         );
     }
 

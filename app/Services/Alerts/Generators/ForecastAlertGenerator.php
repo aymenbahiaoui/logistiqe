@@ -96,6 +96,12 @@ final class ForecastAlertGenerator implements AlertGenerator
                 'joursAvantRupture' => $risque->joursAvantRupture,
                 'quantiteRecommandee' => $risque->quantiteRecommandee,
             ],
+            // No montantEnJeuDh/confiance — same reasoning as
+            // StockAlertGenerator/DlcAlertGenerator: a single product's
+            // stakes aren't comparable to total company CA, and this alert
+            // is already gated by genuine business logic (stock at/below
+            // the reorder point), not the "many small aggregates" noise
+            // the materiality gate targets.
         );
     }
 
@@ -115,6 +121,11 @@ final class ForecastAlertGenerator implements AlertGenerator
                 'dureeSemaines' => $resultat->dureeSemaines,
                 'baisseObserveePourcentage' => round($resultat->baisseObserveePourcentage, 1),
             ],
+            // No confiance signal alone here: with no materiality signal to
+            // balance it, a lone confidence gate would risk suppressing a
+            // genuine decline on a new/thin-history product exactly when
+            // confidence is naturally still low — the same failure mode
+            // already fixed for the other per-product generators above.
         );
     }
 }

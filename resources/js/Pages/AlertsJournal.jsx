@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { router, useForm } from "@inertiajs/react";
-import { AlertOctagon, AlertTriangle, Info, X } from "lucide-react";
+import { AlertOctagon, AlertTriangle, Info, X, ChevronDown, ChevronUp } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
@@ -159,9 +159,9 @@ export default function AlertsJournal({ alertes, filtres, filtreOptions }) {
             </div>
 
             <ul className="space-y-1">
-              {alertes.map((a) => (
-                <AlertRow key={a.id} alerte={a} />
-              ))}
+              {alertes.map((a) =>
+                a.grouped ? <GroupedAlertRow key={a.id} groupe={a} /> : <AlertRow key={a.id} alerte={a} />
+              )}
               {alertes.length === 0 && (
                 <li className="py-10 text-center text-slate-400 dark:text-slate-500 text-sm">
                   Aucune alerte ne correspond à ces filtres.
@@ -223,6 +223,11 @@ function AlertRow({ alerte }) {
             <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium ${statutBadge[alerte.statut]}`}>
               {alerte.statutLabel}
             </span>
+            {alerte.estNouvelle && (
+              <span className="inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium bg-brand-600/15 text-brand-700 dark:text-brand-400">
+                Nouveau
+              </span>
+            )}
             <span className="text-[10px] text-slate-400 dark:text-slate-500">{alerte.agentEmetteur}</span>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{alerte.explication}</p>
@@ -316,6 +321,52 @@ function AlertRow({ alerte }) {
             <p className="text-[11px] text-red-500 w-full">{reporterForm.errors.reportee_jusqu_au}</p>
           )}
         </form>
+      )}
+    </li>
+  );
+}
+
+// Phase 2 §6 — plusieurs alertes de même type détectées le même jour,
+// regroupées en une seule entrée dépliable plutôt que de saturer le journal.
+// Ne remplace jamais AlertRow : c'est un composant frère, choisi au cas par
+// cas dans la liste ci-dessus selon `alerte.grouped`.
+function GroupedAlertRow({ groupe }) {
+  const [ouvert, setOuvert] = useState(false);
+  const c = niveauColor[groupe.niveau] || niveauColor.normal;
+  const Icon = niveauIcon[groupe.niveau] || Info;
+
+  return (
+    <li className="flex flex-col gap-2 py-3 border-b border-slate-100 dark:border-white/5 last:border-0">
+      <button onClick={() => setOuvert((o) => !o)} className="flex items-start gap-3 text-left w-full">
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.bg} ${c.text}`}>
+          <Icon className="h-4.5 w-4.5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className={`text-[13px] font-medium ${c.text}`}>{groupe.titre}</p>
+            {groupe.estNouvelle && (
+              <span className="inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium bg-brand-600/15 text-brand-700 dark:text-brand-400">
+                Nouveau
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            {ouvert ? "Cliquer pour replier" : "Cliquer pour voir le détail de chaque alerte"}
+          </p>
+        </div>
+        {ouvert ? (
+          <ChevronUp className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+        ) : (
+          <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+        )}
+      </button>
+
+      {ouvert && (
+        <ul className="ml-12 space-y-1 divide-y divide-slate-100 dark:divide-white/5">
+          {groupe.detail.map((a) => (
+            <AlertRow key={a.id} alerte={a} />
+          ))}
+        </ul>
       )}
     </li>
   );

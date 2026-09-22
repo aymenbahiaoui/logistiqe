@@ -122,6 +122,11 @@ final class DlcAlertGenerator implements AlertGenerator
                 'quantiteNonEcoulee' => (float) $assessment->quantite_non_ecoulee,
                 'coutEstime' => (float) $assessment->valeur_a_risque,
             ],
+            // No montantEnJeuDh/confiance — same reasoning as
+            // StockAlertGenerator: a single lot's value at risk is not
+            // comparable to total company CA, and this alert is already
+            // gated by a genuine, real deadline (days remaining before
+            // expiry), not the kind of noise materiality gating targets.
         );
     }
 }

@@ -116,6 +116,15 @@ final class StockAlertGenerator implements AlertGenerator
                 'coutEstime' => $classification->cout_estime !== null ? (float) $classification->cout_estime : null,
                 'echeance' => $classification->echeance?->format('Y-m-d'),
             ],
+            // Deliberately NO montantEnJeuDh/confiance here — see
+            // App\Services\Alerts\AlertEngine's docblock: "% of company CA"
+            // is only a coherent materiality signal for AGGREGATE entities
+            // (a zone, a whole gamme). A single product's cout_estime will
+            // almost always be a small % of a diversified catalogue's total
+            // CA — that's normal, not noise. This alert is already gated by
+            // genuine business logic (stock at/below the reorder point),
+            // never the kind of "dozens of tiny aggregates" noise the
+            // materiality gate exists to suppress.
         );
     }
 

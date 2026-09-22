@@ -30,8 +30,15 @@ class GeographieAlertGenerationTest extends TestCase
         $company = Company::factory()->create();
         $product = Product::factory()->create(['company_id' => $company->id]);
 
-        // 90% of CA on one zone, comfortably clearing the default 40% bar.
-        $this->creerVente($company, $product, 'Casablanca', 9000);
+        // 90% of CA on one zone, comfortably clearing the default 40% bar —
+        // spread across 5 customers (not 1): a real dependency zone has
+        // several customers, which also keeps ZoneAnalyzer's confidence
+        // above Faible (its own rule: Faible below 5 active clients) so
+        // this test exercises the materiality gate's intended pass-through
+        // for a genuinely important, genuinely confident situation.
+        for ($i = 0; $i < 5; $i++) {
+            $this->creerVente($company, $product, 'Casablanca', 1800);
+        }
         $this->creerVente($company, $product, 'Tanger', 1000);
 
         $this->artisan('geographie:analyser', ['--company' => $company->id])->assertExitCode(0);
@@ -66,7 +73,9 @@ class GeographieAlertGenerationTest extends TestCase
         $company = Company::factory()->create();
         $product = Product::factory()->create(['company_id' => $company->id]);
 
-        $this->creerVente($company, $product, 'Casablanca', 9000);
+        for ($i = 0; $i < 5; $i++) {
+            $this->creerVente($company, $product, 'Casablanca', 1800);
+        }
         $this->creerVente($company, $product, 'Tanger', 1000);
 
         $this->artisan('geographie:analyser', ['--company' => $company->id])->assertExitCode(0);

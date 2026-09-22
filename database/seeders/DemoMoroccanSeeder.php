@@ -837,28 +837,19 @@ class DemoMoroccanSeeder extends Seeder
 
             Artisan::call('ventes:analyser-sous-performance', ['--company' => $company->id]);
 
-            // Curation, same reasoning as the ecart_prevision alert above
-            // (Prompt 19): the full-company sweep is genuinely correct
-            // behavior on real data, but on 120 products of randomly
-            // generated demo sales, ordinary statistical variance alone
-            // pushes a large fraction of products/gammes past the
-            // historique-decline threshold — real, correctly-computed
-            // signals, but far too many for a curated demo whose point is
-            // ONE clear, deliberate story. Keeps every OTHER piece of data
-            // this command computed (stock_classifications, DLC — untouched)
-            // fully realistic; only prunes which alerts this one type
-            // surfaces in the demo's Journal d'alertes.
-            Alert::where('company_id', $company->id)
-                ->where('type', 'sous_performance_commerciale')
-                ->where(function ($q) use ($produitEnDeclin) {
-                    // NULL alertable_id (gamme-level alerts) must be pruned
-                    // too — a plain != comparison against NULL is never true
-                    // in SQL, so it's handled explicitly here rather than
-                    // silently surviving the prune.
-                    $q->whereNull('alertable_id')
-                        ->orWhere('alertable_id', '!=', $produitEnDeclin->id);
-                })
-                ->delete();
+            // Phase 2 §6 — no post-hoc pruning here anymore: the previous
+            // Prompt 20 curation deleted every sous_performance_commerciale
+            // alert not about $produitEnDeclin, because a full-company sweep
+            // on 120 randomly generated products genuinely tripped the
+            // historique-decline threshold on far too many of them for a
+            // curated demo. App\Services\Alerts\AlertEngine's materiality
+            // gate (business plan §13's "simplicité") now does this job for
+            // real, for every company, not just this seeder: a scope whose
+            // estimated impact clears neither the CA-share nor the
+            // client-count bar (see AlertEngine::estMateriel()) never
+            // becomes an alert in the first place. If noise still appears
+            // here, the fix is the gate's thresholds, never a seeder-side
+            // delete.
 
             // --- Geographic analysis (Prompt 21) ------------------------------
             // Runs the REAL geographie:analyser command against the customer/
@@ -868,21 +859,14 @@ class DemoMoroccanSeeder extends Seeder
             // Geographie\ZoneAnalyzer's genuine computation, never fixed text.
             Artisan::call('geographie:analyser', ['--company' => $company->id]);
 
-            // Same curation reasoning as the sous_performance_commerciale prune
-            // above: the small "autres clients" pool is spread across dozens of
-            // real Moroccan quartier names (Maarif, Guéliz, Malabata, ...), each
-            // getting only a handful of random sales — ordinary statistical
-            // noise on so few data points is enough to swing one period's total
-            // 20-40% versus the last, tripping the "recul durable" rule on
-            // zones that were never meant to carry any story. Keeps every
-            // OTHER computed number (zone shares, HHI, panier moyen, etc. — all
-            // read straight off the real, unpruned sales) exactly as computed;
-            // only prunes which alerts this one type surfaces in the demo's
-            // Journal d'alertes, down to the deliberate Casablanca signal.
-            Alert::where('company_id', $company->id)
-                ->where('type', 'geographie_zone')
-                ->where('titre', '!=', 'Zone Casablanca')
-                ->delete();
+            // Phase 2 §6 — same reasoning as the sous_performance_commerciale
+            // note above: no post-hoc pruning anymore. The small "autres
+            // clients" pool is spread across dozens of real Moroccan
+            // quartier names (Maarif, Guéliz, Malabata, ...), each with only
+            // a handful of random sales — exactly the "zones à trois
+            // clients" noise the materiality gate (App\Services\Alerts\
+            // AlertEngine::estMateriel()) exists to suppress company-wide,
+            // for every generator, not just this one seeded demo.
 
             // --- ROI ledger (business plan §15, Prompt 22) --------------------
             // Company "activation" = end of its first successful import — set

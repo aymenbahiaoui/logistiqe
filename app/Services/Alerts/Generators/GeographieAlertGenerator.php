@@ -103,6 +103,9 @@ final class GeographieAlertGenerator implements AlertGenerator
                 'estEnDependance' => $estEnDependance,
                 'nombreClientsARelancer' => count($zone->attrition->clients),
             ],
+            montantEnJeuDh: $zone->caActuel,
+            nombreClientsConcernes: $zone->clientsActifs,
+            confiance: $zone->confiance,
         );
     }
 
