@@ -7,6 +7,7 @@ use App\Enums\AlertStatus;
 use App\Models\Concerns\BelongsToCompany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
@@ -36,6 +37,8 @@ class Alert extends Model
         'derniere_donnees',
         'montant_en_jeu_dh',
         'nombre_clients_concernes',
+        'valide_par_user_id',
+        'valide_le',
     ];
 
     protected function casts(): array
@@ -50,6 +53,7 @@ class Alert extends Model
             'derniere_donnees' => 'array',
             'montant_en_jeu_dh' => 'decimal:2',
             'nombre_clients_concernes' => 'integer',
+            'valide_le' => 'datetime',
         ];
     }
 
@@ -72,5 +76,16 @@ class Alert extends Model
     public function alertable(): MorphTo
     {
         return $this->morphTo();
+    }
+
+    /**
+     * The user who validated a remise recommendation requiring authorization
+     * (Phase 2 §5) — see App\Http\Controllers\AlertController::valider().
+     *
+     * @return BelongsTo<User, Alert>
+     */
+    public function validateur(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'valide_par_user_id');
     }
 }

@@ -85,6 +85,9 @@ class SettingsController extends Controller
                 'margeMinimalePourcentage' => (float) $settings->marge_minimale_pourcentage,
                 'remiseMaximalePourcentage' => (float) $settings->remise_maximale_pourcentage,
                 'budgetPromotionnelMensuelDh' => (float) $settings->budget_promotionnel_mensuel_dh,
+                'seuilAbsorptionPourcentage' => (float) $settings->seuil_absorption_pourcentage,
+                'seuilRemiseAutorisationManagerPourcentage' => (float) $settings->seuil_remise_autorisation_manager_pourcentage,
+                'seuilRemiseAutorisationOwnerPourcentage' => (float) $settings->seuil_remise_autorisation_owner_pourcentage,
             ] : null,
         ]);
     }
@@ -95,6 +98,9 @@ class SettingsController extends Controller
             'marge_minimale_pourcentage' => ['required', 'numeric', 'min:0', 'max:100'],
             'remise_maximale_pourcentage' => ['required', 'numeric', 'min:0', 'max:100'],
             'budget_promotionnel_mensuel_dh' => ['required', 'numeric', 'min:0'],
+            'seuil_absorption_pourcentage' => ['required', 'numeric', 'min:0', 'max:100'],
+            'seuil_remise_autorisation_manager_pourcentage' => ['required', 'numeric', 'min:0', 'max:100'],
+            'seuil_remise_autorisation_owner_pourcentage' => ['required', 'numeric', 'min:0', 'max:100', 'gte:seuil_remise_autorisation_manager_pourcentage'],
         ], [
             'marge_minimale_pourcentage.required' => 'La marge minimale est obligatoire.',
             'marge_minimale_pourcentage.numeric' => 'La marge minimale doit être un nombre.',
@@ -104,6 +110,13 @@ class SettingsController extends Controller
             'remise_maximale_pourcentage.max' => 'La remise maximale ne peut pas dépasser 100 %.',
             'budget_promotionnel_mensuel_dh.required' => 'Le budget promotionnel est obligatoire.',
             'budget_promotionnel_mensuel_dh.numeric' => 'Le budget promotionnel doit être un nombre.',
+            'seuil_absorption_pourcentage.required' => 'Le seuil d\'absorption est obligatoire.',
+            'seuil_absorption_pourcentage.numeric' => 'Le seuil d\'absorption doit être un nombre.',
+            'seuil_remise_autorisation_manager_pourcentage.required' => 'Le seuil d\'autorisation Manager est obligatoire.',
+            'seuil_remise_autorisation_manager_pourcentage.numeric' => 'Le seuil d\'autorisation Manager doit être un nombre.',
+            'seuil_remise_autorisation_owner_pourcentage.required' => 'Le seuil d\'autorisation Owner est obligatoire.',
+            'seuil_remise_autorisation_owner_pourcentage.numeric' => 'Le seuil d\'autorisation Owner doit être un nombre.',
+            'seuil_remise_autorisation_owner_pourcentage.gte' => 'Le seuil Owner doit être supérieur ou égal au seuil Manager.',
         ]);
 
         $companyId = $request->user()->company_id;

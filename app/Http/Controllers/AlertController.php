@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Enums\AlertLevel;
 use App\Enums\AlertStatus;
+use App\Enums\NiveauAutorisation;
 use App\Models\Alert;
 use App\Models\CompanySettings;
 use App\Services\Alerts\AlertEngine;
 use App\Services\Alerts\AlertNouveauteRanker;
+use App\Services\Commercial\AutorisationPolicy;
 use App\Services\Forecasting\Support\FrenchDateFormatter;
 use Carbon\CarbonImmutable;
 use DateTimeImmutable;
@@ -68,6 +70,7 @@ class AlertController extends Controller
     public function __construct(
         private readonly AlertEngine $alertEngine,
         private readonly AlertNouveauteRanker $nouveauteRanker,
+        private readonly AutorisationPolicy $autorisationPolicy,
     ) {}
 
     public function index(Request $request): Response
@@ -104,7 +107,7 @@ class AlertController extends Controller
             $query->whereDate('created_at', '<=', $filtres['date_fin']);
         }
 
-        $alertes = $query->orderByDesc('derniere_detection_le')->orderByDesc('id')->limit(200)->get();
+        $alertes = $query->with('validateur')->orderByDesc('derniere_detection_le')->orderByDesc('id')->limit(200)->get();
 
         $estNouvelle = $this->nouveauteRanker->marquer($companyId, $alertes);
         $seuilRegroupement = (int) CompanySettings::forCompany($companyId)->seuil_regroupement_alertes;
@@ -166,10 +169,49 @@ class AlertController extends Controller
     }
 
     /**
+     * Phase 2 §5 "niveaux d'autorisation" — validates the remise a
+     * `sous_performance_commerciale` alert recommends. Server-side is the
+     * REAL enforcement (checked here against the role required, stored in
+     * `derniere_donnees['niveauAutorisationRequis']` — see
+     * App\Services\Commercial\AutorisationPolicy /
+     * App\Console\Commands\AnalyzeSalesUnderperformanceCommand); the
+     * frontend only hides the button for a role that can't act, the same
+     * "greyed out, never the sole barrier" precedent already established for
+     * plan-based feature gating (see HandleInertiaRequests's `features`
+     * share). `valide_par_user_id`/`valide_le` are plain columns AlertEngine
+     * never touches, so they persist across the nightly re-detection that
+     * refreshes every other field on this alert (see AlertEngine's own
+     * docblock on `derniere_donnees` overwrite semantics).
+     */
+    public function valider(Request $request, Alert $alert): RedirectResponse
+    {
+        $niveauRequisValeur = $alert->derniere_donnees['niveauAutorisationRequis'] ?? null;
+        $niveauRequis = $niveauRequisValeur !== null ? NiveauAutorisation::from($niveauRequisValeur) : null;
+
+        if ($request->user()->role === null || ! $this->autorisationPolicy->peutValider($request->user()->role, $niveauRequis)) {
+            return back()->with('error', sprintf(
+                'Seul un %s peut valider cette remise.',
+                $niveauRequis?->label() ?? 'utilisateur autorisé',
+            ));
+        }
+
+        $alert->valide_par_user_id = $request->user()->id;
+        $alert->valide_le = CarbonImmutable::now();
+        $alert->save();
+
+        $this->alertEngine->consignerEvenement($alert, 'validee', null, $request->user()->id);
+
+        return back()->with('success', 'Remise validée.');
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function presentAlert(Alert $alert, bool $estNouvelle = false): array
     {
+        $niveauAutorisationRequisValeur = $alert->derniere_donnees['niveauAutorisationRequis'] ?? null;
+        $niveauAutorisationRequis = $niveauAutorisationRequisValeur !== null ? NiveauAutorisation::from($niveauAutorisationRequisValeur) : null;
+
         return [
             'grouped' => false,
             'id' => $alert->id,
@@ -188,6 +230,10 @@ class AlertController extends Controller
             'premiereDetectionLe' => $alert->premiere_detection_le?->format('Y-m-d H:i'),
             'derniereDetectionLe' => $alert->derniere_detection_le?->format('Y-m-d H:i'),
             'estNouvelle' => $estNouvelle,
+            'niveauAutorisationRequis' => $niveauAutorisationRequis?->value,
+            'niveauAutorisationRequisLabel' => $niveauAutorisationRequis?->label(),
+            'valideParNom' => $alert->validateur?->name,
+            'valideLe' => $alert->valide_le?->format('Y-m-d H:i'),
         ];
     }
 

@@ -15,12 +15,16 @@ use App\Models\Sale;
 use App\Models\SalesTarget;
 use App\Models\StockClassification;
 use App\Models\StockItem;
+use App\Enums\NiveauAutorisation;
 use App\Services\Alerts\AlertEngine;
 use App\Services\Alerts\Generators\SalesUnderperformanceAlertGenerator;
+use App\Services\Commercial\AbsorptionAnalyzer;
+use App\Services\Commercial\AutorisationPolicy;
 use App\Services\Commercial\CommercialActionRecommender;
 use App\Services\Commercial\CommercialContextInput;
 use App\Services\Commercial\CustomerChurnDetector;
 use App\Services\Commercial\ObjectifPeriodeInput;
+use App\Services\Commercial\Results\AbsorptionResult;
 use App\Services\Commercial\Results\CustomerChurnResult;
 use App\Services\Commercial\Results\RecommandationCommercialeResult;
 use App\Services\Commercial\SousPerformanceAnalyzer;
@@ -40,31 +44,52 @@ use Illuminate\Console\Command;
  * data), `dlc:recalculer` (03:15, fresh DlcRiskAssessment) and
  * `fournisseurs:recalculer-alertes` (03:20) — see bootstrap/app.php.
  *
- * ## Scope coverage (a deliberate, documented limitation)
+ * ## Scope coverage
  *
  * Runs the FULL analysis (all three reference signals + the complete
  * CommercialActionRecommender rule chain: DLC, rotation, gamme siblings,
  * zone/canal concentration, customer churn, stock/marge) for every ACTIVE
  * PRODUCT — every signal genuinely lives at that grain. It also runs the
  * three-reference DETECTION (objectif + historique only — see below) for
- * every GAMME, aggregating member products' sales, with a SIMPLIFIED
- * recommendation context (aggregated churn only; DLC/rotation/zone-canal/
- * marge signals don't aggregate cleanly across a whole gamme and are left
- * null rather than approximated unreliably).
+ * every GAMME and every MARQUE present on active products, aggregating
+ * member products' sales, with a SIMPLIFIED recommendation context
+ * (aggregated churn only; DLC/rotation/zone-canal/marge signals don't
+ * aggregate cleanly across a whole gamme/marque and are left null rather
+ * than approximated unreliably) — same treatment for both, since neither
+ * grain has a single product instance to hang the fuller signals on.
+ * Finally, ONE global (whole-company) scope is evaluated the same simplified
+ * way every run — exactly like gamme/marque, whether or not a `global`-scope
+ * App\Models\SalesTarget exists for the current month (see `objectifGlobal()`
+ * / the other `objectif*()` helpers, all tolerant of a missing target).
  *
- * Marque- and global-scope App\Models\SalesTarget rows are still fully
- * supported by the data model, the Objectifs screen and the import
- * pipeline — a company can record and see them — but this command does not
- * YET evaluate them automatically. That's a scope boundary of this
- * delivery, not an oversight: extending coverage to marque/global is a
- * follow-up, not a blocker for produit/gamme coverage shipping now.
+ * The "décrochage prévision" signal is structurally unavailable above
+ * produit grain: `forecast_snapshots.product_id` is a required FK (Prompt
+ * 19) — no snapshot exists for a gamme/marque/the company as a whole. Those
+ * rows therefore only ever evaluate the other two signals;
+ * SousPerformanceAnalyzer already handles a permanently-null third signal
+ * without failing (same "sans objectif -> retombe sur l'historique" spirit
+ * as a missing objectif).
  *
- * The "décrochage prévision" signal is structurally unavailable at gamme
- * level: `forecast_snapshots.product_id` is a required FK (Prompt 19) — no
- * snapshot exists for a gamme as a whole. Gamme rows therefore only ever
- * evaluate the other two signals; SousPerformanceAnalyzer already handles a
- * permanently-null third signal without failing (same "sans objectif ->
- * retombe sur l'historique" spirit as a missing objectif).
+ * ## Absorption (Phase 2 §5)
+ *
+ * Every produit/gamme/marque situation with a genuine historique decline
+ * (`situation->historique->enDeclin`) is additionally checked against
+ * App\Services\Commercial\AbsorptionAnalyzer: does its lost volume show up
+ * as growth among SIBLING scopes (other products in the same gamme; other
+ * gammes; other marques)? This never changes the detection or the
+ * recommended action — it's an honesty annotation carried in the alert's
+ * `donnees` (`absorptionPourcentage`) so a manager can tell a genuine loss
+ * from a likely internal shift. Not computed for the global scope (nothing
+ * "outside" the whole company to absorb into).
+ *
+ * ## Niveaux d'autorisation (Phase 2 §5)
+ *
+ * Whenever the recommended action proposes a concrete remise
+ * (`recommandation->remiseProposeePourcentage`), App\Services\Commercial\
+ * AutorisationPolicy decides the minimum App\Enums\Role required to
+ * validate it (App\Models\CompanySettings's manager/owner thresholds),
+ * carried in the alert as `niveauAutorisationRequis` — validated via
+ * App\Http\Controllers\AlertController::valider().
  */
 class AnalyzeSalesUnderperformanceCommand extends Command
 {
@@ -87,6 +112,8 @@ class AnalyzeSalesUnderperformanceCommand extends Command
         private readonly StockCoverageCalculator $coverageCalculator,
         private readonly AlertEngine $alertEngine,
         private readonly ExecutiveSummaryCacheVersion $cacheVersion,
+        private readonly AbsorptionAnalyzer $absorptionAnalyzer,
+        private readonly AutorisationPolicy $autorisationPolicy,
     ) {
         parent::__construct();
     }
@@ -136,6 +163,16 @@ class AnalyzeSalesUnderperformanceCommand extends Command
         $historiqueParProduit = [];
         /** @var array<int, bool> $declinParProduit */
         $declinParProduit = [];
+        // Phase 2 §5 — recent-half-minus-prior-half quantity delta per
+        // product, over the same 16-week window already fetched for
+        // UnderperformanceDetector. Feeds App\Services\Commercial\
+        // AbsorptionAnalyzer at every grain (produit/gamme/marque): summing
+        // these per-product deltas across a group equals the delta of the
+        // group's own aggregated series (linearity of a difference of
+        // sums), so gamme/marque-level variation never needs its own
+        // separate weekly-series aggregation.
+        /** @var array<int, float> $variationParProduit */
+        $variationParProduit = [];
 
         // Pass 1 — cheap historique-only decline flag per product, needed
         // before pass 2 so each product can know how many gamme siblings
@@ -158,6 +195,7 @@ class AnalyzeSalesUnderperformanceCommand extends Command
                 (float) $settings->seuil_ecart_prevision_pourcentage,
             );
             $declinParProduit[$produit->id] = $resultat->historique->enDeclin;
+            $variationParProduit[$produit->id] = $this->varianceRecentePeriode($hebdo);
         }
 
         $situations = [];
@@ -173,6 +211,7 @@ class AnalyzeSalesUnderperformanceCommand extends Command
                 $produits,
                 $historiqueParProduit[$produit->id],
                 $declinParProduit,
+                $variationParProduit,
                 $settings,
                 $dateReference,
                 $debutMois,
@@ -189,10 +228,27 @@ class AnalyzeSalesUnderperformanceCommand extends Command
 
         // Gamme-level, simplified (see class docblock).
         $gammes = $produits->pluck('gamme')->filter()->unique()->values();
+        /** @var array<string, float> $variationParGamme */
+        $variationParGamme = [];
         foreach ($gammes as $gamme) {
-            $item = $this->analyserGamme(
+            $variationParGamme[$gamme] = $produits->where('gamme', $gamme)
+                ->sum(fn (Product $p): float => $variationParProduit[$p->id] ?? 0.0);
+        }
+
+        foreach ($gammes as $gamme) {
+            $variationSiblingsPositive = 0.0;
+            foreach ($variationParGamme as $autreGamme => $variation) {
+                if ($autreGamme !== $gamme && $variation > 0.0) {
+                    $variationSiblingsPositive += $variation;
+                }
+            }
+            $absorption = $this->absorptionAnalyzer->analyser($variationParGamme[$gamme], $variationSiblingsPositive, (float) $settings->seuil_absorption_pourcentage);
+
+            $item = $this->analyserScopeAgrege(
                 $company,
+                'gamme',
                 $gamme,
+                "la gamme {$gamme}",
                 $produits->where('gamme', $gamme),
                 $historiqueParProduit,
                 $settings,
@@ -201,12 +257,77 @@ class AnalyzeSalesUnderperformanceCommand extends Command
                 $joursEcoules,
                 $joursTotalMois,
                 $budgetRestant,
+                $absorption,
             );
 
             if ($item !== null) {
                 $situations[] = $item;
                 $budgetRestant = $this->decrementerBudget($budgetRestant, $item['recommandation']);
             }
+        }
+
+        // Marque-level, simplified — same treatment as gamme above (Phase 2 §5).
+        $marques = $produits->pluck('marque')->filter()->unique()->values();
+        /** @var array<string, float> $variationParMarque */
+        $variationParMarque = [];
+        foreach ($marques as $marque) {
+            $variationParMarque[$marque] = $produits->where('marque', $marque)
+                ->sum(fn (Product $p): float => $variationParProduit[$p->id] ?? 0.0);
+        }
+
+        foreach ($marques as $marque) {
+            $variationSiblingsPositive = 0.0;
+            foreach ($variationParMarque as $autreMarque => $variation) {
+                if ($autreMarque !== $marque && $variation > 0.0) {
+                    $variationSiblingsPositive += $variation;
+                }
+            }
+            $absorption = $this->absorptionAnalyzer->analyser($variationParMarque[$marque], $variationSiblingsPositive, (float) $settings->seuil_absorption_pourcentage);
+
+            $item = $this->analyserScopeAgrege(
+                $company,
+                'marque',
+                $marque,
+                "la marque {$marque}",
+                $produits->where('marque', $marque),
+                $historiqueParProduit,
+                $settings,
+                $dateReference,
+                $debutMois,
+                $joursEcoules,
+                $joursTotalMois,
+                $budgetRestant,
+                $absorption,
+            );
+
+            if ($item !== null) {
+                $situations[] = $item;
+                $budgetRestant = $this->decrementerBudget($budgetRestant, $item['recommandation']);
+            }
+        }
+
+        // Global (whole-company) scope, simplified — never absorption (Phase
+        // 2 §5 docblock): there is nothing "outside" the whole company for
+        // its own decline to be absorbed into.
+        $itemGlobal = $this->analyserScopeAgrege(
+            $company,
+            'global',
+            'global',
+            'l\'ensemble de la société',
+            $produits,
+            $historiqueParProduit,
+            $settings,
+            $dateReference,
+            $debutMois,
+            $joursEcoules,
+            $joursTotalMois,
+            $budgetRestant,
+            null,
+        );
+
+        if ($itemGlobal !== null) {
+            $situations[] = $itemGlobal;
+            $budgetRestant = $this->decrementerBudget($budgetRestant, $itemGlobal['recommandation']);
         }
 
         $generateur = new SalesUnderperformanceAlertGenerator($situations);
@@ -241,9 +362,42 @@ class AnalyzeSalesUnderperformanceCommand extends Command
     }
 
     /**
+     * Recent half of the weekly series minus its prior half — the quantity
+     * delta App\Services\Commercial\AbsorptionAnalyzer compares across
+     * sibling scopes (Phase 2 §5). Negative means a decline.
+     *
+     * @param  array<int, float>  $hebdo
+     */
+    private function varianceRecentePeriode(array $hebdo): float
+    {
+        $milieu = intdiv(count($hebdo), 2);
+
+        return array_sum(array_slice($hebdo, $milieu)) - array_sum(array_slice($hebdo, 0, $milieu));
+    }
+
+    /**
+     * Phase 2 §5 — App\Services\Commercial\AutorisationPolicy applied to
+     * this run's proposed remise, or null when the recommended action
+     * doesn't propose one (Liquidation/AnimationCommerciale/RelanceClients).
+     */
+    private function niveauAutorisationRequis(RecommandationCommercialeResult $recommandation, CompanySettings $settings): ?NiveauAutorisation
+    {
+        if ($recommandation->remiseProposeePourcentage === null) {
+            return null;
+        }
+
+        return $this->autorisationPolicy->niveauRequis(
+            $recommandation->remiseProposeePourcentage,
+            (float) $settings->seuil_remise_autorisation_manager_pourcentage,
+            (float) $settings->seuil_remise_autorisation_owner_pourcentage,
+        );
+    }
+
+    /**
      * @param  array<array{date: DateTimeImmutable, quantite: float}>  $historique
      * @param  array<int, bool>  $declinParProduit
-     * @return ?array{libelle: string, product: Product, situation: \App\Services\Commercial\Results\SousPerformanceResult, recommandation: \App\Services\Commercial\Results\RecommandationCommercialeResult}
+     * @param  array<int, float>  $variationParProduit
+     * @return ?array{libelle: string, product: Product, situation: \App\Services\Commercial\Results\SousPerformanceResult, recommandation: \App\Services\Commercial\Results\RecommandationCommercialeResult, absorption: AbsorptionResult, niveauAutorisationRequis: ?NiveauAutorisation}
      */
     private function analyserProduit(
         Company $company,
@@ -251,6 +405,7 @@ class AnalyzeSalesUnderperformanceCommand extends Command
         $tousLesProduits,
         array $historique,
         array $declinParProduit,
+        array $variationParProduit,
         CompanySettings $settings,
         CarbonImmutable $dateReference,
         CarbonImmutable $debutMois,
@@ -310,17 +465,54 @@ class AnalyzeSalesUnderperformanceCommand extends Command
             $dateReference,
         );
 
-        return ['libelle' => $produit->designation, 'product' => $produit, 'situation' => $resultat, 'recommandation' => $recommandation];
+        $absorption = $this->absorptionProduit($produit, $tousLesProduits, $variationParProduit, (float) $settings->seuil_absorption_pourcentage);
+
+        return [
+            'libelle' => $produit->designation,
+            'product' => $produit,
+            'situation' => $resultat,
+            'recommandation' => $recommandation,
+            'absorption' => $absorption,
+            'niveauAutorisationRequis' => $this->niveauAutorisationRequis($recommandation, $settings),
+        ];
     }
 
     /**
-     * @param  array<int, array<array{date: DateTimeImmutable, quantite: float}>>  $historiqueParProduit
-     * @return ?array{libelle: string, product: null, situation: \App\Services\Commercial\Results\SousPerformanceResult, recommandation: \App\Services\Commercial\Results\RecommandationCommercialeResult}
+     * Sibling group = other active products in the SAME gamme (null gamme
+     * -> no grouping possible, never absorbed — see class docblock).
+     *
+     * @param  array<int, float>  $variationParProduit
      */
-    private function analyserGamme(
+    private function absorptionProduit(Product $produit, $tousLesProduits, array $variationParProduit, float $seuil): AbsorptionResult
+    {
+        if ($produit->gamme === null) {
+            return new AbsorptionResult(absorbee: false, pourcentage: null);
+        }
+
+        $variationEntite = $variationParProduit[$produit->id] ?? 0.0;
+
+        $variationSiblingsPositive = $tousLesProduits->where('gamme', $produit->gamme)
+            ->reject(fn (Product $p): bool => $p->id === $produit->id)
+            ->sum(fn (Product $p): float => max(0.0, $variationParProduit[$p->id] ?? 0.0));
+
+        return $this->absorptionAnalyzer->analyser($variationEntite, $variationSiblingsPositive, $seuil);
+    }
+
+    /**
+     * Shared gamme/marque/global analysis (Phase 2 §5) — same simplified
+     * recommendation context CommercialActionRecommender receives for any of
+     * the three (aggregated churn only; see class docblock for why the
+     * fuller per-product signals don't aggregate cleanly).
+     *
+     * @param  array<int, array<array{date: DateTimeImmutable, quantite: float}>>  $historiqueParProduit
+     * @return ?array{libelle: string, product: null, situation: \App\Services\Commercial\Results\SousPerformanceResult, recommandation: \App\Services\Commercial\Results\RecommandationCommercialeResult, absorption: ?AbsorptionResult, niveauAutorisationRequis: ?NiveauAutorisation}
+     */
+    private function analyserScopeAgrege(
         Company $company,
-        string $gamme,
-        $produitsGamme,
+        string $portee,
+        string $reference,
+        string $libelle,
+        $produitsScope,
         array $historiqueParProduit,
         CompanySettings $settings,
         CarbonImmutable $dateReference,
@@ -328,8 +520,13 @@ class AnalyzeSalesUnderperformanceCommand extends Command
         int $joursEcoules,
         int $joursTotalMois,
         float $budgetRestant,
+        ?AbsorptionResult $absorption,
     ): ?array {
-        $ids = $produitsGamme->pluck('id');
+        $ids = $produitsScope->pluck('id');
+
+        if ($ids->isEmpty()) {
+            return null;
+        }
 
         $historiqueAgrege = [];
         foreach ($ids as $id) {
@@ -338,13 +535,13 @@ class AnalyzeSalesUnderperformanceCommand extends Command
 
         [$quantiteRealisee, $montantRealisee] = $this->realiseDepuis($company, $ids->all(), $debutMois, $dateReference);
 
-        $objectif = $this->objectifGamme($company, $gamme, $debutMois, $joursEcoules, $joursTotalMois);
+        $objectif = $this->objectifScope($company, $portee, $reference, $debutMois, $joursEcoules, $joursTotalMois);
 
         $hebdo = $this->agregerHebdomadaire($historiqueAgrege, $dateReference);
 
-        // Pas de signal prévision au niveau gamme — voir le docblock de la classe.
+        // Pas de signal prévision au-dessus du grain produit — voir le docblock de la classe.
         $resultat = $this->sousPerformanceAnalyzer->analyser(
-            "la gamme {$gamme}",
+            $libelle,
             $hebdo,
             (float) $settings->seuil_baisse_significative_pourcentage,
             (int) $settings->seuil_baisse_duree_semaines,
@@ -381,7 +578,14 @@ class AnalyzeSalesUnderperformanceCommand extends Command
             $dateReference,
         );
 
-        return ['libelle' => "la gamme {$gamme}", 'product' => null, 'situation' => $resultat, 'recommandation' => $recommandation];
+        return [
+            'libelle' => $libelle,
+            'product' => null,
+            'situation' => $resultat,
+            'recommandation' => $recommandation,
+            'absorption' => $absorption,
+            'niveauAutorisationRequis' => $this->niveauAutorisationRequis($recommandation, $settings),
+        ];
     }
 
     /**
@@ -412,11 +616,16 @@ class AnalyzeSalesUnderperformanceCommand extends Command
         return $this->versObjectifInput($target, $joursEcoules, $joursTotalMois);
     }
 
-    private function objectifGamme(Company $company, string $gamme, CarbonImmutable $debutMois, int $joursEcoules, int $joursTotalMois): ?ObjectifPeriodeInput
+    /**
+     * Generic gamme/marque/global objectif lookup — `portee_reference` for
+     * `global` is the literal string 'global', matching
+     * App\Http\Controllers\SalesTargetController::store()'s own convention.
+     */
+    private function objectifScope(Company $company, string $portee, string $reference, CarbonImmutable $debutMois, int $joursEcoules, int $joursTotalMois): ?ObjectifPeriodeInput
     {
         $target = SalesTarget::where('company_id', $company->id)
-            ->where('portee', 'gamme')
-            ->where('portee_reference', $gamme)
+            ->where('portee', $portee)
+            ->where('portee_reference', $reference)
             ->whereDate('periode', $debutMois->toDateString())
             ->first();
 

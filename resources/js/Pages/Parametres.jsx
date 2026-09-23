@@ -259,6 +259,9 @@ function ContraintesCommercialesForm({ contraintes }) {
     marge_minimale_pourcentage: contraintes?.margeMinimalePourcentage ?? "",
     remise_maximale_pourcentage: contraintes?.remiseMaximalePourcentage ?? "",
     budget_promotionnel_mensuel_dh: contraintes?.budgetPromotionnelMensuelDh ?? "",
+    seuil_absorption_pourcentage: contraintes?.seuilAbsorptionPourcentage ?? "",
+    seuil_remise_autorisation_manager_pourcentage: contraintes?.seuilRemiseAutorisationManagerPourcentage ?? "",
+    seuil_remise_autorisation_owner_pourcentage: contraintes?.seuilRemiseAutorisationOwnerPourcentage ?? "",
   });
 
   const soumettre = (e) => {
@@ -279,7 +282,8 @@ function ContraintesCommercialesForm({ contraintes }) {
       <div className={card}>
         <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Contraintes commerciales</h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2">
-          Encadrent les recommandations de l'Agent Prévision (réductions tarifaires, budget promotionnel).
+          Encadrent les recommandations de l'Agent Prévision (réductions tarifaires, budget promotionnel,
+          annotation d'absorption, niveaux d'autorisation manager/owner).
         </p>
         <div className="grid sm:grid-cols-3 gap-4">
           <div>
@@ -324,6 +328,51 @@ function ContraintesCommercialesForm({ contraintes }) {
             />
             {form.errors.budget_promotionnel_mensuel_dh && (
               <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.budget_promotionnel_mensuel_dh}</p>
+            )}
+          </div>
+          <div>
+            <label className={label}>Seuil d'absorption (%)</label>
+            <input
+              type="number"
+              min="0"
+              max="100"
+              step="1"
+              value={form.data.seuil_absorption_pourcentage}
+              onChange={(e) => form.setData("seuil_absorption_pourcentage", e.target.value)}
+              className={input}
+            />
+            {form.errors.seuil_absorption_pourcentage && (
+              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.seuil_absorption_pourcentage}</p>
+            )}
+          </div>
+          <div>
+            <label className={label}>Seuil de remise — validation Manager (%)</label>
+            <input
+              type="number"
+              min="0"
+              max="100"
+              step="1"
+              value={form.data.seuil_remise_autorisation_manager_pourcentage}
+              onChange={(e) => form.setData("seuil_remise_autorisation_manager_pourcentage", e.target.value)}
+              className={input}
+            />
+            {form.errors.seuil_remise_autorisation_manager_pourcentage && (
+              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.seuil_remise_autorisation_manager_pourcentage}</p>
+            )}
+          </div>
+          <div>
+            <label className={label}>Seuil de remise — validation Owner (%)</label>
+            <input
+              type="number"
+              min="0"
+              max="100"
+              step="1"
+              value={form.data.seuil_remise_autorisation_owner_pourcentage}
+              onChange={(e) => form.setData("seuil_remise_autorisation_owner_pourcentage", e.target.value)}
+              className={input}
+            />
+            {form.errors.seuil_remise_autorisation_owner_pourcentage && (
+              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.seuil_remise_autorisation_owner_pourcentage}</p>
             )}
           </div>
         </div>

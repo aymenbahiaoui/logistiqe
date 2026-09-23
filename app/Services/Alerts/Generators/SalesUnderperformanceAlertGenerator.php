@@ -3,10 +3,12 @@
 namespace App\Services\Alerts\Generators;
 
 use App\Enums\ActionCommerciale;
+use App\Enums\NiveauAutorisation;
 use App\Models\Company;
 use App\Models\Product;
 use App\Services\Alerts\AlertCandidate;
 use App\Services\Alerts\AlertGenerator;
+use App\Services\Commercial\Results\AbsorptionResult;
 use App\Services\Commercial\Results\RecommandationCommercialeResult;
 use App\Services\Commercial\Results\SousPerformanceResult;
 use App\Support\Money;
@@ -36,7 +38,7 @@ use App\Support\Money;
 final class SalesUnderperformanceAlertGenerator implements AlertGenerator
 {
     /**
-     * @param  list<array{libelle: string, product: ?Product, situation: SousPerformanceResult, recommandation: RecommandationCommercialeResult}>  $situations
+     * @param  list<array{libelle: string, product: ?Product, situation: SousPerformanceResult, recommandation: RecommandationCommercialeResult, absorption: ?AbsorptionResult, niveauAutorisationRequis: ?NiveauAutorisation}>  $situations
      */
     public function __construct(
         private readonly array $situations,
@@ -53,13 +55,15 @@ final class SalesUnderperformanceAlertGenerator implements AlertGenerator
     }
 
     /**
-     * @param  array{libelle: string, product: ?Product, situation: SousPerformanceResult, recommandation: RecommandationCommercialeResult}  $item
+     * @param  array{libelle: string, product: ?Product, situation: SousPerformanceResult, recommandation: RecommandationCommercialeResult, absorption: ?AbsorptionResult, niveauAutorisationRequis: ?NiveauAutorisation}  $item
      */
     private function candidat(array $item): AlertCandidate
     {
         $situation = $item['situation'];
         $recommandation = $item['recommandation'];
         $product = $item['product'];
+        $absorption = $item['absorption'] ?? null;
+        $niveauAutorisationRequis = $item['niveauAutorisationRequis'] ?? null;
 
         return new AlertCandidate(
             type: 'sous_performance_commerciale',
@@ -67,7 +71,7 @@ final class SalesUnderperformanceAlertGenerator implements AlertGenerator
             alertableType: $product !== null ? Product::class : null,
             alertableId: $product?->id,
             titre: sprintf('Sous-performance commerciale — %s', $item['libelle']),
-            explication: $this->explicationComplete($situation, $recommandation),
+            explication: $this->explicationComplete($situation, $recommandation, $absorption),
             actionRecommandee: $this->actionRecommandeeTexte($recommandation),
             echeance: $recommandation->echeance,
             donnees: [
@@ -79,6 +83,8 @@ final class SalesUnderperformanceAlertGenerator implements AlertGenerator
                 'remiseProposeePourcentage' => $recommandation->remiseProposeePourcentage,
                 'impactEstimeDh' => $recommandation->impactEstimeDh,
                 'nombreClientsARelancer' => count($recommandation->clientsARelancer),
+                'absorptionPourcentage' => $absorption?->pourcentage,
+                'niveauAutorisationRequis' => $niveauAutorisationRequis?->value,
             ],
             montantEnJeuDh: $recommandation->impactEstimeDh,
             nombreClientsConcernes: $recommandation->clientsARelancer !== [] ? count($recommandation->clientsARelancer) : null,
@@ -86,7 +92,7 @@ final class SalesUnderperformanceAlertGenerator implements AlertGenerator
         );
     }
 
-    private function explicationComplete(SousPerformanceResult $situation, RecommandationCommercialeResult $recommandation): string
+    private function explicationComplete(SousPerformanceResult $situation, RecommandationCommercialeResult $recommandation, ?AbsorptionResult $absorption): string
     {
         $phrases = [$situation->explication];
 
@@ -102,6 +108,14 @@ final class SalesUnderperformanceAlertGenerator implements AlertGenerator
                 '%d clients réguliers n\'ont pas commandé depuis %d jours.',
                 count($recommandation->clientsARelancer),
                 $plusAncien->joursDepuisDernierAchat,
+            );
+        }
+
+        if ($absorption?->absorbee === true) {
+            $phrases[] = sprintf(
+                'Environ %.0f%% de cette baisse se retrouve en croissance chez des références similaires : '.
+                    'il pourrait s\'agir d\'un report de vente interne plutôt que d\'une perte sèche.',
+                $absorption->pourcentage,
             );
         }
 

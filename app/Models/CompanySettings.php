@@ -76,6 +76,24 @@ class CompanySettings extends Model
 
     public const DEFAUT_BUDGET_PROMOTIONNEL_MENSUEL_DH = 5000.0;
 
+    // Phase 2 §5 — App\Services\Commercial\AbsorptionAnalyzer : part de la
+    // baisse d'un produit/gamme/marque qui doit se retrouver en croissance
+    // chez des références similaires pour que la baisse soit annotée comme
+    // "absorbée" (probable report de vente interne, pas une perte sèche).
+    public const DEFAUT_SEUIL_ABSORPTION_POURCENTAGE = 50.0;
+
+    // Phase 2 §5 — App\Services\Commercial\AutorisationPolicy : taux de
+    // remise à partir duquel valider la recommandation exige au moins un
+    // Manager, puis au moins un Owner. Manager reste sous le plafond
+    // remise_maximale_pourcentage par défaut (15%) pour qu'une partie des
+    // remises proposées reste soumise à validation dans la configuration de
+    // base ; Owner (20%) est délibérément au-dessus de ce plafond par
+    // défaut — il ne se déclenche que si une société relève elle-même son
+    // propre plafond de remise.
+    public const DEFAUT_SEUIL_REMISE_AUTORISATION_MANAGER_POURCENTAGE = 10.0;
+
+    public const DEFAUT_SEUIL_REMISE_AUTORISATION_OWNER_POURCENTAGE = 20.0;
+
     // App\Services\Geographie\ZoneAnalyzer (Prompt 21 — business plan §11).
     // 15%: same round band already used for seuil_baisse_significative_pourcentage
     // above, applied symmetrically (>= +15% => croissance, <= -15% => recul).
@@ -158,6 +176,9 @@ class CompanySettings extends Model
         'marge_minimale_pourcentage',
         'remise_maximale_pourcentage',
         'budget_promotionnel_mensuel_dh',
+        'seuil_absorption_pourcentage',
+        'seuil_remise_autorisation_manager_pourcentage',
+        'seuil_remise_autorisation_owner_pourcentage',
         'seuil_croissance_zone_pourcentage',
         'seuil_concentration_zone_pourcentage',
         'seuil_sous_exploitation_zone_pourcentage',
@@ -190,6 +211,9 @@ class CompanySettings extends Model
             'marge_minimale_pourcentage' => 'float',
             'remise_maximale_pourcentage' => 'float',
             'budget_promotionnel_mensuel_dh' => 'float',
+            'seuil_absorption_pourcentage' => 'float',
+            'seuil_remise_autorisation_manager_pourcentage' => 'float',
+            'seuil_remise_autorisation_owner_pourcentage' => 'float',
             'seuil_croissance_zone_pourcentage' => 'integer',
             'seuil_concentration_zone_pourcentage' => 'integer',
             'seuil_sous_exploitation_zone_pourcentage' => 'integer',
@@ -230,6 +254,9 @@ class CompanySettings extends Model
             'marge_minimale_pourcentage' => self::DEFAUT_MARGE_MINIMALE_POURCENTAGE,
             'remise_maximale_pourcentage' => self::DEFAUT_REMISE_MAXIMALE_POURCENTAGE,
             'budget_promotionnel_mensuel_dh' => self::DEFAUT_BUDGET_PROMOTIONNEL_MENSUEL_DH,
+            'seuil_absorption_pourcentage' => self::DEFAUT_SEUIL_ABSORPTION_POURCENTAGE,
+            'seuil_remise_autorisation_manager_pourcentage' => self::DEFAUT_SEUIL_REMISE_AUTORISATION_MANAGER_POURCENTAGE,
+            'seuil_remise_autorisation_owner_pourcentage' => self::DEFAUT_SEUIL_REMISE_AUTORISATION_OWNER_POURCENTAGE,
             'seuil_croissance_zone_pourcentage' => self::DEFAUT_SEUIL_CROISSANCE_ZONE_POURCENTAGE,
             'seuil_concentration_zone_pourcentage' => self::DEFAUT_SEUIL_CONCENTRATION_ZONE_POURCENTAGE,
             'seuil_sous_exploitation_zone_pourcentage' => self::DEFAUT_SEUIL_SOUS_EXPLOITATION_ZONE_POURCENTAGE,

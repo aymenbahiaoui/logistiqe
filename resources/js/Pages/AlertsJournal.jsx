@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { router, useForm } from "@inertiajs/react";
-import { AlertOctagon, AlertTriangle, Info, X, ChevronDown, ChevronUp } from "lucide-react";
+import { router, useForm, usePage } from "@inertiajs/react";
+import { AlertOctagon, AlertTriangle, Info, X, ChevronDown, ChevronUp, ShieldCheck } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
@@ -52,6 +52,21 @@ const statutBadge = {
 
 const inputClass =
   "rounded-lg border border-slate-200 bg-slate-50 py-2 px-3 text-xs text-slate-700 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:focus:border-brand-400/60 transition-colors";
+
+// Phase 2 §5 "niveaux d'autorisation" — UI-only hint mirroring
+// App\Services\Commercial\AutorisationPolicy's role ranking, so the
+// "Valider" button is hidden for a role that can't act. The REAL
+// enforcement is server-side (App\Http\Controllers\AlertController::
+// valider()) — this is only the same "greyed out, never the sole barrier"
+// precedent already used for plan-based feature gating.
+const rangRole = { operator: 0, manager: 1, owner: 2 };
+const niveauAutorisationLabel = { manager: "Manager", owner: "Owner" };
+
+function peutValiderRole(role, niveauRequis) {
+  if (!niveauRequis) return true;
+  if (!role) return false;
+  return (rangRole[role] ?? -1) >= (rangRole[niveauRequis] ?? 99);
+}
 
 export default function AlertsJournal({ alertes, filtres, filtreOptions }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -184,6 +199,9 @@ function AlertRow({ alerte }) {
   const traiterForm = useForm({});
   const ignorerForm = useForm({ motif: "" });
   const reporterForm = useForm({ reportee_jusqu_au: "" });
+  const validerForm = useForm({});
+
+  const roleUtilisateur = usePage().props.auth?.user?.role ?? null;
 
   const c = niveauColor[alerte.niveau] || niveauColor.normal;
   const Icon = niveauIcon[alerte.niveau] || Info;
@@ -191,6 +209,11 @@ function AlertRow({ alerte }) {
   const marquerTraitee = (e) => {
     e.preventDefault();
     traiterForm.post(route("alertes.marquer-traitee", alerte.id), { preserveScroll: true });
+  };
+
+  const valider = (e) => {
+    e.preventDefault();
+    validerForm.post(route("alertes.valider", alerte.id), { preserveScroll: true });
   };
 
   const soumettreIgnorer = (e) => {
@@ -228,6 +251,20 @@ function AlertRow({ alerte }) {
                 Nouveau
               </span>
             )}
+            {alerte.niveauAutorisationRequis && (
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                  alerte.valideLe
+                    ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                    : "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+                }`}
+              >
+                <ShieldCheck className="h-3 w-3" />
+                {alerte.valideLe
+                  ? `Validé par ${alerte.valideParNom} le ${alerte.valideLe}`
+                  : `En attente de validation ${alerte.niveauAutorisationRequisLabel}`}
+              </span>
+            )}
             <span className="text-[10px] text-slate-400 dark:text-slate-500">{alerte.agentEmetteur}</span>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{alerte.explication}</p>
@@ -252,6 +289,16 @@ function AlertRow({ alerte }) {
 
       {peutAgir && (
         <div className="ml-12 flex flex-wrap items-center gap-2">
+          {alerte.niveauAutorisationRequis && !alerte.valideLe && peutValiderRole(roleUtilisateur, alerte.niveauAutorisationRequis) && (
+            <button
+              onClick={valider}
+              disabled={validerForm.processing}
+              className="inline-flex items-center justify-center gap-1 rounded-full bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors disabled:opacity-60"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Valider la remise
+            </button>
+          )}
           <button
             onClick={marquerTraitee}
             disabled={traiterForm.processing}

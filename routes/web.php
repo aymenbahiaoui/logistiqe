@@ -51,6 +51,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/{alert}/marquer-traitee', [AlertController::class, 'marquerTraitee'])->name('marquer-traitee');
         Route::post('/{alert}/ignorer', [AlertController::class, 'ignorer'])->name('ignorer');
         Route::post('/{alert}/reporter', [AlertController::class, 'reporter'])->name('reporter');
+        Route::post('/{alert}/valider', [AlertController::class, 'valider'])->name('valider');
     });
 
     Route::prefix('produits')->name('produits.')->group(function () {
