@@ -77,6 +77,13 @@ class HandleInertiaRequests extends Middleware
                 'error' => fn () => $request->session()->get('error'),
             ],
             'unreadAlertsCount' => $this->unreadAlertsCount($user),
+            // Intelligence Logistique Console (back-office éditeur, dépôt
+            // séparé) — read directly from the PHP session (never re-hits
+            // the database on every request), so
+            // resources/js/components/SupportSessionBanner.jsx can render
+            // on every page without each Page component knowing about it —
+            // see resources/js/app.jsx's `resolve` wrapper.
+            'supportSession' => $request->session()->get('support_session'),
         ];
     }
 

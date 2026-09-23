@@ -3,6 +3,7 @@
 namespace Tests\Feature\Console;
 
 use App\Models\Company;
+use App\Models\ConsoleImpersonationToken;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -64,7 +65,19 @@ class CompanySuspensionTest extends TestCase
         $company = Company::factory()->create(['suspended_at' => now()]);
         $user = User::factory()->create(['company_id' => $company->id]);
 
-        $this->withSession(['support_session' => ['selecteur' => 'test', 'expire_at' => now()->addMinutes(60)->toDateTimeString()]])
+        $jeton = ConsoleImpersonationToken::create([
+            'company_id' => $company->id,
+            'console_user_id' => 1,
+            'selecteur' => 'test-selecteur',
+            'verificateur_hash' => hash('sha256', 'peu-importe'),
+            'motif' => 'Test',
+            'ip_emission' => '127.0.0.1',
+            'user_agent_hash_emission' => hash('sha256', 'test'),
+            'expire_le' => now()->addMinutes(2),
+            'consomme_le' => now(),
+        ]);
+
+        $this->withSession(['support_session' => ['token_id' => $jeton->id, 'motif' => 'Test', 'expire_at' => now()->addMinutes(60)->toIso8601String()]])
             ->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk();

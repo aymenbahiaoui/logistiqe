@@ -50,7 +50,7 @@ const card = "rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4 
 const input = "w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 px-3 text-sm text-slate-900 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-brand-400/60 transition-colors";
 const label = "block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5";
 
-export default function Parametres({ settingsProfile, plan, contraintesCommerciales }) {
+export default function Parametres({ settingsProfile, plan, contraintesCommerciales, sessionsSupport }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [name, setName] = useState(settingsProfile.name);
   const [email, setEmail] = useState(settingsProfile.email);
@@ -238,10 +238,66 @@ export default function Parametres({ settingsProfile, plan, contraintesCommercia
           </form>
 
           <ContraintesCommercialesForm contraintes={contraintesCommerciales} />
+
+          <SessionsSupportCard sessions={sessionsSupport ?? []} />
         </main>
       </div>
 
       <Footer />
+    </div>
+  );
+}
+
+/**
+ * Intelligence Logistique Console (back-office éditeur, dépôt séparé) —
+ * "le client lui-même doit pouvoir voir dans ses paramètres l'historique de
+ * ces sessions", et pouvoir en couper une en cours. Nouvelle carte, mêmes
+ * classes `card`/`input`/`label` déjà définies en haut de ce fichier —
+ * jamais une nouvelle famille de style.
+ */
+function SessionsSupportCard({ sessions }) {
+  const revoquerForm = useForm({});
+
+  const revoquer = (id) => (e) => {
+    e.preventDefault();
+    if (window.confirm("Terminer cette session de support maintenant ?")) {
+      revoquerForm.post(route("parametres.sessions-support.revoquer", id), { preserveScroll: true });
+    }
+  };
+
+  return (
+    <div className={card}>
+      <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Sessions de support</h2>
+      <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2">
+        Historique des accès en lecture seule ouverts par l'éditeur pour vous assister.
+      </p>
+      <div className="divide-y divide-slate-100 dark:divide-white/5">
+        {sessions.map((s) => (
+          <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+            <div>
+              <p className="text-slate-700 dark:text-slate-200">{s.motif}</p>
+              <p className="text-[11px] text-slate-400 dark:text-slate-500">
+                Ouverte le {s.consommeLe}
+                {s.revoqueLe ? ` · terminée le ${s.revoqueLe}` : s.active ? " · en cours" : " · terminée"}
+              </p>
+            </div>
+            {s.active && (
+              <button
+                onClick={revoquer(s.id)}
+                disabled={revoquerForm.processing}
+                className="inline-flex items-center justify-center gap-1 rounded-full border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 dark:border-red-500/30 dark:text-red-400 dark:hover:bg-red-500/10"
+              >
+                Terminer la session
+              </button>
+            )}
+          </div>
+        ))}
+        {sessions.length === 0 && (
+          <p className="py-4 text-center text-sm text-slate-400 dark:text-slate-500">
+            Aucune session de support pour le moment.
+          </p>
+        )}
+      </div>
     </div>
   );
 }

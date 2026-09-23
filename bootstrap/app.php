@@ -25,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'feature' => \App\Http\Middleware\EnsureFeatureIsAvailable::class,
             'company.active' => \App\Http\Middleware\EnsureCompanyNotSuspended::class,
+            'support.session' => \App\Http\Middleware\EnsureSupportSessionIsValid::class,
         ]);
 
         // Intelligence Logistique Console (back-office éditeur, dépôt

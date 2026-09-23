@@ -1,0 +1,39 @@
+import { usePage } from "@inertiajs/react";
+import { ShieldAlert } from "lucide-react";
+
+/**
+ * Intelligence Logistique Console (back-office éditeur, dépôt séparé) —
+ * permanent, non-dismissible banner shown on every page for the duration of
+ * a support (impersonation) session — see App\Http\Controllers\
+ * SupportSessionController and App\Http\Middleware\
+ * EnsureSupportSessionIsValid. Reads the `supportSession` prop shared by
+ * every request (App\Http\Middleware\HandleInertiaRequests), so it renders
+ * without any existing Page component needing to know about it — see
+ * resources/js/app.jsx's `resolve` wrapper for how this gets mounted above
+ * every page without touching any of them.
+ *
+ * No close/dismiss button anywhere in this component, on purpose: the whole
+ * point is that the person being supported can never lose sight of it.
+ */
+export default function SupportSessionBanner() {
+  const { supportSession } = usePage().props;
+
+  if (!supportSession) {
+    return null;
+  }
+
+  return (
+    <div className="sticky top-0 z-[60] flex flex-wrap items-center justify-center gap-2 bg-red-600 px-4 py-2 text-center text-xs font-semibold text-white sm:text-sm">
+      <ShieldAlert className="h-4 w-4 shrink-0" />
+      <span>
+        Session de support ouverte par l'éditeur — motif : {supportSession.motif}
+      </span>
+      <a
+        href={route("support.quitter")}
+        className="ml-2 inline-flex items-center rounded-full border border-white/40 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+      >
+        Quitter
+      </a>
+    </div>
+  );
+}

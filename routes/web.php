@@ -19,12 +19,25 @@ use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StockClassificationController;
 use App\Http\Controllers\StorageZoneController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\SupportSessionController;
 use App\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'welcome'])->name('welcome');
 
-Route::middleware(['auth', 'company.active'])->group(function () {
+// Intelligence Logistique Console (back-office éditeur, dépôt séparé) —
+// entry point for a support (impersonation) session. Deliberately OUTSIDE
+// every auth group (no session exists yet at this point) and POST-only
+// (see SupportSessionController's docblock for why never GET); excepted
+// from CSRF verification in bootstrap/app.php since it carries its own
+// authenticity proof (selector/secret + IP/user-agent binding).
+Route::post('/support/entrer', [SupportSessionController::class, 'entrer'])->name('support.entrer');
+
+Route::middleware(['auth', 'support.session', 'company.active'])->group(function () {
+    // A plain GET (never blocked by the support-session read-only guard,
+    // which only restricts non-GET) — see SupportSessionController::quitter().
+    Route::get('/support/quitter', [SupportSessionController::class, 'quitter'])->name('support.quitter');
+
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/forecast', [ForecastController::class, 'index'])->name('forecast');
@@ -127,6 +140,13 @@ Route::middleware(['auth', 'company.active'])->group(function () {
     Route::prefix('parametres')->name('parametres.')->group(function () {
         Route::get('/', [SettingsController::class, 'index'])->name('index');
         Route::put('/contraintes-commerciales', [SettingsController::class, 'updateContraintesCommerciales'])->name('contraintes-commerciales');
+        // Intelligence Logistique Console (back-office éditeur, dépôt
+        // séparé) — the client's own end of support-session revocation
+        // (docs/architecture-console.md §5/§6 in that other repo): this is
+        // the REAL user's own normal session acting on their company's
+        // support-session history, never itself a support session, so
+        // EnsureSupportSessionIsValid's read-only guard never applies here.
+        Route::post('/sessions-support/{consoleImpersonationToken}/revoquer', [SettingsController::class, 'revoquerSessionSupport'])->name('sessions-support.revoquer');
     });
 
     Route::prefix('imports')->name('imports.')->group(function () {

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\Role;
 use App\Models\CompanySettings;
+use App\Models\ConsoleImpersonationToken;
 use App\Services\Plans\QuotaTracker;
 use App\Services\Plans\Results\QuotaResult;
 use Illuminate\Http\RedirectResponse;
@@ -89,7 +90,52 @@ class SettingsController extends Controller
                 'seuilRemiseAutorisationManagerPourcentage' => (float) $settings->seuil_remise_autorisation_manager_pourcentage,
                 'seuilRemiseAutorisationOwnerPourcentage' => (float) $settings->seuil_remise_autorisation_owner_pourcentage,
             ] : null,
+            // Intelligence Logistique Console (back-office éditeur, dépôt
+            // séparé) — "le client lui-même doit pouvoir voir dans ses
+            // paramètres l'historique de ces sessions" : la ligne du jeton
+            // EST le journal (voir docs/architecture-console.md §5 côté
+            // Console), lue ici en lecture seule, jamais dupliquée dans une
+            // table de ce projet.
+            'sessionsSupport' => $company !== null ? $this->sessionsSupport($company->id) : [],
         ]);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function sessionsSupport(int $companyId): array
+    {
+        return ConsoleImpersonationToken::where('company_id', $companyId)
+            ->whereNotNull('consomme_le')
+            ->orderByDesc('consomme_le')
+            ->limit(20)
+            ->get()
+            ->map(fn (ConsoleImpersonationToken $t) => [
+                'id' => $t->id,
+                'motif' => $t->motif,
+                'consommeLe' => $t->consomme_le?->format('Y-m-d H:i'),
+                'revoqueLe' => $t->revoque_le?->format('Y-m-d H:i'),
+                'revoquePar' => $t->revoque_par,
+                'active' => $t->revoque_le === null && now()->lessThan($t->consomme_le->addMinutes(60)),
+            ])
+            ->values()
+            ->all();
+    }
+
+    public function revoquerSessionSupport(Request $request, ConsoleImpersonationToken $consoleImpersonationToken): RedirectResponse
+    {
+        if ($consoleImpersonationToken->company_id !== $request->user()->company_id) {
+            abort(404);
+        }
+
+        if ($consoleImpersonationToken->revoque_le === null) {
+            $consoleImpersonationToken->update([
+                'revoque_le' => now(),
+                'revoque_par' => "client:{$request->user()->email}",
+            ]);
+        }
+
+        return back()->with('success', 'Session de support terminée.');
     }
 
     public function updateContraintesCommerciales(Request $request): RedirectResponse
