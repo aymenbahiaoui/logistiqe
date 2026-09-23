@@ -4,6 +4,7 @@ namespace App\Services\Plans;
 
 use App\Enums\Plan;
 use App\Models\Company;
+use App\Models\CompanyQuotaOverride;
 use App\Models\DataImport;
 use App\Models\NarrativeUsageLog;
 use App\Models\Product;
@@ -31,7 +32,7 @@ final class QuotaTracker
     {
         $utilise = Product::where('company_id', $companyId)->count();
 
-        return new QuotaResult($utilise, $this->plan($companyId)->limiteProduits(), 'produits enregistrés');
+        return new QuotaResult($utilise, $this->limite($companyId, CompanyQuotaOverride::TYPE_PRODUITS, fn (Plan $p) => $p->limiteProduits()), 'produits enregistrés');
     }
 
     public function importsCeMois(int $companyId): QuotaResult
@@ -40,7 +41,7 @@ final class QuotaTracker
             ->where('created_at', '>=', $this->debutDuMois())
             ->count();
 
-        return new QuotaResult($utilise, $this->plan($companyId)->limiteImportsParMois(), 'imports ce mois-ci');
+        return new QuotaResult($utilise, $this->limite($companyId, CompanyQuotaOverride::TYPE_IMPORTS_PAR_MOIS, fn (Plan $p) => $p->limiteImportsParMois()), 'imports ce mois-ci');
     }
 
     public function appelsIaCeMois(int $companyId): QuotaResult
@@ -50,12 +51,30 @@ final class QuotaTracker
             ->where('created_at', '>=', $this->debutDuMois())
             ->count();
 
-        return new QuotaResult($utilise, $this->plan($companyId)->limiteAppelsIaParMois(), 'appels IA ce mois-ci');
+        return new QuotaResult($utilise, $this->limite($companyId, CompanyQuotaOverride::TYPE_APPELS_IA_PAR_MOIS, fn (Plan $p) => $p->limiteAppelsIaParMois()), 'appels IA ce mois-ci');
     }
 
     private function plan(int $companyId): Plan
     {
         return Company::findOrFail($companyId)->plan;
+    }
+
+    /**
+     * Intelligence Logistique Console (back-office éditeur, dépôt séparé) —
+     * a per-company override (App\Models\CompanyQuotaOverride), when one
+     * exists for this exact (société, type), always wins — including an
+     * explicit `null` (illimité). No row at all falls back to the plan's
+     * own default, exactly as before this feature existed.
+     */
+    private function limite(int $companyId, string $type, \Closure $defautDuPlan): ?int
+    {
+        $override = CompanyQuotaOverride::where('company_id', $companyId)->where('type', $type)->first();
+
+        if ($override !== null) {
+            return $override->limite;
+        }
+
+        return $defautDuPlan($this->plan($companyId));
     }
 
     private function debutDuMois(): CarbonImmutable
