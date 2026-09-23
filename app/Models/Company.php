@@ -21,6 +21,7 @@ class Company extends Model
         'plan',
         'parametres',
         'activated_at',
+        'suspended_at',
     ];
 
     /**
@@ -34,6 +35,7 @@ class Company extends Model
             'plan' => Plan::class,
             'parametres' => 'array',
             'activated_at' => 'datetime',
+            'suspended_at' => 'datetime',
         ];
     }
 

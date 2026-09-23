@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'welcome'])->name('welcome');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'company.active'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/forecast', [ForecastController::class, 'index'])->name('forecast');

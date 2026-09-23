@@ -3,6 +3,7 @@
 namespace App\Services\Narrative;
 
 use App\Enums\Feature;
+use App\Models\Company;
 use App\Services\Narrative\Contracts\LlmClient;
 use App\Services\Narrative\Exceptions\LlmIndisponibleException;
 use App\Services\Plans\FeatureGate;
@@ -67,6 +68,16 @@ final class NarrativeService
 
     private function generer(int $companyId, string $agent, array $faits, Closure $repliGabarit): string
     {
+        // Intelligence Logistique Console (back-office éditeur, dépôt
+        // séparé) — a suspended company (`companies.suspended_at`, written
+        // only by the back-office) must never spend another IA call: same
+        // silent gabarit fallback as a plan that doesn't include this
+        // feature, no narrative_usage_logs entry either (there was never a
+        // genuine attempt).
+        if (Company::find($companyId)?->suspended_at !== null) {
+            return $repliGabarit();
+        }
+
         // Prompt 16 — plan tier and monthly quota gate the LLM itself, not
         // just screens: an Essential-tier company's `fonctionnalites()`
         // never includes RecommandationsIa, so it silently always gets the

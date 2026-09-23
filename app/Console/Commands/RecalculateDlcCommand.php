@@ -55,7 +55,7 @@ class RecalculateDlcCommand extends Command
 
         $companiesQuery = $companyOption !== null
             ? Company::where('id', (int) $companyOption)
-            : Company::query();
+            : Company::whereNull('suspended_at');
 
         // Feature gate: only companies with at least one perishable product
         // have anything for this module to compute — same cheap check as

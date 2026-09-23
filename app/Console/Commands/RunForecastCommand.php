@@ -99,7 +99,7 @@ class RunForecastCommand extends Command
         $companyOption = $this->option('company');
         $companies = $companyOption !== null
             ? Company::where('id', (int) $companyOption)->get()
-            : Company::all();
+            : Company::whereNull('suspended_at')->get();
 
         if ($companies->isEmpty()) {
             $this->warn('Aucune entreprise correspondante.');

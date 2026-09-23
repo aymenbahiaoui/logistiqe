@@ -24,6 +24,19 @@ return Application::configure(basePath: dirname(__DIR__))
         // whose module isn't included in every plan tier (see routes/web.php).
         $middleware->alias([
             'feature' => \App\Http\Middleware\EnsureFeatureIsAvailable::class,
+            'company.active' => \App\Http\Middleware\EnsureCompanyNotSuspended::class,
+        ]);
+
+        // Intelligence Logistique Console (back-office éditeur, dépôt
+        // séparé) — /support/entrer carries its own authenticity proof
+        // (selector/verifier + IP/user-agent binding, see
+        // App\Http\Controllers\SupportSessionController); it is never
+        // reached with a client-issued CSRF token (the form is auto-
+        // submitted FROM the Console app), so the standard cross-site
+        // check would reject every legitimate call — the same justified
+        // exception a signed webhook endpoint would need.
+        $middleware->validateCsrfTokens(except: [
+            'support/entrer',
         ]);
     })
     ->withSchedule(function (Schedule $schedule): void {

@@ -35,7 +35,7 @@ class RecalculateSupplierAlertsCommand extends Command
         $companyOption = $this->option('company');
         $companies = $companyOption !== null
             ? Company::where('id', (int) $companyOption)->get()
-            : Company::all();
+            : Company::whereNull('suspended_at')->get();
 
         foreach ($companies as $company) {
             $this->alertEngine->executer($company, new SupplierAlertGenerator);
