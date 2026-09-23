@@ -89,6 +89,7 @@ class VehicleController extends Controller
             'nom' => ['required', 'string', 'max:255'],
             'capacite' => ['required', 'numeric', 'min:0'],
             'type' => ['required', 'string', 'max:255'],
+            'cout_par_km_dh' => ['nullable', 'numeric', 'min:0'],
         ];
     }
 
@@ -104,6 +105,8 @@ class VehicleController extends Controller
             'capacite.numeric' => 'La capacité doit être un nombre.',
             'capacite.min' => 'La capacité doit être positive.',
             'type.required' => 'Le type est obligatoire.',
+            'cout_par_km_dh.numeric' => 'Le coût par kilomètre doit être un nombre.',
+            'cout_par_km_dh.min' => 'Le coût par kilomètre doit être positif.',
         ];
     }
 
@@ -117,6 +120,7 @@ class VehicleController extends Controller
             'nom' => $vehicle->nom,
             'capacite' => (float) $vehicle->capacite,
             'type' => $vehicle->type,
+            'coutParKmDh' => $vehicle->cout_par_km_dh !== null ? (float) $vehicle->cout_par_km_dh : null,
         ];
     }
 }

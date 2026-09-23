@@ -19,12 +19,14 @@ class Vehicle extends Model
         'nom',
         'capacite',
         'type',
+        'cout_par_km_dh',
     ];
 
     protected function casts(): array
     {
         return [
             'capacite' => 'decimal:3',
+            'cout_par_km_dh' => 'decimal:2',
         ];
     }
 

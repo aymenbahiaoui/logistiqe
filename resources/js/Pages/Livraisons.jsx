@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm } from "@inertiajs/react";
+import { useForm, Deferred } from "@inertiajs/react";
 import { Truck, X, ChevronUp, ChevronDown, Printer, PackageSearch } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
@@ -84,6 +84,7 @@ export default function Livraisons({
   poolParZone,
   aujourdhui,
   deliveryLineStatusLabels,
+  coutParZone,
 }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
@@ -233,10 +234,65 @@ export default function Livraisons({
               )}
             </div>
           </div>
+
+          {/* --- Coût par zone --- */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-1">Coût de livraison par zone</h2>
+            <p className="text-[11px] text-slate-400 dark:text-slate-500 mb-4">
+              Estimation à vol d'oiseau (distance GPS entre arrêts × coût/km du véhicule), sur les 90 derniers jours —
+              non disponible sans coordonnées GPS client ni coût/km renseigné sur le véhicule.
+            </p>
+            <Deferred
+              data="coutParZone"
+              fallback={
+                <div className="animate-pulse space-y-2">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="h-10 rounded-lg bg-slate-100 dark:bg-white/5" />
+                  ))}
+                </div>
+              }
+            >
+              <CoutParZone lignes={coutParZone ?? []} />
+            </Deferred>
+          </div>
         </main>
       </div>
 
       <Footer />
+    </div>
+  );
+}
+
+function CoutParZone({ lignes }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+            <th className="pb-2 font-medium">Zone</th>
+            <th className="pb-2 font-medium text-right">Livraisons</th>
+            <th className="pb-2 font-medium text-right">Coût total estimé</th>
+            <th className="pb-2 font-medium text-right">Coût moyen / livraison</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lignes.map((l) => (
+            <tr key={l.zone} className="border-t border-slate-100 dark:border-white/5">
+              <td className="py-2 text-slate-700 dark:text-slate-200">{l.zone}</td>
+              <td className="py-2 text-right text-slate-500 dark:text-slate-400">{l.nombreLivraisons}</td>
+              <td className="py-2 text-right text-slate-500 dark:text-slate-400">{l.coutTotalDh.toLocaleString("fr-FR")} DH</td>
+              <td className="py-2 text-right text-slate-500 dark:text-slate-400">{l.coutMoyenParLivraisonDh.toLocaleString("fr-FR")} DH</td>
+            </tr>
+          ))}
+          {lignes.length === 0 && (
+            <tr>
+              <td colSpan={4} className="py-6 text-center text-slate-400 dark:text-slate-500">
+                Aucun coût de livraison estimable pour le moment.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -268,6 +324,11 @@ function Tournee({ tournee, deliveryLineStatusLabels }) {
               Dernière préparation : {tournee.pickingDerniereDureeLabel}
             </span>
           )}
+          <span className="ml-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
+            {tournee.coutDh !== null
+              ? `Coût estimé : ${tournee.coutDh.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} DH (${tournee.coutDistanceKm.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km)`
+              : "Coût estimé : non disponible"}
+          </span>
         </div>
         <div className="flex items-center gap-2">
           {tournee.pickingEnCours ? (

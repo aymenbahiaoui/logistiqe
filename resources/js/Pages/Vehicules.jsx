@@ -69,6 +69,18 @@ function ChampsVehicule({ form }) {
         />
         {form.errors.type && <p className="text-[11px] text-red-500 mt-1">{form.errors.type}</p>}
       </div>
+      <div>
+        <input
+          type="number"
+          step="0.01"
+          min="0"
+          value={form.data.cout_par_km_dh}
+          onChange={(e) => form.setData("cout_par_km_dh", e.target.value)}
+          placeholder="Coût / km (DH)"
+          className={`${inputClass} w-32`}
+        />
+        {form.errors.cout_par_km_dh && <p className="text-[11px] text-red-500 mt-1">{form.errors.cout_par_km_dh}</p>}
+      </div>
     </>
   );
 }
@@ -81,6 +93,7 @@ export default function Vehicules({ vehicules }) {
     nom: "",
     capacite: "",
     type: "",
+    cout_par_km_dh: "",
   });
 
   const soumettreAjout = (e) => {
@@ -195,6 +208,7 @@ function VehiculeRow({ vehicule }) {
     nom: vehicule.nom,
     capacite: vehicule.capacite,
     type: vehicule.type,
+    cout_par_km_dh: vehicule.coutParKmDh ?? "",
   });
 
   const deleteForm = useForm({});

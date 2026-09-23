@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\Roi\Results\RoiSummaryResult;
 use App\Services\Roi\RoiSummaryService;
+use App\Support\DureeFormatter;
 use App\Support\Money;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -151,6 +152,9 @@ class RoiController extends Controller
             'entrepot' => [
                 'disponible' => $resume->kpiEntrepot['disponible'],
                 'raison' => $resume->kpiEntrepot['raison'],
+                'tempsMoyenParLigneLabel' => DureeFormatter::libelle($resume->kpiEntrepot['temps_moyen_par_ligne_secondes']),
+                'tempsMoyenParCommandeLabel' => DureeFormatter::libelle($resume->kpiEntrepot['temps_moyen_par_commande_secondes']),
+                'nombreSessions' => $resume->kpiEntrepot['nombre_sessions'],
             ],
         ];
     }

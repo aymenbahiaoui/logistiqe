@@ -190,7 +190,15 @@ function DomaineKpis({ domaines }) {
           <Warehouse className="h-3.5 w-3.5" />
           Entrepôt
         </h3>
-        <p className="text-[13px] text-slate-400 dark:text-slate-500">{entrepot.raison}</p>
+        {entrepot.disponible ? (
+          <dl className="space-y-2 text-sm">
+            <Ligne label="Temps moyen par ligne" valeur={entrepot.tempsMoyenParLigneLabel} />
+            <Ligne label="Temps moyen par commande" valeur={entrepot.tempsMoyenParCommandeLabel} />
+            <Ligne label="Sessions mesurées (90 j)" valeur={String(entrepot.nombreSessions)} />
+          </dl>
+        ) : (
+          <p className="text-[13px] text-slate-400 dark:text-slate-500">{entrepot.raison}</p>
+        )}
       </div>
     </div>
   );

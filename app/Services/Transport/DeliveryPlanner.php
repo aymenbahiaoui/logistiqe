@@ -10,6 +10,7 @@ use App\Models\DeliveryLine;
 use App\Models\Sale;
 use App\Models\StorageZone;
 use App\Models\Vehicle;
+use App\Services\Transport\Support\HaversineDistanceCalculator;
 use DateTimeInterface;
 use Illuminate\Support\Facades\DB;
 
@@ -72,7 +73,9 @@ use Illuminate\Support\Facades\DB;
  */
 class DeliveryPlanner
 {
-    private const RAYON_TERRE_KM = 6371.0;
+    public function __construct(
+        private readonly HaversineDistanceCalculator $haversine = new HaversineDistanceCalculator,
+    ) {}
 
     /**
      * Full orchestration for one company/day: builds the pool, groups by
@@ -407,7 +410,7 @@ class DeliveryPlanner
             $meilleureDistance = null;
 
             foreach ($restants as $index => $candidat) {
-                $distance = $this->distanceHaversine(
+                $distance = $this->haversine->calculer(
                     (float) $courant['latitude'],
                     (float) $courant['longitude'],
                     (float) $candidat['latitude'],
@@ -427,23 +430,5 @@ class DeliveryPlanner
         }
 
         return $ordonnes;
-    }
-
-    /**
-     * Haversine great-circle distance in kilometers between two lat/long
-     * points — pure PHP math, zero external HTTP calls, zero paid mapping
-     * dependency.
-     */
-    private function distanceHaversine(float $lat1, float $lon1, float $lat2, float $lon2): float
-    {
-        $dLat = deg2rad($lat2 - $lat1);
-        $dLon = deg2rad($lon2 - $lon1);
-
-        $a = sin($dLat / 2) ** 2
-            + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLon / 2) ** 2;
-
-        $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
-
-        return self::RAYON_TERRE_KM * $c;
     }
 }

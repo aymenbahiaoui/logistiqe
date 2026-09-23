@@ -8,10 +8,12 @@ use App\Models\Delivery;
 use App\Models\DeliveryLine;
 use App\Models\Vehicle;
 use App\Services\Forecasting\Support\FrenchDateFormatter;
+use App\Services\Transport\DeliveryCostService;
 use App\Services\Transport\DeliveryLineTracker;
 use App\Services\Transport\DeliveryPlanner;
 use App\Services\Transport\Exceptions\MotifRequisException;
 use App\Services\Transport\RouteOrderManager;
+use App\Support\DureeFormatter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -61,9 +63,10 @@ use Inertia\Response;
  */
 class DeliveryController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(Request $request, DeliveryCostService $costService): Response
     {
         $companyId = $request->user()->company_id;
+        $company = $request->user()->company;
 
         $livraisons = Delivery::where('company_id', $companyId)
             ->with(['vehicle', 'storageZone', 'lines' => fn ($q) => $q->orderBy('ordre'), 'lines.customer', 'lines.sale', 'pickingSessions' => fn ($q) => $q->orderByDesc('debut')])
@@ -76,7 +79,7 @@ class DeliveryController extends Controller
         return Inertia::render('Livraisons', [
             'deliveryStats' => $this->buildStats($livraisons),
             'deliveriesFull' => $livraisons->map(fn (Delivery $d) => $this->present($d))->values()->all(),
-            'tournees' => $livraisons->map(fn (Delivery $d) => $this->presentTournee($d))->values()->all(),
+            'tournees' => $livraisons->map(fn (Delivery $d) => $this->presentTournee($d, $costService))->values()->all(),
             'vehicules' => Vehicle::where('company_id', $companyId)->orderBy('nom')->get(['id', 'nom', 'capacite'])
                 ->map(fn (Vehicle $v) => ['id' => $v->id, 'nom' => $v->nom, 'capacite' => (float) $v->capacite])
                 ->values()->all(),
@@ -87,6 +90,11 @@ class DeliveryController extends Controller
             ])->values()->all(),
             'aujourdhui' => now()->toDateString(),
             'deliveryLineStatusLabels' => $this->lineStatusLabels(),
+            // Deferred: scans every delivery of the rolling window to
+            // allocate cost per zone (see App\Services\Transport\
+            // DeliveryCostService::parZone) — same convention as
+            // StorageZoneController's recommandationsReimplantation.
+            'coutParZone' => Inertia::defer(fn () => $costService->parZone($company)),
         ]);
     }
 
@@ -184,12 +192,12 @@ class DeliveryController extends Controller
      * Print-friendly "feuille de route" for one vehicle/day — see
      * resources/js/Pages/FeuilleDeRoute.jsx.
      */
-    public function feuilleDeRoute(Request $request, Delivery $delivery): Response
+    public function feuilleDeRoute(Request $request, Delivery $delivery, DeliveryCostService $costService): Response
     {
-        $delivery->load(['vehicle', 'storageZone', 'lines' => fn ($q) => $q->orderBy('ordre'), 'lines.customer', 'lines.sale']);
+        $delivery->load(['vehicle', 'storageZone', 'lines' => fn ($q) => $q->orderBy('ordre'), 'lines.customer', 'lines.sale', 'pickingSessions']);
 
         return Inertia::render('FeuilleDeRoute', [
-            'tournee' => $this->presentTournee($delivery),
+            'tournee' => $this->presentTournee($delivery, $costService),
         ]);
     }
 
@@ -326,13 +334,14 @@ class DeliveryController extends Controller
      *
      * @return array<string, mixed>
      */
-    private function presentTournee(Delivery $delivery): array
+    private function presentTournee(Delivery $delivery, DeliveryCostService $costService): array
     {
         $quantiteTotale = (float) $delivery->lines->sum(fn (DeliveryLine $ligne) => (float) ($ligne->sale?->quantite ?? 0));
         $capacite = (float) ($delivery->vehicle?->capacite ?? 0);
 
         $sessionOuverte = $delivery->pickingSessions->firstWhere('fin', null);
         $derniereSessionTerminee = $delivery->pickingSessions->first(fn ($s) => $s->fin !== null);
+        $cout = $costService->pourTournee($delivery);
 
         return [
             'id' => $delivery->id,
@@ -346,7 +355,10 @@ class DeliveryController extends Controller
             'capacite' => $capacite,
             'tauxRemplissage' => $capacite > 0 ? ($quantiteTotale / $capacite) * 100.0 : 0.0,
             'pickingEnCours' => $sessionOuverte !== null,
-            'pickingDerniereDureeLabel' => $derniereSessionTerminee !== null ? $this->dureeLabel($derniereSessionTerminee->dureeSecondes()) : null,
+            'pickingDerniereDureeLabel' => $derniereSessionTerminee !== null ? DureeFormatter::libelle($derniereSessionTerminee->dureeSecondes()) : null,
+            'coutDistanceKm' => $cout->distanceKm,
+            'coutDh' => $cout->coutDh,
+            'coutIndisponibleRaison' => $cout->raisonIndisponible,
             'lines' => $delivery->lines->map(fn (DeliveryLine $ligne) => [
                 'id' => $ligne->id,
                 'ordre' => $ligne->ordre,
@@ -357,17 +369,6 @@ class DeliveryController extends Controller
                 'motif' => $ligne->motif,
             ])->values()->all(),
         ];
-    }
-
-    private function dureeLabel(?int $secondes): ?string
-    {
-        if ($secondes === null) {
-            return null;
-        }
-
-        $minutes = intdiv($secondes, 60);
-
-        return $minutes > 0 ? "{$minutes} min" : "{$secondes} s";
     }
 
     /**

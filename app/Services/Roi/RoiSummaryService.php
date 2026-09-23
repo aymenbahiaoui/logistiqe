@@ -14,6 +14,7 @@ use App\Models\PurchaseOrderLine;
 use App\Models\RoiGain;
 use App\Models\Supplier;
 use App\Services\Achats\PrixAchatAnalyzer;
+use App\Services\Entrepot\PickingStatsService;
 use App\Services\Executive\Support\ExecutiveSummaryCacheVersion;
 use App\Services\Logistics\Confidence;
 use App\Services\Roi\Results\RoiGainDetailResult;
@@ -51,6 +52,7 @@ final class RoiSummaryService
         private readonly DeliveryPlanner $deliveryPlanner,
         private readonly CommandeUrgenteClassifier $commandeUrgenteClassifier,
         private readonly PrixAchatAnalyzer $prixAchatAnalyzer,
+        private readonly PickingStatsService $pickingStats,
     ) {}
 
     public function resumer(int $companyId, ?CarbonImmutable $dateReference = null): RoiSummaryResult
@@ -134,7 +136,7 @@ final class RoiSummaryService
             gainsDetailles: $gainsDetailles,
             kpiAchats: $this->kpiAchats($companyId, $activation, $dateReference),
             kpiTransport: $this->kpiTransport($companyId, $dateReference),
-            kpiEntrepot: $this->kpiEntrepot(),
+            kpiEntrepot: $this->kpiEntrepot($company),
         );
     }
 
@@ -152,7 +154,13 @@ final class RoiSummaryService
             gainsDetailles: [],
             kpiAchats: $this->kpiAchatsNonDisponible(),
             kpiTransport: ['nombre_livraisons' => 0, 'taux_remplissage_moyen_pourcentage' => null, 'cout_par_livraison_dh' => null, 'cout_total_dh' => null],
-            kpiEntrepot: $this->kpiEntrepot(),
+            kpiEntrepot: [
+                'disponible' => false,
+                'raison' => 'Société non encore activée.',
+                'temps_moyen_par_ligne_secondes' => null,
+                'temps_moyen_par_commande_secondes' => null,
+                'nombre_sessions' => 0,
+            ],
         );
     }
 
@@ -411,16 +419,36 @@ final class RoiSummaryService
     }
 
     /**
-     * @return array{disponible: bool, raison: string}
+     * Phase 2 §3 — App\Services\Entrepot\PickingStatsService unlocked this
+     * KPI: as soon as at least one App\Models\PickingSession has been timed
+     * (see App\Http\Controllers\PickingSessionController), the real average
+     * picking time replaces the "not available" placeholder below — never
+     * a fabricated estimate before that.
+     *
+     * @return array{disponible: bool, raison: ?string, temps_moyen_par_ligne_secondes: ?float, temps_moyen_par_commande_secondes: ?float, nombre_sessions: int}
      */
-    private function kpiEntrepot(): array
+    private function kpiEntrepot(Company $company): array
     {
+        $stats = $this->pickingStats->resume($company);
+
+        if ($stats->nombreSessions === 0) {
+            return [
+                'disponible' => false,
+                'raison' => 'Non disponible dans les données actuelles : aucune préparation de commande '
+                    .'chronométrée sur les 90 derniers jours. Démarrer/terminer la préparation depuis '
+                    .'l\'écran Livraisons permet de mesurer ce temps et la productivité qui en découle.',
+                'temps_moyen_par_ligne_secondes' => null,
+                'temps_moyen_par_commande_secondes' => null,
+                'nombre_sessions' => 0,
+            ];
+        }
+
         return [
-            'disponible' => false,
-            'raison' => 'Non disponible dans les données actuelles : aucun horodatage de début/fin de '
-                .'préparation de commande n\'est enregistré aujourd\'hui. Un chronométrage du picking '
-                .'(horodatage à l\'ouverture et à la clôture de chaque préparation) permettrait de '
-                .'mesurer ce temps et la productivité qui en découle.',
+            'disponible' => true,
+            'raison' => null,
+            'temps_moyen_par_ligne_secondes' => $stats->tempsMoyenParLigneSecondes,
+            'temps_moyen_par_commande_secondes' => $stats->tempsMoyenParCommandeSecondes,
+            'nombre_sessions' => $stats->nombreSessions,
         ];
     }
 }
