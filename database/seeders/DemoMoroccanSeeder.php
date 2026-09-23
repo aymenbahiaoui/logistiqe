@@ -29,6 +29,7 @@ use App\Models\Forecast;
 use App\Models\ForecastSnapshot;
 use App\Models\ImportColumnMapping;
 use App\Models\NarrativeUsageLog;
+use App\Models\PickingSession;
 use App\Models\Product;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderLine;
@@ -102,7 +103,11 @@ class DemoMoroccanSeeder extends Seeder
             $zonesByType = $zones->groupBy(fn (StorageZone $z) => $z->type->value);
 
             // --- Vehicles ----------------------------------------------------
-            $vehicles = Vehicle::factory(5)->create(['company_id' => $company->id]);
+            // cout_par_km_dh is set here (Phase 2 §4): without it, every
+            // delivery's estimated cost stays "non disponible" in this demo
+            // — a real, plausible TPE/PME per-km rate by vehicle type.
+            $vehicles = Vehicle::factory(5)->create(['company_id' => $company->id])
+                ->each(fn (Vehicle $v) => $v->update(['cout_par_km_dh' => fake()->randomFloat(2, 2.5, 6.0)]));
 
             // --- Customers spread across Moroccan cities ---------------------
             $customers = Customer::factory(40)->create(['company_id' => $company->id]);
@@ -451,6 +456,47 @@ class DemoMoroccanSeeder extends Seeder
                         'ordre' => $l,
                         'statut' => $ligneStatut,
                         'motif' => $ligneStatut->motifRequis() ? fake()->sentence() : null,
+                    ]);
+                }
+            }
+
+            // --- Picking sessions (Phase 2 §3) ---------------------------------
+            // A handful of already-completed preparation runs across the
+            // deliveries just seeded, so App\Services\Entrepot\
+            // PickingStatsService's "KPI entrepôt" card (ZonesStockage.jsx),
+            // its slowest-zone "signal de réimplantation", and the ROI
+            // "Entrepôt" domain (RoiSummaryService::kpiEntrepot) have real
+            // data in this demo instead of sitting on "non disponible".
+            // Deliberately uneven: one picking zone is made consistently
+            // slower than the other, a genuine (if small) signal to surface.
+            $pickingZones = $zonesByType[StorageZoneType::Picking->value] ?? collect();
+            if ($pickingZones->isNotEmpty()) {
+                $zoneRapide = $pickingZones->first();
+                $zoneLente = $pickingZones->count() > 1 ? $pickingZones->last() : $zoneRapide;
+
+                foreach ($deliveries as $index => $delivery) {
+                    if ($index >= 8) {
+                        break;
+                    }
+
+                    $nombreLignes = $delivery->lines()->count();
+                    if ($nombreLignes === 0) {
+                        continue;
+                    }
+
+                    $zone = $index % 3 === 0 ? $zoneLente : $zoneRapide;
+                    $secondesParLigne = $zone->is($zoneLente) ? random_int(240, 360) : random_int(30, 90);
+                    $debut = Carbon::parse($delivery->date_livraison)->subHours(random_int(2, 5));
+
+                    PickingSession::create([
+                        'company_id' => $company->id,
+                        'delivery_id' => $delivery->id,
+                        'preparateur_id' => $owner->id,
+                        'zone_principale_id' => $zone->id,
+                        'debut' => $debut,
+                        'fin' => $debut->copy()->addSeconds($secondesParLigne * $nombreLignes),
+                        'nombre_lignes' => $nombreLignes,
+                        'nombre_unites' => $nombreLignes * random_int(5, 20),
                     ]);
                 }
             }
@@ -1083,7 +1129,8 @@ class DemoMoroccanSeeder extends Seeder
             $this->command?->info(sprintf(
                 'Demo seed OK: %d products, %d suppliers, %d customers, %d sales, %d purchase orders, %d deliveries, '
                 .'%d alerts, %d forecasts, %d stock classifications, %d DLC risk assessments, %d FIFO violations, '
-                .'%d sales targets, %d commercial underperformance alerts, %d geographie alerts, %d roi gains.',
+                .'%d sales targets, %d commercial underperformance alerts, %d geographie alerts, %d roi gains, '
+                .'%d picking sessions.',
                 $products->count(),
                 $suppliers->count(),
                 $customers->count(),
@@ -1099,6 +1146,7 @@ class DemoMoroccanSeeder extends Seeder
                 Alert::where('company_id', $company->id)->where('type', 'sous_performance_commerciale')->count(),
                 Alert::where('company_id', $company->id)->where('type', 'geographie_zone')->count(),
                 RoiGain::where('company_id', $company->id)->count(),
+                PickingSession::where('company_id', $company->id)->count(),
             ));
         });
     }

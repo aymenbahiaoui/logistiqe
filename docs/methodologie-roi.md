@@ -123,17 +123,25 @@ est utilisée pour le KPI achats "taux de commandes urgentes" (voir plus bas).
 
 - **Achats** : délai fournisseur moyen annoncé vs constaté (mesures directes, aucun
   recalcul du score de fiabilité existant), taux de commandes urgentes (voir ci-dessus).
-  **"Évolution du prix d'achat par produit" est marquée non disponible** :
-  `purchase_order_lines` ne conserve aujourd'hui aucune colonne de prix unitaire — seul le
-  prix d'achat *courant* du produit est connu (`products.prix_achat`), sans historique.
+  **"Évolution du prix d'achat par produit" (prompt 23 §1)** : `purchase_order_lines`
+  conserve désormais `prix_unitaire_commande`/`prix_unitaire_recu` par ligne de commande.
+  `App\Services\Achats\PrixAchatAnalyzer` calcule la variation moyenne sur 12 mois glissants,
+  **uniquement pour les produits ayant au moins 2 mois distincts de prix réels renseignés** —
+  en dessous, l'indicateur reste honnêtement "non disponible" pour ce produit plutôt qu'une
+  estimation sur un point de donnée unique. Le pourcentage affiché au niveau société est la
+  moyenne sur les seuls produits qui qualifient.
 - **Transport** : nombre de livraisons et taux de remplissage moyen (30 jours glissants,
   réutilise `DeliveryPlanner::calculerTauxRemplissage()` tel quel). Coût par livraison
   **seulement si** `cout_par_livraison_dh` est renseigné dans les paramètres — sinon
-  "non disponible".
-- **Entrepôt** : temps de préparation et productivité sont **non disponibles** — aucun
-  horodatage de début/fin de préparation de commande n'est enregistré aujourd'hui. Un
-  chronométrage du picking (horodatage à l'ouverture et à la clôture de chaque préparation)
-  permettrait de les mesurer.
+  "non disponible". *(Distinct du coût de livraison "à vol d'oiseau" du prompt 23 §4 —
+  voir `docs/roadmap-technique.md` — qui vit sur l'écran Livraisons, pas dans ce KPI ROI :
+  les deux sources de coût coexistent délibérément, l'une manuelle et toujours disponible,
+  l'autre calculée mais dépendante de données GPS souvent incomplètes.)*
+- **Entrepôt (prompt 23 §3)** : temps de préparation et productivité sont **disponibles dès
+  qu'au moins une session de préparation a été chronométrée** (boutons "Démarrer/Terminer
+  la préparation" sur l'écran Livraisons, `App\Models\PickingSession`). Tant qu'aucune
+  session n'a jamais été chronométrée, l'indicateur reste honnêtement "non disponible" —
+  jamais une estimation inventée.
 
 ## Tableau récapitulatif — statut de chaque KPI du business plan §15
 
@@ -147,8 +155,8 @@ est utilisée pour le KPI achats "taux de commandes urgentes" (voir plus bas).
 | ROI mensuel / cumulé | Calculé (dès 1 mois plein d'activité) | Prix des plans à confirmer (`config/plans.php`) |
 | Achats — délai annoncé vs constaté | Calculé | — |
 | Achats — taux de commandes urgentes | Calculé | — |
-| Achats — évolution du prix d'achat | **Non disponible** | Prix unitaire par ligne de commande (absent de `purchase_order_lines`) |
+| Achats — évolution du prix d'achat | Calculé si ≥ 2 mois distincts de prix réels par produit | Historique de prix trop court pour certains produits |
 | Transport — nombre de livraisons | Calculé | — |
 | Transport — taux de remplissage moyen | Calculé | — |
-| Transport — coût par livraison | Calculé si `cout_par_livraison_dh` renseigné | Ce paramètre, saisi par le client |
-| Entrepôt — temps de préparation / productivité | **Non disponible** | Horodatage de début/fin de préparation de commande |
+| Transport — coût par livraison (KPI ROI) | Calculé si `cout_par_livraison_dh` renseigné | Ce paramètre, saisi par le client |
+| Entrepôt — temps de préparation / productivité | Calculé si ≥ 1 session chronométrée | Aucune session `PickingSession` chronométrée encore |

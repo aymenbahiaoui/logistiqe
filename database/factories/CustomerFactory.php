@@ -29,6 +29,12 @@ class CustomerFactory extends Factory
     {
         $ville = fake()->randomElement(array_keys(self::VILLES_ZONES));
         $zone = fake()->randomElement(self::VILLES_ZONES[$ville]);
+        // One draw for "has coordinates at all", not two independent ones —
+        // a half-populated pair (latitude without longitude) is never a
+        // realistic real-world state and would silently defeat any
+        // consumer relying on both being set together (e.g.
+        // App\Services\Transport\DeliveryCostCalculator).
+        $aDesCoordonnees = fake()->boolean(50);
 
         return [
             'company_id' => Company::factory(),
@@ -36,8 +42,8 @@ class CustomerFactory extends Factory
             'ville' => $ville,
             'zone' => $zone,
             'adresse' => fake()->boolean(70) ? fake()->streetAddress() : null,
-            'latitude' => fake()->boolean(50) ? fake()->latitude(27, 36) : null,
-            'longitude' => fake()->boolean(50) ? fake()->longitude(-13, -1) : null,
+            'latitude' => $aDesCoordonnees ? fake()->latitude(27, 36) : null,
+            'longitude' => $aDesCoordonnees ? fake()->longitude(-13, -1) : null,
         ];
     }
 }
