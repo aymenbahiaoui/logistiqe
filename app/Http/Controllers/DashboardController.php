@@ -10,9 +10,9 @@ use Inertia\Response;
 
 /**
  * Renders the authenticated dashboard ("/dashboard" ->
- * resources/js/Pages/Dashboard.jsx -> LogisticsDashboard.jsx when
- * role === "company", the default — the supervisor back-office branch is a
- * separate, out-of-scope feature and receives no props here).
+ * resources/js/Pages/Dashboard.jsx -> LogisticsDashboard.jsx; the former
+ * mock supervisor branch was removed — that back-office lives in the
+ * separate admin project).
  *
  * Agent Exécutif (App\Services\Executive\ExecutiveSummaryService) computes
  * the KPI/comparison/top-alerts/narrative blocks that replace

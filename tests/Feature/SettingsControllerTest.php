@@ -38,6 +38,51 @@ class SettingsControllerTest extends TestCase
         $this->assertEqualsWithDelta(18.0, $settings->seuil_remise_autorisation_owner_pourcentage, 0.01);
     }
 
+    public function test_updating_the_profile_persists_name_and_email(): void
+    {
+        $company = Company::factory()->create();
+        $user = User::factory()->create(['company_id' => $company->id]);
+
+        $this->actingAs($user)
+            ->put(route('parametres.profil'), [
+                'name' => 'Nouveau Nom',
+                'email' => 'nouveau@example.ma',
+            ])
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('success')
+            ->assertRedirect();
+
+        $user->refresh();
+        $this->assertSame('Nouveau Nom', $user->name);
+        $this->assertSame('nouveau@example.ma', $user->email);
+    }
+
+    public function test_the_profile_email_must_be_unique_and_nothing_is_saved_on_error(): void
+    {
+        $company = Company::factory()->create();
+        $autre = User::factory()->create(['company_id' => $company->id]);
+        $user = User::factory()->create(['company_id' => $company->id, 'name' => 'Nom Initial']);
+
+        $this->actingAs($user)
+            ->put(route('parametres.profil'), [
+                'name' => 'Autre Nom',
+                'email' => $autre->email,
+            ])
+            ->assertSessionHasErrors('email');
+
+        $this->assertSame('Nom Initial', $user->refresh()->name);
+    }
+
+    public function test_the_profile_name_is_required(): void
+    {
+        $company = Company::factory()->create();
+        $user = User::factory()->create(['company_id' => $company->id]);
+
+        $this->actingAs($user)
+            ->put(route('parametres.profil'), ['name' => '', 'email' => $user->email])
+            ->assertSessionHasErrors('name');
+    }
+
     public function test_the_owner_threshold_must_be_at_least_the_manager_threshold(): void
     {
         $company = Company::factory()->create();

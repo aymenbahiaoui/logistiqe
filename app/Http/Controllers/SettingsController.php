@@ -5,10 +5,12 @@ namespace App\Http\Controllers;
 use App\Enums\Role;
 use App\Models\CompanySettings;
 use App\Models\ConsoleImpersonationToken;
+use App\Models\User;
 use App\Services\Plans\QuotaTracker;
 use App\Services\Plans\Results\QuotaResult;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -28,18 +30,12 @@ use Inertia\Response;
  * and the company's name (same source as the shared `auth.company` prop).
  * `sector` has no backing column anywhere on `Company` (only `name`/`plan`
  * — see App\Models\Company) and is therefore sent as `null` rather than
- * fabricated; the frontend renders it as an empty, editable field (a "champ
- * vide qui réutilise les classes déjà présentes", allowed by CLAUDE.md)
- * rather than inventing a placeholder value.
+ * fabricated; the frontend shows it read-only as « non disponible ».
  *
- * `settingsIntegrations` (a hardcoded list of third-party integrations with
- * no backing table anywhere) is left entirely on mock data — kept as a
- * direct import from resources/js/data/dashboardData.js by the page itself,
- * exactly as the original mock component already did, not round-tripped
- * through this controller as fake "real" props. The "Enregistrer les
- * modifications" button remains a client-only fake save (no `useForm`/
- * `router.post` wired) for the profile/entreprise/notifications sections —
- * no persistence layer exists for those fields.
+ * The "Profil" card (name/email) is genuinely persisted via
+ * updateProfil(). The former client-only fake save, the mock
+ * notification toggles and the mock "Intégrations" card (no backing table
+ * anywhere) were removed from the page rather than left pretending.
  *
  * `contraintesCommerciales` (Prompt 20 §4 — marge minimale, remise
  * maximale, budget promotionnel) IS real and persisted, the first genuinely
@@ -136,6 +132,33 @@ class SettingsController extends Controller
         }
 
         return back()->with('success', 'Session de support terminée.');
+    }
+
+    /**
+     * Persists the "Profil" card (name + email of the authenticated user) —
+     * replaces the former client-only fake save. Company name and sector are
+     * displayed read-only on the page: no screen of this product lets a
+     * client rename its company, and `sector` has no backing column.
+     */
+    public function updateProfil(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        $donnees = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user->id)],
+        ], [
+            'name.required' => 'Le nom est obligatoire.',
+            'name.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+            'email.required' => 'L\'email est obligatoire.',
+            'email.lowercase' => 'L\'email doit être en minuscules.',
+            'email.email' => 'L\'email est invalide.',
+            'email.unique' => 'Cet email est déjà utilisé par un autre compte.',
+        ]);
+
+        $user->update($donnees);
+
+        return back()->with('success', 'Profil mis à jour.');
     }
 
     public function updateContraintesCommerciales(Request $request): RedirectResponse

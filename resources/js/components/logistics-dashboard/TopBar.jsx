@@ -150,7 +150,7 @@ export default function TopBar({ onMenuClick }) {
           {profileOpen && (
             <div className="absolute right-0 top-full mt-2 w-48 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg dark:border-white/10 dark:bg-navy-800 z-50">
               <button
-                onClick={() => router.visit("/")}
+                onClick={() => router.post(route("logout"))}
                 className="flex w-full items-center gap-2 px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5 transition-colors"
               >
                 <LogOut className="h-4 w-4" />

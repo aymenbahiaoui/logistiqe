@@ -139,6 +139,7 @@ Route::middleware(['auth', 'support.session', 'company.active'])->group(function
 
     Route::prefix('parametres')->name('parametres.')->group(function () {
         Route::get('/', [SettingsController::class, 'index'])->name('index');
+        Route::put('/profil', [SettingsController::class, 'updateProfil'])->name('profil');
         Route::put('/contraintes-commerciales', [SettingsController::class, 'updateContraintesCommerciales'])->name('contraintes-commerciales');
         // Intelligence Logistique Console (back-office éditeur, dépôt
         // séparé) — the client's own end of support-session revocation
@@ -182,10 +183,9 @@ require __DIR__.'/auth.php';
 // (AnalyticsController), "reports" -> rapports (ReportController),
 // "settings" -> parametres (SettingsController).
 //
-// The remaining out-of-scope item is the supervisor back-office (companies,
-// billing, activity log, platform settings) — a separate, unbuilt feature
-// (see resources/js/Pages/Dashboard.jsx's `role` toggle), not part of
-// SidebarNav's 11 items and not addressed here.
+// The supervisor back-office (companies, billing, activity log, platform
+// settings) lives in the separate admin project (Intelligence Logistique
+// Console); its former client-side mock toggle was removed from Dashboard.jsx.
 //
 // "alertes" (journal d'alertes) and "produits"/"clients" (reference data
 // CRUD) are wired but have no SidebarNav entry — see AlertController,

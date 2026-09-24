@@ -85,7 +85,7 @@ const routeNames = {
  * props entirely. 12 items as of Prompt 20 (added "objectifs" — see
  * routes/web.php's trailing comment).
  */
-export default function SidebarNav({ className = "", onSwitchToSupervisor }) {
+export default function SidebarNav({ className = "" }) {
   const { theme, toggle } = useTheme();
   const { url, props } = usePage();
   const currentPath = url.split("?")[0].split("#")[0];
@@ -182,15 +182,6 @@ export default function SidebarNav({ className = "", onSwitchToSupervisor }) {
             Dernière synchronisation : 14:28
           </p>
         </div>
-
-        {onSwitchToSupervisor && (
-          <button
-            onClick={onSwitchToSupervisor}
-            className="px-1 text-[11px] font-medium text-slate-400 hover:text-brand-600 dark:text-slate-500 dark:hover:text-brand-400 transition-colors"
-          >
-            Mode superviseur global →
-          </button>
-        )}
       </div>
     </aside>
   );

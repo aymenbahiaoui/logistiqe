@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Deferred } from "@inertiajs/react";
-import { X, ArrowLeft } from "lucide-react";
+import { X } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
@@ -35,38 +35,15 @@ import { kpis as kpisMock } from "../data/dashboardData";
  * (DashboardHome's JSX/classes are untouched), it just no longer has an
  * unreachable alternate-content codepath.
  */
-export default function LogisticsDashboard({
-  viewedCompany,
-  onBackToPlatform,
-  onSwitchToSupervisor,
-  kpis,
-  revenueKpi,
-  alertsFeed,
-  narrative,
-}) {
+export default function LogisticsDashboard({ kpis, revenueKpi, alertsFeed, narrative }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
     <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950">
-      {viewedCompany && (
-        <div className="flex items-center justify-between gap-3 bg-brand-50 border-b border-brand-200 dark:bg-brand-600/15 dark:border-brand-500/20 px-4 py-2 text-sm shrink-0">
-          <span className="text-brand-700 dark:text-brand-200">
-            Vue en tant que <strong className="text-slate-900 dark:text-white">{viewedCompany}</strong> · Superviseur global
-          </span>
-          <button
-            onClick={onBackToPlatform}
-            className="flex items-center gap-1.5 font-medium text-brand-600 hover:text-slate-900 dark:text-brand-300 dark:hover:text-white transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Retour à la plateforme
-          </button>
-        </div>
-      )}
-
       <TopBar onMenuClick={() => setMobileNavOpen(true)} />
 
       <div className="flex flex-1 overflow-hidden">
-        <SidebarNav className="hidden lg:flex" onSwitchToSupervisor={onSwitchToSupervisor} />
+        <SidebarNav className="hidden lg:flex" />
 
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
@@ -75,7 +52,7 @@ export default function LogisticsDashboard({
               onClick={() => setMobileNavOpen(false)}
             />
             <div className="absolute inset-y-0 left-0">
-              <SidebarNav className="!flex h-full" onSwitchToSupervisor={onSwitchToSupervisor} />
+              <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
