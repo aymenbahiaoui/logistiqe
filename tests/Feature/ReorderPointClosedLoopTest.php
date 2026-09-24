@@ -50,6 +50,10 @@ class ReorderPointClosedLoopTest extends TestCase
             'company_id' => $company->id,
             'supplier_id' => $supplierLent->id,
             'reference' => 'REF-LENT',
+            // Pinned: ProductFactory randomizes `actif` (90 % true), and the
+            // job rightly skips inactive products — leaving it random made
+            // this test fail ~1 run in 5.
+            'actif' => true,
         ]);
 
         for ($i = 0; $i < 5; $i++) {
@@ -71,6 +75,7 @@ class ReorderPointClosedLoopTest extends TestCase
             'company_id' => $company->id,
             'supplier_id' => $supplierSansHistorique->id,
             'reference' => 'REF-FIABLE',
+            'actif' => true,
         ]);
 
         // Identical, perfectly steady sales + stock level for both products.

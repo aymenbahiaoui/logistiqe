@@ -101,6 +101,11 @@ class StockAlertGenerationTest extends TestCase
             'company_id' => $company->id,
             'product_id' => $product->id,
             'quantite_disponible' => 50,
+            // Pinned: StockItemFactory gives a random DLC 30 % of the time,
+            // and StockClassifier deliberately ranks DlcProche above
+            // RisqueRupture — a near DLC then (correctly) yields no rupture
+            // alert, which made this test fail intermittently.
+            'dlc' => null,
         ]);
 
         for ($i = 1; $i <= 40; $i++) {

@@ -49,11 +49,15 @@ class SupplierReliabilityIncidentWiringTest extends TestCase
             'company_id' => $company->id,
             'supplier_id' => $supplierFiable->id,
             'reference' => 'REF-FIABLE',
+            // Pinned: ProductFactory randomizes `actif` (90 % true) and the
+            // job skips inactive products.
+            'actif' => true,
         ]);
         $productIncident = Product::factory()->create([
             'company_id' => $company->id,
             'supplier_id' => $supplierIncident->id,
             'reference' => 'REF-INCIDENT',
+            'actif' => true,
         ]);
 
         $scenarios = [
