@@ -356,6 +356,12 @@
   font-feature-settings: "tnum", "cv11", "ss01";
 }
 
+/* A data table scrolls inside its panel, under its sticky header, and never
+   grows past the viewport (header + toolbar + page chrome ≈ 14rem). */
+@utility max-h-table {
+  max-height: calc(100dvh - 14rem);
+}
+
 @utility label-caps {
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);

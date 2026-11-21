@@ -123,3 +123,23 @@ The landing root paints its own background (`bg-white dark:bg-navy-950`), so not
 **D32 — Print is always on white.** `html, body` are forced white in `@media print`. Without it, the dark theme printed the route sheet on a dark page below the content (seen in the Phase 4 print check, fixed in the same phase).
 
 **D33 — Media queries are code for the extractor.** `matchMedia("(max-width: 1439px)")` turned the gate red as a "literal". Strings shaped like `(min-|max-|prefers-…: value)` are now code. `rebaseline.mjs` re-read the baseline commit: one line removed from literals-before (`"(prefers-color-scheme: dark)"` in ThemeContext), nothing else.
+
+## Phase 5 — Table system
+
+**D34 — Density is one preference; column visibility is per table.** An operator who wants compact rows wants them everywhere (`table-density` key). Which columns matter differs per screen (`table-columns:<tableId>`). Both live in localStorage only, as decided.
+
+**D35 — Cards or table, never both in the DOM.** Below 768px the DataTable renders stacked record cards with *every* visible column (no data hidden without a way to reach it). The choice comes from a media query read synchronously at first render, so there is no layout shift and no duplicated DOM. Card labels use the column's header value, so no new copy.
+
+**D36 — Virtualisation: desktop, fixed row height, past 100 rows.** Rows render at exactly 40px / 32px with cells kept on one line, and spacer rows (the only runtime inline `style` heights) stand in for off-screen rows. Below 100 rows nothing changes.
+
+**D37 — Sorting is client-side and opt-in per column (`sortValue`).** It reorders the rows already loaded and never asks the server for anything. A page enables it only for columns where its whole dataset is in the props; this is checked page by page in Phase 8.
+
+**D38 — Row selection and the bulk-action bar are built but enabled nowhere.** No bulk mutation exists in the product. Checkboxes with no action behind them would be the kind of inert UI commit `24f55ea` ("remove UI actions that claimed effects they did not have") removed. A page turns it on by passing `selectable` and a `bulkBar` with a real action.
+
+**D39 — The error state needs a page to have an error.** Inertia pages receive their rows as props; a failed visit is handled by Inertia's error response, not by the table. DataTable renders an `error` node (with the page's retry action) when given one. No page has a reachable error path today, so none is wired and no copy was invented for it.
+
+**D40 — No page-level sticky secondary toolbar.** The table scrolls inside its panel (`max-h-table`), under its sticky header, with its 44px toolbar above, so filters and controls stay in view without a page-level sticky bar.
+
+**D41 — Exceptions get a 2px inline-start edge in the row's tone.** `rowTone(row)` marks e.g. a stock-out risk with a danger edge on the identifier cell (logical border, mirrors in RTL). Visible in a 200-row scan without turning the table into a traffic light; the status chip still carries the word.
+
+**D42 — Three a11y strings for the table controls.** `commonDict.compactView`, `visibleColumns` and `rowActions` (fr/en/ar) name the icon-only density toggle, column menu and row menu. They are logged in the ledger as a11y additions.

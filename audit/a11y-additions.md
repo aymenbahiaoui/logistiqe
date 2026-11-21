@@ -18,3 +18,15 @@ languages) plus a new `keys-used-after.txt` line.
 | Phase 3 | keys | `i18n/pages/common.js#commonDict \| dismiss \| en \| "Close"` | aria-label of the toast close button (icon-only) |
 | Phase 3 | keys | `i18n/pages/common.js#commonDict \| dismiss \| ar \| "إغلاق"` | aria-label of the toast close button (icon-only) |
 | Phase 3 | keys-used | `i18n/pages/common.js#commonDict.dismiss \| components/logistics-dashboard/FlashBanner.jsx` | FlashBanner passes c.dismiss as the toasts' close-button aria-label |
+| Phase 5 | keys | `i18n/pages/common.js#commonDict \| compactView \| fr \| "Affichage compact"` | aria-label + title of the table density toggle (icon-only) |
+| Phase 5 | keys | `i18n/pages/common.js#commonDict \| compactView \| en \| "Compact view"` | aria-label + title of the table density toggle (icon-only) |
+| Phase 5 | keys | `i18n/pages/common.js#commonDict \| compactView \| ar \| "عرض مضغوط"` | aria-label + title of the table density toggle (icon-only) |
+| Phase 5 | keys | `i18n/pages/common.js#commonDict \| visibleColumns \| fr \| "Colonnes affichées"` | aria-label + title of the column-visibility menu button (icon-only) |
+| Phase 5 | keys | `i18n/pages/common.js#commonDict \| visibleColumns \| en \| "Visible columns"` | aria-label + title of the column-visibility menu button (icon-only) |
+| Phase 5 | keys | `i18n/pages/common.js#commonDict \| visibleColumns \| ar \| "الأعمدة المعروضة"` | aria-label + title of the column-visibility menu button (icon-only) |
+| Phase 5 | keys | `i18n/pages/common.js#commonDict \| rowActions \| fr \| "Actions sur la ligne"` | aria-label of the per-row overflow menu button (icon-only) |
+| Phase 5 | keys | `i18n/pages/common.js#commonDict \| rowActions \| en \| "Row actions"` | aria-label of the per-row overflow menu button (icon-only) |
+| Phase 5 | keys | `i18n/pages/common.js#commonDict \| rowActions \| ar \| "إجراءات السطر"` | aria-label of the per-row overflow menu button (icon-only) |
+| Phase 5 | keys-used | `i18n/pages/common.js#commonDict.compactView \| components/ui/table/DataTable.jsx` | density toggle aria-label and title |
+| Phase 5 | keys-used | `i18n/pages/common.js#commonDict.visibleColumns \| components/ui/table/DataTable.jsx` | column menu button aria-label and title |
+| Phase 5 | keys-used | `i18n/pages/common.js#commonDict.rowActions \| components/ui/table/DataTable.jsx` | row overflow menu button aria-label |

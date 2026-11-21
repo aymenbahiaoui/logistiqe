@@ -1,7 +1,7 @@
 # label: after
 # command: node audit/scripts/extract-strings.mjs --label after
 # baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-# generated at HEAD: 208eb8d2e315b58fc213ad1a87b8a4430a2a090e (working tree has uncommitted changes under resources/)
+# generated at HEAD: aaf65a4d6235fd6470f915dfac50a58bfdb196a7 (working tree has uncommitted changes under resources/)
 # excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 # excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 # exclusion list defined in: audit/scripts/scope.mjs
@@ -886,6 +886,9 @@ i18n/pages/common.js#commonDict | cancel | fr | "Annuler"
 i18n/pages/common.js#commonDict | city | ar | "المدينة"
 i18n/pages/common.js#commonDict | city | en | "City"
 i18n/pages/common.js#commonDict | city | fr | "Ville"
+i18n/pages/common.js#commonDict | compactView | ar | "عرض مضغوط"
+i18n/pages/common.js#commonDict | compactView | en | "Compact view"
+i18n/pages/common.js#commonDict | compactView | fr | "Affichage compact"
 i18n/pages/common.js#commonDict | confirmDelete | ar | ~ (kind, name) => `هل تريد حذف ${kind} « ${name} » ؟`
 i18n/pages/common.js#commonDict | confirmDelete | en | ~ (kind, name) => `Delete ${kind} "${name}"?`
 i18n/pages/common.js#commonDict | confirmDelete | fr | ~ (kind, name) => `Supprimer ${kind} « ${name} » ?`
@@ -916,6 +919,9 @@ i18n/pages/common.js#commonDict | product | fr | "Produit"
 i18n/pages/common.js#commonDict | quantity | ar | "الكمية"
 i18n/pages/common.js#commonDict | quantity | en | "Quantity"
 i18n/pages/common.js#commonDict | quantity | fr | "Quantité"
+i18n/pages/common.js#commonDict | rowActions | ar | "إجراءات السطر"
+i18n/pages/common.js#commonDict | rowActions | en | "Row actions"
+i18n/pages/common.js#commonDict | rowActions | fr | "Actions sur la ligne"
 i18n/pages/common.js#commonDict | save | ar | "حفظ"
 i18n/pages/common.js#commonDict | save | en | "Save"
 i18n/pages/common.js#commonDict | save | fr | "Enregistrer"
@@ -925,6 +931,9 @@ i18n/pages/common.js#commonDict | status | fr | "Statut"
 i18n/pages/common.js#commonDict | supplier | ar | "المورد"
 i18n/pages/common.js#commonDict | supplier | en | "Supplier"
 i18n/pages/common.js#commonDict | supplier | fr | "Fournisseur"
+i18n/pages/common.js#commonDict | visibleColumns | ar | "الأعمدة المعروضة"
+i18n/pages/common.js#commonDict | visibleColumns | en | "Visible columns"
+i18n/pages/common.js#commonDict | visibleColumns | fr | "Colonnes affichées"
 i18n/pages/common.js#commonDict | warehouse | ar | "المستودع"
 i18n/pages/common.js#commonDict | warehouse | en | "Warehouse"
 i18n/pages/common.js#commonDict | warehouse | fr | "Entrepôt"

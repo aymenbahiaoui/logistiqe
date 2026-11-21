@@ -110,6 +110,7 @@ export const TONE_CLASSES = {
     line: "border-success-line",
     dot: "bg-success",
     chip: "border-success-line bg-success-subtle text-success",
+    edge: "border-s-success",
   },
   warning: {
     text: "text-warning",
@@ -117,6 +118,7 @@ export const TONE_CLASSES = {
     line: "border-warning-line",
     dot: "bg-warning",
     chip: "border-warning-line bg-warning-subtle text-warning",
+    edge: "border-s-warning",
   },
   danger: {
     text: "text-danger",
@@ -124,6 +126,7 @@ export const TONE_CLASSES = {
     line: "border-danger-line",
     dot: "bg-danger",
     chip: "border-danger-line bg-danger-subtle text-danger",
+    edge: "border-s-danger",
   },
   info: {
     text: "text-info",
@@ -131,6 +134,7 @@ export const TONE_CLASSES = {
     line: "border-info-line",
     dot: "bg-info",
     chip: "border-info-line bg-info-subtle text-info",
+    edge: "border-s-info",
   },
   neutral: {
     text: "text-fg-secondary",
@@ -138,6 +142,7 @@ export const TONE_CLASSES = {
     line: "border-line",
     dot: "bg-fg-muted",
     chip: "border-line bg-hover text-fg-secondary",
+    edge: "border-s-line-strong",
   },
 };
 

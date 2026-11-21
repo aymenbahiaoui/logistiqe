@@ -39,7 +39,7 @@
     {
       "metric": "Grey shades (distinct colour values)",
       "phase1": "34 ¹",
-      "inScope": 32,
+      "inScope": 33,
       "excluded": 25,
       "target": "11 neutral token steps"
     },
@@ -74,7 +74,7 @@
     {
       "metric": "Inline `style={…}`",
       "phase1": "23",
-      "inScope": 15,
+      "inScope": 17,
       "excluded": 8,
       "target": "0 except runtime-computed (listed)"
     },
@@ -95,14 +95,14 @@
     {
       "metric": "Shadow utilities (occurrences)",
       "phase1": "75 ²",
-      "inScope": 17,
+      "inScope": 18,
       "excluded": 43,
       "target": "overlays and sticky headers only"
     },
     {
       "metric": "Shadow utilities (distinct)",
       "phase1": "—",
-      "inScope": 5,
+      "inScope": 6,
       "excluded": 8,
       "target": "2 tokens"
     },
@@ -144,7 +144,7 @@
     {
       "metric": "`<table>` elements",
       "phase1": "34 ²",
-      "inScope": 22,
+      "inScope": 23,
       "excluded": 12,
       "target": "all via shared table primitives"
     },
