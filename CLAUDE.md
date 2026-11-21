@@ -8,12 +8,22 @@
 - Les mutations passent par `useForm` / `router.post|put|delete` puis un `redirect()->back()` côté serveur.
 - Rafraîchissement ciblé : `router.reload({ only: ['alertes'] })` + `Inertia::defer()` pour les calculs lourds.
 
-## Design — INTERDICTION ABSOLUE DE MODIFIER
+## Presentation layer — redesign authorized (2026-11)
 
-- Le frontend React est terminé et validé. Thème sombre bleu/cyan, interface en français.
-- Tu ne modifies JAMAIS : le JSX structurel, les classes CSS/Tailwind, les couleurs, les espacements, la typographie, les icônes, l'ordre des éléments, les libellés visibles.
-- Tu as le droit UNIQUEMENT de : remplacer une donnée en dur par une prop, ajouter un `map()` sur une liste existante, brancher un `useForm` sur un formulaire existant, ajouter un état vide/chargement qui réutilise les classes déjà présentes dans le composant.
-- Si une donnée réelle ne rentre pas dans le design existant : tu t'arrêtes, tu m'expliques le conflit, tu proposes 2 options. Tu ne redessines rien de ta propre initiative.
+The React presentation layer may be changed under the enterprise redesign brief:
+JSX structure, Tailwind classes, colours, spacing, typography, icons and element
+order are all in scope.
+
+Untouchable, with no exception:
+- user-facing strings and i18n keys (fr / en / ar)
+- business data, metrics, units, currencies and numeric precision
+- routes, route params and navigation behaviour
+- Inertia props contracts, useForm usage, router.get filter behaviour
+- business logic, which stays in Services; no API layer is introduced
+- database schemas and migrations
+
+Process rules that still apply: Inertia props only (no API), logic in Services,
+and a file list is presented before writing.
 
 ## Langue
 
