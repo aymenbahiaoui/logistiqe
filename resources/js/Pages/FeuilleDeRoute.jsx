@@ -1,8 +1,5 @@
-import { useState } from "react";
-import { X, Truck } from "lucide-react";
-import TopBar from "../components/logistics-dashboard/TopBar";
-import SidebarNav from "../components/logistics-dashboard/SidebarNav";
-import Footer from "../components/logistics-dashboard/Footer";
+import { Truck } from "lucide-react";
+import AppLayout from "../components/layout/AppLayout";
 import { useLanguage, useT } from "../i18n/LanguageContext";
 import { dashboardDict, tr } from "../i18n/dashboardDict";
 import { routeSheetDict } from "../i18n/pages/analytics";
@@ -31,39 +28,12 @@ import { routeSheetDict } from "../i18n/pages/analytics";
  * plain-text header — no new global stylesheet was touched.
  */
 export default function FeuilleDeRoute({ tournee }) {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const t = useT(routeSheetDict);
   const common = useT(dashboardDict);
   const { locale } = useLanguage();
 
   return (
-    <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950 print:h-auto print:block print:bg-white">
-      <div className="print:hidden">
-        <TopBar onMenuClick={() => setMobileNavOpen(true)} />
-      </div>
-
-      <div className="flex flex-1 overflow-hidden print:block print:overflow-visible">
-        <div className="print:hidden">
-          <SidebarNav className="hidden lg:flex" />
-        </div>
-
-        {mobileNavOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden print:hidden">
-            <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 start-0">
-              <SidebarNav className="!flex h-full" />
-            </div>
-            <button
-              onClick={() => setMobileNavOpen(false)}
-              aria-label={common.closeMenu}
-              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        )}
-
-        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4 print:overflow-visible print:p-0">
+    <AppLayout>
           <div className="print:mb-4">
             <h1 className="text-[22px] font-bold text-slate-900 dark:text-white print:text-black">
               {t.title} · {tournee.ref}
@@ -117,12 +87,6 @@ export default function FeuilleDeRoute({ tournee }) {
               </table>
             </div>
           </div>
-        </main>
-      </div>
-
-      <div className="print:hidden">
-        <Footer />
-      </div>
-    </div>
+    </AppLayout>
   );
 }

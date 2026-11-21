@@ -39,14 +39,14 @@ export default function LanguageSwitcher({ buttonClassName = "", showCode = true
         className={`flex items-center gap-1.5 ${buttonClassName}`}
       >
         <Globe className="h-4 w-4" />
-        {showCode && <span className="text-xs font-semibold">{current?.short}</span>}
+        {showCode && <span className="text-label font-semibold">{current?.short}</span>}
       </button>
 
       {open && (
         <ul
           role="listbox"
           aria-label={ARIA_LABEL[lang]}
-          className="absolute end-0 top-full mt-2 w-40 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg dark:border-white/10 dark:bg-navy-800 z-50"
+          className="absolute end-0 top-full z-50 mt-1 w-40 rounded-md border border-line bg-raised p-1 shadow-overlay"
         >
           {LANGUAGES.map((l) => (
             <li key={l.code}>
@@ -60,14 +60,12 @@ export default function LanguageSwitcher({ buttonClassName = "", showCode = true
                   setLang(l.code);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-sm transition-colors hover:bg-slate-100 dark:hover:bg-white/5 ${
-                  l.code === lang
-                    ? "font-semibold text-brand-700 dark:text-white"
-                    : "text-slate-600 dark:text-slate-300"
+                className={`flex h-8 w-full items-center justify-between gap-2 rounded-sm px-2 text-body transition-colors duration-150 hover:bg-hover ${
+                  l.code === lang ? "font-medium text-fg" : "text-fg-secondary"
                 }`}
               >
                 <span>{l.label}</span>
-                {l.code === lang && <Check className="h-4 w-4 text-brand-600 dark:text-brand-400" />}
+                {l.code === lang && <Check className="h-4 w-4 text-accent-text" />}
               </button>
             </li>
           ))}

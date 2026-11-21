@@ -1,37 +1,205 @@
 {
-  "entries": [
-    {
-      "file": "keys",
-      "op": "add",
-      "line": "i18n/pages/common.js#commonDict | dismiss | fr | \"Fermer\"",
-      "phase": "Phase 3",
-      "reason": "aria-label of the toast close button (icon-only); no existing key meant 'close'",
-      "a11y": true
-    },
-    {
-      "file": "keys",
-      "op": "add",
-      "line": "i18n/pages/common.js#commonDict | dismiss | en | \"Close\"",
-      "phase": "Phase 3",
-      "reason": "aria-label of the toast close button (icon-only)",
-      "a11y": true
-    },
-    {
-      "file": "keys",
-      "op": "add",
-      "line": "i18n/pages/common.js#commonDict | dismiss | ar | \"إغلاق\"",
-      "phase": "Phase 3",
-      "reason": "aria-label of the toast close button (icon-only)",
-      "a11y": true
-    },
-    {
-      "file": "keys-used",
-      "op": "add",
-      "line": "i18n/pages/common.js#commonDict.dismiss | components/logistics-dashboard/FlashBanner.jsx",
-      "count": 1,
-      "phase": "Phase 3",
-      "reason": "FlashBanner passes c.dismiss as the toasts' close-button aria-label",
-      "a11y": true
-    }
-  ]
+    "entries":  [
+                    {
+                        "file":  "keys",
+                        "op":  "add",
+                        "line":  "i18n/pages/common.js#commonDict | dismiss | fr | \"Fermer\"",
+                        "phase":  "Phase 3",
+                        "reason":  "aria-label of the toast close button (icon-only); no existing key meant \u0027close\u0027",
+                        "a11y":  true
+                    },
+                    {
+                        "file":  "keys",
+                        "op":  "add",
+                        "line":  "i18n/pages/common.js#commonDict | dismiss | en | \"Close\"",
+                        "phase":  "Phase 3",
+                        "reason":  "aria-label of the toast close button (icon-only)",
+                        "a11y":  true
+                    },
+                    {
+                        "file":  "keys",
+                        "op":  "add",
+                        "line":  "i18n/pages/common.js#commonDict | dismiss | ar | \"إغلاق\"",
+                        "phase":  "Phase 3",
+                        "reason":  "aria-label of the toast close button (icon-only)",
+                        "a11y":  true
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "add",
+                        "line":  "i18n/pages/common.js#commonDict.dismiss | components/logistics-dashboard/FlashBanner.jsx",
+                        "count":  1,
+                        "phase":  "Phase 3",
+                        "reason":  "FlashBanner passes c.dismiss as the toasts\u0027 close-button aria-label",
+                        "a11y":  true
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Achats.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/AgentDemo.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/AlertsJournal.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Analyses.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Clients.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Dlc.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/FeuilleDeRoute.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Forecast.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/FournisseurDetail.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Fournisseurs.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Livraisons.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/LogisticsDashboard.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Objectifs.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Parametres.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Produits.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Rapports.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Roi.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Stock.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Vehicules.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "remove",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/ZonesStockage.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "mobile-drawer close label moves from the copied page shell into the shared AppLayout"
+                    },
+                    {
+                        "file":  "keys-used",
+                        "op":  "add",
+                        "line":  "i18n/dashboardDict.js#dashboardDict.closeMenu | components/layout/AppLayout.jsx",
+                        "count":  1,
+                        "phase":  "Phase 4",
+                        "reason":  "move: the 20 page-shell copies are replaced by one drawer close button in AppLayout"
+                    }
+                ]
 }

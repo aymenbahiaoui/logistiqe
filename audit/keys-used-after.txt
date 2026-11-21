@@ -1,7 +1,7 @@
 # label: after
 # command: node audit/scripts/extract-strings.mjs --label after
 # baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-# generated at HEAD: 832b31e8a8717ea9d8e9372d183f434f11bee446 (working tree has uncommitted changes under resources/)
+# generated at HEAD: 208eb8d2e315b58fc213ad1a87b8a4430a2a090e (working tree has uncommitted changes under resources/)
 # excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 # excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 # exclusion list defined in: audit/scripts/scope.mjs
@@ -35,26 +35,7 @@ components/logistics-dashboard/TopBar.jsx#dict.themeLight | components/logistics
 i18n/dashboardDict.js#dashboardDict.aiForecast | components/logistics-dashboard/DemandChart.jsx | 2
 i18n/dashboardDict.js#dashboardDict.aiTitle | components/logistics-dashboard/AiRecommendations.jsx | 1
 i18n/dashboardDict.js#dashboardDict.alertsTitle | components/logistics-dashboard/AlertsPanel.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Achats.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/AgentDemo.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/AlertsJournal.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Analyses.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Clients.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Dlc.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/FeuilleDeRoute.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Forecast.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/FournisseurDetail.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Fournisseurs.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Livraisons.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/LogisticsDashboard.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Objectifs.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Parametres.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Produits.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Rapports.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Roi.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Stock.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/Vehicules.jsx | 1
-i18n/dashboardDict.js#dashboardDict.closeMenu | Pages/ZonesStockage.jsx | 1
+i18n/dashboardDict.js#dashboardDict.closeMenu | components/layout/AppLayout.jsx | 1
 i18n/dashboardDict.js#dashboardDict.delivery | components/logistics-dashboard/SupplierTable.jsx | 1
 i18n/dashboardDict.js#dashboardDict.deliveryOnTime | components/logistics-dashboard/SupplierTable.jsx | 1
 i18n/dashboardDict.js#dashboardDict.demandTitle | components/logistics-dashboard/DemandChart.jsx | 1

@@ -95,3 +95,31 @@ The landing root paints its own background (`bg-white dark:bg-navy-950`), so not
 **D19 — The extractor no longer treats code as copy in two cases**, found when the primitives turned the gate red with false positives: (1) operands of an equality test (`status === "brouillon"`, `e.key === "Escape"`, `typeof x === "function"`) are compared, never rendered; (2) placement values such as `"bottom end"`. The before-files were regenerated on the baseline sources (tracked changes stashed). keys and keys-used: 0 changed lines. literals: 15 lines removed, every one a comparison operand (`"brouillon"` ×3, `"envoyee"` ×2, `"ignoree"`, `"gamme"` ×2, `"marque"`, `"produit"`, `"dark"` ×4, `"up"`, `"dlc"`, `"high"`, `"Enter"`, `"Escape"`, `"non_livree"`). No added line. The required-field `*` was moved to CSS (`after:content-['*']`) instead of being exempted.
 
 **D20 — Primitive choices.** `Select` stays a native `<select>` (keyboard, screen readers and mobile pickers for free), with the chevron positioned by logical properties. Headless UI powers `Menu`, `Dialog` and `Tabs`. No custom listbox or disclosure was built: no screen needs one, and a primitive nobody uses is dead code. `Field` ties label, helper and error to the control with ids. `IconButton` takes its name from a required `aria-label`.
+
+## Phase 4 — AppLayout
+
+**D21 — AppLayout wraps each page; it is not an Inertia persistent layout.** Pages still remount on navigation exactly as before, so SidebarNav's collapse state (localStorage) and nav-scroll restore (`useLayoutEffect` + sessionStorage) behave as they did, untouched. A persistent layout would have changed those mechanics.
+
+**D22 — Sidebar: full height, 248px / 56px rail.** The collapse state, its storage key and the `transition-[width]` animation are unchanged; only the widths and the styling changed. One addition: with *no saved choice*, the sidebar starts as the rail below 1440px (brief §6). A saved choice always wins. Verified: 248 → 56 → 248, animated.
+
+**D23 — Brand and user block are defined in TopBar.jsx, rendered in the sidebar.** `Brand` and `UserMenu` are exported from TopBar.jsx, so their strings (`INTELLIGENCE`, `LOGISTIQUE`, `IC`, `t.role`, `t.logout`) keep their file attribution and the string diff stays empty. The account block moves to the sidebar foot (brief §4.1). Its logout dropdown is now a Headless UI menu (keyboard, Escape, outside click) instead of a hand-rolled click-outside listener.
+
+**D24 — Company block in the sidebar header.** Shows `auth.company.name` and `planLabel` from the shared props (real data, no new copy). It is not a switcher: a user belongs to one company, so a switcher would be an invented feature.
+
+**D25 — No breadcrumb, no quick-create in the top bar.** Each page already has its single 20px title, so a breadcrumb would repeat it, and no quick-create action exists in the product. The top bar carries search, language, theme, alerts, settings, date and the (mock) weather block.
+
+**D26 — Mobile drawer on Headless UI Dialog.** Focus trap, Escape, scroll lock, backdrop click. Verified at 390px: opens with focus inside, 16 links, closes on Escape.
+
+**D27 — Dashboard columns are scroll regions.** The dashboard had no `scroll-region`, so its scroll position was never restored. Each of its scroll containers now carries one. All other pages keep `<main scroll-region>` exactly (verified: 400px restored after a visit and back).
+
+**D28 — Incident: `node_modules` deleted by `rebaseline.mjs`, then restored.** The first version linked the temporary worktree's `node_modules` to the project's with a Windows junction, and `git worktree remove --force` deleted the real packages through it. `npm ci` restored exactly the committed lockfile (215 packages); the gate went green again with an identical bundle. The script now unlinks the junction before removing the worktree. `rebaseline.mjs` exists because stashing tracked changes is not enough to regenerate a baseline: untracked new files and committed phases leak in. The first attempt did exactly that and was discarded.
+
+**D29 — Rail labels use the native `title`.** The Tooltip primitive would be clipped by the nav's `overflow-x-hidden`. The previous implementation also used `title`.
+
+**D30 — Bundle cost of Headless UI.** The installed `@headlessui/react` is now used (menus, dialogs, drawer, tabs): +87 kB raw JS in the shared AppLayout chunk, entry chunk unchanged (356 kB). No new dependency.
+
+**D31 — Decorative motion removed from the shell.** The pinging dot on "Système opérationnel" is now a static success dot. Motion is limited to 150ms hover/open transitions and the sidebar width.
+
+**D32 — Print is always on white.** `html, body` are forced white in `@media print`. Without it, the dark theme printed the route sheet on a dark page below the content (seen in the Phase 4 print check, fixed in the same phase).
+
+**D33 — Media queries are code for the extractor.** `matchMedia("(max-width: 1439px)")` turned the gate red as a "literal". Strings shaped like `(min-|max-|prefers-…: value)` are now code. `rebaseline.mjs` re-read the baseline commit: one line removed from literals-before (`"(prefers-color-scheme: dark)"` in ThemeContext), nothing else.

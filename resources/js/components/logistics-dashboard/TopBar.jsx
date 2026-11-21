@@ -1,17 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link, router, usePage } from "@inertiajs/react";
-import {
-  Search,
-  Bell,
-  Settings,
-  ChevronDown,
-  LogOut,
-  Menu,
-  Sun as SunIcon,
-  Moon,
-} from "lucide-react";
+import { Search, Bell, Settings, ChevronsUpDown, LogOut, Menu as MenuIcon, Sun as SunIcon, Moon } from "lucide-react";
 import Logo from "../Logo";
 import LanguageSwitcher from "../LanguageSwitcher";
+import Menu, { MenuItem } from "../ui/Menu";
+import { cx } from "../ui/cx";
 import { useTheme } from "../../theme/ThemeContext";
 import { useLanguage, useT } from "../../i18n/LanguageContext";
 import { currentUser } from "../../data/dashboardData";
@@ -59,9 +52,63 @@ const dict = {
 };
 
 const iconButton =
-  "rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white transition-colors";
+  "flex h-8 w-8 items-center justify-center rounded-sm text-fg-muted transition-colors duration-150 hover:bg-hover hover:text-fg";
 
-export default function TopBar({ onMenuClick }) {
+/**
+ * Product wordmark. Rendered by the sidebar header (desktop) and the top bar
+ * (below `lg`, where the sidebar lives in the mobile drawer).
+ */
+export function Brand({ className }) {
+  return (
+    <a href="/" className={cx("flex items-center gap-2", className)}>
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm">
+        <Logo className="h-full w-full" />
+      </span>
+      <span className="min-w-0 leading-tight">
+        <span className="block truncate text-label font-semibold tracking-wide text-fg">INTELLIGENCE</span>
+        <span className="block truncate text-label font-semibold tracking-wide text-fg-muted">LOGISTIQUE</span>
+      </span>
+    </a>
+  );
+}
+
+/**
+ * Account block, pinned at the bottom of the sidebar. In the collapsed rail
+ * only the avatar shows. The name comes from the mock `currentUser`
+ * (audit/known-debt.md A9), restyled as found.
+ */
+export function UserMenu({ collapsed = false }) {
+  const t = useT(dict);
+  return (
+    <Menu
+      anchor="top start"
+      trigger={
+        <button
+          type="button"
+          className={cx(
+            "flex w-full items-center gap-2 rounded-sm p-1 text-start transition-colors duration-150 hover:bg-hover",
+            collapsed && "lg:justify-center lg:p-1"
+          )}
+        >
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-label font-semibold text-accent-fg">
+            IC
+          </span>
+          <span className={cx("min-w-0 flex-1 leading-tight", collapsed && "lg:hidden")}>
+            <span className="block truncate text-body font-medium text-fg">{currentUser.name}</span>
+            <span className="block truncate text-meta text-fg-muted">{t.role}</span>
+          </span>
+          <ChevronsUpDown aria-hidden="true" className={cx("h-4 w-4 shrink-0 text-fg-muted", collapsed && "lg:hidden")} />
+        </button>
+      }
+    >
+      <MenuItem icon={LogOut} onClick={() => router.post(route("logout"))}>
+        {t.logout}
+      </MenuItem>
+    </Menu>
+  );
+}
+
+export default function TopBar({ onMenuClick, className }) {
   const { theme, toggle } = useTheme();
   const { locale } = useLanguage();
   const t = useT(dict);
@@ -71,9 +118,7 @@ export default function TopBar({ onMenuClick }) {
   const themeLabel = theme === "dark" ? t.themeLight : t.themeDark;
   const { props } = usePage();
   const unreadAlertsCount = props.unreadAlertsCount ?? 0;
-  const [profileOpen, setProfileOpen] = useState(false);
   const searchRef = useRef(null);
-  const profileRef = useRef(null);
 
   const now = new Date();
   const dateLabel = now
@@ -92,141 +137,70 @@ export default function TopBar({ onMenuClick }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  useEffect(() => {
-    const onClickOutside = (e) => {
-      if (profileRef.current && !profileRef.current.contains(e.target)) {
-        setProfileOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
-  }, []);
-
   return (
-    <header className="flex h-14 shrink-0 items-center gap-4 border-b border-slate-200 bg-white px-4 dark:border-white/10 dark:bg-navy-900/80">
-      <button
-        onClick={onMenuClick}
-        aria-label={t.openMenu}
-        className="lg:hidden -ms-1 p-2 text-slate-600 dark:text-slate-300"
-      >
-        <Menu className="h-5 w-5" />
+    <header className={cx("flex h-13 shrink-0 items-center gap-3 border-b border-line bg-surface px-3 sm:px-4 lg:px-6", className)}>
+      <button onClick={onMenuClick} aria-label={t.openMenu} className={cx(iconButton, "-ms-1 lg:hidden")}>
+        <MenuIcon className="h-5 w-5" />
       </button>
 
-      <a href="/" className="flex items-center gap-2 shrink-0 max-sm:hidden">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg p-1.5">
-          <Logo className="h-full w-full" />
-        </span>
-        <span className="hidden sm:block leading-tight">
-          <span className="block text-[13px] font-semibold text-slate-900 dark:text-white">
-            INTELLIGENCE
-          </span>
-          <span className="block text-[13px] font-semibold text-slate-500 dark:text-slate-400 -mt-0.5">
-            LOGISTIQUE
-          </span>
-        </span>
-      </a>
+      <Brand className="shrink-0 max-sm:hidden lg:hidden" />
 
-      <div className="flex-1 flex justify-center px-2">
-        <div className="relative w-full max-w-[500px]">
-          <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+      <div className="min-w-0 flex-1">
+        <div className="relative w-full max-w-md">
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
+          />
           <input
             ref={searchRef}
             type="text"
             placeholder={t.search}
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 ps-10 pe-16 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-brand-400 focus-visible:ring-2 focus-visible:ring-brand-500/30 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-500 transition-colors"
+            className="h-8 w-full rounded-sm border border-line bg-canvas ps-8 pe-16 text-body text-fg placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30"
           />
-          <kbd className="absolute end-2.5 top-1/2 -translate-y-1/2 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-500">
+          <kbd className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 rounded-sm border border-line bg-surface px-1 font-sans text-label text-fg-muted">
             Ctrl K
           </kbd>
         </div>
       </div>
 
-      <div className="flex items-center gap-1 shrink-0">
-        <LanguageSwitcher buttonClassName={iconButton} />
+      <div className="flex shrink-0 items-center gap-1">
+        <LanguageSwitcher buttonClassName={cx(iconButton, "w-auto gap-1 px-2")} />
 
-        <button
-          onClick={toggle}
-          title={themeLabel}
-          aria-label={themeLabel}
-          className={`${iconButton} max-sm:hidden`}
-        >
-          {theme === "dark" ? <SunIcon className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
+        <button onClick={toggle} title={themeLabel} aria-label={themeLabel} className={cx(iconButton, "max-sm:hidden")}>
+          {theme === "dark" ? <SunIcon className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </button>
 
-        <button
-          onClick={() => router.visit("/alertes")}
-          aria-label={t.notifications}
-          className={`relative ${iconButton}`}
-        >
-          <Bell className="h-4.5 w-4.5" />
+        <button onClick={() => router.visit("/alertes")} aria-label={t.notifications} className={cx(iconButton, "relative")}>
+          <Bell className="h-4 w-4" />
           {unreadAlertsCount > 0 && (
-            <span className="absolute -top-0.5 -end-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-semibold text-white">
+            <span className="num absolute -end-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-sm bg-danger px-1 text-label font-semibold text-canvas">
               {unreadAlertsCount}
             </span>
           )}
         </button>
 
-        <Link
-          href={route("parametres.index")}
-          aria-label={t.settings}
-          className={`${iconButton} max-sm:hidden`}
-        >
-          <Settings className="h-4.5 w-4.5" />
+        <Link href={route("parametres.index")} aria-label={t.settings} className={cx(iconButton, "max-sm:hidden")}>
+          <Settings className="h-4 w-4" />
         </Link>
+      </div>
 
-        <span className="mx-1 h-6 w-px bg-slate-200 dark:bg-white/10" />
+      <span className="hidden h-6 w-px bg-line lg:block" />
 
-        <div ref={profileRef} className="relative">
-          <button
-            onClick={() => setProfileOpen((o) => !o)}
-            aria-expanded={profileOpen}
-            className="flex items-center gap-2 rounded-lg py-1.5 ps-1 pe-2 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:hover:bg-white/5 transition-colors"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white">
-              IC
-            </div>
-            <span className="hidden md:block text-start leading-tight">
-              <span className="block text-xs font-semibold text-slate-900 dark:text-white">
-                {currentUser.name}
-              </span>
-              <span className="block text-[11px] text-slate-500 dark:text-slate-400">
-                {t.role}
-              </span>
-            </span>
-            <ChevronDown className="hidden md:block h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
-          </button>
+      <div className="hidden text-end leading-tight lg:block">
+        <span className="block text-meta font-medium text-fg-secondary">{dateLabel}</span>
+        <span className="num block text-label text-fg-muted">{timeLabel}</span>
+      </div>
 
-          {profileOpen && (
-            <div className="absolute end-0 top-full mt-2 w-48 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg dark:border-white/10 dark:bg-navy-800 z-50">
-              <button
-                onClick={() => router.post(route("logout"))}
-                className="flex w-full items-center gap-2 px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5 transition-colors"
-              >
-                <LogOut className="h-4 w-4 rtl:rotate-180" />
-                {t.logout}
-              </button>
-            </div>
-          )}
-        </div>
+      <span className="hidden h-6 w-px bg-line xl:block" />
 
-        <span className="mx-1 hidden lg:block h-6 w-px bg-slate-200 dark:bg-white/10" />
-
-        <div className="hidden lg:block text-end leading-tight">
-          <span className="block text-xs font-medium text-slate-700 dark:text-slate-200">{dateLabel}</span>
-          <span className="block text-[11px] text-slate-400 dark:text-slate-500">{timeLabel}</span>
-        </div>
-
-        <span className="mx-1 hidden xl:block h-6 w-px bg-slate-200 dark:bg-white/10" />
-
-        <div className="hidden xl:flex items-center gap-1.5 pe-1 text-end">
-          <SunIcon className="h-4 w-4 text-blue-800 dark:text-blue-400" />
-          <span className="leading-tight">
-            <span className="block text-xs font-medium text-slate-700 dark:text-slate-200">
-              {currentUser.temperatureC}°C
-            </span>
-            <span className="block text-[11px] text-slate-400 dark:text-slate-500">{t.city}</span>
+      <div className="hidden items-center gap-2 text-end xl:flex">
+        <SunIcon aria-hidden="true" className="h-4 w-4 text-fg-muted" />
+        <span className="leading-tight">
+          <span className="num block text-meta font-medium text-fg-secondary">
+            {currentUser.temperatureC}°C
           </span>
-        </div>
+          <span className="block text-label text-fg-muted">{t.city}</span>
+        </span>
       </div>
     </header>
   );

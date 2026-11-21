@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Bot, Send, RotateCcw, X } from "lucide-react";
-import TopBar from "../components/logistics-dashboard/TopBar";
-import SidebarNav from "../components/logistics-dashboard/SidebarNav";
-import Footer from "../components/logistics-dashboard/Footer";
+import AppLayout from "../components/layout/AppLayout";
+import { Bot, Send, RotateCcw } from "lucide-react";
 import { useLanguage, useT } from "../i18n/LanguageContext";
-import { dashboardDict } from "../i18n/dashboardDict";
 import { agentDemoDict } from "../i18n/pages/agentDemo";
 import { agentDemoScript } from "../data/agentDemoScript";
 
@@ -28,9 +25,7 @@ import { agentDemoScript } from "../data/agentDemoScript";
 const THINKING_DELAY = 900;
 
 export default function AgentDemo() {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const t = useT(agentDemoDict);
-  const common = useT(dashboardDict);
   const { lang } = useLanguage();
   const script = agentDemoScript[lang] ?? agentDemoScript.fr;
 
@@ -88,29 +83,7 @@ export default function AgentDemo() {
   };
 
   return (
-    <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950">
-      <TopBar onMenuClick={() => setMobileNavOpen(true)} />
-
-      <div className="flex flex-1 overflow-hidden">
-        <SidebarNav className="hidden lg:flex" />
-
-        {mobileNavOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden">
-            <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 start-0">
-              <SidebarNav className="!flex h-full" />
-            </div>
-            <button
-              onClick={() => setMobileNavOpen(false)}
-              aria-label={common.closeMenu}
-              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        )}
-
-        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
+    <AppLayout>
           <div>
             <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
@@ -231,10 +204,6 @@ export default function AgentDemo() {
               <p className="mt-2 text-[11px] text-slate-400 dark:text-slate-500">{t.disclaimer}</p>
             </div>
           </div>
-        </main>
-      </div>
-
-      <Footer />
-    </div>
+        </AppLayout>
   );
 }

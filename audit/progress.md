@@ -10,3 +10,4 @@
 | C6 | Demo-account gate (on `main`) | `01c484d` | `app/Http/Middleware/HandleInertiaRequests.php`, `resources/js/Pages/Auth/Login.jsx`, `tests/Feature/AppEnvSharedPropTest.php` | D3 | (before the gate existed) `php artisan test` filtered: 41 passed, incl. 2 new |
 | G | Gate + rebaseline + SECURITY | `44a427b` | audit/scripts (gate, selftest, measure-debt), SECURITY.md, content-exceptions.md, backlog.md | D1, D2, D4, D5 | GREEN |
 | 2 | Tokens | `832b31e` | index.css, app.blade.php, ThemeContext.jsx, LanguageContext.jsx, ui-prefs.json, app.jsx; deleted tailwind.config.js, resources/css/app.css; package.json (2 font devDeps) | D6–D15 | GREEN |
+| 3 | Primitives + status module | `208eb8d` | components/ui/* (17 files), FlashBanner, 14 files de-mapped (see commit), common.js (+dismiss), extract-strings.mjs | D16–D20 | GREEN; smoke: 0 console errors / 23 routes |

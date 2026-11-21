@@ -252,6 +252,28 @@ if (plan.sidebarCollapse) {
   report.checks.sidebarCollapse = { ...result, animated, ok: !result.error && result.collapsed < result.expanded && result.reExpanded === result.expanded };
 }
 
+if (plan.mobileDrawer) {
+  await viewport(390, 844);
+  await prefs("fr", "dark");
+  await goto(`${base}${plan.mobileDrawer.path}`);
+  const opened = await evaluate(`(async () => {
+    const btn = document.querySelector('header button');
+    btn.click();
+    await new Promise((r) => setTimeout(r, 400));
+    const dialog = document.querySelector('[role=dialog]');
+    return {
+      open: Boolean(dialog && dialog.querySelector('[data-sidebar]')),
+      focusInside: Boolean(dialog && dialog.contains(document.activeElement)),
+      links: dialog ? dialog.querySelectorAll('a[href]').length : 0,
+    };
+  })()`);
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await sleep(400);
+  const closed = await evaluate("!document.querySelector('[role=dialog]')");
+  report.checks.mobileDrawer = { ...opened, closedOnEscape: closed, ok: opened.open && opened.focusInside && closed };
+}
+
 if (plan.printPdf) {
   await viewport(1440, 900);
   for (const theme of ["light", "dark"]) {

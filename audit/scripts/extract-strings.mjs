@@ -359,7 +359,10 @@ const isIdentifier = (s) => /^[A-Za-z_$][\w$]*$/.test(s) && /[a-z][A-Z]|^[A-Z][a
 const isColor = (s) => /^#[0-9a-f]{3,8}$/i.test(s) || /^url\(#[\w-]+\)$/.test(s);
 // Floating/Headless UI placement values ("bottom end", "top start").
 const isPlacement = (s) => /^(top|bottom|left|right|start|end)( (start|end|left|right|top|bottom|center))?$/.test(s);
-const isCode = (s) => TOKEN_LIKE.test(s) || isClassList(s) || isIdentifier(s) || isColor(s) || isPlacement(s);
+// CSS media queries passed to matchMedia ("(prefers-color-scheme: dark)").
+const isMediaQuery = (s) => /^\((?:min-|max-|prefers-)[a-z-]+:\s*[\w.-]+\)$/.test(s);
+const isCode = (s) =>
+  TOKEN_LIKE.test(s) || isClassList(s) || isIdentifier(s) || isColor(s) || isPlacement(s) || isMediaQuery(s);
 const isProseStrict = (s) => /\s|[A-Z]|[^\x00-\x7F]/.test(s) && !isCode(s);
 const isProseLenient = (s) => !isCode(s);
 

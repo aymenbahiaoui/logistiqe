@@ -32,5 +32,6 @@
   ],
   "scrollRestore": { "from": "/stock", "to": "/livraisons" },
   "sidebarCollapse": { "path": "/stock" },
+  "mobileDrawer": { "path": "/stock" },
   "printPdf": { "path": "/livraisons/1/feuille-de-route" }
 }

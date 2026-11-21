@@ -1,13 +1,10 @@
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy } from "react";
+import AppLayout from "../components/layout/AppLayout";
 import { Deferred } from "@inertiajs/react";
-import { X, Package } from "lucide-react";
-import TopBar from "../components/logistics-dashboard/TopBar";
-import SidebarNav from "../components/logistics-dashboard/SidebarNav";
-import Footer from "../components/logistics-dashboard/Footer";
+import { Package } from "lucide-react";
 import KpiCard from "../components/logistics-dashboard/KpiCard";
 import { DemandChartSkeleton } from "../components/logistics-dashboard/ChartSkeletons";
 import { useLanguage, useT } from "../i18n/LanguageContext";
-import { dashboardDict } from "../i18n/dashboardDict";
 import { forecastDict } from "../i18n/pages/forecast";
 
 // recharts (~348 kB raw / ~103 kB gzipped) is code-split away from this
@@ -36,35 +33,11 @@ const DemandChart = lazy(() => import("../components/logistics-dashboard/DemandC
  * props instead of reading its own hardcoded import (see DemandChart.jsx).
  */
 export default function Forecast({ forecastPageStats, stockoutRisks, demandChartData, defaultActiveChartIndex }) {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const t = useT(forecastDict);
-  const common = useT(dashboardDict);
   const { locale } = useLanguage();
 
   return (
-    <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950">
-      <TopBar onMenuClick={() => setMobileNavOpen(true)} />
-
-      <div className="flex flex-1 overflow-hidden">
-        <SidebarNav className="hidden lg:flex" />
-
-        {mobileNavOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden">
-            <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 start-0">
-              <SidebarNav className="!flex h-full" />
-            </div>
-            <button
-              onClick={() => setMobileNavOpen(false)}
-              aria-label={common.closeMenu}
-              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        )}
-
-        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
+    <AppLayout>
           <div>
             <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
@@ -110,10 +83,6 @@ export default function Forecast({ forecastPageStats, stockoutRisks, demandChart
               )}
             </div>
           </div>
-        </main>
-      </div>
-
-      <Footer />
-    </div>
+        </AppLayout>
   );
 }

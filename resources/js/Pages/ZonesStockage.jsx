@@ -1,10 +1,8 @@
 import { useState } from "react";
+import AppLayout from "../components/layout/AppLayout";
 import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { useForm, Deferred } from "@inertiajs/react";
-import { Plus, X, ArrowRight } from "lucide-react";
-import TopBar from "../components/logistics-dashboard/TopBar";
-import SidebarNav from "../components/logistics-dashboard/SidebarNav";
-import Footer from "../components/logistics-dashboard/Footer";
+import { Plus, ArrowRight } from "lucide-react";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
 import { useLanguage, useT } from "../i18n/LanguageContext";
 import { dashboardDict, tr } from "../i18n/dashboardDict";
@@ -194,7 +192,6 @@ function KpiEntrepot({ kpi }) {
 }
 
 export default function ZonesStockage({ zones, typeOptions, recommandationsReimplantation, kpiEntrepot }) {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [ajoutOuvert, setAjoutOuvert] = useState(false);
   const t = useT(zonesDict);
   const c = useT(commonDict);
@@ -218,29 +215,7 @@ export default function ZonesStockage({ zones, typeOptions, recommandationsReimp
   };
 
   return (
-    <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950">
-      <TopBar onMenuClick={() => setMobileNavOpen(true)} />
-
-      <div className="flex flex-1 overflow-hidden">
-        <SidebarNav className="hidden lg:flex" />
-
-        {mobileNavOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden">
-            <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 start-0">
-              <SidebarNav className="!flex h-full" />
-            </div>
-            <button
-              onClick={() => setMobileNavOpen(false)}
-              aria-label={d.closeMenu}
-              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        )}
-
-        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
+    <AppLayout>
           <FlashBanner />
 
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -316,11 +291,7 @@ export default function ZonesStockage({ zones, typeOptions, recommandationsReimp
               <KpiEntrepot kpi={kpiEntrepot} />
             </Deferred>
           </div>
-        </main>
-      </div>
-
-      <Footer />
-    </div>
+        </AppLayout>
   );
 }
 

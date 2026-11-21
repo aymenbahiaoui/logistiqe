@@ -16,11 +16,15 @@ import {
   TrendingUp,
   Sun as SunIcon,
   Moon,
-  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
 import { useTheme } from "../../theme/ThemeContext";
+import { cx } from "../ui/cx";
+import { StatusDot } from "../ui/Chip";
+import { Brand, UserMenu } from "./TopBar";
 import { useT } from "../../i18n/LanguageContext";
 import { sidebarNav } from "../../data/dashboardData";
 
@@ -192,9 +196,14 @@ export default function SidebarNav({ className = "" }) {
   // route itself still exists server-side for direct navigation/tests (see
   // App\Http\Controllers\DlcController).
   const aDesProduitsPerissables = Boolean(props.auth?.company?.aDesProduitsPerissables);
-  const [collapsed, setCollapsed] = useState(
-    () => typeof window !== "undefined" && window.localStorage.getItem(COLLAPSED_STORAGE_KEY) === "1"
-  );
+  // A saved choice always wins. With none saved, the sidebar starts as the
+  // icon rail below 1440px (redesign brief §6) and expanded above.
+  const [collapsed, setCollapsed] = useState(() => {
+    if (typeof window === "undefined") return false;
+    const saved = window.localStorage.getItem(COLLAPSED_STORAGE_KEY);
+    if (saved === "1" || saved === "0") return saved === "1";
+    return window.matchMedia?.("(max-width: 1439px)").matches ?? false;
+  });
 
   const navRef = useRef(null);
 
@@ -221,48 +230,51 @@ export default function SidebarNav({ className = "" }) {
     return currentPath === route(routeName, undefined, false);
   };
 
+  const company = props.auth?.company;
+
   return (
     <aside
-      className={`flex w-[200px] shrink-0 flex-col border-e border-slate-200 bg-white transition-[width] duration-200 dark:border-white/10 dark:bg-navy-900/60 ${
-        collapsed ? "lg:w-16" : ""
-      } ${className}`}
+      data-sidebar=""
+      className={cx(
+        "flex w-62 shrink-0 flex-col border-e border-line bg-surface transition-[width] duration-200 ease-out",
+        collapsed && "lg:w-14",
+        className
+      )}
     >
-      <div
-        className={`hidden lg:flex border-b border-slate-100 dark:border-white/10 p-3 ${
-          collapsed ? "justify-center" : ""
-        }`}
-      >
+      <div className={cx("hidden h-13 shrink-0 items-center gap-2 border-b border-line-subtle px-3 lg:flex", collapsed && "lg:justify-center lg:px-0")}>
+        {!collapsed && <Brand className="min-w-0 flex-1" />}
         <button
+          data-sidebar-toggle=""
           onClick={toggleCollapsed}
           aria-label={collapsed ? t.expand : t.collapse}
           aria-expanded={!collapsed}
           title={collapsed ? t.expand : t.collapse}
-          className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white transition-colors"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-fg-muted transition-colors duration-150 hover:bg-hover hover:text-fg"
         >
-          <Menu className="h-4 w-4" />
+          {collapsed ? <PanelLeftOpen className="h-4 w-4 rtl:-scale-x-100" /> : <PanelLeftClose className="h-4 w-4 rtl:-scale-x-100" />}
         </button>
       </div>
+
+      {company && (
+        <div className={cx("shrink-0 border-b border-line-subtle px-4 py-3", collapsed && "lg:hidden")}>
+          <p className="truncate text-body font-medium text-fg">{company.name}</p>
+          {company.planLabel && <p className="truncate text-meta text-fg-muted">{company.planLabel}</p>}
+        </div>
+      )}
 
       <nav
         ref={navRef}
         onScroll={saveScroll}
-        className={`flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-4 ${
-          collapsed ? "lg:space-y-3 lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden" : ""
-        }`}
+        className={cx(
+          "flex-1 space-y-5 overflow-y-auto overflow-x-hidden px-2 py-3",
+          collapsed && "lg:space-y-3 lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden"
+        )}
       >
         {sections.map((section, index) => (
           <div key={section.key}>
-            {collapsed && index > 0 && (
-              <div className="hidden lg:block mx-auto mb-3 h-px w-6 bg-slate-200 dark:bg-white/10" />
-            )}
-            <p
-              className={`px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 ${
-                collapsed ? "lg:hidden" : ""
-              }`}
-            >
-              {t.sections[section.key]}
-            </p>
-            <div className="space-y-0.5">
+            {collapsed && index > 0 && <div className="mx-auto mb-3 hidden h-px w-6 bg-line lg:block" />}
+            <p className={cx("label-caps mb-1 px-2 text-fg-muted", collapsed && "lg:hidden")}>{t.sections[section.key]}</p>
+            <div className="space-y-px">
               {section.keys.map((key) => {
                 if (key === "dlc" && !aDesProduitsPerissables) return null;
                 const item = sidebarNav.find((n) => n.key === key);
@@ -276,29 +288,22 @@ export default function SidebarNav({ className = "" }) {
                     href={route(routeNames[item.key])}
                     aria-current={isActive ? "page" : undefined}
                     title={collapsed ? label : undefined}
-                    className={`group relative flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-brand-500/40 ${
-                      collapsed ? "lg:mx-auto lg:h-10 lg:w-10 lg:justify-center lg:p-0" : ""
-                    } ${
+                    className={cx(
+                      "group flex h-8 w-full items-center gap-2 rounded-sm border-s-2 px-2 text-body transition-colors duration-150",
+                      collapsed && "lg:mx-auto lg:h-9 lg:w-9 lg:justify-center lg:border-s-0 lg:px-0",
                       isActive
-                        ? "bg-brand-600/10 text-brand-700 dark:bg-brand-600/15 dark:text-white"
-                        : "text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white"
-                    }`}
-                  >
-                    {isActive && (
-                      <span
-                        className={`absolute start-0 top-1/2 h-4/5 w-[3px] -translate-y-1/2 rounded-e-full bg-brand-600 ${
-                          collapsed ? "lg:hidden" : ""
-                        }`}
-                      />
+                        ? "border-accent bg-accent-subtle font-medium text-fg"
+                        : "border-transparent text-fg-secondary hover:bg-hover hover:text-fg"
                     )}
+                  >
                     <Icon
-                      className={`shrink-0 transition-colors ${collapsed ? "h-4 w-4 lg:h-[18px] lg:w-[18px]" : "h-4 w-4"} ${
-                        isActive
-                          ? "text-brand-600 dark:text-brand-400"
-                          : "text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300"
-                      }`}
+                      aria-hidden="true"
+                      className={cx(
+                        "h-5 w-5 shrink-0 transition-colors duration-150",
+                        isActive ? "text-accent-text" : "text-fg-muted group-hover:text-fg-secondary"
+                      )}
                     />
-                    <span className={`truncate ${collapsed ? "lg:hidden" : ""}`}>{label}</span>
+                    <span className={cx("truncate", collapsed && "lg:hidden")}>{label}</span>
                   </Link>
                 );
               })}
@@ -307,13 +312,13 @@ export default function SidebarNav({ className = "" }) {
         ))}
       </nav>
 
-      <div className="border-t border-slate-100 dark:border-white/10 p-3 space-y-3">
+      <div className="shrink-0 space-y-2 border-t border-line-subtle p-2">
         <div className="grid grid-cols-2 gap-2 sm:hidden">
           <button
             onClick={toggle}
             title={themeLabel}
             aria-label={themeLabel}
-            className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5 transition-colors"
+            className="flex h-9 items-center justify-center gap-2 rounded-sm border border-line text-body text-fg-secondary transition-colors duration-150 hover:bg-hover hover:text-fg"
           >
             {theme === "dark" ? <SunIcon className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             {theme === "dark" ? t.light : t.dark}
@@ -321,32 +326,22 @@ export default function SidebarNav({ className = "" }) {
           <Link
             href={route(routeNames.settings)}
             aria-current={isItemActive("settings") ? "page" : undefined}
-            className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5 transition-colors"
+            className="flex h-9 items-center justify-center gap-2 rounded-sm border border-line text-body text-fg-secondary transition-colors duration-150 hover:bg-hover hover:text-fg"
           >
             <Settings className="h-4 w-4" />
             {t.shortSettings}
           </Link>
         </div>
 
-        <div
-          title={collapsed ? t.status : undefined}
-          className={`rounded-lg bg-slate-50 dark:bg-white/5 px-3 py-2.5 ${collapsed ? "lg:px-0" : ""}`}
-        >
-          <div
-            className={`flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 ${
-              collapsed ? "lg:justify-center" : ""
-            }`}
-          >
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span className={collapsed ? "lg:hidden" : ""}>{t.status}</span>
+        <div title={collapsed ? t.status : undefined} className={cx("px-2 py-1", collapsed && "lg:flex lg:justify-center lg:px-0")}>
+          <div className="flex items-center gap-2 text-meta text-fg-secondary">
+            <StatusDot tone="success" />
+            <span className={cx(collapsed && "lg:hidden")}>{t.status}</span>
           </div>
-          <p className={`mt-1 text-[11px] text-slate-400 dark:text-slate-500 ${collapsed ? "lg:hidden" : ""}`}>
-            {t.lastSync}
-          </p>
+          <p className={cx("ps-4 text-label text-fg-muted", collapsed && "lg:hidden")}>{t.lastSync}</p>
         </div>
+
+        <UserMenu collapsed={collapsed} />
       </div>
     </aside>
   );

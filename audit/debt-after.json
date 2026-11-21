@@ -18,7 +18,7 @@
     {
       "metric": "`rounded-full`",
       "phase1": "184",
-      "inScope": 106,
+      "inScope": 102,
       "excluded": 71,
       "target": "avatars and status dots only"
     },
@@ -32,14 +32,14 @@
     {
       "metric": "`rounded-xl`",
       "phase1": "61",
-      "inScope": 38,
+      "inScope": 36,
       "excluded": 22,
       "target": "0"
     },
     {
       "metric": "Grey shades (distinct colour values)",
       "phase1": "34 ¹",
-      "inScope": 34,
+      "inScope": 32,
       "excluded": 25,
       "target": "11 neutral token steps"
     },
@@ -53,7 +53,7 @@
     {
       "metric": "Hues (distinct shade values)",
       "phase1": "69 ¹",
-      "inScope": 75,
+      "inScope": 74,
       "excluded": 58,
       "target": "—"
     },
@@ -81,21 +81,21 @@
     {
       "metric": "Arbitrary px values (distinct)",
       "phase1": "19",
-      "inScope": 18,
+      "inScope": 12,
       "excluded": 4,
       "target": "0"
     },
     {
       "metric": "Arbitrary px values (occurrences)",
       "phase1": "—",
-      "inScope": 217,
+      "inScope": 175,
       "excluded": 27,
       "target": "0"
     },
     {
       "metric": "Shadow utilities (occurrences)",
       "phase1": "75 ²",
-      "inScope": 36,
+      "inScope": 17,
       "excluded": 43,
       "target": "overlays and sticky headers only"
     },
@@ -130,7 +130,7 @@
     {
       "metric": "App shell copies (files importing SidebarNav)",
       "phase1": "20",
-      "inScope": 20,
+      "inScope": 1,
       "excluded": 0,
       "target": "1 shared AppLayout"
     },
@@ -159,13 +159,13 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 258,
+      "inScope": 239,
       "excluded": 147,
       "target": "0 (4px scale)"
     },
     {
       "metric": "Off-scale spacing utilities (distinct)",
-      "inScope": 24,
+      "inScope": 20,
       "excluded": 24,
       "target": "0"
     },

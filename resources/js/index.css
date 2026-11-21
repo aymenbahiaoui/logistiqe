@@ -96,6 +96,9 @@
 
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 
+  /* 1440px: full layout with the dashboard's side column (brief §6). */
+  --breakpoint-3xl: 90rem;
+
   /* Legacy palette — kept only while pages are migrated and for the landing
      page (out of scope), which uses these class names. Removed in the sweep
      phase once no in-scope reference remains. */
@@ -312,10 +315,25 @@
     color: var(--accent-fg);
   }
 
+  /* Lucide icons at 1.5px stroke in the authenticated app (landing unchanged). */
+  .app-shell svg.lucide,
+  #headlessui-portal-root svg.lucide {
+    stroke-width: 1.5;
+  }
+
   /* One visible focus ring for every interactive element. */
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
+  }
+
+  /* Paper is white whatever the screen theme. */
+  @media print {
+    html,
+    body {
+      background: #ffffff !important;
+      color: #000000;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
