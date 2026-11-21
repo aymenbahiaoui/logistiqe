@@ -1,8 +1,9 @@
 import { Suspense, lazy } from "react";
 import AppLayout from "../components/layout/AppLayout";
+import PageHeader from "../components/ui/PageHeader";
 import { Deferred } from "@inertiajs/react";
 import { Package } from "lucide-react";
-import KpiCard from "../components/logistics-dashboard/KpiCard";
+import KpiCard, { KpiRow } from "../components/logistics-dashboard/KpiCard";
 import { DemandChartSkeleton } from "../components/logistics-dashboard/ChartSkeletons";
 import { useLanguage, useT } from "../i18n/LanguageContext";
 import { forecastDict } from "../i18n/pages/forecast";
@@ -38,16 +39,13 @@ export default function Forecast({ forecastPageStats, stockoutRisks, demandChart
 
   return (
     <AppLayout>
-          <div>
-            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
-          </div>
+          <PageHeader title={t.title} description={t.subtitle} />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <KpiRow count={forecastPageStats.length}>
             {forecastPageStats.map((kpi) => (
               <KpiCard key={kpi.key} kpi={kpi} />
             ))}
-          </div>
+          </KpiRow>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div className="lg:col-span-2">
@@ -58,22 +56,22 @@ export default function Forecast({ forecastPageStats, stockoutRisks, demandChart
               </Suspense>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.risk}</h2>
+            <div className="rounded-md border border-line bg-surface p-4">
+              <h2 className="text-heading font-semibold text-fg mb-4">{t.risk}</h2>
               {stockoutRisks.length === 0 ? (
-                <p className="text-[13px] text-slate-400 dark:text-slate-500">{t.noRisk}</p>
+                <p className="text-body text-fg-muted">{t.noRisk}</p>
               ) : (
                 <ul className="space-y-3">
                   {stockoutRisks.map((r) => (
                     <li key={r.sku} className="flex items-start gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-warning-subtle text-warning">
                         <Package className="h-4.5 w-4.5" />
                       </span>
                       <div>
-                        <p className="text-[13px] font-medium text-slate-800 dark:text-slate-100">
+                        <p className="text-body font-medium text-fg">
                           {r.sku} – {r.product}
                         </p>
-                        <p className="text-[11px] text-slate-400 dark:text-slate-500">
+                        <p className="text-label text-fg-muted">
                           {t.stockout(r.daysLeft)} · {t.order(r.recommendedQty.toLocaleString(locale))}
                         </p>
                       </div>
