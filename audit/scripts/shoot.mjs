@@ -168,9 +168,13 @@ async function login() {
     set(document.querySelector('input[type=password]'), ${JSON.stringify(password)});
     document.querySelector('form').requestSubmit();
     return true; })()`);
-  await sleep(1500);
+  // Wait for the post-login redirect (slow responses happen while assets rebuild).
+  let path = "/login";
+  for (let i = 0; i < 20 && path === "/login"; i++) {
+    await sleep(500);
+    path = await evaluate("location.pathname");
+  }
   await idle();
-  const path = await evaluate("location.pathname");
   if (path === "/login") throw new Error("Login failed");
 }
 

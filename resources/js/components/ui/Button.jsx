@@ -67,4 +67,12 @@ export const IconButton = forwardRef(function IconButton(
   );
 });
 
+/**
+ * Accessible name + native tooltip from one value, for icon-only buttons:
+ *   <IconButton {...labelProps(c.edit)}><Pencil /></IconButton>
+ */
+export function labelProps(text) {
+  return { "aria-label": text, title: text };
+}
+
 export default Button;

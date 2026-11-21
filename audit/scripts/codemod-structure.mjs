@@ -63,6 +63,41 @@ for (const file of process.argv.slice(2)) {
   // Textareas sharing inputClass need their height back.
   src = src.replace(/(<textarea[\s\S]*?className=\{`)\$\{inputClass\}/g, "$1${inputClass} h-auto py-2");
 
+  // 2c. Row edit/delete buttons with visible labels -> ghost icon buttons. The
+  //     label moves to aria-label + title through labelProps(), one read each.
+  const ICONS = { edit: "Pencil", delete: "Trash2" };
+  let iconized = false;
+  src = src.replace(
+    /<button onClick=\{([^{}]*(?:\([^)]*\))?[^{}]*)\}( disabled=\{[^{}]+\})? className=\{secondaryButtonClass\}>\s*\{(\w+)\.(edit|delete)\}\s*<\/button>/g,
+    (m, onClick, disabled, dict, key) => {
+      iconized = true;
+      return `<IconButton size="sm" variant="ghost" onClick={${onClick}}${disabled ?? ""} {...labelProps(${dict}.${key})}${key === "delete" ? ' className="hover:text-danger"' : ""}>\n            <${ICONS[key]} className="h-4 w-4" />\n          </IconButton>`;
+    }
+  );
+  if (iconized) {
+    src = addImport(src, 'import { IconButton, labelProps } from "../components/ui/Button";');
+    src = src.replace(/import \{([^}]*)\} from "lucide-react";/, (m, names) => {
+      const set = new Set(names.split(",").map((s) => s.trim()).filter(Boolean));
+      set.add("Pencil");
+      set.add("Trash2");
+      return `import { ${[...set].join(", ")} } from "lucide-react";`;
+    });
+    if (!/from "lucide-react"/.test(src)) src = addImport(src, 'import { Pencil, Trash2 } from "lucide-react";');
+    log.push("row icon buttons");
+  }
+
+  // 2d. Active / inactive badge -> shared chip
+  src = src.replace(
+    /className=\{`inline-flex rounded-sm px-3 py-1 text-meta font-medium whitespace-nowrap \$\{\s*(\w+)\.actif\s*\?\s*"bg-success-subtle text-success"\s*:\s*"bg-pressed text-fg-secondary"\s*\}`\}/g,
+    (m, v) => {
+      log.push("actif chip");
+      return `className={chipClass(${v}.actif ? "success" : "neutral")}`;
+    }
+  );
+  if (log.includes("actif chip") && !/\bchipClass\b.*from/.test(src)) {
+    src = addImport(src, 'import { chipClass } from "../components/ui/status";');
+  }
+
   // 3. Section headings
   src = src.replace(/<h2 className="text-body font-semibold text-fg( mb-\d)?"/g, (m, mb) => {
     log.push("h2");

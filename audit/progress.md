@@ -19,3 +19,4 @@
 | 8.2 | Livraisons | `1267329` | Pages/Livraisons.jsx, shoot.mjs, known-debt D4 | D58 | GREEN |
 | 8.3 | AlertsJournal | `5408477` | Pages/AlertsJournal.jsx, audit/scripts/codemod-tokens.mjs | D59, D60 | GREEN |
 | 8.4 | Achats | `d1f93f7` | Pages/Achats.jsx, codemod-structure.mjs, Table.jsx (inset, num span), DataTable, KpiCard, RevenueKpiCard, index.css (select, bidi) | D61–D63 | GREEN |
+| 8.5 | Dlc | `20e6e32` | Pages/Dlc.jsx, Table.jsx, DataTable.jsx (tabular figures) | D64 | GREEN |
