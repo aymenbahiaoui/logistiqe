@@ -36,6 +36,11 @@ if (!/^[a-z0-9-]+$/.test(label ?? "")) throw new Error("--label must be [a-z0-9-
 const COMMAND = `node audit/scripts/extract-strings.mjs --label ${label}`;
 
 const LANGS = new Set(["fr", "en", "ar"]);
+// Array / string members read after a translation value (not part of its key).
+const METHODS = new Set([
+  "map", "forEach", "filter", "find", "some", "every", "reduce", "slice", "join", "includes",
+  "length", "replace", "split", "toUpperCase", "toLowerCase", "trim", "concat", "at",
+]);
 const COPY_ATTRS = new Set(["aria-label", "title", "placeholder", "alt"]);
 const STYLE_ATTRS = new Set(["className", "style"]);
 
@@ -141,7 +146,11 @@ function define(dictId, lang, path, value) {
   if (!definedPaths.has(dictId)) definedPaths.set(dictId, new Set());
   const set = definedPaths.get(dictId);
   const parts = path.split(".");
-  for (let i = 1; i <= parts.length; i++) set.add(parts.slice(0, i).join("."));
+  for (let i = 1; i <= parts.length; i++) {
+    const prefix = parts.slice(0, i).join(".");
+    set.add(prefix);
+    set.add(prefix.replace(/\[\d+\]$/, "")); // `items[0]` also defines `items`
+  }
 }
 
 function flatten(node, code, path, emit) {
@@ -304,6 +313,9 @@ for (const { rel } of files) {
             (parent.isMemberExpression() || parent.isOptionalMemberExpression()) && parent.node.object === cur.node;
           if (!isMember) break;
           const prop = parent.node.property;
+          // `t.items.map(...)`, `t.text.replace(...)`, `t.list.length`: the key is
+          // the value being read; the method or length after it is code.
+          if (!parent.node.computed && segs.length && METHODS.has(prop.name)) break;
           if (!parent.node.computed) segs.push(prop.name);
           else if (prop.type === "StringLiteral" || prop.type === "NumericLiteral") segs.push(String(prop.value));
           else {

@@ -3,8 +3,8 @@
 - label: after
 - command: node audit/scripts/extract-strings.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: 50a3134c9d82036d7fc942204575a5fc8471e6dd (working tree has uncommitted changes under resources/)
-- excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
+- generated at HEAD: 5412f1c9e53408ccadf2c096a5db4a44327b3e5d
+- excluded (landing): 
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
 
@@ -24,10 +24,10 @@ Kinds:
 
 | Kind | Count |
 |---|---|
-| computed | 3 |
+| computed | 4 |
 | tr | 58 |
 | whole-dictionary-escapes | 1 |
-| **total** | **62** |
+| **total** | **63** |
 
 ## Sites
 
@@ -54,6 +54,7 @@ Kinds:
 | components/logistics-dashboard/TasksPanel.jsx:27 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, task.label)` |
 | components/logistics-dashboard/TasksPanel.jsx:49 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, task.label)` |
 | components/logistics-dashboard/TopProducts.jsx:40 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, p.name)` |
+| components/Navbar.jsx:24 | `t` | i18n/translations.js#translations | computed | `t.nav.links[i]` |
 | Pages/Achats.jsx:156 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.montantManquantDh)` |
 | Pages/Achats.jsx:187 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.amount)` |
 | Pages/Achats.jsx:195 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.montantManquantDh)` |

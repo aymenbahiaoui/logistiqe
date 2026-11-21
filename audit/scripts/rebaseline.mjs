@@ -30,6 +30,10 @@ try {
   // scope.mjs pins BASELINE_SHA; its listing, git info and paths resolve inside the worktree.
   const out = run("node audit/scripts/extract-strings.mjs --label before", tree).trim();
   console.log(`extracted at ${BASELINE_SHA.slice(0, 7)}: ${out}`);
+  // Debt numbers of the baseline, measured with the current scope and rules.
+  run("node audit/scripts/measure-debt.mjs --label before", tree);
+  for (const f of ["debt-before.md", "debt-before.json"]) cpSync(join(tree, "audit", f), join(REPO_ROOT, "audit", f));
+  console.log("debt-before.md / .json regenerated at the baseline");
   for (const f of FILES) {
     const before = body(join(REPO_ROOT, "audit", f));
     const after = body(join(tree, "audit", f));

@@ -1,12 +1,24 @@
 # label: after
 # command: node audit/scripts/extract-strings.mjs --label after
 # baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-# generated at HEAD: 50a3134c9d82036d7fc942204575a5fc8471e6dd (working tree has uncommitted changes under resources/)
-# excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
+# generated at HEAD: 5412f1c9e53408ccadf2c096a5db4a44327b3e5d
+# excluded (landing): 
 # excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 # exclusion list defined in: audit/scripts/scope.mjs
 # contents: kind | file | "value" | occurrences  (kinds: text, attr:<name>, expr, code, data)
 attr:alt | components/Logo.jsx | "Intelligence Logistique" | 1
+attr:animate | components/AIAgents.jsx | "0 0 0px rgba(59,125,250,0.35)" | 2
+attr:animate | components/AIAgents.jsx | "0 0 36px rgba(59,125,250,0.35)" | 1
+attr:animate | components/Transportation.jsx | "0 0 0px rgba(59,125,250,0.4)" | 2
+attr:animate | components/Transportation.jsx | "0 0 40px rgba(59,125,250,0.5)" | 1
+attr:animate | components/Vision.jsx | "0 0 0px rgba(59,125,250,0.4)" | 2
+attr:animate | components/Vision.jsx | "0 0 40px rgba(59,125,250,0.5)" | 1
+attr:aria-label | components/Navbar.jsx | "Toggle menu" | 1
+attr:href | components/Ambition.jsx | "#partnership" | 1
+attr:href | components/Hero.jsx | "#partnership" | 1
+attr:href | components/Hero.jsx | "#vision" | 1
+attr:href | components/Navbar.jsx | "#partnership" | 2
+attr:href | components/Navbar.jsx | "#top" | 1
 attr:tickFormatter | components/logistics-dashboard/DemandChart.jsx | "K" | 1
 attr:tickFormatter | components/logistics-dashboard/ForecastChart.jsx | "K" | 1
 code | Pages/Achats.jsx | "·" | 1
@@ -16,6 +28,16 @@ code | Pages/Auth/Login.jsx | "Demo@2026" | 1
 code | Pages/FournisseurDetail.jsx | "Clock3" | 1
 code | Pages/FournisseurDetail.jsx | "—" | 7
 code | Pages/ZonesStockage.jsx | "—" | 1
+code | components/HeroGraphic.jsx | "Casablanca" | 2
+code | components/HeroGraphic.jsx | "L" | 1
+code | components/HeroGraphic.jsx | "M" | 1
+code | components/HeroGraphic.jsx | "Q" | 1
+code | components/HeroGraphic.jsx | "Rabat" | 2
+code | components/HeroGraphic.jsx | "Tanger" | 1
+code | components/HeroGraphic.jsx | "Tangier" | 1
+code | components/HeroGraphic.jsx | "الدار البيضاء" | 1
+code | components/HeroGraphic.jsx | "الرباط" | 1
+code | components/HeroGraphic.jsx | "طنجة" | 1
 code | theme/ThemeContext.jsx | "useTheme must be used within ThemeProvider" | 1
 data | data/dashboardData.js | "#1e40af" | 1
 data | data/dashboardData.js | "#EXP-7830" | 1
@@ -491,6 +513,7 @@ expr | Pages/Stock.jsx | "·" | 2
 expr | Pages/Stock.jsx | "—" | 1
 expr | Pages/Stock.jsx | "€" | 1
 expr | Pages/ZonesStockage.jsx | "—" | 1
+expr | components/Ambition.jsx | "{year}" | 1
 text | Pages/Achats.jsx | "%" | 1
 text | Pages/Achats.jsx | "+" | 1
 text | Pages/Achats.jsx | "·" | 1
@@ -533,8 +556,14 @@ text | Pages/Rapports.jsx | "·" | 1
 text | Pages/Roi.jsx | "—" | 1
 text | Pages/Stock.jsx | "SKU" | 1
 text | Pages/Stock.jsx | "—" | 1
+text | components/Ambition.jsx | "INTELLIGENCE" | 1
+text | components/Ambition.jsx | "LOGISTIQUE" | 1
 text | components/AuthLayout.jsx | "INTELLIGENCE" | 1
 text | components/AuthLayout.jsx | "LOGISTIQUE" | 1
+text | components/Hero.jsx | "INTELLIGENCE" | 1
+text | components/Hero.jsx | "LOGISTIQUE" | 1
+text | components/Navbar.jsx | "INTELLIGENCE" | 1
+text | components/Navbar.jsx | "LOGISTIQUE" | 1
 text | components/logistics-dashboard/AiRecommendations.jsx | "→" | 1
 text | components/logistics-dashboard/AlertsPanel.jsx | "→" | 1
 text | components/logistics-dashboard/DemandChart.jsx | ":" | 1

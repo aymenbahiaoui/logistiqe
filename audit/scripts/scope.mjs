@@ -19,31 +19,10 @@ export const SRC_ROOT = "resources/js";
 // Out of scope for the redesign (decision of 2026-11-21, Phase 2 §2.3 and §3).
 // Paths are relative to SRC_ROOT. Entries ending in "/" are directory prefixes.
 export const EXCLUDED = {
-  // Public marketing site: keeps its current design, gradients and framer-motion.
-  landing: [
-    "Pages/Welcome.jsx",
-    "components/About.jsx",
-    "components/AI.jsx",
-    "components/AIAgents.jsx",
-    "components/Ambition.jsx",
-    "components/Architecture.jsx",
-    "components/Benefits.jsx",
-    "components/BusinessModel.jsx",
-    "components/Challenge.jsx",
-    "components/Customers.jsx",
-    "components/Hero.jsx",
-    "components/HeroGraphic.jsx",
-    // components/LanguageSwitcher.jsx is NOT excluded: TopBar imports it.
-    "components/Modules.jsx",
-    "components/Navbar.jsx",
-    "components/Partnership.jsx",
-    "components/Reveal.jsx",
-    "components/Roadmap.jsx",
-    "components/SectionHeading.jsx",
-    "components/SlideNumber.jsx",
-    "components/Transportation.jsx",
-    "components/Vision.jsx",
-  ],
+  // Public marketing site: moved INTO scope on 2026-11-21 (landing redesign,
+  // same design system as the app). Kept as an empty list so reports still
+  // show the category.
+  landing: [],
   // Unreferenced code kept on purpose: not restyled, not deleted, not imported.
   deadCode: ["components/dashboard/", "components/logistics-dashboard/pages/"],
 };

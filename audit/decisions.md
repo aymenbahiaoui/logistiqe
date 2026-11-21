@@ -237,3 +237,9 @@ The landing root paints its own background (`bg-white dark:bg-navy-950`), so not
 **D79 — Every table through the shared primitives.** The Imports Mapping and Review tables moved to `Table/Th/Td`; the only raw `<table>` elements left are inside `Table.jsx` and `DataTable.jsx`. The structural codemod's `<th>` rule missed a header cell whose `key` came before `className`, and the gate went red on the mismatched closing tag. Fixed on the second attempt: the cell by hand, and the rule now converts any opening `<th`.
 
 **D80 — AgentDemo and the support banner.** AgentDemo (the scripted demo page, in the sidebar but not in the Phase 8 list) received both codemods. Its transcript is a fixed 420px box, so the scripted messages arriving no longer push the suggestions down (CLS 0.013 → 0). The pinging online dot is static; the three-dot typing indicator keeps its pulse (a live status signal in the demo, disabled under reduced motion). The support-session banner is on the danger token.
+
+## Landing redesign (requested 2026-11-21, after Phase 13)
+
+Decisions taken by the owner: the same design system as the app; framer-motion removed (instant render, 150ms hover only); the deck numbers kept as a quiet section index.
+
+**D81 — The landing page joins the scope.** `EXCLUDED.landing` is now empty, and `rebaseline.mjs` re-read the baseline commit with the current rules: +82 landing call sites in keys-used and their literals; keys unchanged (`translations.js` was always read). `rebaseline.mjs` now regenerates `debt-before` too. Two extractor refinements came with it, and the baseline was re-read after each: (1) a key stops before an array/string member read after it (`t.items.map(…)` reads `items`; `.map` is code), which re-keyed 18 lines without adding or dropping any; (2) dictionary arrays (`items[0]`) also define `items` for the unresolved-key self-check: 20 false `unresolved` → 0. The gate stays green: the landing copy is now guarded like the app's.
