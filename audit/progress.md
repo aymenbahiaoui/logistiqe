@@ -39,3 +39,4 @@
 | L2 | Landing shell | `bd5ffd8` | Welcome, Navbar, SectionHeading, SlideNumber, Reveal | D81 | GREEN |
 | L3 | Landing hero | `8781d4f` | Hero.jsx, HeroGraphic.jsx | D81 | GREEN |
 | L4 | Landing sections | `da04f7a` | 14 landing sections, audit/scripts/codemod-landing.mjs, extract-strings.mjs | D82 | GREEN (attempt 2 each) |
+| L5 | Landing sweep | `d5b8752` | index.css, package.json/lock (framer-motion removed), Ambition/Partnership/Transportation, VERIFICATION addendum | D83 | GREEN |
