@@ -31,7 +31,7 @@ export default function ShipmentsPanel() {
                 </p>
                 <p className="num text-meta text-fg-muted">{trDate(s.date)}</p>
               </div>
-              <span className={`flex shrink-0 items-center gap-1.5 text-meta font-medium ${toneClasses(tone).text}`}>
+              <span className={`flex shrink-0 items-center gap-2 text-meta font-medium ${toneClasses(tone).text}`}>
                 <StatusDot tone={tone} />
                 {tr(t, s.status)}
               </span>

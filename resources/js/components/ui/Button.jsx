@@ -10,11 +10,23 @@ const VARIANTS = {
 
 const SIZES = {
   xs: "h-7 px-3 gap-1 text-meta", // 28px, inline row action inside a 32/40px table row
-  sm: "h-8 px-3 gap-1.5 text-body", // 32px, dense toolbars
+  sm: "h-8 px-3 gap-2 text-body", // 32px, dense toolbars
   md: "h-9 px-4 gap-2 text-body", // 36px, default
 };
 
 const ICON_SIZES = { sm: "h-8 w-8", md: "h-9 w-9" };
+
+const BASE =
+  "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-sm font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50";
+
+/**
+ * The Button look as a class string, for elements that cannot be the Button
+ * component (e.g. a page-local `primaryButtonClass` used on <button> and
+ * <Link> alike). Same classes as <Button variant size>.
+ */
+export function buttonClass(variant = "secondary", size = "sm") {
+  return cx(BASE, VARIANTS[variant], SIZES[size]);
+}
 
 /**
  * Button — the only button style in the authenticated app.
@@ -28,13 +40,7 @@ const Button = forwardRef(function Button(
     <Tag
       ref={ref}
       type={Tag === "button" ? type ?? "button" : type}
-      className={cx(
-        "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-sm font-medium transition-colors duration-150",
-        "disabled:pointer-events-none disabled:opacity-50",
-        VARIANTS[variant],
-        SIZES[size],
-        className
-      )}
+      className={cx(buttonClass(variant, size), className)}
       {...props}
     >
       {children}

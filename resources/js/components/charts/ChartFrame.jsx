@@ -23,7 +23,7 @@ export default function ChartFrame({ title, meta, series = [], hidden, onToggle,
               aria-pressed={!off}
               onClick={() => onToggle?.(s.key)}
               className={cx(
-                "inline-flex h-6 shrink-0 items-center gap-1.5 rounded-sm border border-line px-2 text-meta transition-colors duration-150",
+                "inline-flex h-6 shrink-0 items-center gap-2 rounded-sm border border-line px-2 text-meta transition-colors duration-150",
                 off ? "text-fg-muted line-through" : "text-fg-secondary hover:bg-hover"
               )}
             >

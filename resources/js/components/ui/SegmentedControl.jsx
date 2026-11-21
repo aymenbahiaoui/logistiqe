@@ -28,7 +28,7 @@ export default function SegmentedControl({ value, onChange, options, size = "sm"
             aria-pressed={selected}
             onClick={() => onChange(opt.value)}
             className={cx(
-              "inline-flex items-center gap-1.5 whitespace-nowrap px-3 text-body transition-colors duration-150",
+              "inline-flex items-center gap-2 whitespace-nowrap px-3 text-body transition-colors duration-150",
               i > 0 && "border-s border-line",
               selected ? "bg-accent-subtle font-medium text-accent-text" : "text-fg-secondary hover:bg-hover hover:text-fg"
             )}

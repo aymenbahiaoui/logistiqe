@@ -32,3 +32,4 @@
 | 8.15 | Roi | `20e7afe` | Pages/Roi.jsx | D67 | GREEN |
 | 9 | FournisseurDetail | `1ea4ba1` | Pages/FournisseurDetail.jsx | D69 | GREEN |
 | 10 | Imports + Parametres | `e628149` | Pages/Imports/{Create,Mapping,Progress,Review}.jsx, Pages/Parametres.jsx, codemod-tokens.mjs (class constants) | D70, D71 | GREEN; Mapping not renderable on seed data (F1) |
+| 11 | Auth, Error, print | `ddce180` | components/AuthLayout.jsx, ThemeToggle.jsx, Pages/Auth/*.jsx, Pages/Error.jsx, Pages/FeuilleDeRoute.jsx, index.css (print), codemod-tokens.mjs | D72–D75 | GREEN; print verified |

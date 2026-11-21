@@ -26,7 +26,7 @@ export function Toast({ tone = "success", message, dismissLabel, onDismiss }) {
       role={tone === "danger" ? "alert" : "status"}
       className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-md border border-line bg-raised px-3 py-3 text-body text-fg shadow-overlay"
     >
-      <Icon aria-hidden="true" className={cx("mt-0.5 h-4 w-4 shrink-0", t.text)} />
+      <Icon aria-hidden="true" className={cx("mt-1 h-4 w-4 shrink-0", t.text)} />
       <p className="min-w-0 flex-1">{message}</p>
       <button
         type="button"

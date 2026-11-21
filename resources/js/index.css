@@ -99,14 +99,12 @@
   /* 1440px: full layout with the dashboard's side column (brief §6). */
   --breakpoint-3xl: 90rem;
 
-  /* Legacy palette — kept only while pages are migrated and for the landing
-     page (out of scope), which uses these class names. Removed in the sweep
-     phase once no in-scope reference remains. */
+  /* Landing page only (out of scope). No in-scope file references these
+     (checked in the sweep, Phase 12); they stay because the landing page's
+     class names use them. Unused ones were deleted. */
   --color-navy-950: #050b16;
   --color-navy-900: #081120;
-  --color-navy-850: #0a1626;
   --color-navy-800: #0c1c30;
-  --color-navy-700: #11294470;
   --color-ink-900: #0b1220;
   --color-brand-200: #bcd8ff;
   --color-brand-300: #8fc0ff;
@@ -114,8 +112,6 @@
   --color-brand-500: #3b7dfa;
   --color-brand-600: #2563eb;
   --color-brand-700: #1d4ed8;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-spin-slow: spin 22s linear infinite;
 }
 
 /* ---------------------------------------------------- theme (switching) --- */
@@ -416,16 +412,6 @@
 }
 
 /* --------------------------------------------- landing page (out of scope) --- */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
-}
-
 .grid-fade {
   background-image:
     linear-gradient(to right, var(--landing-grid-line) 1px, transparent 1px),

@@ -1,4 +1,5 @@
 import { Link, useForm, usePage } from "@inertiajs/react";
+import { buttonClass } from "../../components/ui/Button";
 import { Mail, Lock, ArrowRight, KeyRound, AlertCircle } from "lucide-react";
 import AuthLayout from "../../components/AuthLayout";
 import { useSiteT } from "../../i18n/useSiteT";
@@ -148,7 +149,7 @@ export default function Login({ status, canResetPassword }) {
         <button
           type="submit"
           disabled={form.processing}
-          className="group w-full inline-flex items-center justify-center gap-2 h-9 rounded-sm bg-accent hover:bg-accent-hover px-4 text-body font-medium text-accent-fg transition-colors disabled:opacity-60"
+          className={`${buttonClass("primary", "md")} group w-full justify-center`}
         >
           {l.submit}
           <ArrowRight aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />

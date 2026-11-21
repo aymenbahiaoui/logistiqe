@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
+import { buttonClass } from "../components/ui/Button";
 import { Table, Th, Td } from "../components/ui/table/Table";
 import PageHeader from "../components/ui/PageHeader";
 import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
@@ -53,11 +54,9 @@ import { achatsDict } from "../i18n/pages/achats";
 const inputClass =
   "h-8 rounded-sm border border-line-strong bg-surface px-3 py-0 text-body text-fg placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30";
 
-const primaryButtonClass =
-  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent bg-accent px-3 text-body font-medium text-accent-fg transition-colors duration-150 hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-50";
+const primaryButtonClass = buttonClass("primary", "sm");
 
-const secondaryButtonClass =
-  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-line-strong bg-surface px-3 text-body font-medium text-fg transition-colors duration-150 hover:bg-hover disabled:pointer-events-none disabled:opacity-50";
+const secondaryButtonClass = buttonClass("secondary", "sm");
 
 export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderStatusLabels, evolutionPrix }) {
   const t = useT(achatsDict);

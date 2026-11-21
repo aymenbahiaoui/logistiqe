@@ -44,7 +44,7 @@ export function MenuItem({ onClick, tone, icon: Icon, disabled, children, as = "
             type={Tag === "button" ? "button" : undefined}
             onClick={onClick}
             className={cx(
-              "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-start",
+              "flex w-full items-center gap-2 rounded-sm px-2 py-2 text-start",
               tone === "danger" ? "text-danger" : "text-fg",
               focus && "bg-hover",
               disabled && "opacity-50"
@@ -73,7 +73,7 @@ export function MenuCheckItem({ checked, onChange, children }) {
             e.preventDefault();
             onChange(!checked);
           }}
-          className={cx("flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-start text-fg", focus && "bg-hover")}
+          className={cx("flex w-full items-center gap-2 rounded-sm px-2 py-2 text-start text-fg", focus && "bg-hover")}
         >
           <span
             aria-hidden="true"

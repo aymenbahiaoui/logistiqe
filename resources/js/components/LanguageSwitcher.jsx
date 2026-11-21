@@ -36,7 +36,7 @@ export default function LanguageSwitcher({ buttonClassName = "", showCode = true
         aria-haspopup="listbox"
         aria-expanded={open}
         title={ARIA_LABEL[lang]}
-        className={`flex items-center gap-1.5 ${buttonClassName}`}
+        className={`flex items-center gap-2 ${buttonClassName}`}
       >
         <Globe className="h-4 w-4" />
         {showCode && <span className="text-label font-semibold">{current?.short}</span>}

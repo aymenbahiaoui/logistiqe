@@ -152,7 +152,7 @@ export function toneClasses(tone) {
 
 /** Full status-chip classes, for an element that is already a <span>. Same look as <StatusChip>. */
 export function chipClass(tone) {
-  return `inline-flex h-5 max-w-full items-center gap-1.5 whitespace-nowrap rounded-sm border px-1.5 text-label font-medium ${toneClasses(tone).chip}`;
+  return `inline-flex h-5 max-w-full items-center gap-2 whitespace-nowrap rounded-sm border px-2 text-label font-medium ${toneClasses(tone).chip}`;
 }
 
 /** Subtle background + tone text, for a status icon tile. */

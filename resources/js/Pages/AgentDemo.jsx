@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { buttonClass } from "../components/ui/Button";
 import AppLayout from "../components/layout/AppLayout";
+import PageHeader from "../components/ui/PageHeader";
 import { Bot, Send, RotateCcw } from "lucide-react";
 import { useLanguage, useT } from "../i18n/LanguageContext";
 import { agentDemoDict } from "../i18n/pages/agentDemo";
@@ -84,62 +86,58 @@ export default function AgentDemo() {
 
   return (
     <AppLayout>
-          <div>
-            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
-          </div>
+          <PageHeader title={t.title} description={t.subtitle} />
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-white/10">
+          <div className="rounded-md border border-line bg-surface p-4">
+            <div className="flex items-center justify-between gap-3 border-b border-line-subtle pb-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-800/15 text-blue-800 dark:text-blue-400">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-accent-text">
                   <Bot className="h-4.5 w-4.5" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-slate-900 dark:text-white">{t.agentName}</p>
-                  <span className="flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+                  <p className="text-body font-semibold text-fg">{t.agentName}</p>
+                  <span className="flex items-center gap-2 text-label text-fg-muted">
                     <span className="relative flex h-2 w-2 shrink-0">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                                            <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
                     </span>
                     {t.online}
                   </span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:border-white/10 dark:text-slate-500">
+                <span className="rounded-sm border border-line px-2 py-1 font-semibold label-caps text-fg-muted">
                   {t.demoBadge}
                 </span>
                 <button
                   onClick={reset}
                   title={t.reset}
                   aria-label={t.reset}
-                  className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white transition-colors"
+                  className="rounded-sm p-2 text-fg-muted hover:bg-hover hover:text-fg focus-visible:ring-2 transition-colors"
                 >
                   <RotateCcw className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            <ul className="max-h-[420px] space-y-3 overflow-y-auto py-4">
+            <ul className="h-105 space-y-3 overflow-y-auto py-4">
               {messages.map((message, index) => (
                 <li
                   key={index}
                   className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 sm:max-w-[75%] ${
+                    className={`max-w-[85%] rounded-md px-4 py-3 sm:max-w-[75%] ${
                       message.role === "user"
-                        ? "bg-brand-600/10 text-brand-700 dark:bg-brand-600/15 dark:text-white"
-                        : "bg-slate-50 text-slate-700 dark:bg-white/5 dark:text-slate-200"
+                        ? "bg-accent-subtle text-accent-text"
+                        : "bg-raised text-fg-secondary"
                     }`}
                   >
-                    <p className="text-[13px] leading-relaxed">{message.text}</p>
+                    <p className="text-body leading-relaxed">{message.text}</p>
                     {message.bullets && (
-                      <ul className="mt-2 space-y-1.5">
+                      <ul className="mt-2 space-y-2">
                         {message.bullets.map((bullet) => (
-                          <li key={bullet} className="flex items-start gap-2 text-[12px] leading-relaxed">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-800 dark:bg-blue-400" />
+                          <li key={bullet} className="flex items-start gap-2 text-meta leading-relaxed">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                             <span>{bullet}</span>
                           </li>
                         ))}
@@ -151,21 +149,21 @@ export default function AgentDemo() {
 
               {pending && (
                 <li className="flex justify-start">
-                  <div className="flex items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5 dark:bg-white/5">
+                  <div className="flex items-center gap-2 rounded-md bg-raised px-4 py-3">
                     <span className="flex gap-1">
-                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate-400 motion-reduce:animate-none dark:bg-slate-500" />
-                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate-400 motion-reduce:animate-none dark:bg-slate-500 [animation-delay:150ms]" />
-                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate-400 motion-reduce:animate-none dark:bg-slate-500 [animation-delay:300ms]" />
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-fg-muted motion-reduce:animate-none" />
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-fg-muted motion-reduce:animate-none [animation-delay:150ms]" />
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-fg-muted motion-reduce:animate-none [animation-delay:300ms]" />
                     </span>
-                    <span className="text-[12px] text-slate-400 dark:text-slate-500">{t.thinking}</span>
+                    <span className="text-meta text-fg-muted">{t.thinking}</span>
                   </div>
                 </li>
               )}
               <li ref={endRef} aria-hidden="true" />
             </ul>
 
-            <div className="border-t border-slate-100 pt-4 dark:border-white/10">
-              <p className="mb-2 px-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            <div className="border-t border-line-subtle pt-4">
+              <p className="mb-2 px-1 font-semibold label-caps text-fg-muted">
                 {t.suggestionsTitle}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -174,7 +172,7 @@ export default function AgentDemo() {
                     key={exchange.id}
                     onClick={() => respond(exchange.question, exchange)}
                     disabled={pending}
-                    className="rounded-full border border-slate-200 px-3 py-1.5 text-[12px] font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:opacity-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white transition-colors"
+                    className="rounded-sm border border-line px-3 py-2 text-meta font-medium text-fg-secondary hover:bg-hover hover:text-fg focus-visible:ring-2 disabled:opacity-50 transition-colors"
                   >
                     {exchange.question}
                   </button>
@@ -187,21 +185,21 @@ export default function AgentDemo() {
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder={t.placeholder}
                   aria-label={t.placeholder}
-                  className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-brand-500/40 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:placeholder:text-slate-500"
+                  className="flex-1 rounded-sm border border-line bg-surface px-3 py-2 text-body text-fg-secondary placeholder:text-fg-muted focus-visible:ring-2"
                 />
                 <button
                   type="submit"
                   disabled={pending || !draft.trim()}
                   title={t.send}
                   aria-label={t.send}
-                  className="flex shrink-0 items-center gap-1.5 rounded-lg bg-blue-800 px-4 py-2 text-sm font-medium text-white hover:bg-blue-900 focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:opacity-50 transition-colors"
+                  className={`${buttonClass("primary", "md")} shrink-0`}
                 >
                   <Send className="h-4 w-4 rtl:rotate-180" />
                   <span className="hidden sm:inline">{t.send}</span>
                 </button>
               </form>
 
-              <p className="mt-2 text-[11px] text-slate-400 dark:text-slate-500">{t.disclaimer}</p>
+              <p className="mt-2 text-label text-fg-muted">{t.disclaimer}</p>
             </div>
           </div>
         </AppLayout>

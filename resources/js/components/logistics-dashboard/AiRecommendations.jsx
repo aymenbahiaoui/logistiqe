@@ -30,7 +30,7 @@ export default function AiRecommendations() {
           const Icon = icons[r.icon];
           return (
             <li key={r.title} className="flex items-start gap-3 px-4 py-3">
-              <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-fg-muted" />
+              <Icon aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-fg-muted" />
               <div className="min-w-0">
                 <p className="text-body font-medium text-fg">{tr(t, r.title)}</p>
                 <p className="text-meta text-fg-muted">{tr(t, r.subtitle)}</p>

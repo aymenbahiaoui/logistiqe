@@ -33,7 +33,7 @@ export default function AlertsPanel({ alertsFeed = alertsFeedMock }) {
           const title = tr(t, a.title);
           return (
             <li key={a.title + a.time} className="flex items-start gap-3 px-4 py-3">
-              <Icon aria-hidden="true" className={`mt-0.5 h-4 w-4 shrink-0 ${c.text}`} />
+              <Icon aria-hidden="true" className={`mt-1 h-4 w-4 shrink-0 ${c.text}`} />
               <div className="min-w-0 flex-1">
                 <p title={title} className="truncate text-body font-medium text-fg">
                   {title}

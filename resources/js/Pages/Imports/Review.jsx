@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { buttonClass } from "../../components/ui/Button";
+import { Table, Th, Td } from "../../components/ui/table/Table";
+import PageHeader from "../../components/ui/PageHeader";
 import { Link, useForm } from "@inertiajs/react";
 import { AlertTriangle, ArrowLeft, CheckCircle2, Copy, XCircle } from "lucide-react";
 import { useT } from "../../i18n/LanguageContext";
@@ -45,10 +48,7 @@ export default function Review({ dataImport }) {
           {t.backMapping}
         </Link>
 
-        <div>
-          <h1 className="text-title font-semibold text-fg">{t.reviewTitle}</h1>
-          <p className="text-body text-fg-muted">{t.reviewSubtitle(dataImport.fichier)}</p>
-        </div>
+        <PageHeader title={t.reviewTitle} description={t.reviewSubtitle(dataImport.fichier)} />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {stat(rapport.total, t.analysed, "bg-info-subtle text-info", CheckCircle2)}
@@ -58,32 +58,32 @@ export default function Review({ dataImport }) {
         </div>
 
         <div className={card}>
-          <h2 className="text-body font-semibold text-fg mb-4">{t.rejected}</h2>
+          <h2 className="text-heading font-semibold text-fg mb-4">{t.rejected}</h2>
           {rapport.erreurs.length === 0 ? (
             <p className="text-body text-fg-muted">{t.noErrors}</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-body">
+              <Table inset>
                 <thead>
-                  <tr className="text-start label-caps text-fg-muted whitespace-nowrap">
-                    <th className="pb-2 pe-4 font-medium">{t.line}</th>
-                    <th className="pb-2 font-medium">{t.reason}</th>
+                  <tr>
+                    <Th className="pe-4">{t.line}</Th>
+                    <Th>{t.reason}</Th>
                   </tr>
                 </thead>
                 <tbody>
                   {rapport.erreurs.map((e, i) => (
-                    <tr key={i} className="border-t border-line-subtle">
-                      <td className="py-3 pe-4 text-fg-muted whitespace-nowrap">{e.ligne}</td>
-                      <td className="py-3 text-fg-secondary">
+                    <tr key={i} className="">
+                      <Td className="pe-4 text-fg-muted whitespace-nowrap">{e.ligne}</Td>
+                      <Td className="text-fg-secondary">
                         <span className="inline-flex items-center gap-2 rounded-sm bg-danger-subtle px-3 py-1 text-meta font-medium text-danger">
                           <AlertTriangle className="h-3 w-3" />
                           {t.lineError(e.ligne, e.raison)}
                         </span>
-                      </td>
+                      </Td>
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </Table>
               {rapport.erreurs_tronquees && (
                 <p className="mt-3 text-meta text-fg-muted">
                   {t.truncated(rapport.erreurs.length)}
@@ -107,7 +107,7 @@ export default function Review({ dataImport }) {
           <button
             type="submit"
             disabled={!reportSeen || form.processing}
-            className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-6 py-3 text-body font-semibold text-accent-fg transition-colors disabled:opacity-60"
+            className={`${buttonClass("primary", "md")} justify-center`}
           >
             {t.confirm}
           </button>

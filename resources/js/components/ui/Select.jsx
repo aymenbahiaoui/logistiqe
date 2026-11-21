@@ -22,7 +22,7 @@ const Select = forwardRef(function Select({ size = "md", className, wrapperClass
       </select>
       <ChevronDown
         aria-hidden="true"
-        className="pointer-events-none absolute end-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
+        className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
       />
     </div>
   );

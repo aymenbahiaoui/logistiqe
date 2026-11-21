@@ -49,7 +49,7 @@ export default function SupplierTable() {
                   {s.quality}%
                 </Td>
                 <Td numeric>
-                  <span className={`inline-flex items-center gap-1.5 font-medium ${text}`}>
+                  <span className={`inline-flex items-center gap-2 font-medium ${text}`}>
                     <StatusDot tone={tone} />
                     {s.score}%
                   </span>

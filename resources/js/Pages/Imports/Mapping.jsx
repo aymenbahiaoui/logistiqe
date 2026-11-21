@@ -1,4 +1,7 @@
 import { Link, useForm } from "@inertiajs/react";
+import { buttonClass } from "../../components/ui/Button";
+import { Table, Th, Td } from "../../components/ui/table/Table";
+import PageHeader from "../../components/ui/PageHeader";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useT } from "../../i18n/LanguageContext";
 import { importsDict } from "../../i18n/pages/imports";
@@ -36,10 +39,7 @@ export default function Mapping({ dataImport, headers, previewRows, targetFields
           {t.restart}
         </Link>
 
-        <div>
-          <h1 className="text-title font-semibold text-fg">{t.mappingTitle}</h1>
-          <p className="text-body text-fg-muted">{t.mappingSubtitle(dataImport.fichier)}</p>
-        </div>
+        <PageHeader title={t.mappingTitle} description={t.mappingSubtitle(dataImport.fichier)} />
 
         {form.errors.mapping && (
           <div className="rounded-md border border-danger-line bg-danger-subtle px-4 py-3 text-body text-danger">
@@ -49,11 +49,11 @@ export default function Mapping({ dataImport, headers, previewRows, targetFields
 
         <form onSubmit={handleSubmit} className={`${card} space-y-4`}>
           <div className="overflow-x-auto">
-            <table className="w-full text-body">
+            <Table inset>
               <thead>
-                <tr className="text-start label-caps text-fg-muted whitespace-nowrap">
+                <tr>
                   {headers.map((h, index) => (
-                    <th key={index} className="pb-2 pe-4 font-medium">
+                    <Th key={index} className="h-auto py-2 pe-4 align-top normal-case tracking-normal">
                       <p className="mb-2 truncate text-fg-secondary normal-case text-body font-semibold">
                         {h || t.column(index + 1)}
                       </p>
@@ -74,7 +74,7 @@ export default function Mapping({ dataImport, headers, previewRows, targetFields
                           </option>
                         ))}
                       </select>
-                    </th>
+                    </Th>
                   ))}
                 </tr>
               </thead>
@@ -82,17 +82,17 @@ export default function Mapping({ dataImport, headers, previewRows, targetFields
                 {previewRows.map((row, rowIndex) => (
                   <tr
                     key={rowIndex}
-                    className="border-t border-line-subtle hover:bg-hover transition-colors duration-150"
+                    className="hover:bg-hover transition-colors duration-150"
                   >
                     {headers.map((_, colIndex) => (
-                      <td key={colIndex} className="py-3 pe-4 text-fg-muted whitespace-nowrap">
+                      <Td key={colIndex} className="py-3 pe-4 text-fg-muted whitespace-nowrap">
                         {row[colIndex] ?? ""}
-                      </td>
+                      </Td>
                     ))}
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </Table>
           </div>
 
           <p className="text-meta text-fg-muted">{t.required}</p>
@@ -100,7 +100,7 @@ export default function Mapping({ dataImport, headers, previewRows, targetFields
           <button
             type="submit"
             disabled={form.processing}
-            className="group inline-flex items-center justify-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-6 py-3 text-body font-semibold text-accent-fg transition-colors disabled:opacity-60"
+            className={`${buttonClass("primary", "md")} group justify-center`}
           >
             {t.validateMapping}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
 import PageHeader from "../components/ui/PageHeader";
+import { buttonClass } from "../components/ui/Button";
 import Panel from "../components/ui/Panel";
 import Select from "../components/ui/Select";
 import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
@@ -46,8 +47,8 @@ const niveauIcon = {
 
 
 // Shared button looks (same classes as components/ui/Button, size sm).
-const BUTTON_PRIMARY = "inline-flex h-8 items-center justify-center gap-1.5 rounded-sm border border-transparent bg-accent px-3 text-body font-medium text-accent-fg transition-colors duration-150 hover:bg-accent-hover disabled:opacity-50";
-const BUTTON_SECONDARY = "inline-flex h-8 items-center justify-center gap-1.5 rounded-sm border border-line-strong bg-surface px-3 text-body font-medium text-fg transition-colors duration-150 hover:bg-hover disabled:opacity-50";
+const BUTTON_PRIMARY = buttonClass("primary", "sm");
+const BUTTON_SECONDARY = buttonClass("secondary", "sm");
 
 const inputClass =
   "h-8 rounded-sm border border-line-strong bg-surface py-0 px-3 text-body text-fg transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30";
@@ -210,7 +211,7 @@ function AlertRow({ alerte }) {
   return (
     <li className="flex flex-col gap-2 px-4 py-3">
       <div className="flex items-start gap-3">
-        <Icon aria-hidden="true" className={`mt-0.5 h-4 w-4 shrink-0 ${c.text}`} />
+        <Icon aria-hidden="true" className={`mt-1 h-4 w-4 shrink-0 ${c.text}`} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-body font-medium text-fg">{alerte.titre}</p>
@@ -255,7 +256,7 @@ function AlertRow({ alerte }) {
       </div>
 
       {peutAgir && (
-        <div className="ms-7 flex flex-wrap items-center gap-2">
+        <div className="ms-8 flex flex-wrap items-center gap-2">
           {alerte.niveauAutorisationRequis && !alerte.valideLe && peutValiderRole(roleUtilisateur, alerte.niveauAutorisationRequis) && (
             <button
               onClick={valider}
@@ -295,7 +296,7 @@ function AlertRow({ alerte }) {
       )}
 
       {ouvrirIgnorer && (
-        <form onSubmit={soumettreIgnorer} className="ms-7 flex flex-wrap items-start gap-2">
+        <form onSubmit={soumettreIgnorer} className="ms-8 flex flex-wrap items-start gap-2">
           <textarea
             value={ignorerForm.data.motif}
             onChange={(e) => ignorerForm.setData("motif", e.target.value)}
@@ -317,7 +318,7 @@ function AlertRow({ alerte }) {
       )}
 
       {ouvrirReporter && (
-        <form onSubmit={soumettreReporter} className="ms-7 flex flex-wrap items-center gap-2">
+        <form onSubmit={soumettreReporter} className="ms-8 flex flex-wrap items-center gap-2">
           <input
             type="date"
             value={reporterForm.data.reportee_jusqu_au}
@@ -353,7 +354,7 @@ function GroupedAlertRow({ groupe }) {
   return (
     <li className="flex flex-col gap-2 px-4 py-3">
       <button onClick={() => setOuvert((o) => !o)} className="flex items-start gap-3 text-start w-full">
-        <Icon aria-hidden="true" className={`mt-0.5 h-4 w-4 shrink-0 ${c.text}`} />
+        <Icon aria-hidden="true" className={`mt-1 h-4 w-4 shrink-0 ${c.text}`} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-body font-medium text-fg">{groupe.titre}</p>
@@ -375,7 +376,7 @@ function GroupedAlertRow({ groupe }) {
       </button>
 
       {ouvert && (
-        <ul className="ms-7 space-y-1 divide-y divide-line-subtle">
+        <ul className="ms-8 space-y-1 divide-y divide-line-subtle">
           {groupe.detail.map((a) => (
             <AlertRow key={a.id} alerte={a} />
           ))}

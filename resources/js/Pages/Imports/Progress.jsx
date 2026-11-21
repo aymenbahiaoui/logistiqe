@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { buttonClass } from "../../components/ui/Button";
 import { Link, usePoll } from "@inertiajs/react";
 import { CheckCircle2, Clock3, XCircle } from "lucide-react";
 import { useT } from "../../i18n/LanguageContext";
@@ -91,7 +92,7 @@ export default function Progress({ dataImport }) {
         {!isRunning && (
           <Link
             href={route("dashboard")}
-            className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-6 py-3 text-body font-semibold text-accent-fg transition-colors"
+            className={`${buttonClass("primary", "md")} justify-center`}
           >
             {t.backDashboard}
           </Link>

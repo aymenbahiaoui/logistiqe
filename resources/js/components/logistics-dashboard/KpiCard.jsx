@@ -23,7 +23,7 @@ export default function KpiCard({ kpi }) {
       </p>
       <span
         className={cx(
-          "num mt-1 inline-flex h-4.5 self-start items-center gap-0.5 whitespace-nowrap text-meta font-medium",
+          "num mt-1 inline-flex h-4.5 self-start items-center gap-1 whitespace-nowrap text-meta font-medium",
           kpi.changeGood ? "text-success" : "text-danger"
         )}
       >

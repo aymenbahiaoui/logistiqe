@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { buttonClass } from "../components/ui/Button";
 import AppLayout from "../components/layout/AppLayout";
 import PageHeader from "../components/ui/PageHeader";
 import { useForm } from "@inertiajs/react";
@@ -154,7 +155,7 @@ function ProfilForm({ profil }) {
         <button
           type="submit"
           disabled={form.processing}
-          className="inline-flex items-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-6 py-3 text-body font-semibold text-accent-fg transition-colors disabled:opacity-60"
+          className={buttonClass("primary", "md")}
         >
           {saved && <Check className="h-4 w-4" />}
           {saved ? t.saved : t.saveProfile}
@@ -200,7 +201,7 @@ function SessionsSupportCard({ sessions }) {
               <button
                 onClick={revoquer(s.id)}
                 disabled={revoquerForm.processing}
-                className="inline-flex h-8 items-center justify-center gap-1.5 rounded-sm border border-danger-line bg-surface px-3 text-body font-medium text-danger transition-colors duration-150 hover:bg-danger-subtle"
+                className="inline-flex h-8 items-center justify-center gap-2 rounded-sm border border-danger-line bg-surface px-3 text-body font-medium text-danger transition-colors duration-150 hover:bg-danger-subtle"
               >
                 {t.endSession}
               </button>
@@ -348,7 +349,7 @@ function ContraintesCommercialesForm({ contraintes }) {
         <button
           type="submit"
           disabled={form.processing}
-          className="inline-flex items-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-6 py-3 text-body font-semibold text-accent-fg transition-colors disabled:opacity-60"
+          className={buttonClass("primary", "md")}
         >
           {saved && <Check className="h-4 w-4" />}
           {saved ? t.saved : t.save}

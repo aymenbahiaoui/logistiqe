@@ -31,14 +31,14 @@ export default function SupportSessionBanner() {
   }
 
   return (
-    <div className="sticky top-0 z-[60] flex flex-wrap items-center justify-center gap-2 bg-red-600 px-4 py-2 text-center text-xs font-semibold text-white sm:text-sm">
+    <div className="sticky top-0 z-[60] flex flex-wrap items-center justify-center gap-2 bg-danger px-4 py-2 text-center text-meta font-semibold text-canvas">
       <ShieldAlert className="h-4 w-4 shrink-0" />
       <span>
         {t.text} {supportSession.motif}
       </span>
       <a
         href={route("support.quitter")}
-        className="ms-2 inline-flex items-center rounded-full border border-white/40 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+        className="ms-2 inline-flex items-center rounded-sm border border-canvas/40 px-3 py-1 text-meta font-semibold text-canvas transition-colors duration-150 hover:bg-canvas/10"
       >
         {t.quit}
       </a>

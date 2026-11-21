@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/extract-strings.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: e62814908f9bb8ab09af5b9a608f26fe42349fe7 (working tree has uncommitted changes under resources/)
+- generated at HEAD: ddce18015cc89a765b3b84c22bd57b01030162d5 (working tree has uncommitted changes under resources/)
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -54,29 +54,29 @@ Kinds:
 | components/logistics-dashboard/TasksPanel.jsx:27 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, task.label)` |
 | components/logistics-dashboard/TasksPanel.jsx:49 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, task.label)` |
 | components/logistics-dashboard/TopProducts.jsx:40 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, p.name)` |
-| Pages/Achats.jsx:157 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.montantManquantDh)` |
-| Pages/Achats.jsx:188 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.amount)` |
-| Pages/Achats.jsx:196 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.montantManquantDh)` |
-| Pages/Achats.jsx:204 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, purchaseOrderStatusLabels[po.status])` |
-| Pages/AlertsJournal.jsx:111 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.label)` |
-| Pages/AlertsJournal.jsx:130 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, n.label)` |
-| Pages/AlertsJournal.jsx:218 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, alerte.statutLabel)` |
+| Pages/Achats.jsx:156 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.montantManquantDh)` |
+| Pages/Achats.jsx:187 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.amount)` |
+| Pages/Achats.jsx:195 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.montantManquantDh)` |
+| Pages/Achats.jsx:203 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, purchaseOrderStatusLabels[po.status])` |
+| Pages/AlertsJournal.jsx:112 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.label)` |
+| Pages/AlertsJournal.jsx:131 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, n.label)` |
+| Pages/AlertsJournal.jsx:219 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, alerte.statutLabel)` |
 | Pages/Analyses.jsx:110 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, insight.title)` |
 | Pages/Analyses.jsx:111 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, insight.subtitle)` |
 | Pages/Dlc.jsx:112 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, dlcEscalationLabels[lot.niveauEscalade])` |
 | Pages/Dlc.jsx:115 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, lot.actionRecommandee)` |
-| Pages/Error.jsx:9 | `t` | i18n/pages/error.js#errorDict | computed | `t.messages[status]` |
+| Pages/Error.jsx:10 | `t` | i18n/pages/error.js#errorDict | computed | `t.messages[status]` |
 | Pages/FeuilleDeRoute.jsx:44 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, tournee.statutLabel)` |
 | Pages/FournisseurDetail.jsx:69 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, fiabilite.confidenceLabel)` |
 | Pages/FournisseurDetail.jsx:182 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, fiabilite.explication)` |
 | Pages/FournisseurDetail.jsx:297 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, purchaseOrderStatusLabels[c.statut])` |
 | Pages/Livraisons.jsx:74 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.status)` |
 | Pages/Livraisons.jsx:332 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, deliveryLineStatusLabels[ligne.statut])` |
-| Pages/Objectifs.jsx:121 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.porteeLabel)` |
-| Pages/Objectifs.jsx:129 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.porteeLabel)` |
-| Pages/Objectifs.jsx:132 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.montantCibleDh)` |
-| Pages/Objectifs.jsx:139 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.montantRealiseDh)` |
-| Pages/Objectifs.jsx:273 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.label)` |
+| Pages/Objectifs.jsx:119 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.porteeLabel)` |
+| Pages/Objectifs.jsx:127 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.porteeLabel)` |
+| Pages/Objectifs.jsx:130 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.montantCibleDh)` |
+| Pages/Objectifs.jsx:137 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.montantRealiseDh)` |
+| Pages/Objectifs.jsx:271 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.label)` |
 | Pages/Rapports.jsx:49 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, r.title)` |
 | Pages/Rapports.jsx:50 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, r.description)` |
 | Pages/Rapports.jsx:73 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, r.name)` |
@@ -91,10 +91,10 @@ Kinds:
 | Pages/Roi.jsx:242 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, gain.montant)` |
 | Pages/Stock.jsx:78 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, stockStatusLabels[item.status])` |
 | Pages/Stock.jsx:141 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.label)` |
-| Pages/ZonesStockage.jsx:95 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, opt.label)` |
-| Pages/ZonesStockage.jsx:125 | `t` | i18n/pages/ops.js#zonesDict | whole-dictionary-escapes | `formatDuree(s, locale, t)` |
-| Pages/ZonesStockage.jsx:340 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, r.explication)` |
-| Pages/ZonesStockage.jsx:411 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, zone.typeLabel)` |
+| Pages/ZonesStockage.jsx:93 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, opt.label)` |
+| Pages/ZonesStockage.jsx:123 | `t` | i18n/pages/ops.js#zonesDict | whole-dictionary-escapes | `formatDuree(s, locale, t)` |
+| Pages/ZonesStockage.jsx:338 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, r.explication)` |
+| Pages/ZonesStockage.jsx:409 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, zone.typeLabel)` |
 
 ## Static keys used but not found in any dictionary
 

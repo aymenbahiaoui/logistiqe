@@ -1,4 +1,5 @@
 import { Link, useForm } from "@inertiajs/react";
+import { buttonClass } from "../../components/ui/Button";
 import { ArrowLeft, ArrowRight, UploadCloud } from "lucide-react";
 import { useT } from "../../i18n/LanguageContext";
 import { importsDict } from "../../i18n/pages/imports";
@@ -80,7 +81,7 @@ export default function Create({ types }) {
           <button
             type="submit"
             disabled={form.processing || !form.data.fichier}
-            className="group inline-flex items-center justify-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-6 py-3 text-body font-semibold text-accent-fg transition-colors disabled:opacity-60"
+            className={`${buttonClass("primary", "md")} group justify-center`}
           >
             {t.continue}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />

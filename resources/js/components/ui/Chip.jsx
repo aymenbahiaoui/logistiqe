@@ -10,7 +10,7 @@ export function StatusChip({ tone = "neutral", dot = false, className, children,
   return (
     <span
       className={cx(
-        "inline-flex h-5 max-w-full items-center gap-1.5 whitespace-nowrap rounded-sm border px-1.5 text-label font-medium",
+        "inline-flex h-5 max-w-full items-center gap-2 whitespace-nowrap rounded-sm border px-2 text-label font-medium",
         t.chip,
         className
       )}
@@ -32,7 +32,7 @@ export default function Chip({ className, children, ...props }) {
   return (
     <span
       className={cx(
-        "inline-flex h-5 items-center gap-1 whitespace-nowrap rounded-sm border border-line bg-raised px-1.5 text-label font-medium text-fg-secondary",
+        "inline-flex h-5 items-center gap-1 whitespace-nowrap rounded-sm border border-line bg-raised px-2 text-label font-medium text-fg-secondary",
         className
       )}
       {...props}

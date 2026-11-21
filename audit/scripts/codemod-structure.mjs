@@ -113,7 +113,8 @@ for (const file of process.argv.slice(2)) {
       const rest = cls.replace(/\b(pb-\d|font-medium|text-end|text-start|ps-\d)\b/g, "").replace(/\s+/g, " ").trim();
       return `<Th${align}${rest ? ` className="${rest}"` : ""}`;
     });
-    src = src.replace(/<th>/g, "<Th>").replace(/<\/th>/g, "</Th>");
+    // any remaining opening <th ...> (attributes in another order) — keep in step with </Th>
+    src = src.replace(/<th(\s|>)/g, "<Th$1").replace(/<\/th>/g, "</Th>");
     src = src.replace(/<td className="([^"]*)"/g, (m, cls) => `<Td className="${cls.replace(/\bpy-[23]\b/g, "").replace(/\s+/g, " ").trim()}"`);
     src = src.replace(/<td className=\{/g, "<Td className={").replace(/<td\b/g, "<Td").replace(/<\/td>/g, "</Td>");
     // Row borders now come from the cells (border-b); hover stays on the row.

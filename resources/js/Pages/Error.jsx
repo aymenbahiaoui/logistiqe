@@ -1,4 +1,5 @@
 import { Link } from "@inertiajs/react";
+import { buttonClass } from "../components/ui/Button";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
 import Logo from "../components/Logo";
 import { useT } from "../i18n/LanguageContext";
@@ -36,7 +37,7 @@ export default function Error({ status }) {
 
           <Link
             href="/"
-            className="group mt-8 inline-flex items-center justify-center gap-2 h-9 rounded-sm bg-accent hover:bg-accent-hover px-4 text-body font-medium text-accent-fg transition-colors"
+            className={`${buttonClass("primary", "md")} group mt-8 justify-center`}
           >
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
             {t.back}

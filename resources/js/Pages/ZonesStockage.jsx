@@ -2,7 +2,7 @@ import { useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
 import Skeleton from "../components/ui/Skeleton";
 import { Table, Th, Td } from "../components/ui/table/Table";
-import { IconButton, labelProps } from "../components/ui/Button";
+import { IconButton, labelProps, buttonClass } from "../components/ui/Button";
 import PageHeader from "../components/ui/PageHeader";
 import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { useForm, Deferred } from "@inertiajs/react";
@@ -60,11 +60,9 @@ import { zonesDict } from "../i18n/pages/ops";
 const inputClass =
   "h-8 rounded-sm border border-line-strong bg-surface px-3 py-0 text-body text-fg placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30";
 
-const primaryButtonClass =
-  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent bg-accent px-3 text-body font-medium text-accent-fg transition-colors duration-150 hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-50";
+const primaryButtonClass = buttonClass("primary", "sm");
 
-const secondaryButtonClass =
-  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-line-strong bg-surface px-3 text-body font-medium text-fg transition-colors duration-150 hover:bg-hover disabled:pointer-events-none disabled:opacity-50";
+const secondaryButtonClass = buttonClass("secondary", "sm");
 
 
 function ChampsZone({ form, typeOptions }) {
@@ -226,7 +224,7 @@ export default function ZonesStockage({ zones, typeOptions, recommandationsReimp
             <PageHeader title={t.title} description={t.subtitle} />
             <button
               onClick={() => setAjoutOuvert((o) => !o)}
-              className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-4 py-2 text-meta font-semibold text-accent-fg transition-colors disabled:opacity-60 shrink-0"
+              className={`${buttonClass("primary", "md")} justify-center shrink-0`}
             >
               <Plus className="h-3.5 w-3.5" />
               {t.add}

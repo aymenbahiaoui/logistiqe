@@ -27,7 +27,7 @@ export default function LogisticsFlow() {
                 </span>
                 <p className="num mt-2 text-heading font-semibold text-fg">{step.percent}%</p>
                 <p className="text-meta font-medium text-fg-secondary">{tr(t, step.label)}</p>
-                <p className="mt-0.5 text-label text-fg-muted">{tr(t, step.metric)}</p>
+                <p className="mt-1 text-label text-fg-muted">{tr(t, step.metric)}</p>
               </div>
               <span aria-hidden="true" className="flex w-8 shrink-0 items-center justify-center pt-4">
                 <span className="h-px w-4 bg-line-strong" />

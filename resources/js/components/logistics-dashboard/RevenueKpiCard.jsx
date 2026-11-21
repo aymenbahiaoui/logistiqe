@@ -22,7 +22,7 @@ export default function RevenueKpiCard({ revenueKpi = revenueKpiMock }) {
           <p className="text-display font-semibold text-fg">
             <span className="num">{revenueKpi.value}</span>
           </p>
-          <span className="num inline-flex items-center gap-0.5 text-meta font-medium text-fg-secondary">
+          <span className="num inline-flex items-center gap-1 text-meta font-medium text-fg-secondary">
             <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" />
             {revenueKpi.change}
           </span>

@@ -3,7 +3,7 @@ import AppLayout from "../components/layout/AppLayout";
 import { toneClasses } from "../components/ui/status";
 import { Table, Th, Td } from "../components/ui/table/Table";
 import { Pencil, Trash2 } from "lucide-react";
-import { IconButton, labelProps } from "../components/ui/Button";
+import { IconButton, labelProps, buttonClass } from "../components/ui/Button";
 import PageHeader from "../components/ui/PageHeader";
 import { useForm } from "@inertiajs/react";
 import KpiCard from "../components/logistics-dashboard/KpiCard";
@@ -29,11 +29,9 @@ import { objectifsDict } from "../i18n/pages/objectifs";
 const inputClass =
   "h-8 rounded-sm border border-line-strong bg-surface px-3 py-0 text-body text-fg placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30";
 
-const primaryButtonClass =
-  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent bg-accent px-3 text-body font-medium text-accent-fg transition-colors duration-150 hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-50";
+const primaryButtonClass = buttonClass("primary", "sm");
 
-const secondaryButtonClass =
-  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-line-strong bg-surface px-3 text-body font-medium text-fg transition-colors duration-150 hover:bg-hover disabled:pointer-events-none disabled:opacity-50";
+const secondaryButtonClass = buttonClass("secondary", "sm");
 
 // Achievement-rate thresholds stay here; the colours come from the shared vocabulary.
 function tauxBadgeClass(taux) {
