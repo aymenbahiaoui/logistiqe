@@ -14,7 +14,7 @@ export default function Modules() {
   }));
 
   return (
-    <section id="platform" className="relative overflow-hidden bg-white dark:bg-navy-950 py-24 px-6">
+    <section id="platform" className="relative overflow-hidden bg-surface py-16 px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow={t.modules.eyebrow}
@@ -25,18 +25,18 @@ export default function Modules() {
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {modules.map(({ icon: Icon, title, items }, i) => (
             <Reveal key={title} delay={i * 0.08}>
-              <div className="h-full rounded-2xl border border-slate-200 dark:border-white/10 p-6 hover:border-brand-200 dark:hover:border-brand-400/30 hover:shadow-lg hover:shadow-brand-100/50 dark:hover:shadow-none transition-all">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-600/15 text-brand-600 dark:text-brand-400 mb-5">
+              <div className="h-full rounded-md border border-line p-6 hover:border-line transition-colors">
+                <div className="flex h-12 w-12 items-center justify-center rounded-md bg-accent-subtle text-accent-text mb-5">
                   <Icon className="h-6 w-6" />
                 </div>
-                <h3 className="font-semibold text-ink-900 dark:text-white mb-4">{title}</h3>
+                <h3 className="font-semibold text-fg mb-4">{title}</h3>
                 <ul className="space-y-2">
                   {items.map((item) => (
                     <li
                       key={item}
-                      className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2"
+                      className="text-body text-fg-muted flex items-center gap-2"
                     >
-                      <span className="h-1 w-1 rounded-full bg-brand-400 shrink-0" />
+                      <span className="h-1 w-1 rounded-full bg-accent shrink-0" />
                       {item}
                     </li>
                   ))}

@@ -373,8 +373,16 @@ const isColor = (s) => /^#[0-9a-f]{3,8}$/i.test(s) || /^url\(#[\w-]+\)$/.test(s)
 const isPlacement = (s) => /^(top|bottom|left|right|start|end)( (start|end|left|right|top|bottom|center))?$/.test(s);
 // CSS media queries passed to matchMedia ("(prefers-color-scheme: dark)").
 const isMediaQuery = (s) => /^\((?:min-|max-|prefers-)[a-z-]+:\s*[\w.-]+\)$/.test(s);
+// CSS values (shadows, colours, lengths): "0 0 40px rgba(59,125,250,0.5)".
+const isCssValue = (s) => /^[-\d\s.,%()#a-f]*(?:\d(?:px|rem|em|%)|rgba?\(|hsla?\()[-\d\s.,%()a-z#]*$/i.test(s) && !/[A-Z]{2}|[^\x00-\x7F]/.test(s);
 const isCode = (s) =>
-  TOKEN_LIKE.test(s) || isClassList(s) || isIdentifier(s) || isColor(s) || isPlacement(s) || isMediaQuery(s);
+  TOKEN_LIKE.test(s) ||
+  isClassList(s) ||
+  isIdentifier(s) ||
+  isColor(s) ||
+  isPlacement(s) ||
+  isMediaQuery(s) ||
+  isCssValue(s);
 const isProseStrict = (s) => /\s|[A-Z]|[^\x00-\x7F]/.test(s) && !isCode(s);
 const isProseLenient = (s) => !isCode(s);
 

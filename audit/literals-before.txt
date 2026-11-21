@@ -7,12 +7,6 @@
 # exclusion list defined in: audit/scripts/scope.mjs
 # contents: kind | file | "value" | occurrences  (kinds: text, attr:<name>, expr, code, data)
 attr:alt | components/Logo.jsx | "Intelligence Logistique" | 1
-attr:animate | components/AIAgents.jsx | "0 0 0px rgba(59,125,250,0.35)" | 2
-attr:animate | components/AIAgents.jsx | "0 0 36px rgba(59,125,250,0.35)" | 1
-attr:animate | components/Transportation.jsx | "0 0 0px rgba(59,125,250,0.4)" | 2
-attr:animate | components/Transportation.jsx | "0 0 40px rgba(59,125,250,0.5)" | 1
-attr:animate | components/Vision.jsx | "0 0 0px rgba(59,125,250,0.4)" | 2
-attr:animate | components/Vision.jsx | "0 0 40px rgba(59,125,250,0.5)" | 1
 attr:aria-label | components/Navbar.jsx | "Toggle menu" | 1
 attr:href | components/Ambition.jsx | "#partnership" | 1
 attr:href | components/Hero.jsx | "#partnership" | 1

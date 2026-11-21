@@ -17,8 +17,7 @@ export default function About() {
   }));
 
   return (
-    <section id="about" className="relative overflow-hidden bg-white dark:bg-navy-950 py-24 px-6">
-      <div className="absolute top-0 left-0 h-32 w-32 bg-brand-600 dark:bg-brand-500/20 [clip-path:polygon(0_0,100%_0,0_100%)]" />
+    <section id="about" className="relative overflow-hidden bg-surface py-16 px-6">
       <div className="mx-auto max-w-6xl grid md:grid-cols-2 gap-16 items-center">
         <div>
           <SectionHeading
@@ -28,18 +27,18 @@ export default function About() {
           />
 
           <Reveal delay={0.15} className="mt-10">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-slate-400 dark:text-slate-500 mb-4">
+            <p className="label-caps mb-4 text-fg-muted">
               {t.about.ecosystemLabel}
             </p>
             <ul className="space-y-3">
               {ecosystem.map(({ icon: Icon, label, active }) => (
                 <li
                   key={label}
-                  className={`flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors ${
-                    active
-                      ? "border-brand-200 dark:border-brand-400/30 bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300"
-                      : "border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300"
-                  }`}
+                  className={`flex items-center gap-3 rounded-md border px-4 py-3 transition-colors ${
+ active
+ ?"border-accent bg-accent-subtle text-accent-text"
+ :"border-line text-fg-secondary"
+ }`}
                 >
                   <Icon className="h-5 w-5 shrink-0" />
                   <span className="font-medium">{label}</span>
@@ -52,9 +51,7 @@ export default function About() {
 
         <Reveal delay={0.2} className="flex justify-center">
           <div className="relative flex h-72 w-72 sm:h-80 sm:w-80 items-center justify-center">
-            <div className="absolute inset-0 rounded-full border border-brand-100 dark:border-white/10" />
-            <div className="absolute inset-6 rounded-full border border-brand-100 dark:border-white/10" />
-            <Logo className="h-32 w-32 sm:h-40 sm:w-40" />
+                                    <Logo className="h-32 w-32 sm:h-40 sm:w-40" />
           </div>
         </Reveal>
       </div>

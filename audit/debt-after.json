@@ -4,56 +4,56 @@
     {
       "metric": "Font sizes (distinct)",
       "phase1": "16",
-      "inScope": 14,
+      "inScope": 7,
       "excluded": 6,
       "target": "6"
     },
     {
       "metric": "Border radii (distinct)",
       "phase1": "9",
-      "inScope": 8,
+      "inScope": 6,
       "excluded": 4,
       "target": "3 (4 / 6 / 8 px)"
     },
     {
       "metric": "`rounded-full`",
       "phase1": "184",
-      "inScope": 34,
+      "inScope": 21,
       "excluded": 43,
       "target": "avatars and status dots only"
     },
     {
       "metric": "`rounded-2xl`",
       "phase1": "101",
-      "inScope": 7,
+      "inScope": 0,
       "excluded": 24,
       "target": "0"
     },
     {
       "metric": "`rounded-xl`",
       "phase1": "61",
-      "inScope": 6,
+      "inScope": 0,
       "excluded": 14,
       "target": "0"
     },
     {
       "metric": "Grey shades (distinct colour values)",
       "phase1": "34 ¹",
-      "inScope": 32,
+      "inScope": 15,
       "excluded": 17,
       "target": "11 neutral token steps"
     },
     {
       "metric": "Hues (distinct families)",
       "phase1": "—",
-      "inScope": 6,
+      "inScope": 5,
       "excluded": 5,
       "target": "1 accent + 5 semantic"
     },
     {
       "metric": "Hues (distinct shade values)",
       "phase1": "69 ¹",
-      "inScope": 34,
+      "inScope": 17,
       "excluded": 48,
       "target": "—"
     },
@@ -81,28 +81,28 @@
     {
       "metric": "Arbitrary px values (distinct)",
       "phase1": "19",
-      "inScope": 3,
+      "inScope": 0,
       "excluded": 3,
       "target": "0"
     },
     {
       "metric": "Arbitrary px values (occurrences)",
       "phase1": "—",
-      "inScope": 5,
+      "inScope": 0,
       "excluded": 22,
       "target": "0"
     },
     {
       "metric": "Shadow utilities (occurrences)",
       "phase1": "75 ²",
-      "inScope": 23,
+      "inScope": 9,
       "excluded": 25,
       "target": "overlays and sticky headers only"
     },
     {
       "metric": "Shadow utilities (distinct)",
       "phase1": "—",
-      "inScope": 9,
+      "inScope": 2,
       "excluded": 3,
       "target": "2 tokens"
     },
@@ -116,7 +116,7 @@
     {
       "metric": "Gradients",
       "phase1": "7 ²",
-      "inScope": 4,
+      "inScope": 0,
       "excluded": 1,
       "target": "0 (landing excluded)"
     },
@@ -159,13 +159,13 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 42,
+      "inScope": 37,
       "excluded": 103,
       "target": "0 (4px scale)"
     },
     {
       "metric": "Off-scale spacing utilities (distinct)",
-      "inScope": 16,
+      "inScope": 12,
       "excluded": 10,
       "target": "0"
     },
@@ -177,7 +177,7 @@
     },
     {
       "metric": "framer-motion imports",
-      "inScope": 5,
+      "inScope": 0,
       "excluded": 12,
       "target": "0 in scope; landing keeps it"
     }

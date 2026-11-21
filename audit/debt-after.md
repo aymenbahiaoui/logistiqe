@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/measure-debt.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: bd5ffd85fb2d41c1a037b2702d4f6f98842447c4 (working tree has uncommitted changes under resources/)
+- generated at HEAD: 8781d4f5f1214fe761a4b23bc2c2b6499a17e822 (working tree has uncommitted changes under resources/)
 - excluded (landing): 
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -13,23 +13,23 @@
 
 | Metric | Phase 1 (context, all JSX) | In scope | Excluded | Target |
 |---|---|---|---|---|
-| Font sizes (distinct) | 16 | 14 | 6 | 6 |
-| Border radii (distinct) | 9 | 8 | 4 | 3 (4 / 6 / 8 px) |
-| `rounded-full` | 184 | 34 | 43 | avatars and status dots only |
-| `rounded-2xl` | 101 | 7 | 24 | 0 |
-| `rounded-xl` | 61 | 6 | 14 | 0 |
-| Grey shades (distinct colour values) | 34 ¹ | 32 | 17 | 11 neutral token steps |
-| Hues (distinct families) | — | 6 | 5 | 1 accent + 5 semantic |
-| Hues (distinct shade values) | 69 ¹ | 34 | 48 | — |
+| Font sizes (distinct) | 16 | 7 | 6 | 6 |
+| Border radii (distinct) | 9 | 6 | 4 | 3 (4 / 6 / 8 px) |
+| `rounded-full` | 184 | 21 | 43 | avatars and status dots only |
+| `rounded-2xl` | 101 | 0 | 24 | 0 |
+| `rounded-xl` | 61 | 0 | 14 | 0 |
+| Grey shades (distinct colour values) | 34 ¹ | 15 | 17 | 11 neutral token steps |
+| Hues (distinct families) | — | 5 | 5 | 1 accent + 5 semantic |
+| Hues (distinct shade values) | 69 ¹ | 17 | 48 | — |
 | Hex colours in JS/JSX | 19 | 1 | 0 | 0 |
 | Hex colours in app.blade.php | — | 0 | — | 0 |
 | Inline `style={…}` | 23 | 9 | 5 | 0 except runtime-computed (listed) |
-| Arbitrary px values (distinct) | 19 | 3 | 3 | 0 |
-| Arbitrary px values (occurrences) | — | 5 | 22 | 0 |
-| Shadow utilities (occurrences) | 75 ² | 23 | 25 | overlays and sticky headers only |
-| Shadow utilities (distinct) | — | 9 | 3 | 2 tokens |
+| Arbitrary px values (distinct) | 19 | 0 | 3 | 0 |
+| Arbitrary px values (occurrences) | — | 0 | 22 | 0 |
+| Shadow utilities (occurrences) | 75 ² | 9 | 25 | overlays and sticky headers only |
+| Shadow utilities (distinct) | — | 2 | 3 | 2 tokens |
 | Blur utilities | 9 ² | 0 | 0 | 0 |
-| Gradients | 7 ² | 4 | 1 | 0 (landing excluded) |
+| Gradients | 7 ² | 0 | 1 | 0 (landing excluded) |
 | Hover lift (`hover:-translate-*`) | 6 | 0 | 0 | 0 |
 | App shell copies (files importing SidebarNav) | 20 | 1 | 0 | 1 shared AppLayout |
 | Local colour maps (status / level / tone, any name) | per page | 0 | 16 | 0 outside the shared status module |
@@ -44,10 +44,10 @@ Additional metrics (no Phase 1 figure):
 
 | Metric | In scope | Excluded | Target |
 |---|---|---|---|
-| Off-scale spacing utilities (occurrences) | 42 | 103 | 0 (4px scale) |
-| Off-scale spacing utilities (distinct) | 16 | 10 | 0 |
+| Off-scale spacing utilities (occurrences) | 37 | 103 | 0 (4px scale) |
+| Off-scale spacing utilities (distinct) | 12 | 10 | 0 |
 | Numeric `fontSize` props (charts, distinct) | 2 | 0 | within the 6 type sizes |
-| framer-motion imports | 5 | 12 | 0 in scope; landing keeps it |
+| framer-motion imports | 0 | 12 | 0 in scope; landing keeps it |
 
 ## Definitions
 
@@ -61,19 +61,19 @@ Additional metrics (no Phase 1 figure):
 
 ## In-scope detail
 
-**Font sizes:** `text-body` 137 · `text-meta` 113 · `text-label` 72 · `text-heading` 46 · `text-sm` 16 · `text-display` 11 · `text-title` 7 · `text-xs` 7 · `text-[11px]` 3 · `text-[9px]` 1 · `text-3xl` 1 · `text-4xl` 1 · `text-base` 1 · `text-lg` 1
+**Font sizes:** `text-body` 153 · `text-meta` 117 · `text-label` 76 · `text-heading` 47 · `text-display` 12 · `text-title` 7 · `text-lg` 1
 
-**Radii:** `sm` 91 · `md` 71 · `full` 34 · `2xl` 7 · `xl` 6 · `lg` 5 · `3xl` 1 · `none` 1
+**Radii:** `sm` 96 · `md` 87 · `full` 21 · `lg` 8 · `3xl` 1 · `none` 1
 
-**Grey values:** `fg-muted` 243 · `fg` 175 · `line` 98 · `surface` 91 · `fg-secondary` 87 · `hover` 54 · `line-strong` 39 · `line-subtle` 36 · `white` 33 · `slate-200` 30 · `white/10` 25 · `raised` 18 · `canvas` 12 · `slate-500` 12 · `navy-950` 10 · `ink-900` 9 · `slate-300` 8 · `slate-50` 8 · `black` 7 · `slate-400` 7 · `slate-600` 7 · `navy-900` 6 · `pressed` 6 · `navy-800` 5 · `slate-700` 4 · `white/5` 4 · `white/15` 3 · `canvas/10` 1 · `canvas/40` 1 · `navy-900/90` 1 · `slate-100` 1 · `white/90` 1
+**Grey values:** `fg-muted` 255 · `fg` 183 · `line` 126 · `surface` 112 · `fg-secondary` 98 · `hover` 54 · `line-strong` 42 · `line-subtle` 36 · `raised` 25 · `canvas` 12 · `black` 7 · `pressed` 7 · `canvas/10` 1 · `canvas/40` 1 · `white` 1
 
-**Hue families:** `danger` 98 · `accent` 97 · `brand` 80 · `success` 20 · `warning` 20 · `info` 12
+**Hue families:** `accent` 138 · `danger` 98 · `success` 20 · `warning` 20 · `info` 12
 
-**Hue values:** `danger` 84 · `accent` 43 · `accent-text` 38 · `brand-600` 25 · `brand-400` 18 · `success` 14 · `warning` 14 · `accent-subtle` 10 · `danger-subtle` 9 · `brand-50` 7 · `info` 6 · `accent-fg` 5 · `brand-300` 5 · `danger-line` 5 · `brand-100` 4 · `brand-600/15` 4 · `info-subtle` 4 · `success-subtle` 4 · `warning-subtle` 4 · `brand-400/40` 3 · `brand-200` 2 · `brand-400/30` 2 · `brand-500` 2 · `brand-600/20` 2 · `info-line` 2 · `success-line` 2 · `warning-line` 2 · `accent-hover` 1 · `brand-100/50` 1 · `brand-500/10` 1 · `brand-500/20` 1 · `brand-500/30` 1 · `brand-500/40` 1 · `brand-700` 1
+**Hue values:** `danger` 84 · `accent-text` 62 · `accent` 48 · `accent-subtle` 17 · `success` 14 · `warning` 14 · `danger-subtle` 9 · `accent-fg` 8 · `info` 6 · `danger-line` 5 · `info-subtle` 4 · `success-subtle` 4 · `warning-subtle` 4 · `accent-hover` 3 · `info-line` 2 · `success-line` 2 · `warning-line` 2
 
-**Arbitrary px:** `[11px]` 3 · `[13px]` 1 · `[9px]` 1
+**Arbitrary px:** none
 
-**Off-scale spacing:** `py-24` 13 · `mt-14` 7 · `mt-16` 4 · `gap-16` 3 · `gap-1.5` 2 · `gap-px` 2 · `pb-16` 2 · `mb-px` 1 · `mt-0.5` 1 · `mt-20` 1 · `pt-24` 1 · `pt-28` 1 · `py-1.5` 1 · `py-2.5` 1 · `py-3.5` 1 · `space-y-px` 1
+**Off-scale spacing:** `py-16` 13 · `mt-14` 7 · `mt-16` 4 · `gap-16` 3 · `gap-px` 2 · `pb-16` 2 · `mb-px` 1 · `mt-20` 1 · `pt-16` 1 · `pt-28` 1 · `py-3.5` 1 · `space-y-px` 1
 
 **Chart fontSize values:** `11` 1 · `3.2` 1
 
@@ -87,9 +87,9 @@ Additional metrics (no Phase 1 figure):
 - `Pages/Imports/Progress.jsx:76`
 - `Pages/Parametres.jsx:86`
 - `Pages/Roi.jsx:137`
-- `components/AIAgents.jsx:78`
+- `components/AIAgents.jsx:71`
 - `components/HeroGraphic.jsx:93`
-- `components/Vision.jsx:78`
+- `components/Vision.jsx:73`
 - `components/ui/table/DataTable.jsx:356`
 - `components/ui/table/DataTable.jsx:404`
 
@@ -108,11 +108,7 @@ Additional metrics (no Phase 1 figure):
 
 **framer-motion imports (in scope):**
 
-- `components/AI.jsx`
-- `components/AIAgents.jsx`
-- `components/Ambition.jsx`
-- `components/Transportation.jsx`
-- `components/Vision.jsx`
+- none
 
 ## Outside resources/js
 
