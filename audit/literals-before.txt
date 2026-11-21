@@ -1,0 +1,574 @@
+# label: before
+# command: node audit/scripts/extract-strings.mjs --label before
+# baseline SHA: 7a879d675ed61cdb234113b9042bf5a28ab2a4e0
+# generated at HEAD: 7a879d675ed61cdb234113b9042bf5a28ab2a4e0
+# excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
+# excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
+# exclusion list defined in: audit/scripts/scope.mjs
+# contents: kind | file | "value" | occurrences  (kinds: text, attr:<name>, expr, code, data)
+attr:alt | components/Logo.jsx | "Intelligence Logistique" | 1
+attr:onKeyDown | components/logistics-dashboard/TasksPanel.jsx | "Enter" | 1
+attr:placeholder | Pages/Livraisons.jsx | "non_livree" | 1
+attr:tickFormatter | components/logistics-dashboard/DemandChart.jsx | "K" | 1
+attr:tickFormatter | components/logistics-dashboard/ForecastChart.jsx | "K" | 1
+code | Pages/Achats.jsx | "·" | 1
+code | Pages/AlertsJournal.jsx | "Manager" | 1
+code | Pages/AlertsJournal.jsx | "Owner" | 1
+code | Pages/Auth/Login.jsx | "Demo@2026" | 1
+code | Pages/FournisseurDetail.jsx | "Clock3" | 1
+code | Pages/FournisseurDetail.jsx | "—" | 7
+code | Pages/ZonesStockage.jsx | "—" | 1
+code | components/LanguageSwitcher.jsx | "Escape" | 1
+code | theme/ThemeContext.jsx | "(prefers-color-scheme: dark)" | 1
+code | theme/ThemeContext.jsx | "useTheme must be used within ThemeProvider" | 1
+data | data/dashboardData.js | "#1e40af" | 1
+data | data/dashboardData.js | "#EXP-7830" | 1
+data | data/dashboardData.js | "#EXP-7833" | 1
+data | data/dashboardData.js | "#EXP-7835" | 1
+data | data/dashboardData.js | "#EXP-7837" | 2
+data | data/dashboardData.js | "#EXP-7838" | 2
+data | data/dashboardData.js | "#EXP-7839" | 2
+data | data/dashboardData.js | "#EXP-7841" | 2
+data | data/dashboardData.js | "#EXP-7842" | 2
+data | data/dashboardData.js | "#PO-4575" | 1
+data | data/dashboardData.js | "#PO-4579" | 1
+data | data/dashboardData.js | "#PO-4581" | 1
+data | data/dashboardData.js | "#PO-4584" | 1
+data | data/dashboardData.js | "#PO-4586" | 1
+data | data/dashboardData.js | "#PO-4587" | 1
+data | data/dashboardData.js | "+ 18 500 unités (risque de rupture dans 97 jours)" | 1
+data | data/dashboardData.js | "+0,3x" | 1
+data | data/dashboardData.js | "+0,4 %" | 1
+data | data/dashboardData.js | "+0,6 %" | 1
+data | data/dashboardData.js | "+0,9 %" | 1
+data | data/dashboardData.js | "+1" | 3
+data | data/dashboardData.js | "+1,2 %" | 1
+data | data/dashboardData.js | "+1,8 %" | 2
+data | data/dashboardData.js | "+11 %" | 1
+data | data/dashboardData.js | "+12 %" | 1
+data | data/dashboardData.js | "+12%" | 1
+data | data/dashboardData.js | "+18 %" | 1
+data | data/dashboardData.js | "+2" | 4
+data | data/dashboardData.js | "+2%" | 1
+data | data/dashboardData.js | "+2,1 %" | 1
+data | data/dashboardData.js | "+22 %" | 1
+data | data/dashboardData.js | "+3 %" | 1
+data | data/dashboardData.js | "+3" | 3
+data | data/dashboardData.js | "+3%" | 1
+data | data/dashboardData.js | "+4" | 1
+data | data/dashboardData.js | "+5" | 1
+data | data/dashboardData.js | "+5%" | 1
+data | data/dashboardData.js | "+5,6 %" | 1
+data | data/dashboardData.js | "+6 %" | 1
+data | data/dashboardData.js | "+6" | 2
+data | data/dashboardData.js | "+8 %" | 1
+data | data/dashboardData.js | "+8%" | 1
+data | data/dashboardData.js | "+9" | 1
+data | data/dashboardData.js | "+9,4 %" | 1
+data | data/dashboardData.js | "-0,3" | 1
+data | data/dashboardData.js | "-1,2 j" | 1
+data | data/dashboardData.js | "-14min" | 1
+data | data/dashboardData.js | "-2" | 1
+data | data/dashboardData.js | "05:21" | 1
+data | data/dashboardData.js | "06:32" | 1
+data | data/dashboardData.js | "07:45" | 1
+data | data/dashboardData.js | "08:17" | 1
+data | data/dashboardData.js | "09:00" | 1
+data | data/dashboardData.js | "09:24" | 1
+data | data/dashboardData.js | "1 Avr 2025" | 1
+data | data/dashboardData.js | "1 Mai 2025" | 2
+data | data/dashboardData.js | "1,1 Mo" | 1
+data | data/dashboardData.js | "1,82 M €" | 1
+data | data/dashboardData.js | "10 Mai" | 2
+data | data/dashboardData.js | "10:30" | 1
+data | data/dashboardData.js | "11 Mai 2025" | 1
+data | data/dashboardData.js | "11 Mai" | 1
+data | data/dashboardData.js | "12 400 €" | 1
+data | data/dashboardData.js | "12 450 commandes" | 1
+data | data/dashboardData.js | "12 Mai 2025" | 1
+data | data/dashboardData.js | "12 Mai" | 5
+data | data/dashboardData.js | "12 semaines" | 1
+data | data/dashboardData.js | "12,4 j" | 1
+data | data/dashboardData.js | "124" | 1
+data | data/dashboardData.js | "13 Mai" | 2
+data | data/dashboardData.js | "14" | 1
+data | data/dashboardData.js | "142" | 1
+data | data/dashboardData.js | "14:00" | 1
+data | data/dashboardData.js | "16 Mai" | 2
+data | data/dashboardData.js | "16:00" | 1
+data | data/dashboardData.js | "17 080 €" | 1
+data | data/dashboardData.js | "17:00" | 1
+data | data/dashboardData.js | "18 Mai" | 2
+data | data/dashboardData.js | "18" | 1
+data | data/dashboardData.js | "186 400 €" | 1
+data | data/dashboardData.js | "19 min" | 1
+data | data/dashboardData.js | "1h 05min" | 1
+data | data/dashboardData.js | "2 485 000 €" | 1
+data | data/dashboardData.js | "2,4 Mo" | 1
+data | data/dashboardData.js | "21 300 €" | 1
+data | data/dashboardData.js | "23" | 1
+data | data/dashboardData.js | "24 min" | 1
+data | data/dashboardData.js | "248 500 u" | 2
+data | data/dashboardData.js | "248 500 unités" | 1
+data | data/dashboardData.js | "28 livraisons" | 1
+data | data/dashboardData.js | "3 412" | 1
+data | data/dashboardData.js | "3 Avr 2025" | 1
+data | data/dashboardData.js | "3 Mai 2025" | 1
+data | data/dashboardData.js | "3" | 1
+data | data/dashboardData.js | "32,4 %" | 1
+data | data/dashboardData.js | "38 expéditions" | 1
+data | data/dashboardData.js | "38 min" | 1
+data | data/dashboardData.js | "38" | 3
+data | data/dashboardData.js | "3h 12min" | 1
+data | data/dashboardData.js | "41" | 1
+data | data/dashboardData.js | "5 620 €" | 1
+data | data/dashboardData.js | "5 Mai" | 1
+data | data/dashboardData.js | "52 min" | 1
+data | data/dashboardData.js | "52" | 1
+data | data/dashboardData.js | "56" | 2
+data | data/dashboardData.js | "6 Mai 2025" | 1
+data | data/dashboardData.js | "6 Mai" | 1
+data | data/dashboardData.js | "6 entrepôts" | 1
+data | data/dashboardData.js | "6" | 1
+data | data/dashboardData.js | "6,4x" | 1
+data | data/dashboardData.js | "64 800 €" | 1
+data | data/dashboardData.js | "684 200 €" | 1
+data | data/dashboardData.js | "7 Mai" | 1
+data | data/dashboardData.js | "7" | 1
+data | data/dashboardData.js | "78 %" | 1
+data | data/dashboardData.js | "8 950 €" | 1
+data | data/dashboardData.js | "8 Mai" | 2
+data | data/dashboardData.js | "8,1 L/100km" | 1
+data | data/dashboardData.js | "88/100" | 1
+data | data/dashboardData.js | "890 Ko" | 1
+data | data/dashboardData.js | "9 740 €" | 1
+data | data/dashboardData.js | "9 Mai 2025" | 1
+data | data/dashboardData.js | "9 Mai" | 2
+data | data/dashboardData.js | "9" | 1
+data | data/dashboardData.js | "94,2 %" | 2
+data | data/dashboardData.js | "96,8 %" | 1
+data | data/dashboardData.js | "97,6 %" | 1
+data | data/dashboardData.js | "98,2 %" | 1
+data | data/dashboardData.js | "A123" | 2
+data | data/dashboardData.js | "Achats (30 jours)" | 1
+data | data/dashboardData.js | "Achats" | 2
+data | data/dashboardData.js | "Actif" | 1
+data | data/dashboardData.js | "Administrateur" | 2
+data | data/dashboardData.js | "Agadir → Essaouira" | 1
+data | data/dashboardData.js | "Agadir → Marrakech" | 2
+data | data/dashboardData.js | "Agadir" | 1
+data | data/dashboardData.js | "AlertOctagon" | 1
+data | data/dashboardData.js | "AlertTriangle" | 4
+data | data/dashboardData.js | "Alertes" | 1
+data | data/dashboardData.js | "Amina K." | 1
+data | data/dashboardData.js | "Analyse des coûts — Mars 2025" | 1
+data | data/dashboardData.js | "Analyse des coûts" | 1
+data | data/dashboardData.js | "Analyser la performance fournisseur X" | 1
+data | data/dashboardData.js | "Analyses" | 1
+data | data/dashboardData.js | "ArrowLeftRight" | 1
+data | data/dashboardData.js | "Atlas Distribution" | 1
+data | data/dashboardData.js | "Augmenter la commande du produit A123" | 1
+data | data/dashboardData.js | "Autres" | 1
+data | data/dashboardData.js | "Aymen Bahiaoui" | 1
+data | data/dashboardData.js | "Aymen bahiaoui" | 1
+data | data/dashboardData.js | "B456" | 1
+data | data/dashboardData.js | "BarChart3" | 2
+data | data/dashboardData.js | "Batteries de chariot élévateur" | 1
+data | data/dashboardData.js | "Bot" | 1
+data | data/dashboardData.js | "Boxes" | 2
+data | data/dashboardData.js | "Boîtes en carton (M)" | 1
+data | data/dashboardData.js | "C789" | 2
+data | data/dashboardData.js | "CalendarClock" | 2
+data | data/dashboardData.js | "Casablanca → Dubaï" | 1
+data | data/dashboardData.js | "Casablanca → Rabat (3 200 unités)" | 1
+data | data/dashboardData.js | "Casablanca → Rabat" | 3
+data | data/dashboardData.js | "Casablanca → Tanger" | 2
+data | data/dashboardData.js | "Casablanca" | 2
+data | data/dashboardData.js | "Casque Bluetooth" | 1
+data | data/dashboardData.js | "Casque audio" | 1
+data | data/dashboardData.js | "Chaussures" | 2
+data | data/dashboardData.js | "Chiffre d'affaires (30 jours)" | 1
+data | data/dashboardData.js | "Client : Global Retail – 12 500 unités" | 1
+data | data/dashboardData.js | "ClipboardList" | 7
+data | data/dashboardData.js | "Clock3" | 4
+data | data/dashboardData.js | "Commande #LIV-7842 – Livraison prévue aujourd'hui" | 1
+data | data/dashboardData.js | "Commandes en attente" | 2
+data | data/dashboardData.js | "Commandes en cours" | 1
+data | data/dashboardData.js | "Confirmer la livraison #LIV-7842" | 1
+data | data/dashboardData.js | "Consommables" | 2
+data | data/dashboardData.js | "Contrats actifs" | 1
+data | data/dashboardData.js | "Critique" | 1
+data | data/dashboardData.js | "D012" | 1
+data | data/dashboardData.js | "DLC courte" | 1
+data | data/dashboardData.js | "Distribution & Logistique" | 1
+data | data/dashboardData.js | "Délai moyen de livraison" | 2
+data | data/dashboardData.js | "Démo agent IA" | 1
+data | data/dashboardData.js | "Dépôt Casablanca" | 1
+data | data/dashboardData.js | "Dépôt Marrakech" | 1
+data | data/dashboardData.js | "Dépôt Tanger" | 1
+data | data/dashboardData.js | "E345" | 1
+data | data/dashboardData.js | "Efficacité carburant" | 1
+data | data/dashboardData.js | "Emballage" | 2
+data | data/dashboardData.js | "En attente" | 1
+data | data/dashboardData.js | "En cours de production" | 1
+data | data/dashboardData.js | "En cours" | 6
+data | data/dashboardData.js | "En retard" | 1
+data | data/dashboardData.js | "En stock" | 1
+data | data/dashboardData.js | "En transit" | 3
+data | data/dashboardData.js | "Entrepôt Agadir 1" | 2
+data | data/dashboardData.js | "Entrepôt Casablanca 1" | 3
+data | data/dashboardData.js | "Entrepôt Fès 1" | 2
+data | data/dashboardData.js | "Entrepôt Marrakech 1" | 2
+data | data/dashboardData.js | "Entrepôt Rabat 1" | 2
+data | data/dashboardData.js | "Entrepôt Tanger 2" | 3
+data | data/dashboardData.js | "Entrepôt" | 1
+data | data/dashboardData.js | "Entrepôts totaux" | 1
+data | data/dashboardData.js | "Entrepôts" | 1
+data | data/dashboardData.js | "Euro" | 5
+data | data/dashboardData.js | "Expédiée" | 1
+data | data/dashboardData.js | "F210" | 1
+data | data/dashboardData.js | "FileClock" | 2
+data | data/dashboardData.js | "FileText" | 2
+data | data/dashboardData.js | "Film industriel pour palettes" | 1
+data | data/dashboardData.js | "Fournisseur A" | 3
+data | data/dashboardData.js | "Fournisseur B" | 3
+data | data/dashboardData.js | "Fournisseur C" | 1
+data | data/dashboardData.js | "Fournisseur D" | 1
+data | data/dashboardData.js | "Fournisseur E" | 1
+data | data/dashboardData.js | "Fournisseur X · Commande #PO-4587 (retard : 3 jours)" | 1
+data | data/dashboardData.js | "Fournisseur X" | 4
+data | data/dashboardData.js | "Fournisseur Y" | 3
+data | data/dashboardData.js | "Fournisseur Z" | 3
+data | data/dashboardData.js | "Fournisseurs actifs" | 1
+data | data/dashboardData.js | "Fournisseurs totaux" | 1
+data | data/dashboardData.js | "Fournisseurs" | 1
+data | data/dashboardData.js | "Fret" | 1
+data | data/dashboardData.js | "Fès → Lyon" | 2
+data | data/dashboardData.js | "Fès → Meknès" | 1
+data | data/dashboardData.js | "Fès" | 1
+data | data/dashboardData.js | "G134" | 1
+data | data/dashboardData.js | "Gestion d'entrepôt (WMS)" | 1
+data | data/dashboardData.js | "Générer le rapport hebdomadaire" | 1
+data | data/dashboardData.js | "Hicham T." | 1
+data | data/dashboardData.js | "Horizon de prévision" | 1
+data | data/dashboardData.js | "Housses thermorétractables" | 1
+data | data/dashboardData.js | "Inactif" | 1
+data | data/dashboardData.js | "Karim L." | 1
+data | data/dashboardData.js | "LayoutDashboard" | 1
+data | data/dashboardData.js | "Livraison en cours" | 1
+data | data/dashboardData.js | "Livraison" | 1
+data | data/dashboardData.js | "Livraisons en cours" | 2
+data | data/dashboardData.js | "Livraisons" | 1
+data | data/dashboardData.js | "Livrée" | 2
+data | data/dashboardData.js | "Livrées aujourd'hui" | 1
+data | data/dashboardData.js | "Logiciel de comptabilité" | 1
+data | data/dashboardData.js | "Lot B456 · Expire dans 5 jours" | 1
+data | data/dashboardData.js | "Maintenance" | 2
+data | data/dashboardData.js | "Marge brute moyenne" | 1
+data | data/dashboardData.js | "Marrakech → Agadir" | 1
+data | data/dashboardData.js | "Marrakech" | 1
+data | data/dashboardData.js | "Matières premières" | 2
+data | data/dashboardData.js | "Mettre à jour les prévisions de la demande" | 1
+data | data/dashboardData.js | "Montre" | 1
+data | data/dashboardData.js | "Nadia R." | 1
+data | data/dashboardData.js | "Nouvelle commande client" | 1
+data | data/dashboardData.js | "Objectifs" | 1
+data | data/dashboardData.js | "Omar F." | 1
+data | data/dashboardData.js | "Package" | 2
+data | data/dashboardData.js | "PackageCheck" | 7
+data | data/dashboardData.js | "PackagePlus" | 1
+data | data/dashboardData.js | "Paramètres" | 1
+data | data/dashboardData.js | "Performance des fournisseurs" | 1
+data | data/dashboardData.js | "Performance fournisseurs — T1 2025" | 1
+data | data/dashboardData.js | "Personnel actif" | 1
+data | data/dashboardData.js | "Plateforme e-commerce" | 1
+data | data/dashboardData.js | "Produit A123 · Stock : 320 unités (seuil : 500)" | 1
+data | data/dashboardData.js | "Produit C789 (-15 % pour booster les ventes)" | 1
+data | data/dashboardData.js | "Produits finis" | 1
+data | data/dashboardData.js | "Produits à risque de rupture" | 1
+data | data/dashboardData.js | "Projection de la demande sur 12 semaines." | 1
+data | data/dashboardData.js | "Promotion recommandée" | 1
+data | data/dashboardData.js | "Précision des prévisions IA" | 1
+data | data/dashboardData.js | "Précision globale" | 1
+data | data/dashboardData.js | "Préparation" | 2
+data | data/dashboardData.js | "Prévision de la demande" | 1
+data | data/dashboardData.js | "Prévisions IA" | 1
+data | data/dashboardData.js | "Rabat → Kénitra" | 2
+data | data/dashboardData.js | "Rabat" | 1
+data | data/dashboardData.js | "Rapport d'activité — Avril 2025" | 1
+data | data/dashboardData.js | "Rapport d'activité" | 1
+data | data/dashboardData.js | "Rapport de livraison" | 1
+data | data/dashboardData.js | "Rapports" | 1
+data | data/dashboardData.js | "Rayonnage en acier" | 1
+data | data/dashboardData.js | "RefreshCcw" | 4
+data | data/dashboardData.js | "Retard fournisseur" | 1
+data | data/dashboardData.js | "Retardée" | 1
+data | data/dashboardData.js | "Retour sur investissement" | 1
+data | data/dashboardData.js | "Reçue" | 1
+data | data/dashboardData.js | "Risque de rupture" | 1
+data | data/dashboardData.js | "Répartition des coûts transport, stockage et achats." | 1
+data | data/dashboardData.js | "S1" | 1
+data | data/dashboardData.js | "S2" | 1
+data | data/dashboardData.js | "S3" | 1
+data | data/dashboardData.js | "S4" | 1
+data | data/dashboardData.js | "S5" | 1
+data | data/dashboardData.js | "S6" | 1
+data | data/dashboardData.js | "S7" | 1
+data | data/dashboardData.js | "S8" | 1
+data | data/dashboardData.js | "S9" | 1
+data | data/dashboardData.js | "SKU totaux" | 1
+data | data/dashboardData.js | "SKU-1042" | 1
+data | data/dashboardData.js | "SKU-2291" | 1
+data | data/dashboardData.js | "SKU-3087" | 1
+data | data/dashboardData.js | "SKU-4410" | 1
+data | data/dashboardData.js | "SKU-5023" | 1
+data | data/dashboardData.js | "SKU-6144" | 1
+data | data/dashboardData.js | "SKU-7301" | 1
+data | data/dashboardData.js | "SKU-8156" | 1
+data | data/dashboardData.js | "Sac de sport" | 1
+data | data/dashboardData.js | "Sac à dos" | 1
+data | data/dashboardData.js | "Sara M." | 1
+data | data/dashboardData.js | "Scanners code-barres" | 1
+data | data/dashboardData.js | "Score moyen" | 1
+data | data/dashboardData.js | "Settings" | 1
+data | data/dashboardData.js | "ShoppingCart" | 2
+data | data/dashboardData.js | "Smartphone" | 2
+data | data/dashboardData.js | "Sparkles" | 1
+data | data/dashboardData.js | "Stock faible" | 2
+data | data/dashboardData.js | "Stock total" | 1
+data | data/dashboardData.js | "Stock" | 1
+data | data/dashboardData.js | "Stocks" | 1
+data | data/dashboardData.js | "Suivi DLC" | 1
+data | data/dashboardData.js | "Synthèse destinée à la direction." | 1
+data | data/dashboardData.js | "Système ERP" | 1
+data | data/dashboardData.js | "TRK-053" | 1
+data | data/dashboardData.js | "TRK-061" | 1
+data | data/dashboardData.js | "TRK-076" | 1
+data | data/dashboardData.js | "TRK-087" | 1
+data | data/dashboardData.js | "TRK-092" | 1
+data | data/dashboardData.js | "TRK-104" | 1
+data | data/dashboardData.js | "TRK-118" | 1
+data | data/dashboardData.js | "TRK-129" | 1
+data | data/dashboardData.js | "Tableau de bord exécutif" | 1
+data | data/dashboardData.js | "Tableau de bord" | 1
+data | data/dashboardData.js | "Tag" | 1
+data | data/dashboardData.js | "Tanger → Paris" | 2
+data | data/dashboardData.js | "Tanger → Tétouan" | 1
+data | data/dashboardData.js | "Tanger" | 1
+data | data/dashboardData.js | "Taux de ponctualité et incidents de livraison." | 1
+data | data/dashboardData.js | "Taux de ponctualité" | 1
+data | data/dashboardData.js | "Taux de rotation" | 1
+data | data/dashboardData.js | "Taux de réussite" | 1
+data | data/dashboardData.js | "Taux de service" | 1
+data | data/dashboardData.js | "Transfert de stock entre entrepôts" | 1
+data | data/dashboardData.js | "Transpalettes" | 1
+data | data/dashboardData.js | "Transport" | 3
+data | data/dashboardData.js | "TrendingUp" | 1
+data | data/dashboardData.js | "Truck" | 6
+data | data/dashboardData.js | "UserPlus" | 1
+data | data/dashboardData.js | "Users" | 5
+data | data/dashboardData.js | "Utilisation moyenne" | 1
+data | data/dashboardData.js | "Valeur du stock" | 1
+data | data/dashboardData.js | "Validée" | 1
+data | data/dashboardData.js | "Vue d'ensemble des opérations logistiques du mois." | 1
+data | data/dashboardData.js | "Véhicules actifs" | 1
+data | data/dashboardData.js | "Vérifier la commande #PO-4587" | 1
+data | data/dashboardData.js | "Warehouse" | 3
+data | data/dashboardData.js | "Youssef B." | 1
+data | data/dashboardData.js | "accuracy" | 1
+data | data/dashboardData.js | "active" | 6
+data | data/dashboardData.js | "activeContracts" | 1
+data | data/dashboardData.js | "activeSuppliers" | 1
+data | data/dashboardData.js | "activity" | 1
+data | data/dashboardData.js | "agentDemo" | 1
+data | data/dashboardData.js | "alerts" | 1
+data | data/dashboardData.js | "amber" | 9
+data | data/dashboardData.js | "analytics" | 1
+data | data/dashboardData.js | "approved" | 2
+data | data/dashboardData.js | "articles sous seuil" | 1
+data | data/dashboardData.js | "atRisk" | 1
+data | data/dashboardData.js | "avgDelivery" | 1
+data | data/dashboardData.js | "avgScore" | 1
+data | data/dashboardData.js | "aymen.bahiaoui@intelligence-logistique.ma" | 1
+data | data/dashboardData.js | "blue" | 16
+data | data/dashboardData.js | "connected" | 2
+data | data/dashboardData.js | "costs" | 1
+data | data/dashboardData.js | "critical" | 4
+data | data/dashboardData.js | "cumul annuel" | 1
+data | data/dashboardData.js | "cyan" | 7
+data | data/dashboardData.js | "dashboard" | 1
+data | data/dashboardData.js | "delayed" | 1
+data | data/dashboardData.js | "deliveries" | 2
+data | data/dashboardData.js | "delivery" | 2
+data | data/dashboardData.js | "demand" | 1
+data | data/dashboardData.js | "dlc" | 1
+data | data/dashboardData.js | "down" | 4
+data | data/dashboardData.js | "emerald" | 14
+data | data/dashboardData.js | "executive" | 1
+data | data/dashboardData.js | "forecast" | 1
+data | data/dashboardData.js | "forecastAccuracy" | 1
+data | data/dashboardData.js | "fuel" | 1
+data | data/dashboardData.js | "good" | 8
+data | data/dashboardData.js | "high" | 1
+data | data/dashboardData.js | "horizon" | 1
+data | data/dashboardData.js | "idle" | 2
+data | data/dashboardData.js | "inProgress" | 1
+data | data/dashboardData.js | "leadTime" | 1
+data | data/dashboardData.js | "low" | 3
+data | data/dashboardData.js | "maintenance" | 2
+data | data/dashboardData.js | "margin" | 1
+data | data/dashboardData.js | "notConnected" | 2
+data | data/dashboardData.js | "nouvelles alertes" | 1
+data | data/dashboardData.js | "nécessitent attention" | 1
+data | data/dashboardData.js | "nécessitent une action" | 1
+data | data/dashboardData.js | "objectifs" | 1
+data | data/dashboardData.js | "ok" | 4
+data | data/dashboardData.js | "onTime" | 1
+data | data/dashboardData.js | "orders" | 1
+data | data/dashboardData.js | "pending" | 2
+data | data/dashboardData.js | "pendingOrders" | 1
+data | data/dashboardData.js | "purchasing" | 2
+data | data/dashboardData.js | "received" | 2
+data | data/dashboardData.js | "red" | 2
+data | data/dashboardData.js | "reports" | 1
+data | data/dashboardData.js | "rgba(30,64,175,0.25)" | 1
+data | data/dashboardData.js | "rgba(30,64,175,0.4)" | 1
+data | data/dashboardData.js | "rgba(30,64,175,0.6)" | 1
+data | data/dashboardData.js | "rgba(30,64,175,0.8)" | 1
+data | data/dashboardData.js | "roi" | 1
+data | data/dashboardData.js | "savings" | 2
+data | data/dashboardData.js | "serviceRate" | 1
+data | data/dashboardData.js | "settings" | 1
+data | data/dashboardData.js | "shipped" | 1
+data | data/dashboardData.js | "si recommandations appliquées" | 1
+data | data/dashboardData.js | "skus" | 1
+data | data/dashboardData.js | "spend" | 1
+data | data/dashboardData.js | "staff" | 1
+data | data/dashboardData.js | "stock" | 3
+data | data/dashboardData.js | "successRate" | 1
+data | data/dashboardData.js | "suppliers" | 2
+data | data/dashboardData.js | "t1" | 1
+data | data/dashboardData.js | "t2" | 1
+data | data/dashboardData.js | "t3" | 1
+data | data/dashboardData.js | "t4" | 1
+data | data/dashboardData.js | "t5" | 1
+data | data/dashboardData.js | "today" | 1
+data | data/dashboardData.js | "total" | 2
+data | data/dashboardData.js | "transit" | 5
+data | data/dashboardData.js | "transport" | 2
+data | data/dashboardData.js | "turnover" | 1
+data | data/dashboardData.js | "up" | 32
+data | data/dashboardData.js | "utilization" | 1
+data | data/dashboardData.js | "value" | 1
+data | data/dashboardData.js | "violet" | 13
+data | data/dashboardData.js | "vs. hier" | 2
+data | data/dashboardData.js | "vs. mois dernier" | 14
+data | data/dashboardData.js | "vs. semaine dernière" | 5
+data | data/dashboardData.js | "vs. trimestre dernier" | 6
+data | data/dashboardData.js | "vs. version précédente" | 1
+data | data/dashboardData.js | "warehouse" | 1
+data | data/dashboardData.js | "warehouses" | 1
+data | data/dashboardData.js | "warning" | 3
+data | data/dashboardData.js | "Économies générées par l'IA" | 1
+data | data/dashboardData.js | "Économies potentielles" | 1
+data | data/dashboardData.js | "Équipement" | 2
+data | data/dashboardData.js | "Étiquettes RFID" | 1
+data | data/dashboardData.js | "Évaluation détaillée de chaque fournisseur." | 1
+data | data/dashboardData.js | "à valider" | 1
+data | data/dashboardData.js | "—" | 4
+expr | Pages/Achats.jsx | "," | 1
+expr | Pages/Achats.jsx | "brouillon" | 3
+expr | Pages/Achats.jsx | "envoyee" | 2
+expr | Pages/Achats.jsx | "·" | 1
+expr | Pages/AlertsJournal.jsx | "(" | 1
+expr | Pages/AlertsJournal.jsx | ")" | 1
+expr | Pages/AlertsJournal.jsx | "ignoree" | 1
+expr | Pages/Clients.jsx | "—" | 1
+expr | Pages/FeuilleDeRoute.jsx | "—" | 1
+expr | Pages/FournisseurDetail.jsx | "+" | 1
+expr | Pages/FournisseurDetail.jsx | "—" | 11
+expr | Pages/Fournisseurs.jsx | "—" | 2
+expr | Pages/Imports/Mapping.jsx | "*" | 1
+expr | Pages/Livraisons.jsx | "—" | 1
+expr | Pages/Objectifs.jsx | "%" | 1
+expr | Pages/Objectifs.jsx | "gamme" | 2
+expr | Pages/Objectifs.jsx | "marque" | 1
+expr | Pages/Objectifs.jsx | "produit" | 1
+expr | Pages/Objectifs.jsx | "—" | 1
+expr | Pages/Parametres.jsx | "·" | 1
+expr | Pages/Produits.jsx | "—" | 1
+expr | Pages/Stock.jsx | "·" | 2
+expr | Pages/Stock.jsx | "—" | 1
+expr | Pages/Stock.jsx | "€" | 1
+expr | Pages/ZonesStockage.jsx | "—" | 1
+expr | components/ThemeToggle.jsx | "dark" | 1
+expr | components/logistics-dashboard/KpiCard.jsx | "up" | 1
+expr | components/logistics-dashboard/SidebarNav.jsx | "dark" | 2
+expr | components/logistics-dashboard/SidebarNav.jsx | "dlc" | 1
+expr | components/logistics-dashboard/TasksPanel.jsx | "high" | 1
+expr | components/logistics-dashboard/TopBar.jsx | "dark" | 1
+text | Pages/Achats.jsx | "%" | 1
+text | Pages/Achats.jsx | "+" | 1
+text | Pages/Achats.jsx | "·" | 1
+text | Pages/Achats.jsx | "—" | 1
+text | Pages/AlertsJournal.jsx | "→" | 1
+text | Pages/Analyses.jsx | "%" | 1
+text | Pages/Analyses.jsx | "·" | 1
+text | Pages/Auth/ForgotPassword.jsx | "Envoyer le lien de réinitialisation" | 1
+text | Pages/Auth/ForgotPassword.jsx | "Indiquez votre adresse email, nous vous enverrons un lien de réinitialisation." | 1
+text | Pages/Auth/ForgotPassword.jsx | "Mot de passe oublié" | 1
+text | Pages/Auth/Login.jsx | ":" | 2
+text | Pages/Auth/ResetPassword.jsx | "Confirmer le mot de passe" | 1
+text | Pages/Auth/ResetPassword.jsx | "Réinitialiser le mot de passe" | 2
+text | Pages/Dlc.jsx | "SKU" | 1
+text | Pages/Dlc.jsx | "€" | 1
+text | Pages/Error.jsx | "INTELLIGENCE" | 1
+text | Pages/FeuilleDeRoute.jsx | "% (" | 1
+text | Pages/FeuilleDeRoute.jsx | ")" | 1
+text | Pages/FeuilleDeRoute.jsx | "/" | 1
+text | Pages/FeuilleDeRoute.jsx | ":" | 5
+text | Pages/FeuilleDeRoute.jsx | "·" | 5
+text | Pages/Forecast.jsx | "·" | 1
+text | Pages/Forecast.jsx | "–" | 1
+text | Pages/FournisseurDetail.jsx | "%" | 1
+text | Pages/FournisseurDetail.jsx | "/" | 1
+text | Pages/FournisseurDetail.jsx | ":" | 1
+text | Pages/FournisseurDetail.jsx | "SKU" | 1
+text | Pages/FournisseurDetail.jsx | "·" | 1
+text | Pages/FournisseurDetail.jsx | "€" | 1
+text | Pages/Livraisons.jsx | "% (" | 1
+text | Pages/Livraisons.jsx | ")" | 1
+text | Pages/Livraisons.jsx | "/" | 1
+text | Pages/Livraisons.jsx | ":" | 2
+text | Pages/Livraisons.jsx | "·" | 3
+text | Pages/LogisticsDashboard.jsx | "Bahiaoui Aymen" | 1
+text | Pages/Objectifs.jsx | "—" | 1
+text | Pages/Produits.jsx | "·" | 1
+text | Pages/Produits.jsx | "€" | 2
+text | Pages/Rapports.jsx | "·" | 1
+text | Pages/Roi.jsx | "—" | 1
+text | Pages/Stock.jsx | "SKU" | 1
+text | Pages/Stock.jsx | "—" | 1
+text | components/AuthLayout.jsx | "INTELLIGENCE" | 1
+text | components/AuthLayout.jsx | "LOGISTIQUE" | 1
+text | components/logistics-dashboard/AiRecommendations.jsx | "→" | 1
+text | components/logistics-dashboard/AlertsPanel.jsx | "→" | 1
+text | components/logistics-dashboard/DemandChart.jsx | ":" | 1
+text | components/logistics-dashboard/Footer.jsx | "INTELLIGENCE LOGISTIQUE" | 1
+text | components/logistics-dashboard/Footer.jsx | "v1.0.0" | 1
+text | components/logistics-dashboard/Footer.jsx | "·" | 1
+text | components/logistics-dashboard/ForecastChart.jsx | ":" | 1
+text | components/logistics-dashboard/LogisticsFlow.jsx | "%" | 1
+text | components/logistics-dashboard/ShipmentsPanel.jsx | "·" | 1
+text | components/logistics-dashboard/ShipmentsPanel.jsx | "→" | 1
+text | components/logistics-dashboard/StockDonut.jsx | "%" | 1
+text | components/logistics-dashboard/SupplierTable.jsx | "%" | 3
+text | components/logistics-dashboard/SupplierTable.jsx | "→" | 1
+text | components/logistics-dashboard/TopBar.jsx | "Ctrl K" | 1
+text | components/logistics-dashboard/TopBar.jsx | "IC" | 1
+text | components/logistics-dashboard/TopBar.jsx | "INTELLIGENCE" | 1
+text | components/logistics-dashboard/TopBar.jsx | "LOGISTIQUE" | 1
+text | components/logistics-dashboard/TopBar.jsx | "°C" | 1
+text | components/logistics-dashboard/TopProducts.jsx | "#" | 1
+text | components/logistics-dashboard/TopProducts.jsx | "–" | 1
+text | components/logistics-dashboard/TopProducts.jsx | "→" | 1
