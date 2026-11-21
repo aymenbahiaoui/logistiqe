@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/extract-strings.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: 4ec825703114c00d55945b92651aece5b0e8ed55 (working tree has uncommitted changes under resources/)
+- generated at HEAD: d9dda6563163bfe16b75b2a6445c50a00551e19e (working tree has uncommitted changes under resources/)
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -91,10 +91,10 @@ Kinds:
 | Pages/Roi.jsx:229 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, gain.montant)` |
 | Pages/Stock.jsx:78 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, stockStatusLabels[item.status])` |
 | Pages/Stock.jsx:141 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.label)` |
-| Pages/ZonesStockage.jsx:91 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, opt.label)` |
-| Pages/ZonesStockage.jsx:121 | `t` | i18n/pages/ops.js#zonesDict | whole-dictionary-escapes | `formatDuree(s, locale, t)` |
-| Pages/ZonesStockage.jsx:335 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, r.explication)` |
-| Pages/ZonesStockage.jsx:406 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, zone.typeLabel)` |
+| Pages/ZonesStockage.jsx:95 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, opt.label)` |
+| Pages/ZonesStockage.jsx:125 | `t` | i18n/pages/ops.js#zonesDict | whole-dictionary-escapes | `formatDuree(s, locale, t)` |
+| Pages/ZonesStockage.jsx:340 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, r.explication)` |
+| Pages/ZonesStockage.jsx:411 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, zone.typeLabel)` |
 
 ## Static keys used but not found in any dictionary
 

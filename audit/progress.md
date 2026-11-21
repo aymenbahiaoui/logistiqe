@@ -21,3 +21,4 @@
 | 8.4 | Achats | `d1f93f7` | Pages/Achats.jsx, codemod-structure.mjs, Table.jsx (inset, num span), DataTable, KpiCard, RevenueKpiCard, index.css (select, bidi) | D61–D63 | GREEN |
 | 8.5 | Dlc | `20e6e32` | Pages/Dlc.jsx, Table.jsx, DataTable.jsx (tabular figures) | D64 | GREEN |
 | 8.6 | Produits | `4ec8257` | Pages/Produits.jsx, ui/Button.jsx (labelProps), codemod-structure.mjs | D65 | GREEN |
+| 8.7 | Vehicules | `d9dda65` | Pages/Vehicules.jsx | D59, D61, D65 | GREEN |

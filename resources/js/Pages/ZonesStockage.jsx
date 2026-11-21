@@ -1,8 +1,12 @@
 import { useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
+import Skeleton from "../components/ui/Skeleton";
+import { Table, Th, Td } from "../components/ui/table/Table";
+import { IconButton, labelProps } from "../components/ui/Button";
+import PageHeader from "../components/ui/PageHeader";
 import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { useForm, Deferred } from "@inertiajs/react";
-import { Plus, ArrowRight } from "lucide-react";
+import { Plus, ArrowRight, Pencil, Trash2 } from "lucide-react";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
 import { useLanguage, useT } from "../i18n/LanguageContext";
 import { dashboardDict, tr } from "../i18n/dashboardDict";
@@ -54,13 +58,13 @@ import { zonesDict } from "../i18n/pages/ops";
  * because computing it scans the whole active-product portfolio.
  */
 const inputClass =
-  "rounded-lg border border-slate-200 bg-slate-50 py-2 px-3 text-xs text-slate-700 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:focus:border-brand-400/60 transition-colors";
+  "h-8 rounded-sm border border-line-strong bg-surface px-3 py-0 text-body text-fg placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30";
 
 const primaryButtonClass =
-  "inline-flex items-center justify-center gap-1 rounded-full bg-brand-600 hover:bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors disabled:opacity-60";
+  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent bg-accent px-3 text-body font-medium text-accent-fg transition-colors duration-150 hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-50";
 
 const secondaryButtonClass =
-  "inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors";
+  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-line-strong bg-surface px-3 text-body font-medium text-fg transition-colors duration-150 hover:bg-hover disabled:pointer-events-none disabled:opacity-50";
 
 
 function ChampsZone({ form, typeOptions }) {
@@ -77,7 +81,7 @@ function ChampsZone({ form, typeOptions }) {
           placeholder={c.name}
           className={`${inputClass} w-48`}
         />
-        {form.errors.nom && <p className="text-[11px] text-red-500 mt-1">{form.errors.nom}</p>}
+        {form.errors.nom && <p className="text-label text-danger mt-1">{form.errors.nom}</p>}
       </div>
       <div>
         <select
@@ -92,7 +96,7 @@ function ChampsZone({ form, typeOptions }) {
             </option>
           ))}
         </select>
-        {form.errors.type && <p className="text-[11px] text-red-500 mt-1">{form.errors.type}</p>}
+        {form.errors.type && <p className="text-label text-danger mt-1">{form.errors.type}</p>}
       </div>
       <div>
         <input
@@ -103,7 +107,7 @@ function ChampsZone({ form, typeOptions }) {
           placeholder={t.priority}
           className={`${inputClass} w-28`}
         />
-        {form.errors.priorite && <p className="text-[11px] text-red-500 mt-1">{form.errors.priorite}</p>}
+        {form.errors.priorite && <p className="text-label text-danger mt-1">{form.errors.priorite}</p>}
       </div>
     </>
   );
@@ -121,70 +125,70 @@ function KpiEntrepot({ kpi }) {
   const fmt = (s) => formatDuree(s, locale, t);
 
   if (!kpi || kpi.nombreSessions === 0) {
-    return <p className="py-6 text-center text-slate-400 dark:text-slate-500">{t.noSession}</p>;
+    return <p className="py-6 text-center text-fg-muted">{t.noSession}</p>;
   }
 
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
-          <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">{t.avgLine}</p>
-          <p className="text-lg font-semibold text-slate-900 dark:text-white">{fmt(kpi.tempsMoyenParLigneSecondes)}</p>
+        <div className="rounded-md border border-line p-3">
+          <p className="label-caps text-fg-muted">{t.avgLine}</p>
+          <p className="text-heading font-semibold text-fg">{fmt(kpi.tempsMoyenParLigneSecondes)}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
-          <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">{t.avgUnit}</p>
-          <p className="text-lg font-semibold text-slate-900 dark:text-white">{fmt(kpi.tempsMoyenParUniteSecondes)}</p>
+        <div className="rounded-md border border-line p-3">
+          <p className="label-caps text-fg-muted">{t.avgUnit}</p>
+          <p className="text-heading font-semibold text-fg">{fmt(kpi.tempsMoyenParUniteSecondes)}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
-          <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">{t.avgOrder}</p>
-          <p className="text-lg font-semibold text-slate-900 dark:text-white">{fmt(kpi.tempsMoyenParCommandeSecondes)}</p>
+        <div className="rounded-md border border-line p-3">
+          <p className="label-caps text-fg-muted">{t.avgOrder}</p>
+          <p className="text-heading font-semibold text-fg">{fmt(kpi.tempsMoyenParCommandeSecondes)}</p>
         </div>
       </div>
 
       {kpi.zoneLaPlusLenteNom && (
-        <p className="text-[11px] text-amber-600 dark:text-amber-400">
+        <p className="text-label text-warning">
           {t.signal(kpi.zoneLaPlusLenteNom, fmt(kpi.zoneLaPlusLenteTempsParLigneSecondes))}
         </p>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <h3 className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">{t.byPicker}</h3>
-          <table className="w-full text-sm">
+          <h3 className="text-meta font-semibold text-fg-secondary mb-2">{t.byPicker}</h3>
+          <Table inset>
             <tbody>
               {kpi.parPreparateur.map((p, i) => (
-                <tr key={`${p.nom}-${i}`} className="border-t border-slate-100 dark:border-white/5">
-                  <td className="py-1.5 text-slate-700 dark:text-slate-200">{p.nom}</td>
-                  <td className="py-1.5 text-end text-slate-400 dark:text-slate-500">{t.sessions(p.nombreSessions)}</td>
-                  <td className="py-1.5 text-end text-slate-500 dark:text-slate-400">{fmt(p.tempsMoyenParLigneSecondes)} {t.perLine}</td>
+                <tr key={`${p.nom}-${i}`} className="">
+                  <Td className="text-fg-secondary">{p.nom}</Td>
+                  <Td className="text-end text-fg-muted">{t.sessions(p.nombreSessions)}</Td>
+                  <Td className="text-end text-fg-muted">{fmt(p.tempsMoyenParLigneSecondes)} {t.perLine}</Td>
                 </tr>
               ))}
               {kpi.parPreparateur.length === 0 && (
                 <tr>
-                  <td className="py-3 text-center text-slate-400 dark:text-slate-500">{t.noData}</td>
+                  <Td className="text-center text-fg-muted">{t.noData}</Td>
                 </tr>
               )}
             </tbody>
-          </table>
+          </Table>
         </div>
         <div>
-          <h3 className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">{t.byZone}</h3>
-          <table className="w-full text-sm">
+          <h3 className="text-meta font-semibold text-fg-secondary mb-2">{t.byZone}</h3>
+          <Table inset>
             <tbody>
               {kpi.parZone.map((z, i) => (
-                <tr key={`${z.nom}-${i}`} className="border-t border-slate-100 dark:border-white/5">
-                  <td className="py-1.5 text-slate-700 dark:text-slate-200">{z.nom}</td>
-                  <td className="py-1.5 text-end text-slate-400 dark:text-slate-500">{t.sessions(z.nombreSessions)}</td>
-                  <td className="py-1.5 text-end text-slate-500 dark:text-slate-400">{fmt(z.tempsMoyenParLigneSecondes)} {t.perLine}</td>
+                <tr key={`${z.nom}-${i}`} className="">
+                  <Td className="text-fg-secondary">{z.nom}</Td>
+                  <Td className="text-end text-fg-muted">{t.sessions(z.nombreSessions)}</Td>
+                  <Td className="text-end text-fg-muted">{fmt(z.tempsMoyenParLigneSecondes)} {t.perLine}</Td>
                 </tr>
               ))}
               {kpi.parZone.length === 0 && (
                 <tr>
-                  <td className="py-3 text-center text-slate-400 dark:text-slate-500">{t.noData}</td>
+                  <Td className="text-center text-fg-muted">{t.noData}</Td>
                 </tr>
               )}
             </tbody>
-          </table>
+          </Table>
         </div>
       </div>
     </div>
@@ -219,13 +223,10 @@ export default function ZonesStockage({ zones, typeOptions, recommandationsReimp
           <FlashBanner />
 
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
-            </div>
+            <PageHeader title={t.title} description={t.subtitle} />
             <button
               onClick={() => setAjoutOuvert((o) => !o)}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-60 shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-4 py-2 text-meta font-semibold text-accent-fg transition-colors disabled:opacity-60 shrink-0"
             >
               <Plus className="h-3.5 w-3.5" />
               {t.add}
@@ -233,11 +234,11 @@ export default function ZonesStockage({ zones, typeOptions, recommandationsReimp
           </div>
 
           {ajoutOuvert && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">{t.newZone}</h2>
+            <div className="rounded-md border border-line bg-surface p-4">
+              <h2 className="text-heading font-semibold text-fg mb-3">{t.newZone}</h2>
               <form onSubmit={soumettreAjout} className="flex flex-wrap items-start gap-2">
                 <ChampsZone form={ajoutForm} typeOptions={typeOptions} />
-                <div className="flex gap-2 pt-0.5">
+                <div className="flex gap-2 pt-1">
                   <button type="submit" disabled={ajoutForm.processing} className={primaryButtonClass}>
                     {c.create}
                   </button>
@@ -254,36 +255,40 @@ export default function ZonesStockage({ zones, typeOptions, recommandationsReimp
               <ZoneCard key={z.id} zone={z} typeOptions={typeOptions} />
             ))}
             {zones.length === 0 && (
-              <div className="col-span-full rounded-2xl border border-slate-200 bg-white p-10 text-center text-slate-400 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-500">
+              <div className="col-span-full rounded-md border border-line bg-surface p-10 text-center text-fg-muted">
                 {t.empty}
               </div>
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.reimpl}</h2>
-            <Deferred
-              data="recommandationsReimplantation"
-              fallback={
-                <div className="animate-pulse space-y-2">
-                  {[0, 1, 2].map((i) => (
-                    <div key={i} className="h-10 rounded-lg bg-slate-100 dark:bg-white/5" />
-                  ))}
-                </div>
-              }
-            >
-              <RecommandationsReimplantation recommandations={recommandationsReimplantation ?? []} />
-            </Deferred>
+          <div className="rounded-md border border-line bg-surface p-4">
+            <h2 className="text-heading font-semibold text-fg mb-4">{t.reimpl}</h2>
+            {/* Fixed 320px body (internal scroll): the deferred list arrives at an
+                unknown length, and a fixed box keeps the panel below in place. */}
+            <div className="h-80 overflow-y-auto">
+              <Deferred
+                data="recommandationsReimplantation"
+                fallback={
+                  <div aria-hidden="true" className="space-y-2">
+                    {[0, 1, 2, 3, 4, 5].map((i) => (
+                      <Skeleton key={i} className="h-10 w-full" />
+                    ))}
+                  </div>
+                }
+              >
+                <RecommandationsReimplantation recommandations={recommandationsReimplantation ?? []} />
+              </Deferred>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.kpiTitle}</h2>
+          <div className="rounded-md border border-line bg-surface p-4">
+            <h2 className="text-heading font-semibold text-fg mb-4">{t.kpiTitle}</h2>
             <Deferred
               data="kpiEntrepot"
               fallback={
                 <div className="animate-pulse space-y-2">
                   {[0, 1, 2].map((i) => (
-                    <div key={i} className="h-10 rounded-lg bg-slate-100 dark:bg-white/5" />
+                    <div key={i} className="h-10 rounded-sm bg-hover" />
                   ))}
                 </div>
               }
@@ -301,49 +306,49 @@ function RecommandationsReimplantation({ recommandations }) {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+      <Table inset>
         <thead>
-          <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-            <th className="pb-2 font-medium">{t.reference}</th>
-            <th className="pb-2 font-medium">{t.product}</th>
-            <th className="pb-2 font-medium">{t.currentZone}</th>
-            <th className="pb-2 font-medium">{t.recommendedZone}</th>
-            <th className="pb-2 font-medium">{t.why}</th>
+          <tr>
+            <Th>{t.reference}</Th>
+            <Th>{t.product}</Th>
+            <Th>{t.currentZone}</Th>
+            <Th>{t.recommendedZone}</Th>
+            <Th>{t.why}</Th>
           </tr>
         </thead>
         <tbody>
           {recommandations.map((r, i) => (
             <tr
               key={`${r.productId}-${r.type}-${i}`}
-              className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100"
+              className="hover:bg-hover transition-colors duration-150"
             >
-              <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{r.productReference}</td>
-              <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{r.productDesignation}</td>
-              <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              <Td className="text-fg-muted whitespace-nowrap">{r.productReference}</Td>
+              <Td className="text-fg-secondary whitespace-nowrap">{r.productDesignation}</Td>
+              <Td className="text-fg-muted whitespace-nowrap">
                 {r.zoneActuelleNom || "—"}
-              </td>
-              <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">
+              </Td>
+              <Td className="text-fg-secondary whitespace-nowrap">
                 {r.zoneRecommandeeNom ? (
                   <span className="inline-flex items-center gap-1">
-                    <ArrowRight className="h-3.5 w-3.5 text-brand-500 rtl:rotate-180" />
+                    <ArrowRight className="h-3.5 w-3.5 text-accent-text rtl:rotate-180" />
                     {r.zoneRecommandeeNom}
                   </span>
                 ) : (
                   t.fifo
                 )}
-              </td>
-              <td className="py-2.5 text-slate-500 dark:text-slate-400 max-w-md">{tr(d, r.explication)}</td>
+              </Td>
+              <Td className="text-fg-muted max-w-md">{tr(d, r.explication)}</Td>
             </tr>
           ))}
           {recommandations.length === 0 && (
             <tr>
-              <td colSpan={5} className="py-10 text-center text-slate-400 dark:text-slate-500">
+              <Td colSpan={5} className="py-10 text-center text-fg-muted">
                 {t.noReimpl}
-              </td>
+              </Td>
             </tr>
           )}
         </tbody>
-      </table>
+      </Table>
     </div>
   );
 }
@@ -379,10 +384,10 @@ function ZoneCard({ zone, typeOptions }) {
 
   if (modifierOuvert) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
+      <div className="rounded-md border border-line bg-surface p-4">
         <form onSubmit={soumettreModifier} className="flex flex-wrap items-start gap-2">
           <ChampsZone form={editForm} typeOptions={typeOptions} />
-          <div className="flex gap-2 pt-0.5">
+          <div className="flex gap-2 pt-1">
             <button type="submit" disabled={editForm.processing} className={primaryButtonClass}>
               {c.save}
             </button>
@@ -396,11 +401,11 @@ function ZoneCard({ zone, typeOptions }) {
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
+    <div className="rounded-md border border-line bg-surface p-4">
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="font-semibold text-slate-900 dark:text-white">{zone.nom}</h3>
-          <p className="text-xs text-slate-400 dark:text-slate-500">{t.priorityN(zone.priorite)}</p>
+          <h3 className="font-semibold text-fg">{zone.nom}</h3>
+          <p className="text-meta text-fg-muted">{t.priorityN(zone.priorite)}</p>
         </div>
         <span className={chipClass("neutral")}>
           {tr(d, zone.typeLabel)}
@@ -408,12 +413,12 @@ function ZoneCard({ zone, typeOptions }) {
       </div>
 
       <div className="mt-4 flex justify-end gap-2">
-        <button onClick={() => setModifierOuvert(true)} className={secondaryButtonClass}>
-          {c.edit}
-        </button>
-        <button onClick={supprimer} disabled={deleteForm.processing} className={secondaryButtonClass}>
-          {c.delete}
-        </button>
+        <IconButton size="sm" variant="ghost" onClick={() => setModifierOuvert(true)} {...labelProps(c.edit)}>
+            <Pencil className="h-4 w-4" />
+          </IconButton>
+        <IconButton size="sm" variant="ghost" onClick={supprimer} disabled={deleteForm.processing} {...labelProps(c.delete)} className="hover:text-danger">
+            <Trash2 className="h-4 w-4" />
+          </IconButton>
       </div>
     </div>
   );
