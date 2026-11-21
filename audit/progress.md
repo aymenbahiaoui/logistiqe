@@ -1,0 +1,10 @@
+# Progress — redesign/enterprise-ui
+
+- baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
+- exclusion list in force: audit/scripts/scope.mjs
+- gate: `node audit/scripts/gate.mjs --phase "<name>"`, run before every commit
+- how to resume: read the last entry below, then audit/decisions.md and audit/BLOCKED.md (if present)
+
+| # | Phase | Commit | Files touched | Decisions logged | Gate |
+|---|---|---|---|---|---|
+| C6 | Demo-account gate (on `main`) | `01c484d` | `app/Http/Middleware/HandleInertiaRequests.php`, `resources/js/Pages/Auth/Login.jsx`, `tests/Feature/AppEnvSharedPropTest.php` | D3 | (before the gate existed) `php artisan test` filtered: 41 passed, incl. 2 new |

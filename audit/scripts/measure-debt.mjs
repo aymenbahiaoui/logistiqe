@@ -27,13 +27,21 @@ const OUT_FILE = join(REPO_ROOT, "audit", `debt-${label}.md`);
 const COLOR_PREFIX =
   "(?:text|bg|border(?:-[xytrblse])?|ring(?:-offset)?|divide|fill|stroke|outline|placeholder|from|via|to|decoration|accent|caret|shadow)";
 const ALPHA = "(?:\\/(\\[[^\\]]+\\]|[\\d.]+))?";
+// Redesign token names (resources/js/index.css) are counted alongside the
+// Tailwind palette so a migrated class still registers: a type-scale token is
+// a font size, a neutral token is a grey, an accent/semantic token is a hue.
+const TYPE_TOKENS = "label|meta|body|heading|title|display";
+const NEUTRAL_TOKENS = "canvas|surface|raised|hover|pressed|line-subtle|line-strong|line|fg-secondary|fg-muted|fg";
+const TONE_TOKENS = "accent|success|warning|danger|info";
 const RE = {
-  fontSize: /^text-(xs|sm|base|lg|xl|[2-9]xl|\[[\d.]+(?:px|rem|em)\])$/,
+  fontSize: new RegExp(`^text-(xs|sm|base|lg|xl|[2-9]xl|\\[[\\d.]+(?:px|rem|em)\\]|${TYPE_TOKENS})$`),
   radius: /^rounded(?:-(?:t|r|b|l|s|e|tl|tr|br|bl|ss|se|es|ee))?(?:-(none|xs|sm|md|lg|xl|2xl|3xl|4xl|full|\[[^\]]+\]))?$/,
   grey: new RegExp(`^${COLOR_PREFIX}-(slate|gray|zinc|neutral|stone|navy|ink|white|black)(?:-(\\d+))?${ALPHA}$`),
+  greyToken: new RegExp(`^${COLOR_PREFIX}-(${NEUTRAL_TOKENS})${ALPHA}$`),
   hue: new RegExp(
     `^${COLOR_PREFIX}-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|brand)-(\\d+)${ALPHA}$`
   ),
+  hueToken: new RegExp(`^${COLOR_PREFIX}-(${TONE_TOKENS})(?:-(subtle|line|hover|fg|text))?${ALPHA}$`),
   arbitraryPx: /\[-?\d+(?:\.\d+)?px\]/g,
   shadow: /^(?:drop-)?shadow(?:-.+)?$/,
   blur: /^(?:backdrop-)?blur(?:-.+)?$/,
@@ -77,6 +85,7 @@ const newBucket = () => ({
   style: [],
   arbitraryPx: new Map(),
   shadow: 0,
+  shadowKinds: new Map(),
   blur: 0,
   gradient: 0,
   hoverLift: 0,
@@ -106,17 +115,25 @@ function scanString(b, value, rel, line) {
     if ((m = base.match(RE.fontSize))) bump(b.fontSize, `text-${m[1]}`);
     if ((m = base.match(RE.radius))) bump(b.radius, m[1] ?? "DEFAULT");
     if ((m = base.match(RE.grey))) bump(b.grey, `${m[1]}${m[2] ? `-${m[2]}` : ""}${m[3] ? `/${m[3]}` : ""}`);
+    if ((m = base.match(RE.greyToken))) bump(b.grey, `${m[1]}${m[2] ? `/${m[2]}` : ""}`);
     if ((m = base.match(RE.hue))) {
       bump(b.hue, `${m[1]}-${m[2]}${m[3] ? `/${m[3]}` : ""}`);
       bump(b.hueFamily, m[1]);
+    } else if ((m = base.match(RE.hueToken))) {
+      bump(b.hue, `${m[1]}${m[2] ? `-${m[2]}` : ""}${m[3] ? `/${m[3]}` : ""}`);
+      bump(b.hueFamily, m[1]);
     }
-    if (RE.shadow.test(base)) b.shadow++;
+    if (RE.shadow.test(base)) {
+      b.shadow++;
+      bump(b.shadowKinds, base);
+    }
     if (RE.blur.test(base)) b.blur++;
     if (RE.gradientClass.test(base)) b.gradient++;
     if (RE.translate.test(base) && variants.some((v) => /hover/.test(v))) b.hoverLift++;
     if ((m = base.match(RE.spacing)) && !ON_SCALE.has(m[1])) bump(b.offScaleSpacing, base.replace(/^-/, ""));
   }
-  if (bases.has("bg-brand-600") && bases.has("text-white")) b.primaryButtons++;
+  const accentBg = bases.has("bg-brand-600") || bases.has("bg-accent");
+  if (accentBg && (bases.has("text-white") || bases.has("text-accent-fg"))) b.primaryButtons++;
 }
 
 // --------------------------------------------------------------- scanning ---
@@ -208,14 +225,15 @@ const rows = [
   ["Inline `style={…}`", "23", I.style.length, X.style.length, "0 except runtime-computed (listed)"],
   ["Arbitrary px values (distinct)", "19", distinct(I.arbitraryPx), distinct(X.arbitraryPx), "0"],
   ["Arbitrary px values (occurrences)", "—", total(I.arbitraryPx), total(X.arbitraryPx), "0"],
-  ["Shadow utilities (occurrences)", "75 ²", I.shadow, X.shadow, "2 tokens: overlays, sticky headers"],
+  ["Shadow utilities (occurrences)", "75 ²", I.shadow, X.shadow, "overlays and sticky headers only"],
+  ["Shadow utilities (distinct)", "—", distinct(I.shadowKinds), distinct(X.shadowKinds), "2 tokens"],
   ["Blur utilities", "9 ²", I.blur, X.blur, "0"],
   ["Gradients", "7 ²", I.gradient, X.gradient, "0 (landing excluded)"],
   ["Hover lift (`hover:-translate-*`)", "6", I.hoverLift, X.hoverLift, "0"],
   ["App shell copies (files importing SidebarNav)", "20", I.shellCopies.length, X.shellCopies.length, "1 shared AppLayout"],
   ["Local colour maps (status / level / tone, any name)", "per page", I.classMaps.length, X.classMaps.length, "0 outside the shared status module"],
   ["`<table>` elements", "34 ²", total(I.tables), total(X.tables), "all via shared table primitives"],
-  ["Primary button class strings (`bg-brand-600` + `text-white`)", "~95 ³", I.primaryButtons, X.primaryButtons, "1 Button primitive"],
+  ["Primary button class strings (accent bg + white text)", "~95 ³", I.primaryButtons, X.primaryButtons, "1 Button primitive"],
 ];
 const extra = [
   ["Off-scale spacing utilities (occurrences)", total(I.offScaleSpacing), total(X.offScaleSpacing), "0 (4px scale)"],
@@ -245,7 +263,7 @@ const out = [
   "",
   "¹ Phase 1 counted `prefix-colour` pairs (`text-slate-500` and `bg-slate-500` as two); this table counts distinct colour values regardless of utility prefix, which is what the token-step target means.  ",
   "² Phase 1 used a regex over raw source text, including comments and docblocks; these counts read string contents only.  ",
-  "³ Phase 1 counted every `bg-brand-600`; this counts strings that carry both `bg-brand-600` and `text-white`.",
+  "³ Phase 1 counted every `bg-brand-600`; this counts strings that carry an accent background (`bg-brand-600` or the `bg-accent` token) together with white text (`text-white` or `text-accent-fg`).",
   "",
   "Additional metrics (no Phase 1 figure):",
   "",
@@ -255,9 +273,9 @@ const out = [
   "",
   "## Definitions",
   "",
-  "- **Font sizes**: base class matching `text-(xs|sm|base|lg|xl|2xl…9xl|[Npx|rem|em])`.",
+  "- **Font sizes**: base class matching `text-(xs|sm|base|lg|xl|2xl…9xl|[Npx|rem|em])` or a redesign type token `text-(label|meta|body|heading|title|display)`.",
   "- **Radii**: `rounded`, `rounded-{side}`, `rounded-{size}`; distinct by size (`DEFAULT` = bare `rounded`).",
-  "- **Grey / hue**: colour utilities (`text`, `bg`, `border*`, `ring*`, `divide`, `fill`, `stroke`, `outline`, `placeholder`, `from/via/to`, `decoration`, `accent`, `caret`, `shadow`) by colour value incl. alpha. Greys: slate, gray, zinc, neutral, stone, navy, ink, white, black. Hues: the Tailwind hue families plus `brand`.",
+  "- **Grey / hue**: colour utilities (`text`, `bg`, `border*`, `ring*`, `divide`, `fill`, `stroke`, `outline`, `placeholder`, `from/via/to`, `decoration`, `accent`, `caret`, `shadow`) by colour value incl. alpha. Greys: slate, gray, zinc, neutral, stone, navy, ink, white, black, plus the redesign neutral tokens (canvas, surface, raised, hover, pressed, line-subtle, line, line-strong, fg-muted, fg-secondary, fg). Hues: the Tailwind hue families plus `brand`, plus the redesign tone tokens (accent, success, warning, danger, info and their -subtle/-line/-hover/-fg/-text variants), each tone counted as one family.",
   "- **Hex**: `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa` inside string contents.",
   "- **Shadow / blur / gradient / hover lift**: base classes `shadow*` and `drop-shadow*`; `blur*` and `backdrop-blur*`; `bg-gradient|linear|radial|conic-*` plus CSS `*-gradient(` in strings; `-translate-x|y-*` under any `hover` variant.",
   "- **Local colour maps**: any `const x = { … }` object literal (any name, any scope) in which ≥2 values carry a hue colour class (`bg|text|border|ring|fill|stroke|from|to-<hue>-<n>`). Detected by content, not name, so `dotClass` / `levelClass` count like `statusStyles`. Listed below.",
@@ -321,4 +339,18 @@ const out = [
 ];
 
 writeFileSync(OUT_FILE, out.join("\n"), "utf8");
+// Machine-readable copy of the acceptance table, read by gate.mjs.
+writeFileSync(
+  OUT_FILE.replace(/\.md$/, ".json"),
+  JSON.stringify(
+    {
+      label,
+      rows: rows.map(([metric, phase1, inScope, excluded, target]) => ({ metric, phase1, inScope, excluded, target })),
+      extra: extra.map(([metric, inScope, excluded, target]) => ({ metric, inScope, excluded, target })),
+    },
+    null,
+    2
+  ) + "\n",
+  "utf8"
+);
 console.log(`wrote ${OUT_FILE}`);

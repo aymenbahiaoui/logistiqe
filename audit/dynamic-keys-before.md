@@ -2,8 +2,8 @@
 
 - label: before
 - command: node audit/scripts/extract-strings.mjs --label before
-- baseline SHA: 7a879d675ed61cdb234113b9042bf5a28ab2a4e0
-- generated at HEAD: 7a879d675ed61cdb234113b9042bf5a28ab2a4e0
+- baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
+- generated at HEAD: 4d7e35a16ea5310f585bc9d50b39570b95dfdc57
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs

@@ -1,6 +1,6 @@
 # Accessibility additions — the only permitted new strings
 
-- baseline SHA: 7a879d675ed61cdb234113b9042bf5a28ab2a4e0
+- baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b (7a879d6 + the C6 gate commit)
 - exclusion list in force: audit/scripts/scope.mjs
 - verified with: `node audit/scripts/extract-strings.mjs --label after`, then diffing `keys-*`, `keys-used-*` and `literals-*` against the `-before` files, ignoring `#` header lines
 
@@ -12,5 +12,5 @@ New copy goes into the existing i18n dictionaries in fr / en / ar. It is never
 hardcoded in JSX, so each addition shows up as new `keys-after.txt` lines (three
 languages) plus a new `keys-used-after.txt` line.
 
-| Commit | Dictionary key (or literal) | fr | en | ar | Used in | Why |
-|---|---|---|---|---|---|---|
+| Phase | Diff file | Line | Why |
+|---|---|---|---|

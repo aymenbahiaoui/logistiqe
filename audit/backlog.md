@@ -1,15 +1,39 @@
 # Backlog — features deferred out of the redesign
 
-- baseline SHA: 7a879d675ed61cdb234113b9042bf5a28ab2a4e0
+- baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b (7a879d6 + the C6 gate commit)
 - exclusion list in force: audit/scripts/scope.mjs
 - decision: Phase 2 §2.2 (2026-11-21). The redesign builds only the density toggle (40 / 32 px) and column show/hide, both saved per browser in `localStorage`. The four items below are deferred: none of them is built, not even partly.
 - produced by hand; existing building blocks were checked with:
-  - `git grep -n -E "ctrlKey|metaKey|searchRef" 7a879d6 -- resources/js/components/logistics-dashboard/TopBar.jsx`
-  - `git grep -n "unreadAlertsCount" 7a879d6 -- app resources/js`
-  - `git grep -n "router.get(" 7a879d6 -- resources/js/Pages`
+  - `git grep -n -E "ctrlKey|metaKey|searchRef" 01c484d -- resources/js/components/logistics-dashboard/TopBar.jsx`
+  - `git grep -n "unreadAlertsCount" 01c484d -- app resources/js`
+  - `git grep -n "router.get(" 01c484d -- resources/js/Pages`
 
 Every item must follow the CLAUDE.md rules: data only through Inertia props, no
 `/api` route, no `fetch` / `axios`, and logic in `app/Services`.
+
+## P1 — Hardcoded `€` on amounts (currency inconsistency)
+
+`Pages/Stock.jsx:272`, `Pages/Produits.jsx:326, 329`, `Pages/FournisseurDetail.jsx:248`
+and `Pages/Dlc.jsx:142` append a literal `€` to amounts formatted client-side.
+The product is Moroccan (`App\Support\Money`, `DemoMoroccanSeeder`), and
+server-formatted amounts elsewhere end in `DH`, which `dashboardDict.js` maps to
+`MAD` / `د.م.` in en / ar. An operator therefore sees the same kind of figure in
+two currencies on different screens. Fix: one client-side money formatter
+(currency from the company, label per language), used by these five sites.
+Left untouched by the redesign (currencies are on the untouchable list,
+Autonomous Run §1). Priority P1: a wrong currency on a cost figure can mislead
+a purchasing decision.
+
+## i18n bug — six French strings on ForgotPassword / ResetPassword
+
+`Pages/Auth/ForgotPassword.jsx:22, 25, 62` and `Pages/Auth/ResetPassword.jsx:29, 73, 99`
+write French copy directly in JSX ("Mot de passe oublié", "Indiquez votre
+adresse email, …", "Envoyer le lien de réinitialisation", "Réinitialiser le mot
+de passe" ×2, "Confirmer le mot de passe"), although both screens already read
+the rest of their copy through `useSiteT()`. In en / ar these strings stay
+French. Fix: add the six strings to `i18n/translations.js` (fr / en / ar,
+`auth.forgot.*` / `auth.reset.*`) and read them through `t`. Left untouched by
+the redesign (copy is untouchable, Autonomous Run §1).
 
 ## 1. Column resize and reorder
 

@@ -9,8 +9,9 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, posix, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Commit the redesign branch (redesign/enterprise-ui) was cut from.
-export const BASELINE_SHA = "7a879d675ed61cdb234113b9042bf5a28ab2a4e0";
+// Baseline for the redesign: 7a879d6 (pending work snapshot) + 01c484d (C6,
+// demo-account gate). redesign/enterprise-ui is rebased onto this commit.
+export const BASELINE_SHA = "01c484d0943425b031f2024d0a48c63979a1b78b";
 
 export const REPO_ROOT = fileURLToPath(new URL("../../", import.meta.url));
 export const SRC_ROOT = "resources/js";

@@ -1,0 +1,185 @@
+{
+  "label": "after",
+  "rows": [
+    {
+      "metric": "Font sizes (distinct)",
+      "phase1": "16",
+      "inScope": 12,
+      "excluded": 12,
+      "target": "6"
+    },
+    {
+      "metric": "Border radii (distinct)",
+      "phase1": "9",
+      "inScope": 8,
+      "excluded": 7,
+      "target": "3 (4 / 6 / 8 px)"
+    },
+    {
+      "metric": "`rounded-full`",
+      "phase1": "184",
+      "inScope": 111,
+      "excluded": 71,
+      "target": "avatars and status dots only"
+    },
+    {
+      "metric": "`rounded-2xl`",
+      "phase1": "101",
+      "inScope": 66,
+      "excluded": 31,
+      "target": "0"
+    },
+    {
+      "metric": "`rounded-xl`",
+      "phase1": "61",
+      "inScope": 38,
+      "excluded": 22,
+      "target": "0"
+    },
+    {
+      "metric": "Grey shades (distinct colour values)",
+      "phase1": "34 ¹",
+      "inScope": 25,
+      "excluded": 25,
+      "target": "11 neutral token steps"
+    },
+    {
+      "metric": "Hues (distinct families)",
+      "phase1": "—",
+      "inScope": 6,
+      "excluded": 5,
+      "target": "1 accent + 5 semantic"
+    },
+    {
+      "metric": "Hues (distinct shade values)",
+      "phase1": "69 ¹",
+      "inScope": 71,
+      "excluded": 58,
+      "target": "—"
+    },
+    {
+      "metric": "Hex colours in JS/JSX",
+      "phase1": "19",
+      "inScope": 18,
+      "excluded": 2,
+      "target": "0"
+    },
+    {
+      "metric": "Hex colours in app.blade.php",
+      "phase1": "—",
+      "inScope": 1,
+      "excluded": "—",
+      "target": "0"
+    },
+    {
+      "metric": "Inline `style={…}`",
+      "phase1": "23",
+      "inScope": 15,
+      "excluded": 8,
+      "target": "0 except runtime-computed (listed)"
+    },
+    {
+      "metric": "Arbitrary px values (distinct)",
+      "phase1": "19",
+      "inScope": 18,
+      "excluded": 4,
+      "target": "0"
+    },
+    {
+      "metric": "Arbitrary px values (occurrences)",
+      "phase1": "—",
+      "inScope": 218,
+      "excluded": 27,
+      "target": "0"
+    },
+    {
+      "metric": "Shadow utilities (occurrences)",
+      "phase1": "75 ²",
+      "inScope": 32,
+      "excluded": 43,
+      "target": "overlays and sticky headers only"
+    },
+    {
+      "metric": "Shadow utilities (distinct)",
+      "phase1": "—",
+      "inScope": 4,
+      "excluded": 8,
+      "target": "2 tokens"
+    },
+    {
+      "metric": "Blur utilities",
+      "phase1": "9 ²",
+      "inScope": 6,
+      "excluded": 3,
+      "target": "0"
+    },
+    {
+      "metric": "Gradients",
+      "phase1": "7 ²",
+      "inScope": 2,
+      "excluded": 5,
+      "target": "0 (landing excluded)"
+    },
+    {
+      "metric": "Hover lift (`hover:-translate-*`)",
+      "phase1": "6",
+      "inScope": 6,
+      "excluded": 0,
+      "target": "0"
+    },
+    {
+      "metric": "App shell copies (files importing SidebarNav)",
+      "phase1": "20",
+      "inScope": 20,
+      "excluded": 0,
+      "target": "1 shared AppLayout"
+    },
+    {
+      "metric": "Local colour maps (status / level / tone, any name)",
+      "phase1": "per page",
+      "inScope": 19,
+      "excluded": 16,
+      "target": "0 outside the shared status module"
+    },
+    {
+      "metric": "`<table>` elements",
+      "phase1": "34 ²",
+      "inScope": 22,
+      "excluded": 12,
+      "target": "all via shared table primitives"
+    },
+    {
+      "metric": "Primary button class strings (accent bg + white text)",
+      "phase1": "~95 ³",
+      "inScope": 35,
+      "excluded": 13,
+      "target": "1 Button primitive"
+    }
+  ],
+  "extra": [
+    {
+      "metric": "Off-scale spacing utilities (occurrences)",
+      "inScope": 252,
+      "excluded": 147,
+      "target": "0 (4px scale)"
+    },
+    {
+      "metric": "Off-scale spacing utilities (distinct)",
+      "inScope": 23,
+      "excluded": 24,
+      "target": "0"
+    },
+    {
+      "metric": "Numeric `fontSize` props (charts, distinct)",
+      "inScope": 1,
+      "excluded": 1,
+      "target": "within the 6 type sizes"
+    },
+    {
+      "metric": "framer-motion imports",
+      "inScope": 1,
+      "excluded": 21,
+      "target": "0 in scope; landing keeps it"
+    }
+  ]
+}

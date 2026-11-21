@@ -1,11 +1,11 @@
 # Known debt — hardcoded data in the authenticated app
 
-- baseline SHA: 7a879d675ed61cdb234113b9042bf5a28ab2a4e0
+- baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b (7a879d6 + the C6 gate commit)
 - exclusion list in force: audit/scripts/scope.mjs (landing pages and `components/dashboard/`, `components/logistics-dashboard/pages/` are not listed here)
 - produced by hand from these commands, run against the baseline SHA so they stay reproducible after the redesign:
-  - `git grep -n "data/dashboardData" 7a879d6 -- resources/js/Pages resources/js/components/logistics-dashboard ":!resources/js/components/logistics-dashboard/pages"`
-  - `git grep -n -E "IC$|°C|v1\.0\.0|DEMO_ACCOUNT = |Bahiaoui Aymen|lastSync|status:" 7a879d6 -- resources/js/Pages resources/js/components/logistics-dashboard`
-  - `git grep -n "€" 7a879d6 -- resources/js/Pages`
+  - `git grep -n "data/dashboardData" 01c484d -- resources/js/Pages resources/js/components/logistics-dashboard ":!resources/js/components/logistics-dashboard/pages"`
+  - `git grep -n -E "IC$|°C|v1\.0\.0|DEMO_ACCOUNT = |Bahiaoui Aymen|lastSync|status:" 01c484d -- resources/js/Pages resources/js/components/logistics-dashboard`
+  - `git grep -n "€" 01c484d -- resources/js/Pages`
   - `node audit/scripts/extract-strings.mjs --label before` (the `text` and `code` rows of `audit/literals-before.txt`)
 
 ## Rule for this redesign
@@ -58,7 +58,7 @@ sends the prop, so the fallback should be unreachable. It stays as found.
 | C3 | `components/logistics-dashboard/SidebarNav.jsx:25` | Navigation items read from the mock file (`sidebarNav`, dashboardData 4) | Not mock data in substance (it is nav config), but it lives in the mock file. Can move to a nav config module later |
 | C4 | `Pages/Rapports.jsx:6` | Report categories and the recent-reports list | `reportCategories` (709), `recentReports` (718). Categories: the report types `ReportController@generer` already supports. Recent reports: none exists (generated reports are not stored) |
 | C5 | `components/logistics-dashboard/Footer.jsx:26` | Version `v1.0.0` | None exposed today. Could become `config('app.version')` as a shared prop |
-| C6 | `Pages/Auth/Login.jsx:8–11` | Demo account shown on the login screen: `admin@atlas-distribution.ma` / `Demo@2026`, plus a button that fills the form with them | None. **Risk:** if this account exists in production, its password is published on the login page. It should be gated to demo / local environments. This is a product and security decision, outside the redesign |
+| C6 | `Pages/Auth/Login.jsx:8–11` | Demo account shown on the login screen: `admin@atlas-distribution.ma` / `Demo@2026`, plus a button that fills the form with them | **Gated in `01c484d`**: the block now renders only when the shared `appEnv` prop is set and is not `production`. The literals remain in the bundle; full hit list and residual risk in audit/SECURITY.md, exception in audit/content-exceptions.md |
 
 ## D. Inconsistencies preserved by rule
 

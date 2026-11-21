@@ -2,8 +2,8 @@
 
 - label: before
 - command: node audit/scripts/measure-debt.mjs --label before
-- baseline SHA: 7a879d675ed61cdb234113b9042bf5a28ab2a4e0
-- generated at HEAD: 7a879d675ed61cdb234113b9042bf5a28ab2a4e0
+- baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
+- generated at HEAD: 4d7e35a16ea5310f585bc9d50b39570b95dfdc57
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -26,18 +26,19 @@
 | Inline `style={…}` | 23 | 15 | 8 | 0 except runtime-computed (listed) |
 | Arbitrary px values (distinct) | 19 | 18 | 4 | 0 |
 | Arbitrary px values (occurrences) | — | 218 | 27 | 0 |
-| Shadow utilities (occurrences) | 75 ² | 32 | 43 | 2 tokens: overlays, sticky headers |
+| Shadow utilities (occurrences) | 75 ² | 32 | 43 | overlays and sticky headers only |
+| Shadow utilities (distinct) | — | 4 | 8 | 2 tokens |
 | Blur utilities | 9 ² | 6 | 3 | 0 |
 | Gradients | 7 ² | 2 | 5 | 0 (landing excluded) |
 | Hover lift (`hover:-translate-*`) | 6 | 6 | 0 | 0 |
 | App shell copies (files importing SidebarNav) | 20 | 20 | 0 | 1 shared AppLayout |
 | Local colour maps (status / level / tone, any name) | per page | 19 | 16 | 0 outside the shared status module |
 | `<table>` elements | 34 ² | 22 | 12 | all via shared table primitives |
-| Primary button class strings (`bg-brand-600` + `text-white`) | ~95 ³ | 35 | 13 | 1 Button primitive |
+| Primary button class strings (accent bg + white text) | ~95 ³ | 35 | 13 | 1 Button primitive |
 
 ¹ Phase 1 counted `prefix-colour` pairs (`text-slate-500` and `bg-slate-500` as two); this table counts distinct colour values regardless of utility prefix, which is what the token-step target means.  
 ² Phase 1 used a regex over raw source text, including comments and docblocks; these counts read string contents only.  
-³ Phase 1 counted every `bg-brand-600`; this counts strings that carry both `bg-brand-600` and `text-white`.
+³ Phase 1 counted every `bg-brand-600`; this counts strings that carry an accent background (`bg-brand-600` or the `bg-accent` token) together with white text (`text-white` or `text-accent-fg`).
 
 Additional metrics (no Phase 1 figure):
 
@@ -50,9 +51,9 @@ Additional metrics (no Phase 1 figure):
 
 ## Definitions
 
-- **Font sizes**: base class matching `text-(xs|sm|base|lg|xl|2xl…9xl|[Npx|rem|em])`.
+- **Font sizes**: base class matching `text-(xs|sm|base|lg|xl|2xl…9xl|[Npx|rem|em])` or a redesign type token `text-(label|meta|body|heading|title|display)`.
 - **Radii**: `rounded`, `rounded-{side}`, `rounded-{size}`; distinct by size (`DEFAULT` = bare `rounded`).
-- **Grey / hue**: colour utilities (`text`, `bg`, `border*`, `ring*`, `divide`, `fill`, `stroke`, `outline`, `placeholder`, `from/via/to`, `decoration`, `accent`, `caret`, `shadow`) by colour value incl. alpha. Greys: slate, gray, zinc, neutral, stone, navy, ink, white, black. Hues: the Tailwind hue families plus `brand`.
+- **Grey / hue**: colour utilities (`text`, `bg`, `border*`, `ring*`, `divide`, `fill`, `stroke`, `outline`, `placeholder`, `from/via/to`, `decoration`, `accent`, `caret`, `shadow`) by colour value incl. alpha. Greys: slate, gray, zinc, neutral, stone, navy, ink, white, black, plus the redesign neutral tokens (canvas, surface, raised, hover, pressed, line-subtle, line, line-strong, fg-muted, fg-secondary, fg). Hues: the Tailwind hue families plus `brand`, plus the redesign tone tokens (accent, success, warning, danger, info and their -subtle/-line/-hover/-fg/-text variants), each tone counted as one family.
 - **Hex**: `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa` inside string contents.
 - **Shadow / blur / gradient / hover lift**: base classes `shadow*` and `drop-shadow*`; `blur*` and `backdrop-blur*`; `bg-gradient|linear|radial|conic-*` plus CSS `*-gradient(` in strings; `-translate-x|y-*` under any `hover` variant.
 - **Local colour maps**: any `const x = { … }` object literal (any name, any scope) in which ≥2 values carry a hue colour class (`bg|text|border|ring|fill|stroke|from|to-<hue>-<n>`). Detected by content, not name, so `dotClass` / `levelClass` count like `statusStyles`. Listed below.
