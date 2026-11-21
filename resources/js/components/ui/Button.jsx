@@ -9,7 +9,8 @@ const VARIANTS = {
 };
 
 const SIZES = {
-  sm: "h-8 px-3 gap-1.5 text-body", // 32px, dense toolbars and table cells
+  xs: "h-7 px-3 gap-1 text-meta", // 28px, inline row action inside a 32/40px table row
+  sm: "h-8 px-3 gap-1.5 text-body", // 32px, dense toolbars
   md: "h-9 px-4 gap-2 text-body", // 36px, default
 };
 

@@ -175,3 +175,7 @@ The landing root paints its own background (`bg-white dark:bg-navy-950`), so not
 **D55 — Decorative tiles removed, meaningful icons kept.** Removed: the SKU-initials badge (TopProducts), the round icon tiles (recommendations, shipments) and the KPI icon tiles. Kept as a plain 16px icon, coloured by the status vocabulary: the alert-type icon in the alerts feed.
 
 **D56 — Alert rows are one line each, full text on hover.** The title and detail lines are truncated with `title` attributes, so the three rows have a fixed height and the Deferred fallback (same structure) reserves exactly their space.
+
+## Phase 8 — List pages
+
+**D57 — Stock.** Column order SKU | Produit | Statut | Stock | Entrepôt | Proposition: the status sits next to the identity, where a scan reads it first. Sorting is on SKU, product and stock: the controller returns the whole filtered list (102 rows, the "SKU actifs" KPI), so a client sort reorders complete data. The table virtualises (over 100 rows) at a fixed row height, so product, warehouse and proposal text are width-capped and truncated, with the full text in `title`. For the proposal, `title` is copied from the rendered text at mount, so no dictionary read or literal is duplicated. "Accepter" uses a 28px `xs` button. Stock-out risk and expiring DLC rows get a danger edge, low stock a warning edge. Fixes found on screen: the forms plugin's 8px vertical padding clipped text in 32px selects (all controls are now `py-0`), and at 1440px in Arabic the proposal column ran past the panel until the caps above.

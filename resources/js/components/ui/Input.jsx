@@ -11,9 +11,10 @@ export const controlClass = cx(
   "aria-[invalid=true]:border-danger"
 );
 
+// py-0: the forms plugin's 8px vertical padding would clip text inside a fixed height.
 export const CONTROL_SIZES = {
-  sm: "h-8 px-2.5", // 32px compact (toolbars, tables)
-  md: "h-9 px-3", // 36px default (forms)
+  sm: "h-8 px-3 py-0", // 32px compact (toolbars, tables)
+  md: "h-9 px-3 py-0", // 36px default (forms)
 };
 
 const Input = forwardRef(function Input({ size = "md", className, invalid, ...props }, ref) {

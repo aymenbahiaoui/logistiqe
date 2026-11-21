@@ -14,3 +14,4 @@
 | 4 | AppLayout | `aaf65a4` | components/layout/AppLayout.jsx (new), SidebarNav, TopBar, Footer, LanguageSwitcher, index.css, 20 pages (shell removed), audit/scripts/rebaseline.mjs, shoot.mjs | D21–D33 | GREEN; scroll restore ok, sidebar collapse ok, drawer ok, print ok |
 | 5 | Table system | `553aa6a` | components/ui/table/DataTable.jsx, useTableSettings.js, status.js, index.css, common.js (+3 a11y keys), audit/scripts/ledger-add.mjs | D34–D42 | GREEN |
 | 6 | Chart system | `adff04a` | components/charts/chartTheme.js, ChartFrame.jsx (new); DemandChart, ForecastChart, StockDonut, RevenueSparkline, ChartSkeletons | D43–D50 | GREEN; recharts lazy; analyses CLS 0 |
+| 7 | Dashboard | `f47fbba` | LogisticsDashboard.jsx, KpiCard (+KpiRow), KpiCardSkeleton, RevenueKpiCard, 7 panels, ui/table/Table.jsx, ui/TextLink.jsx, known-debt E1 | D51–D56 | GREEN; dashboard CLS 0 |
