@@ -18,7 +18,7 @@
     {
       "metric": "`rounded-full`",
       "phase1": "184",
-      "inScope": 41,
+      "inScope": 39,
       "excluded": 43,
       "target": "avatars and status dots only"
     },
@@ -39,7 +39,7 @@
     {
       "metric": "Grey shades (distinct colour values)",
       "phase1": "34 ¹",
-      "inScope": 36,
+      "inScope": 35,
       "excluded": 17,
       "target": "11 neutral token steps"
     },
@@ -109,7 +109,7 @@
     {
       "metric": "Blur utilities",
       "phase1": "9 ²",
-      "inScope": 3,
+      "inScope": 2,
       "excluded": 0,
       "target": "0"
     },
@@ -151,7 +151,7 @@
     {
       "metric": "Primary button class strings (accent bg + white text)",
       "phase1": "~95 ³",
-      "inScope": 12,
+      "inScope": 9,
       "excluded": 5,
       "target": "1 Button primitive"
     }
@@ -159,13 +159,13 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 48,
+      "inScope": 46,
       "excluded": 103,
       "target": "0 (4px scale)"
     },
     {
       "metric": "Off-scale spacing utilities (distinct)",
-      "inScope": 21,
+      "inScope": 19,
       "excluded": 10,
       "target": "0"
     },
@@ -177,7 +177,7 @@
     },
     {
       "metric": "framer-motion imports",
-      "inScope": 9,
+      "inScope": 7,
       "excluded": 12,
       "target": "0 in scope; landing keeps it"
     }

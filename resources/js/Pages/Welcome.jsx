@@ -17,7 +17,7 @@ import Ambition from "../components/Ambition";
 
 export default function Welcome() {
   return (
-    <div className="min-h-screen bg-white dark:bg-navy-950 transition-colors duration-300">
+    <div className="app-shell min-h-screen bg-canvas text-body text-fg">
       <Navbar />
       <main>
         <Hero />
