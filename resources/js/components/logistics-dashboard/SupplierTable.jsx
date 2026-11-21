@@ -1,18 +1,9 @@
 import { suppliers } from "../../data/dashboardData";
+import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../ui/status";
 import { useT } from "../../i18n/LanguageContext";
 import { dashboardDict, tr } from "../../i18n/dashboardDict";
 
-const levelClass = {
-  good: "text-emerald-600 dark:text-emerald-400",
-  warning: "text-amber-600 dark:text-amber-400",
-  critical: "text-red-600 dark:text-red-400",
-};
 
-const dotClass = {
-  good: "bg-emerald-500",
-  warning: "bg-amber-500",
-  critical: "bg-red-500",
-};
 
 export default function SupplierTable() {
   const t = useT(dashboardDict);
@@ -41,11 +32,11 @@ export default function SupplierTable() {
               className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100"
             >
               <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{tr(t, s.name)}</td>
-              <td className={`py-2.5 text-end font-medium ${levelClass[s.level]}`}>{s.onTime}%</td>
-              <td className={`py-2.5 text-end font-medium ${levelClass[s.level]}`}>{s.quality}%</td>
+              <td className={`py-2.5 text-end font-medium ${toneClasses(toneFor("supplierLevel", s.level)).text}`}>{s.onTime}%</td>
+              <td className={`py-2.5 text-end font-medium ${toneClasses(toneFor("supplierLevel", s.level)).text}`}>{s.quality}%</td>
               <td className="py-2.5 text-end">
-                <span className={`inline-flex items-center gap-1.5 font-semibold ${levelClass[s.level]}`}>
-                  <span className={`h-1.5 w-1.5 rounded-full ${dotClass[s.level]}`} />
+                <span className={`inline-flex items-center gap-1.5 font-semibold ${toneClasses(toneFor("supplierLevel", s.level)).text}`}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${toneClasses(toneFor("supplierLevel", s.level)).dot}`} />
                   {s.score}%
                 </span>
               </td>

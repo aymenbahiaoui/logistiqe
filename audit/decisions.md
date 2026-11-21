@@ -78,3 +78,20 @@ The landing root paints its own background (`bg-white dark:bg-navy-950`), so not
 **D15 — Screenshots are git-ignored.**
 `audit/screens/` is listed in `.gitignore`: each phase writes about 50 JPEGs. visual-risk.md and VERIFICATION.md record what they showed and the command that regenerates them.
 
+
+## Phase 3 — Primitives and status vocabulary
+
+**D16 — How the 19 local colour maps were mapped.** Applied the decided table literally (emerald → success, amber → warning, red → danger, blue/cyan → info, slate → neutral), defined once in `components/ui/status.js`:
+- `stock`, `purchaseOrder`, `deliveryLine`, `alertLevel`, `alertStatus`, `dlcEscalation`, `supplierLevel`: status key → tone, the previous colours carried over one for one.
+- **violet** reached the UI in three places, each marking progress or an informational event, so violet → **info**: purchase order `confirmee` (Achats, FournisseurDetail), alert-feed events on the dashboard (`AlertsPanel`, server colour key), and the delivery KPI card colour. No violet meaning fell outside the vocabulary, so none was mapped to neutral for lack of a home.
+- **Zone types** (réception / picking / réserve / expédition, `ZonesStockage`) are categories, not states. Giving picking the warning tone would say "picking is a risk". They render as neutral chips; the label carries the meaning.
+- **Decorative maps with no meaning**: `KpiCard`, `LogisticsFlow` and `AiRecommendations` mapped every key to the same `blue-800`. They now use the accent token (KPI, flow) or neutral (recommendation tiles); the KPI row and flow are rebuilt in Phase 7. `LogisticsFlow`'s connector gradients became solid accent / line fills.
+- Server-sent colour names (`color => 'violet'` etc.) stay as they are (props contract); `toneForColor()` maps them.
+
+**D17 — `chipClass(tone)` next to `<StatusChip>`.** Pages that render a status inside an existing `<span>` call `chipClass(toneFor(domain, key))`, so Phase 3 could swap the colour source without restructuring each page before its own phase. Both produce identical classes.
+
+**D18 — Flash messages are toasts.** `FlashBanner` keeps its name and its 12 call sites but renders through `components/ui/Toast.jsx`: bottom-end, success auto-dismisses after 4s, errors persist until dismissed, `role="status"` / `role="alert"`. The close button needed an accessible name and no existing key meant "close" (`closeMenu` = "close the menu"), so `commonDict.dismiss` (fr "Fermer", en "Close", ar "إغلاق") was added: the first a11y addition, logged in the ledger.
+
+**D19 — The extractor no longer treats code as copy in two cases**, found when the primitives turned the gate red with false positives: (1) operands of an equality test (`status === "brouillon"`, `e.key === "Escape"`, `typeof x === "function"`) are compared, never rendered; (2) placement values such as `"bottom end"`. The before-files were regenerated on the baseline sources (tracked changes stashed). keys and keys-used: 0 changed lines. literals: 15 lines removed, every one a comparison operand (`"brouillon"` ×3, `"envoyee"` ×2, `"ignoree"`, `"gamme"` ×2, `"marque"`, `"produit"`, `"dark"` ×4, `"up"`, `"dlc"`, `"high"`, `"Enter"`, `"Escape"`, `"non_livree"`). No added line. The required-field `*` was moved to CSS (`after:content-['*']`) instead of being exempted.
+
+**D20 — Primitive choices.** `Select` stays a native `<select>` (keyboard, screen readers and mobile pickers for free), with the chevron positioned by logical properties. Headless UI powers `Menu`, `Dialog` and `Tabs`. No custom listbox or disclosure was built: no screen needs one, and a primitive nobody uses is dead code. `Field` ties label, helper and error to the control with ids. `IconButton` takes its name from a required `aria-label`.

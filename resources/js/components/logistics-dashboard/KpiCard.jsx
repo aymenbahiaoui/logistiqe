@@ -32,38 +32,10 @@ const icons = {
   FileClock,
 };
 
-const colorMap = {
-  blue: {
-    icon: "bg-blue-800/15 text-blue-800 dark:text-blue-400",
-    top: "bg-blue-800",
-    halo: "bg-blue-800/20",
-  },
-  violet: {
-    icon: "bg-blue-800/15 text-blue-800 dark:text-blue-400",
-    top: "bg-blue-800",
-    halo: "bg-blue-800/20",
-  },
-  cyan: {
-    icon: "bg-blue-800/15 text-blue-800 dark:text-blue-400",
-    top: "bg-blue-800",
-    halo: "bg-blue-800/20",
-  },
-  amber: {
-    icon: "bg-blue-800/15 text-blue-800 dark:text-blue-400",
-    top: "bg-blue-800",
-    halo: "bg-blue-800/20",
-  },
-  emerald: {
-    icon: "bg-blue-800/15 text-blue-800 dark:text-blue-400",
-    top: "bg-blue-800",
-    halo: "bg-blue-800/20",
-  },
-};
 
 export default function KpiCard({ kpi }) {
   const t = useT(dashboardDict);
   const Icon = icons[kpi.icon];
-  const c = colorMap[kpi.color];
 
   return (
     <div
@@ -73,11 +45,11 @@ export default function KpiCard({ kpi }) {
           : "border-slate-200 bg-white hover:border-blue-800/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-blue-400/40"
       }`}
     >
-      <span className={`absolute inset-x-0 top-0 h-[3px] ${c.top}`} />
-      <span className={`pointer-events-none absolute -top-6 -start-6 h-24 w-24 rounded-full blur-2xl ${c.halo}`} />
+      <span className={`absolute inset-x-0 top-0 h-[3px] bg-accent`} />
+      <span className={`pointer-events-none absolute -top-6 -start-6 h-24 w-24 rounded-full blur-2xl bg-accent/20`} />
 
       <div className="relative flex items-start justify-between">
-        <div className={`flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5 ${c.icon}`}>
+        <div className={`flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5 bg-accent-subtle text-accent-text`}>
           <Icon className="h-5 w-5" />
         </div>
         <span

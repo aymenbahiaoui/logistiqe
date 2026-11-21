@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { router, useForm } from "@inertiajs/react";
 import { X } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
@@ -16,14 +17,6 @@ import { stockDict } from "../i18n/pages/stock";
 // time-critical/danger statuses) and blue (both cash-efficiency, no hard
 // deadline statuses) rather than inventing two new colors for the two
 // extra statuses Agent Stock introduces beyond the mock's ok/low/critical.
-const statusStyles = {
-  stock_normal: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
-  stock_faible: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
-  risque_rupture: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
-  surstock: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",
-  rotation_faible: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",
-  dlc_proche: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
-};
 
 const selectClass =
   "rounded-lg border border-slate-200 bg-slate-50 py-2 px-3 text-xs text-slate-700 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:focus:border-brand-400/60 transition-colors";
@@ -257,7 +250,7 @@ function StockRow({ item, stockStatusLabels }) {
       </td>
       <td className="py-2.5 text-end">
         <span
-          className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${statusStyles[item.status]}`}
+          className={chipClass(toneFor("stock", item.status))}
         >
           {tr(d, stockStatusLabels[item.status])}
         </span>

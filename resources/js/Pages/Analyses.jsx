@@ -1,4 +1,5 @@
 import { Suspense, lazy, useState } from "react";
+import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { Deferred } from "@inertiajs/react";
 import { TrendingUp, AlertTriangle, Sparkles, X } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
@@ -40,11 +41,6 @@ const ForecastChart = lazy(() => import("../components/logistics-dashboard/Forec
  */
 const insightIcons = { TrendingUp, AlertTriangle, Sparkles };
 
-const insightColorMap = {
-  emerald: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
-  amber: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
-  blue: "bg-blue-500/15 text-blue-600 dark:text-blue-400",
-};
 
 const barColors = ["bg-blue-800", "bg-blue-800/70", "bg-blue-800/50", "bg-blue-800/30", "bg-slate-400"];
 
@@ -132,7 +128,7 @@ export default function Analyses({ analyticsStats, categoryPerformance, analytic
                     const Icon = insightIcons[insight.icon];
                     return (
                       <li key={insight.title} className="flex items-start gap-3">
-                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${insightColorMap[insight.color]}`}>
+                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${iconClass(toneForColor(insight.color))}`}>
                           <Icon className="h-4.5 w-4.5" />
                         </span>
                         <div>

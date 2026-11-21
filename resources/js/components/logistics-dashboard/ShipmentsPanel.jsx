@@ -1,19 +1,10 @@
 import { Truck } from "lucide-react";
+import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../ui/status";
 import { shipmentsTracking } from "../../data/dashboardData";
 import { useT } from "../../i18n/LanguageContext";
 import { dashboardDict, tr } from "../../i18n/dashboardDict";
 
-const dotClass = {
-  emerald: "bg-emerald-500",
-  blue: "bg-blue-500",
-  amber: "bg-amber-500",
-};
 
-const textClass = {
-  emerald: "text-emerald-600 dark:text-emerald-400",
-  blue: "text-blue-600 dark:text-blue-400",
-  amber: "text-amber-600 dark:text-amber-400",
-};
 
 export default function ShipmentsPanel() {
   const t = useT(dashboardDict);
@@ -39,8 +30,8 @@ export default function ShipmentsPanel() {
               </p>
               <p className="text-[11px] text-slate-400 dark:text-slate-500">{trDate(s.date)}</p>
             </div>
-            <span className={`flex shrink-0 items-center gap-1.5 text-xs font-medium ${textClass[s.statusColor]}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${dotClass[s.statusColor]}`} />
+            <span className={`flex shrink-0 items-center gap-1.5 text-xs font-medium ${toneClasses(toneForColor(s.statusColor)).text}`}>
+              <span className={`h-1.5 w-1.5 rounded-full ${toneClasses(toneForColor(s.statusColor)).dot}`} />
               {tr(t, s.status)}
             </span>
           </li>

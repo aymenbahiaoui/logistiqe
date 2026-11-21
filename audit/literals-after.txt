@@ -1,14 +1,12 @@
 # label: after
 # command: node audit/scripts/extract-strings.mjs --label after
 # baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-# generated at HEAD: 44a427b064f6deab9c37bb675a3c4d145e5e6220 (working tree has uncommitted changes under resources/)
+# generated at HEAD: 832b31e8a8717ea9d8e9372d183f434f11bee446 (working tree has uncommitted changes under resources/)
 # excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 # excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 # exclusion list defined in: audit/scripts/scope.mjs
 # contents: kind | file | "value" | occurrences  (kinds: text, attr:<name>, expr, code, data)
 attr:alt | components/Logo.jsx | "Intelligence Logistique" | 1
-attr:onKeyDown | components/logistics-dashboard/TasksPanel.jsx | "Enter" | 1
-attr:placeholder | Pages/Livraisons.jsx | "non_livree" | 1
 attr:tickFormatter | components/logistics-dashboard/DemandChart.jsx | "K" | 1
 attr:tickFormatter | components/logistics-dashboard/ForecastChart.jsx | "K" | 1
 code | Pages/Achats.jsx | "·" | 1
@@ -18,7 +16,6 @@ code | Pages/Auth/Login.jsx | "Demo@2026" | 1
 code | Pages/FournisseurDetail.jsx | "Clock3" | 1
 code | Pages/FournisseurDetail.jsx | "—" | 7
 code | Pages/ZonesStockage.jsx | "—" | 1
-code | components/LanguageSwitcher.jsx | "Escape" | 1
 code | theme/ThemeContext.jsx | "(prefers-color-scheme: dark)" | 1
 code | theme/ThemeContext.jsx | "useTheme must be used within ThemeProvider" | 1
 data | data/dashboardData.js | "#1e40af" | 1
@@ -477,12 +474,9 @@ data | data/dashboardData.js | "Évaluation détaillée de chaque fournisseur." 
 data | data/dashboardData.js | "à valider" | 1
 data | data/dashboardData.js | "—" | 4
 expr | Pages/Achats.jsx | "," | 1
-expr | Pages/Achats.jsx | "brouillon" | 3
-expr | Pages/Achats.jsx | "envoyee" | 2
 expr | Pages/Achats.jsx | "·" | 1
 expr | Pages/AlertsJournal.jsx | "(" | 1
 expr | Pages/AlertsJournal.jsx | ")" | 1
-expr | Pages/AlertsJournal.jsx | "ignoree" | 1
 expr | Pages/Clients.jsx | "—" | 1
 expr | Pages/FeuilleDeRoute.jsx | "—" | 1
 expr | Pages/FournisseurDetail.jsx | "+" | 1
@@ -491,9 +485,6 @@ expr | Pages/Fournisseurs.jsx | "—" | 2
 expr | Pages/Imports/Mapping.jsx | "*" | 1
 expr | Pages/Livraisons.jsx | "—" | 1
 expr | Pages/Objectifs.jsx | "%" | 1
-expr | Pages/Objectifs.jsx | "gamme" | 2
-expr | Pages/Objectifs.jsx | "marque" | 1
-expr | Pages/Objectifs.jsx | "produit" | 1
 expr | Pages/Objectifs.jsx | "—" | 1
 expr | Pages/Parametres.jsx | "·" | 1
 expr | Pages/Produits.jsx | "—" | 1
@@ -501,12 +492,6 @@ expr | Pages/Stock.jsx | "·" | 2
 expr | Pages/Stock.jsx | "—" | 1
 expr | Pages/Stock.jsx | "€" | 1
 expr | Pages/ZonesStockage.jsx | "—" | 1
-expr | components/ThemeToggle.jsx | "dark" | 1
-expr | components/logistics-dashboard/KpiCard.jsx | "up" | 1
-expr | components/logistics-dashboard/SidebarNav.jsx | "dark" | 2
-expr | components/logistics-dashboard/SidebarNav.jsx | "dlc" | 1
-expr | components/logistics-dashboard/TasksPanel.jsx | "high" | 1
-expr | components/logistics-dashboard/TopBar.jsx | "dark" | 1
 text | Pages/Achats.jsx | "%" | 1
 text | Pages/Achats.jsx | "+" | 1
 text | Pages/Achats.jsx | "·" | 1

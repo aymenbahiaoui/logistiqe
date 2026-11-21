@@ -1,3 +1,37 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "file": "keys",
+      "op": "add",
+      "line": "i18n/pages/common.js#commonDict | dismiss | fr | \"Fermer\"",
+      "phase": "Phase 3",
+      "reason": "aria-label of the toast close button (icon-only); no existing key meant 'close'",
+      "a11y": true
+    },
+    {
+      "file": "keys",
+      "op": "add",
+      "line": "i18n/pages/common.js#commonDict | dismiss | en | \"Close\"",
+      "phase": "Phase 3",
+      "reason": "aria-label of the toast close button (icon-only)",
+      "a11y": true
+    },
+    {
+      "file": "keys",
+      "op": "add",
+      "line": "i18n/pages/common.js#commonDict | dismiss | ar | \"إغلاق\"",
+      "phase": "Phase 3",
+      "reason": "aria-label of the toast close button (icon-only)",
+      "a11y": true
+    },
+    {
+      "file": "keys-used",
+      "op": "add",
+      "line": "i18n/pages/common.js#commonDict.dismiss | components/logistics-dashboard/FlashBanner.jsx",
+      "count": 1,
+      "phase": "Phase 3",
+      "reason": "FlashBanner passes c.dismiss as the toasts' close-button aria-label",
+      "a11y": true
+    }
+  ]
 }

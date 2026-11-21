@@ -1,15 +1,11 @@
 import { Sparkles, PackagePlus, ArrowLeftRight, Tag } from "lucide-react";
+import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../ui/status";
 import { aiRecommendations } from "../../data/dashboardData";
 import { useT } from "../../i18n/LanguageContext";
 import { dashboardDict, tr } from "../../i18n/dashboardDict";
 
 const icons = { PackagePlus, ArrowLeftRight, Tag };
 
-const colorMap = {
-  blue: "bg-blue-800/15 text-blue-800 dark:text-blue-400",
-  violet: "bg-blue-800/15 text-blue-800 dark:text-blue-400",
-  emerald: "bg-blue-800/15 text-blue-800 dark:text-blue-400",
-};
 
 export default function AiRecommendations() {
   const t = useT(dashboardDict);
@@ -30,7 +26,7 @@ export default function AiRecommendations() {
           const Icon = icons[r.icon];
           return (
             <li key={r.title} className="flex items-start gap-3">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${colorMap[r.color]}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${iconClass("neutral")}`}>
                 <Icon className="h-4.5 w-4.5" />
               </span>
               <div>

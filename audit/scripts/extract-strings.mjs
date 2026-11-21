@@ -357,7 +357,9 @@ const isClassList = (s) => {
 };
 const isIdentifier = (s) => /^[A-Za-z_$][\w$]*$/.test(s) && /[a-z][A-Z]|^[A-Z][a-z]+[A-Z]/.test(s);
 const isColor = (s) => /^#[0-9a-f]{3,8}$/i.test(s) || /^url\(#[\w-]+\)$/.test(s);
-const isCode = (s) => TOKEN_LIKE.test(s) || isClassList(s) || isIdentifier(s) || isColor(s);
+// Floating/Headless UI placement values ("bottom end", "top start").
+const isPlacement = (s) => /^(top|bottom|left|right|start|end)( (start|end|left|right|top|bottom|center))?$/.test(s);
+const isCode = (s) => TOKEN_LIKE.test(s) || isClassList(s) || isIdentifier(s) || isColor(s) || isPlacement(s);
 const isProseStrict = (s) => /\s|[A-Z]|[^\x00-\x7F]/.test(s) && !isCode(s);
 const isProseLenient = (s) => !isCode(s);
 
@@ -386,6 +388,9 @@ function isStructural(path) {
   if (parent.isImportExpression?.() || (parent.isCallExpression() && parent.node.callee.type === "Import")) return true;
   if ((parent.isObjectProperty() || parent.isObjectMethod()) && parent.node.key === path.node && !parent.node.computed) return true;
   if (parent.isJSXAttribute() && parent.node.name === path.node) return true;
+  // Operands of an equality test (`status === "brouillon"`, `e.key === "Escape"`,
+  // `typeof x === "function"`) are compared, never rendered.
+  if (parent.isBinaryExpression() && ["===", "!==", "==", "!="].includes(parent.node.operator)) return true;
   return false;
 }
 

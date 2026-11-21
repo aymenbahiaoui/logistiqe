@@ -4,28 +4,28 @@
     {
       "metric": "Font sizes (distinct)",
       "phase1": "16",
-      "inScope": 12,
+      "inScope": 17,
       "excluded": 12,
       "target": "6"
     },
     {
       "metric": "Border radii (distinct)",
       "phase1": "9",
-      "inScope": 8,
+      "inScope": 9,
       "excluded": 7,
       "target": "3 (4 / 6 / 8 px)"
     },
     {
       "metric": "`rounded-full`",
       "phase1": "184",
-      "inScope": 111,
+      "inScope": 106,
       "excluded": 71,
       "target": "avatars and status dots only"
     },
     {
       "metric": "`rounded-2xl`",
       "phase1": "101",
-      "inScope": 66,
+      "inScope": 64,
       "excluded": 31,
       "target": "0"
     },
@@ -39,28 +39,28 @@
     {
       "metric": "Grey shades (distinct colour values)",
       "phase1": "34 ¹",
-      "inScope": 25,
+      "inScope": 34,
       "excluded": 25,
       "target": "11 neutral token steps"
     },
     {
       "metric": "Hues (distinct families)",
       "phase1": "—",
-      "inScope": 6,
+      "inScope": 10,
       "excluded": 5,
       "target": "1 accent + 5 semantic"
     },
     {
       "metric": "Hues (distinct shade values)",
       "phase1": "69 ¹",
-      "inScope": 71,
+      "inScope": 75,
       "excluded": 58,
       "target": "—"
     },
     {
       "metric": "Hex colours in JS/JSX",
       "phase1": "19",
-      "inScope": 17,
+      "inScope": 12,
       "excluded": 2,
       "target": "0"
     },
@@ -88,21 +88,21 @@
     {
       "metric": "Arbitrary px values (occurrences)",
       "phase1": "—",
-      "inScope": 218,
+      "inScope": 217,
       "excluded": 27,
       "target": "0"
     },
     {
       "metric": "Shadow utilities (occurrences)",
       "phase1": "75 ²",
-      "inScope": 32,
+      "inScope": 36,
       "excluded": 43,
       "target": "overlays and sticky headers only"
     },
     {
       "metric": "Shadow utilities (distinct)",
       "phase1": "—",
-      "inScope": 4,
+      "inScope": 5,
       "excluded": 8,
       "target": "2 tokens"
     },
@@ -116,7 +116,7 @@
     {
       "metric": "Gradients",
       "phase1": "7 ²",
-      "inScope": 2,
+      "inScope": 0,
       "excluded": 5,
       "target": "0 (landing excluded)"
     },
@@ -137,7 +137,7 @@
     {
       "metric": "Local colour maps (status / level / tone, any name)",
       "phase1": "per page",
-      "inScope": 19,
+      "inScope": 0,
       "excluded": 16,
       "target": "0 outside the shared status module"
     },
@@ -151,7 +151,7 @@
     {
       "metric": "Primary button class strings (accent bg + white text)",
       "phase1": "~95 ³",
-      "inScope": 35,
+      "inScope": 37,
       "excluded": 13,
       "target": "1 Button primitive"
     }
@@ -159,13 +159,13 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 252,
+      "inScope": 258,
       "excluded": 147,
       "target": "0 (4px scale)"
     },
     {
       "metric": "Off-scale spacing utilities (distinct)",
-      "inScope": 23,
+      "inScope": 24,
       "excluded": 24,
       "target": "0"
     },

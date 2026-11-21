@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { useForm, Deferred } from "@inertiajs/react";
 import { Truck, X, ChevronUp, ChevronDown, Printer, PackageSearch } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
@@ -47,21 +48,7 @@ import { livraisonsDict } from "../i18n/pages/livraisons";
  * `secondaryButtonClass`, rather than building a new drag-and-drop
  * component from scratch (real scope creep for this task).
  */
-const dotClass = {
-  blue: "bg-blue-500",
-  violet: "bg-blue-800",
-  amber: "bg-amber-500",
-  emerald: "bg-emerald-500",
-  red: "bg-red-500",
-};
 
-const textClass = {
-  blue: "text-blue-600 dark:text-blue-400",
-  violet: "text-blue-800 dark:text-blue-400",
-  amber: "text-amber-600 dark:text-amber-400",
-  emerald: "text-emerald-600 dark:text-emerald-400",
-  red: "text-red-600 dark:text-red-400",
-};
 
 const inputClass =
   "rounded-lg border border-slate-200 bg-slate-50 py-2 px-3 text-xs text-slate-700 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:focus:border-brand-400/60 transition-colors";
@@ -72,12 +59,6 @@ const primaryButtonClass =
 const secondaryButtonClass =
   "inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors";
 
-const ligneStatutStyles = {
-  en_attente: "bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300",
-  livree: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
-  non_livree: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
-  reportee: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
-};
 
 export default function Livraisons({
   deliveryStats,
@@ -151,8 +132,8 @@ export default function Livraisons({
                     </p>
                     <p className="text-[11px] text-slate-400 dark:text-slate-500">{s.date}</p>
                   </div>
-                  <span className={`flex shrink-0 items-center gap-1.5 text-xs font-medium ${textClass[s.statusColor]}`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${dotClass[s.statusColor]}`} />
+                  <span className={`flex shrink-0 items-center gap-1.5 text-xs font-medium ${toneClasses(toneForColor(s.statusColor)).text}`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${toneClasses(toneForColor(s.statusColor)).dot}`} />
                     {tr(d, s.status)}
                   </span>
                 </li>
@@ -425,7 +406,7 @@ function LigneRow({ ligne, deliveryLineStatusLabels }) {
         <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{ligne.ville}</td>
         <td className="py-2.5 text-end text-slate-500 dark:text-slate-400">{ligne.quantite ?? "—"}</td>
         <td className="py-2.5 text-end">
-          <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${ligneStatutStyles[ligne.statut]}`}>
+          <span className={chipClass(toneFor("deliveryLine", ligne.statut))}>
             {tr(d, deliveryLineStatusLabels[ligne.statut])}
           </span>
           {ligne.motif && <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">{ligne.motif}</div>}

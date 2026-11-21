@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { router, useForm, usePage } from "@inertiajs/react";
 import { AlertOctagon, AlertTriangle, Info, X, ChevronDown, ChevronUp, ShieldCheck } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
@@ -35,11 +36,6 @@ import { alertsDict } from "../i18n/pages/alerts";
  * text-white transition-colors disabled:opacity-60`) and the same
  * `<select>`/input styling already used by Stock.jsx's filter bar.
  */
-const niveauColor = {
-  action_requise: { bg: "bg-red-500/15", text: "text-red-600 dark:text-red-400" },
-  vigilance: { bg: "bg-amber-500/15", text: "text-amber-600 dark:text-amber-400" },
-  normal: { bg: "bg-blue-800/15", text: "text-blue-800 dark:text-blue-400" },
-};
 
 const niveauIcon = {
   action_requise: AlertOctagon,
@@ -47,11 +43,6 @@ const niveauIcon = {
   normal: Info,
 };
 
-const statutBadge = {
-  ouverte: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
-  traitee: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
-  ignoree: "bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300",
-};
 
 const inputClass =
   "rounded-lg border border-slate-200 bg-slate-50 py-2 px-3 text-xs text-slate-700 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:focus:border-brand-400/60 transition-colors";
@@ -208,7 +199,7 @@ function AlertRow({ alerte }) {
 
   const roleUtilisateur = usePage().props.auth?.user?.role ?? null;
 
-  const c = niveauColor[alerte.niveau] || niveauColor.normal;
+  const c = toneClasses(toneFor("alertLevel", alerte.niveau, "normal"));
   const Icon = niveauIcon[alerte.niveau] || Info;
 
   const marquerTraitee = (e) => {
@@ -242,13 +233,13 @@ function AlertRow({ alerte }) {
   return (
     <li className="flex flex-col gap-2 py-3 border-b border-slate-100 dark:border-white/5 last:border-0">
       <div className="flex items-start gap-3">
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.bg} ${c.text}`}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.subtle} ${c.text}`}>
           <Icon className="h-4.5 w-4.5" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className={`text-[13px] font-medium ${c.text}`}>{alerte.titre}</p>
-            <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium ${statutBadge[alerte.statut]}`}>
+            <span className={chipClass(toneFor("alertStatus", alerte.statut))}>
               {tr(d, alerte.statutLabel)}
             </span>
             {alerte.estNouvelle && (
@@ -385,13 +376,13 @@ function AlertRow({ alerte }) {
 function GroupedAlertRow({ groupe }) {
   const t = useT(alertsDict);
   const [ouvert, setOuvert] = useState(false);
-  const c = niveauColor[groupe.niveau] || niveauColor.normal;
+  const c = toneClasses(toneFor("alertLevel", groupe.niveau, "normal"));
   const Icon = niveauIcon[groupe.niveau] || Info;
 
   return (
     <li className="flex flex-col gap-2 py-3 border-b border-slate-100 dark:border-white/5 last:border-0">
       <button onClick={() => setOuvert((o) => !o)} className="flex items-start gap-3 text-start w-full">
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.bg} ${c.text}`}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.subtle} ${c.text}`}>
           <Icon className="h-4.5 w-4.5" />
         </span>
         <div className="min-w-0 flex-1">

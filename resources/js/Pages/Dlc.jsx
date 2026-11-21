@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
@@ -17,12 +18,6 @@ import { dlcDict } from "../i18n/pages/dlc";
 // on red (both are "will not clear in time without action" situations),
 // the same doubling-up precedent Stock.jsx itself already sets for its own
 // extra statuses beyond the original ok/low/critical mock.
-const escalationStyles = {
-  vente_normale_renforcee: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
-  promotion: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
-  destockage: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
-  liquidation: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
-};
 
 /**
  * "Suivi DLC" page — /dlc (App\Http\Controllers\DlcController). Brand-new
@@ -143,7 +138,7 @@ function DlcRow({ lot, dlcEscalationLabels }) {
       </td>
       <td className="py-2.5 text-end">
         <span
-          className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${escalationStyles[lot.niveauEscalade]}`}
+          className={chipClass(toneFor("dlcEscalation", lot.niveauEscalade))}
         >
           {tr(d, dlcEscalationLabels[lot.niveauEscalade])}
         </span>

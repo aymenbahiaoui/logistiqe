@@ -1,40 +1,28 @@
+import { useMemo } from "react";
 import { usePage } from "@inertiajs/react";
+import { Toaster } from "../ui/Toast";
+import { useT } from "../../i18n/LanguageContext";
+import { commonDict } from "../../i18n/pages/common";
 
 /**
- * Reads the shared `flash.success`/`flash.error` Inertia props (wired in
- * App\Http\Middleware\HandleInertiaRequests) and renders them.
- *
- * No prior screen in this codebase renders a flash message at all (Stock.jsx
- * and AlertsJournal.jsx only display errors inline per-field via
- * `form.errors`, and neither reads `usePage().props.flash` — see
- * docs/frontend-inventory.md, which documents no toast/banner convention
- * anywhere in the existing design). This is therefore a new, minimal
- * component built for the 5 CRUD screens in this task, but it invents no new
- * visual language: it reuses the exact `rounded-2xl border ... p-4` card
- * shape used by every content card in this design system, and the
- * emerald/red color pairing already used everywhere else for
- * success/danger status badges (e.g. Stock.jsx's `statusStyles`,
- * AlertsJournal.jsx's `statutBadge`).
+ * Reads the shared `flash.success` / `flash.error` Inertia props (wired in
+ * App\Http\Middleware\HandleInertiaRequests) and shows them as toasts in the
+ * bottom-end corner: success dismisses itself after 4s, an error stays until
+ * dismissed (components/ui/Toast.jsx). Pages keep rendering <FlashBanner />
+ * where they did; it no longer takes space in the page flow.
  */
 export default function FlashBanner() {
   const { flash } = usePage().props;
+  const c = useT(commonDict);
 
-  if (!flash?.success && !flash?.error) {
-    return null;
-  }
+  // A fresh `flash` object arrives with every Inertia response, so the same
+  // message sent twice is shown twice.
+  const messages = useMemo(() => {
+    const list = [];
+    if (flash?.success) list.push({ id: `s-${Date.now()}`, tone: "success", message: flash.success });
+    if (flash?.error) list.push({ id: `e-${Date.now()}`, tone: "danger", message: flash.error });
+    return list;
+  }, [flash]);
 
-  return (
-    <div className="space-y-2">
-      {flash.success && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300">
-          {flash.success}
-        </div>
-      )}
-      {flash.error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-300">
-          {flash.error}
-        </div>
-      )}
-    </div>
-  );
+  return <Toaster messages={messages} dismissLabel={c.dismiss} />;
 }

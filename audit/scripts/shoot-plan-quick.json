@@ -1,0 +1,30 @@
+{
+  "langs": ["fr"],
+  "themes": ["dark"],
+  "viewports": [[1440, 900]],
+  "shots": [
+    { "name": "dashboard", "path": "/dashboard" },
+    { "name": "stock", "path": "/stock", "langs": ["fr", "ar"], "themes": ["light", "dark"] },
+    { "name": "livraisons", "path": "/livraisons" },
+    { "name": "alertes", "path": "/alertes" },
+    { "name": "achats", "path": "/achats" },
+    { "name": "dlc", "path": "/dlc" },
+    { "name": "produits", "path": "/produits" },
+    { "name": "vehicules", "path": "/vehicules" },
+    { "name": "zones-stockage", "path": "/zones-stockage" },
+    { "name": "clients", "path": "/clients" },
+    { "name": "forecast", "path": "/forecast" },
+    { "name": "analyses", "path": "/analyses" },
+    { "name": "objectifs", "path": "/objectifs" },
+    { "name": "rapports", "path": "/rapports" },
+    { "name": "roi", "path": "/roi" },
+    { "name": "fournisseurs", "path": "/fournisseurs" },
+    { "name": "fournisseur-detail", "path": "/fournisseurs/1" },
+    { "name": "feuille-de-route", "path": "/livraisons/1/feuille-de-route" },
+    { "name": "imports-create", "path": "/imports" },
+    { "name": "imports-show", "path": "/imports/6" },
+    { "name": "imports-review", "path": "/imports/6/review" },
+    { "name": "parametres", "path": "/parametres" },
+    { "name": "agent-demo", "path": "/agent-demo" }
+  ]
+}

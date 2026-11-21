@@ -14,3 +14,7 @@ languages) plus a new `keys-used-after.txt` line.
 
 | Phase | Diff file | Line | Why |
 |---|---|---|---|
+| Phase 3 | keys | `i18n/pages/common.js#commonDict \| dismiss \| fr \| "Fermer"` | aria-label of the toast close button (icon-only); no existing key meant 'close' |
+| Phase 3 | keys | `i18n/pages/common.js#commonDict \| dismiss \| en \| "Close"` | aria-label of the toast close button (icon-only) |
+| Phase 3 | keys | `i18n/pages/common.js#commonDict \| dismiss \| ar \| "إغلاق"` | aria-label of the toast close button (icon-only) |
+| Phase 3 | keys-used | `i18n/pages/common.js#commonDict.dismiss \| components/logistics-dashboard/FlashBanner.jsx` | FlashBanner passes c.dismiss as the toasts' close-button aria-label |

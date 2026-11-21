@@ -1,17 +1,11 @@
 import { AlertOctagon, CalendarClock, Clock3, Truck, UserPlus } from "lucide-react";
+import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../ui/status";
 import { alertsFeed as alertsFeedMock } from "../../data/dashboardData";
 import { useT } from "../../i18n/LanguageContext";
 import { dashboardDict, tr } from "../../i18n/dashboardDict";
 
 const icons = { AlertOctagon, CalendarClock, Clock3, Truck, UserPlus };
 
-const colorMap = {
-  red: { bg: "bg-red-500/15", text: "text-red-600 dark:text-red-400" },
-  amber: { bg: "bg-amber-500/15", text: "text-amber-600 dark:text-amber-400" },
-  blue: { bg: "bg-blue-800/15", text: "text-blue-800 dark:text-blue-400" },
-  emerald: { bg: "bg-emerald-500/15", text: "text-emerald-600 dark:text-emerald-400" },
-  violet: { bg: "bg-blue-800/15", text: "text-blue-800 dark:text-blue-400" },
-};
 
 export default function AlertsPanel({ alertsFeed = alertsFeedMock }) {
   const t = useT(dashboardDict);
@@ -27,10 +21,10 @@ export default function AlertsPanel({ alertsFeed = alertsFeedMock }) {
       <ul className="space-y-3">
         {alertsFeed.map((a) => {
           const Icon = icons[a.icon];
-          const c = colorMap[a.color];
+          const c = toneClasses(toneForColor(a.color));
           return (
             <li key={a.title + a.time} className="flex items-start gap-3">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.bg} ${c.text}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.subtle} ${c.text}`}>
                 <Icon className="h-4.5 w-4.5" />
               </span>
               <div className="min-w-0 flex-1">
