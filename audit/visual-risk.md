@@ -44,3 +44,7 @@ Needs a person:
 - Stock and Livraisons in **ar, light and dark**: overall reading and density with the new fonts.
 - Login in **ar**: the eyebrow letter-spacing (`tracking-[0.2em]`) applied to Arabic text.
 - Landing in **ar**: the hero heading with Plex Arabic (out of scope, but the font change reaches it).
+
+## Imports Mapping step: not rendered locally
+
+`/imports/6/mapping` returns a server 500 with the demo data: the seeded import's file is missing (known-debt F1). The page was restyled with the same codemods as the other three steps, but a person must upload one real file to see it.

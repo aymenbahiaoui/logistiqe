@@ -6,7 +6,7 @@ import { importsDict } from "../../i18n/pages/imports";
 
 // Card/progress styling copied from KpiCard.jsx (top accent bar, rounded
 // card) and StockPage.jsx status badge colors.
-const card = "rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]";
+const card = "rounded-md border border-line bg-surface p-4";
 
 export default function Progress({ dataImport }) {
   const t = useT(importsDict);
@@ -31,11 +31,11 @@ export default function Progress({ dataImport }) {
   const isFailed = dataImport.statut === "echec";
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-navy-950 px-4 py-8 sm:px-8">
+    <div className="app-shell min-h-screen bg-canvas text-body text-fg px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-2xl space-y-4">
         <div>
-          <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.progressTitle(dataImport.fichier)}</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <h1 className="text-title font-semibold text-fg">{t.progressTitle(dataImport.fichier)}</h1>
+          <p className="text-body text-fg-muted">
             {t.progressStep(statutLabels[dataImport.statut] ?? dataImport.statut)}
           </p>
         </div>
@@ -43,12 +43,12 @@ export default function Progress({ dataImport }) {
         <div className={card}>
           <div className="flex items-center gap-3 mb-4">
             <span
-              className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+              className={`flex h-10 w-10 items-center justify-center rounded-md ${
                 isDone
-                  ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                  ? "bg-success-subtle text-success"
                   : isFailed
-                    ? "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300"
-                    : "bg-blue-800/15 text-blue-800 dark:text-blue-400"
+                    ? "bg-danger-subtle text-danger"
+                    : "bg-info-subtle text-info"
               }`}
             >
               {isDone ? (
@@ -56,34 +56,34 @@ export default function Progress({ dataImport }) {
               ) : isFailed ? (
                 <XCircle className="h-5 w-5" />
               ) : (
-                <Clock3 className="h-5 w-5 animate-pulse" />
+                <Clock3 className="h-5 w-5" />
               )}
             </span>
             <div>
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="text-body font-semibold text-fg">
                 {statutLabels[dataImport.statut] ?? dataImport.statut}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-meta text-fg-muted">
                 {t.processed(processed, total)}
               </p>
             </div>
           </div>
 
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+          <div className="h-2 w-full overflow-hidden rounded-sm bg-hover">
             <div
-              className="h-full rounded-full bg-brand-600 transition-all duration-500"
+              className="h-full rounded-sm bg-accent transition-[width] duration-150"
               style={{ width: `${isRunning ? percent : 100}%` }}
             />
           </div>
 
           <div className="mt-4 grid grid-cols-2 gap-4">
             <div>
-              <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{dataImport.lignes_ok}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{t.imported}</p>
+              <p className="text-display font-semibold text-success">{dataImport.lignes_ok}</p>
+              <p className="text-meta text-fg-muted">{t.imported}</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-red-600 dark:text-red-400">{dataImport.lignes_ko}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{t.rejected}</p>
+              <p className="text-display font-semibold text-danger">{dataImport.lignes_ko}</p>
+              <p className="text-meta text-fg-muted">{t.rejected}</p>
             </div>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function Progress({ dataImport }) {
         {!isRunning && (
           <Link
             href={route("dashboard")}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-6 py-3 text-body font-semibold text-accent-fg transition-colors"
           >
             {t.backDashboard}
           </Link>

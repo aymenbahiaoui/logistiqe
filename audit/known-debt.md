@@ -77,3 +77,10 @@ These are not mock data. They are recorded because the redesign is forbidden to
 |---|---|---|---|
 | E1 | `components/logistics-dashboard/TopProducts.jsx`, `SupplierTable.jsx`, `AlertsPanel.jsx`, `ShipmentsPanel.jsx`, `AiRecommendations.jsx` | "Voir tout →" links with `href="#"`: they go nowhere | Alerts → `/alertes`; suppliers → `/fournisseurs`; deliveries → `/livraisons`; top products and recommendations: no page exists. Wiring them is a behaviour change, so it is left for a follow-up |
 | D4 | `Pages/Livraisons.jsx` (planning table, « Quantité totale ») | Pending quantities per zone are printed raw from the server, showing floating-point noise (`6380.5600000000025`, `994.5769999999999`). Formatting the figure would change numeric presentation, which is untouchable in this redesign; fix server-side (round in the presenter) or format with the locale like the other quantities |
+
+## F. Found during verification
+
+| # | Where | What | Note |
+|---|---|---|---|
+| F1 | `/imports/{id}/mapping` (`App\Services\Import\SpreadsheetReader::openCsv`) | Server 500 for the seeded import 6: its file `storage/app/private/dolorum.csv` does not exist (seed data points to a file that was never stored). The Mapping step therefore cannot be rendered with the local demo data | Backend / seed data, untouched. Restyled by the codemods like the other steps; needs one real upload to be seen (audit/visual-risk.md) |
+| D4 (moved) | `Pages/Livraisons.jsx` planning table | Raw float pending quantities (`6380.5600000000025`), see table D | — |

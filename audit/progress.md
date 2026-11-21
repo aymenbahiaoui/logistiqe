@@ -30,3 +30,4 @@
 | 8.13 | Objectifs | `e8bc3b5` | Pages/Objectifs.jsx | D67 | GREEN |
 | 8.14 | Rapports | `47d5cca` | Pages/Rapports.jsx | D67 | GREEN |
 | 8.15 | Roi | `20e7afe` | Pages/Roi.jsx | D67 | GREEN |
+| 9 | FournisseurDetail | `1ea4ba1` | Pages/FournisseurDetail.jsx | D69 | GREEN |

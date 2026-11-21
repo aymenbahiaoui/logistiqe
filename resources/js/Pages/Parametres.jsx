@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
+import PageHeader from "../components/ui/PageHeader";
 import { useForm } from "@inertiajs/react";
 import { Check } from "lucide-react";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
@@ -21,19 +22,16 @@ import { parametresDict } from "../i18n/pages/parametres";
  * toggles and the mock "Intégrations" card were removed — nothing on this
  * page may claim to save or connect something it does not.
  */
-const card = "rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4 dark:border-white/10 dark:bg-white/[0.03]";
-const input = "w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 px-3 text-sm text-slate-900 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-brand-400/60 transition-colors";
-const label = "block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5";
+const card = "rounded-md border border-line bg-surface p-4 space-y-4";
+const input = "h-9 w-full rounded-sm border border-line-strong bg-surface px-3 py-0 text-body text-fg placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30";
+const label = "mb-1 block text-body font-medium text-fg";
 
 export default function Parametres({ settingsProfile, plan, contraintesCommerciales, sessionsSupport }) {
   const t = useT(parametresDict);
 
   return (
     <AppLayout>
-          <div>
-            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
-          </div>
+          <PageHeader title={t.title} description={t.subtitle} />
 
           <div>
             <FlashBanner />
@@ -43,7 +41,7 @@ export default function Parametres({ settingsProfile, plan, contraintesCommercia
 
           <div className="space-y-4">
             <div className={card}>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.company}</h2>
+              <h2 className="text-heading font-semibold text-fg">{t.company}</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className={label}>{t.companyName}</label>
@@ -64,25 +62,25 @@ export default function Parametres({ settingsProfile, plan, contraintesCommercia
             {plan && (
               <div className={card}>
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.plan}</h2>
-                  <span className="inline-flex rounded-full border border-brand-300 dark:border-brand-500/40 px-3 py-1 text-xs font-medium text-brand-600 dark:text-brand-400">
+                  <h2 className="text-heading font-semibold text-fg">{t.plan}</h2>
+                  <span className="inline-flex h-6 items-center rounded-sm border border-accent px-2 text-meta font-medium text-accent-text">
                     {plan.label}
                   </span>
                 </div>
                 <div className="space-y-3">
                   {Object.values(plan.quotas).map((q) => (
                     <div key={q.label}>
-                      <div className="flex items-center justify-between text-sm mb-1">
-                        <span className="text-slate-600 dark:text-slate-300">{q.label}</span>
-                        <span className="font-medium text-slate-900 dark:text-white">
+                      <div className="flex items-center justify-between text-body mb-1">
+                        <span className="text-fg-secondary">{q.label}</span>
+                        <span className="font-medium text-fg">
                           {q.limite === null ? `${q.utilise} · ${t.unlimited}` : `${q.utilise} / ${q.limite}`}
                         </span>
                       </div>
                       {q.limite !== null && (
-                        <div className="h-2 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
+                        <div className="h-2 overflow-hidden rounded-sm bg-hover">
                           <div
-                            className={`h-full rounded-full ${
-                              q.limiteAtteinte ? "bg-red-500" : q.approcheLimite ? "bg-amber-500" : "bg-brand-600"
+                            className={`h-full rounded-sm ${
+                              q.limiteAtteinte ? "bg-danger" : q.approcheLimite ? "bg-warning" : "bg-success"
                             }`}
                             style={{ width: `${Math.min(100, (q.utilise / q.limite) * 100)}%` }}
                           />
@@ -90,8 +88,8 @@ export default function Parametres({ settingsProfile, plan, contraintesCommercia
                       )}
                       {q.message && (
                         <p
-                          className={`mt-1 text-xs ${
-                            q.limiteAtteinte ? "text-red-600 dark:text-red-400" : "text-amber-600 dark:text-amber-400"
+                          className={`mt-1 text-meta ${
+                            q.limiteAtteinte ? "text-danger" : "text-warning"
                           }`}
                         >
                           {q.message}
@@ -136,12 +134,12 @@ function ProfilForm({ profil }) {
   return (
     <form onSubmit={soumettre}>
       <div className={card}>
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.profile}</h2>
+        <h2 className="text-heading font-semibold text-fg">{t.profile}</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className={label}>{t.fullName}</label>
             <input type="text" value={form.data.name} onChange={(e) => form.setData("name", e.target.value)} className={input} />
-            {form.errors.name && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.name}</p>}
+            {form.errors.name && <p className="mt-1 text-meta text-danger">{form.errors.name}</p>}
           </div>
           <div>
             <label className={label}>{t.role}</label>
@@ -151,12 +149,12 @@ function ProfilForm({ profil }) {
         <div>
           <label className={label}>{t.email}</label>
           <input type="email" value={form.data.email} onChange={(e) => form.setData("email", e.target.value)} className={input} />
-          {form.errors.email && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.email}</p>}
+          {form.errors.email && <p className="mt-1 text-meta text-danger">{form.errors.email}</p>}
         </div>
         <button
           type="submit"
           disabled={form.processing}
-          className="inline-flex items-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition-colors disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-6 py-3 text-body font-semibold text-accent-fg transition-colors disabled:opacity-60"
         >
           {saved && <Check className="h-4 w-4" />}
           {saved ? t.saved : t.saveProfile}
@@ -186,14 +184,14 @@ function SessionsSupportCard({ sessions }) {
 
   return (
     <div className={card}>
-      <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.supportTitle}</h2>
-      <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2">{t.supportHint}</p>
-      <div className="divide-y divide-slate-100 dark:divide-white/5">
+      <h2 className="text-heading font-semibold text-fg">{t.supportTitle}</h2>
+      <p className="text-meta text-fg-muted -mt-2">{t.supportHint}</p>
+      <div className="divide-y divide-line-subtle">
         {sessions.map((s) => (
-          <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+          <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-body">
             <div>
-              <p className="text-slate-700 dark:text-slate-200">{s.motif}</p>
-              <p className="text-[11px] text-slate-400 dark:text-slate-500">
+              <p className="text-fg-secondary">{s.motif}</p>
+              <p className="text-label text-fg-muted">
                 {t.openedOn(s.consommeLe)}
                 {s.revoqueLe ? t.endedOn(s.revoqueLe) : s.active ? t.inProgress : t.ended}
               </p>
@@ -202,7 +200,7 @@ function SessionsSupportCard({ sessions }) {
               <button
                 onClick={revoquer(s.id)}
                 disabled={revoquerForm.processing}
-                className="inline-flex items-center justify-center gap-1 rounded-full border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 dark:border-red-500/30 dark:text-red-400 dark:hover:bg-red-500/10"
+                className="inline-flex h-8 items-center justify-center gap-1.5 rounded-sm border border-danger-line bg-surface px-3 text-body font-medium text-danger transition-colors duration-150 hover:bg-danger-subtle"
               >
                 {t.endSession}
               </button>
@@ -210,7 +208,7 @@ function SessionsSupportCard({ sessions }) {
           </div>
         ))}
         {sessions.length === 0 && (
-          <p className="py-4 text-center text-sm text-slate-400 dark:text-slate-500">
+          <p className="py-4 text-center text-body text-fg-muted">
             {t.noSession}
           </p>
         )}
@@ -254,8 +252,8 @@ function ContraintesCommercialesForm({ contraintes }) {
   return (
     <form onSubmit={soumettre}>
       <div className={card}>
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.constraints}</h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2">{t.constraintsHint}</p>
+        <h2 className="text-heading font-semibold text-fg">{t.constraints}</h2>
+        <p className="text-meta text-fg-muted -mt-2">{t.constraintsHint}</p>
         <div className="grid sm:grid-cols-3 gap-4">
           <div>
             <label className={label}>{t.minMargin}</label>
@@ -269,7 +267,7 @@ function ContraintesCommercialesForm({ contraintes }) {
               className={input}
             />
             {form.errors.marge_minimale_pourcentage && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.marge_minimale_pourcentage}</p>
+              <p className="mt-1 text-meta text-danger">{form.errors.marge_minimale_pourcentage}</p>
             )}
           </div>
           <div>
@@ -284,7 +282,7 @@ function ContraintesCommercialesForm({ contraintes }) {
               className={input}
             />
             {form.errors.remise_maximale_pourcentage && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.remise_maximale_pourcentage}</p>
+              <p className="mt-1 text-meta text-danger">{form.errors.remise_maximale_pourcentage}</p>
             )}
           </div>
           <div>
@@ -298,7 +296,7 @@ function ContraintesCommercialesForm({ contraintes }) {
               className={input}
             />
             {form.errors.budget_promotionnel_mensuel_dh && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.budget_promotionnel_mensuel_dh}</p>
+              <p className="mt-1 text-meta text-danger">{form.errors.budget_promotionnel_mensuel_dh}</p>
             )}
           </div>
           <div>
@@ -313,7 +311,7 @@ function ContraintesCommercialesForm({ contraintes }) {
               className={input}
             />
             {form.errors.seuil_absorption_pourcentage && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.seuil_absorption_pourcentage}</p>
+              <p className="mt-1 text-meta text-danger">{form.errors.seuil_absorption_pourcentage}</p>
             )}
           </div>
           <div>
@@ -328,7 +326,7 @@ function ContraintesCommercialesForm({ contraintes }) {
               className={input}
             />
             {form.errors.seuil_remise_autorisation_manager_pourcentage && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.seuil_remise_autorisation_manager_pourcentage}</p>
+              <p className="mt-1 text-meta text-danger">{form.errors.seuil_remise_autorisation_manager_pourcentage}</p>
             )}
           </div>
           <div>
@@ -343,14 +341,14 @@ function ContraintesCommercialesForm({ contraintes }) {
               className={input}
             />
             {form.errors.seuil_remise_autorisation_owner_pourcentage && (
-              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.seuil_remise_autorisation_owner_pourcentage}</p>
+              <p className="mt-1 text-meta text-danger">{form.errors.seuil_remise_autorisation_owner_pourcentage}</p>
             )}
           </div>
         </div>
         <button
           type="submit"
           disabled={form.processing}
-          className="inline-flex items-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition-colors disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-6 py-3 text-body font-semibold text-accent-fg transition-colors disabled:opacity-60"
         >
           {saved && <Check className="h-4 w-4" />}
           {saved ? t.saved : t.save}

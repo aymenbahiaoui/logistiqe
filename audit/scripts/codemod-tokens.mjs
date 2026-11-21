@@ -136,7 +136,9 @@ for (const file of process.argv.slice(2)) {
     if (r !== s) n++;
     return `className={\`${r}\`}`;
   });
-  out = out.replace(/(const \w+Class =\s*\n?\s*)"([^"]*)"/g, (m, head, s) => {
+  out = out.replace(/(const \w+ =\s*\n?\s*)"([^"]*)"/g, (m, head, s) => {
+    // any string constant that is a class list (card, label, input, xxxClass...)
+    if (!/\b(rounded|text-|bg-|border|px-|py-|flex|grid)\b/.test(s)) return m;
     const r = mapClassString(s);
     if (r !== s) n++;
     return `${head}"${r}"`;

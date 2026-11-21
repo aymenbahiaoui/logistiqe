@@ -18,42 +18,42 @@
     {
       "metric": "`rounded-full`",
       "phase1": "184",
-      "inScope": 40,
+      "inScope": 26,
       "excluded": 71,
       "target": "avatars and status dots only"
     },
     {
       "metric": "`rounded-2xl`",
       "phase1": "101",
-      "inScope": 9,
+      "inScope": 4,
       "excluded": 31,
       "target": "0"
     },
     {
       "metric": "`rounded-xl`",
       "phase1": "61",
-      "inScope": 15,
+      "inScope": 8,
       "excluded": 22,
       "target": "0"
     },
     {
       "metric": "Grey shades (distinct colour values)",
       "phase1": "34 ¹",
-      "inScope": 30,
+      "inScope": 28,
       "excluded": 25,
       "target": "11 neutral token steps"
     },
     {
       "metric": "Hues (distinct families)",
       "phase1": "—",
-      "inScope": 10,
+      "inScope": 9,
       "excluded": 5,
       "target": "1 accent + 5 semantic"
     },
     {
       "metric": "Hues (distinct shade values)",
       "phase1": "69 ¹",
-      "inScope": 63,
+      "inScope": 45,
       "excluded": 58,
       "target": "—"
     },
@@ -88,7 +88,7 @@
     {
       "metric": "Arbitrary px values (occurrences)",
       "phase1": "—",
-      "inScope": 21,
+      "inScope": 12,
       "excluded": 27,
       "target": "0"
     },
@@ -123,7 +123,7 @@
     {
       "metric": "Hover lift (`hover:-translate-*`)",
       "phase1": "6",
-      "inScope": 3,
+      "inScope": 1,
       "excluded": 0,
       "target": "0"
     },
@@ -151,7 +151,7 @@
     {
       "metric": "Primary button class strings (accent bg + white text)",
       "phase1": "~95 ³",
-      "inScope": 29,
+      "inScope": 28,
       "excluded": 13,
       "target": "1 Button primitive"
     }
@@ -159,13 +159,13 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 111,
+      "inScope": 91,
       "excluded": 147,
       "target": "0 (4px scale)"
     },
     {
       "metric": "Off-scale spacing utilities (distinct)",
-      "inScope": 22,
+      "inScope": 21,
       "excluded": 24,
       "target": "0"
     },
