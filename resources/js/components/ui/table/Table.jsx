@@ -13,7 +13,7 @@ export function Table({ inset = false, className, children }) {
     <div className="overflow-x-auto">
       <table
         className={cx(
-          "w-full border-separate border-spacing-0 text-body",
+          "num w-full border-separate border-spacing-0 text-body",
           inset && "[&_:is(th,td):first-child]:ps-0 [&_:is(th,td):last-child]:pe-0",
           className
         )}

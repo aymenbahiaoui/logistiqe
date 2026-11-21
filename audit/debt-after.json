@@ -25,7 +25,7 @@
     {
       "metric": "`rounded-2xl`",
       "phase1": "101",
-      "inScope": 41,
+      "inScope": 40,
       "excluded": 31,
       "target": "0"
     },
@@ -88,7 +88,7 @@
     {
       "metric": "Arbitrary px values (occurrences)",
       "phase1": "—",
-      "inScope": 110,
+      "inScope": 108,
       "excluded": 27,
       "target": "0"
     },
@@ -144,7 +144,7 @@
     {
       "metric": "`<table>` elements",
       "phase1": "34 ²",
-      "inScope": 17,
+      "inScope": 16,
       "excluded": 12,
       "target": "all via shared table primitives"
     },
@@ -159,7 +159,7 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 191,
+      "inScope": 182,
       "excluded": 147,
       "target": "0 (4px scale)"
     },

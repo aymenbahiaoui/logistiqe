@@ -284,7 +284,7 @@ export default function DataTable({
     <div className={className}>
       {toolbarRow}
       <div ref={scrollRef} onScroll={onScroll} className="max-h-table overflow-auto">
-        <table className="w-full border-separate border-spacing-0 text-body">
+        <table className="num w-full border-separate border-spacing-0 text-body">
           <thead>
             <tr>
               {selectable && (

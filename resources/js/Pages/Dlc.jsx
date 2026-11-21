@@ -1,7 +1,9 @@
 
 import AppLayout from "../components/layout/AppLayout";
+import { Table, Th, Td } from "../components/ui/table/Table";
+import PageHeader from "../components/ui/PageHeader";
 import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
-import KpiCard from "../components/logistics-dashboard/KpiCard";
+import KpiCard, { KpiRow } from "../components/logistics-dashboard/KpiCard";
 
 import { useLanguage, useT } from "../i18n/LanguageContext";
 import { dashboardDict, tr } from "../i18n/dashboardDict";
@@ -39,33 +41,30 @@ export default function Dlc({ dlcStats, dlcLots, dlcEscalationLabels }) {
   return (
     <AppLayout>
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
-            </div>
+            <PageHeader title={t.title} description={t.subtitle} />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <KpiRow count={dlcStats.length}>
             {dlcStats.map((kpi) => (
               <KpiCard key={kpi.key} kpi={kpi} />
             ))}
-          </div>
+          </KpiRow>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.atRisk}</h2>
+          <div className="rounded-md border border-line bg-surface p-4">
+            <h2 className="text-heading font-semibold text-fg mb-4">{t.atRisk}</h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <Table inset>
                 <thead>
-                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">SKU</th>
-                    <th className="pb-2 font-medium">{t.product}</th>
-                    <th className="pb-2 font-medium">{t.lot}</th>
-                    <th className="pb-2 font-medium">{t.dlc}</th>
-                    <th className="pb-2 font-medium text-end">{t.daysLeft}</th>
-                    <th className="pb-2 font-medium text-end">{t.qtyAtRisk}</th>
-                    <th className="pb-2 font-medium text-end">{t.valueAtRisk}</th>
-                    <th className="pb-2 font-medium text-end">{t.level}</th>
-                    <th className="pb-2 font-medium">{t.action}</th>
+                  <tr>
+                    <Th>SKU</Th>
+                    <Th>{t.product}</Th>
+                    <Th>{t.lot}</Th>
+                    <Th>{t.dlc}</Th>
+                    <Th align="end">{t.daysLeft}</Th>
+                    <Th align="end">{t.qtyAtRisk}</Th>
+                    <Th align="end">{t.valueAtRisk}</Th>
+                    <Th align="end">{t.level}</Th>
+                    <Th>{t.action}</Th>
                   </tr>
                 </thead>
                 <tbody>
@@ -74,13 +73,13 @@ export default function Dlc({ dlcStats, dlcLots, dlcEscalationLabels }) {
                   ))}
                   {dlcLots.length === 0 && (
                     <tr>
-                      <td colSpan={9} className="py-10 text-center text-slate-400 dark:text-slate-500">
+                      <Td colSpan={9} className="py-10 text-center text-fg-muted">
                         {t.empty}
-                      </td>
+                      </Td>
                     </tr>
                   )}
                 </tbody>
-              </table>
+              </Table>
             </div>
           </div>
         </AppLayout>
@@ -92,28 +91,28 @@ function DlcRow({ lot, dlcEscalationLabels }) {
   const d = useT(dashboardDict);
 
   return (
-    <tr className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100">
-      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{lot.sku}</td>
-      <td className="py-2.5 text-slate-700 dark:text-slate-200">{lot.product}</td>
-      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{lot.lot}</td>
-      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{lot.dlc}</td>
-      <td className="py-2.5 text-end font-medium text-slate-900 dark:text-white whitespace-nowrap">
+    <tr className="hover:bg-hover transition-colors duration-150">
+      <Td className="text-fg-muted whitespace-nowrap">{lot.sku}</Td>
+      <Td className="whitespace-nowrap text-fg-secondary">{lot.product}</Td>
+      <Td className="text-fg-muted whitespace-nowrap">{lot.lot}</Td>
+      <Td className="text-fg-muted whitespace-nowrap">{lot.dlc}</Td>
+      <Td className="text-end font-medium text-fg whitespace-nowrap">
         {lot.joursRestants}
-      </td>
-      <td className="py-2.5 text-end text-slate-700 dark:text-slate-200 whitespace-nowrap">
+      </Td>
+      <Td className="text-end text-fg-secondary whitespace-nowrap">
         {lot.quantiteNonEcoulee.toLocaleString(locale)}
-      </td>
-      <td className="py-2.5 text-end font-medium text-slate-900 dark:text-white whitespace-nowrap">
+      </Td>
+      <Td className="text-end font-medium text-fg whitespace-nowrap">
         {lot.valeurARisque.toLocaleString(locale)} €
-      </td>
-      <td className="py-2.5 text-end">
+      </Td>
+      <Td className="text-end">
         <span
           className={chipClass(toneFor("dlcEscalation", lot.niveauEscalade))}
         >
           {tr(d, dlcEscalationLabels[lot.niveauEscalade])}
         </span>
-      </td>
-      <td className="py-2.5 text-slate-500 dark:text-slate-400 max-w-xs">{tr(d, lot.actionRecommandee)}</td>
+      </Td>
+      <Td className="text-fg-muted max-w-xs">{tr(d, lot.actionRecommandee)}</Td>
     </tr>
   );
 }
