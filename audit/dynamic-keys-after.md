@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/extract-strings.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: f47fbbab7996b5fb5ccee0c0f1fd766ae3882eb8 (working tree has uncommitted changes under resources/)
+- generated at HEAD: 0cda5391743e43efef9fe94bfb06854fe9b7d38f (working tree has uncommitted changes under resources/)
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -70,8 +70,8 @@ Kinds:
 | Pages/FournisseurDetail.jsx:65 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, fiabilite.confidenceLabel)` |
 | Pages/FournisseurDetail.jsx:193 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, fiabilite.explication)` |
 | Pages/FournisseurDetail.jsx:303 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, purchaseOrderStatusLabels[c.statut])` |
-| Pages/Livraisons.jsx:112 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.status)` |
-| Pages/Livraisons.jsx:381 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, deliveryLineStatusLabels[ligne.statut])` |
+| Pages/Livraisons.jsx:74 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.status)` |
+| Pages/Livraisons.jsx:332 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, deliveryLineStatusLabels[ligne.statut])` |
 | Pages/Objectifs.jsx:120 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.porteeLabel)` |
 | Pages/Objectifs.jsx:128 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.porteeLabel)` |
 | Pages/Objectifs.jsx:131 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.montantCibleDh)` |

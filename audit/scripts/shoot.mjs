@@ -204,6 +204,14 @@ for (const shot of plan.shots) {
           font: getComputedStyle(document.body).fontFamily.split(',')[0],
         })`);
         const file = `${shot.name}-${lang}-${theme}-${w}.jpg`;
+        if (shot.full) {
+          // Grow the viewport to the scroll region's content so the whole page is captured.
+          const contentHeight = await evaluate(
+            "(() => { const m = document.querySelector('main[scroll-region]'); return m ? m.scrollHeight + (window.innerHeight - m.clientHeight) : document.documentElement.scrollHeight; })()"
+          );
+          await viewport(w, Math.min(Math.max(h, contentHeight), 8000));
+          await sleep(400);
+        }
         const shotData = await send("Page.captureScreenshot", { format: "jpeg", quality: 70 });
         writeFileSync(join(outDir, file), Buffer.from(shotData.data, "base64"));
         report.shots.push({ name: shot.name, path: shot.path, lang, theme, viewport: `${w}x${h}`, file, ...m, errors: [...errors] });

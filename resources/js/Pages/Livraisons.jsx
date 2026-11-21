@@ -1,10 +1,17 @@
 import { useState } from "react";
-import AppLayout from "../components/layout/AppLayout";
-import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { useForm, Deferred } from "@inertiajs/react";
-import { Truck, ChevronUp, ChevronDown, Printer, PackageSearch } from "lucide-react";
-import KpiCard from "../components/logistics-dashboard/KpiCard";
+import { ChevronUp, ChevronDown, Printer, PackageSearch } from "lucide-react";
+import AppLayout from "../components/layout/AppLayout";
+import KpiCard, { KpiRow } from "../components/logistics-dashboard/KpiCard";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
+import PageHeader from "../components/ui/PageHeader";
+import Panel from "../components/ui/Panel";
+import Button, { IconButton } from "../components/ui/Button";
+import Input, { Field, FieldError } from "../components/ui/Input";
+import Skeleton from "../components/ui/Skeleton";
+import { StatusChip, StatusDot } from "../components/ui/Chip";
+import { Table, Th, Tr, Td } from "../components/ui/table/Table";
+import { toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { useLanguage, useT } from "../i18n/LanguageContext";
 import { dashboardDict, tr } from "../i18n/dashboardDict";
 import { livraisonsDict } from "../i18n/pages/livraisons";
@@ -12,52 +19,12 @@ import { livraisonsDict } from "../i18n/pages/livraisons";
 /**
  * "Livraisons" page — /livraisons (App\Http\Controllers\DeliveryController).
  *
- * Shell copied verbatim from resources/js/Pages/Forecast.jsx (see that
- * file's docblock) — the established pattern for standalone Inertia pages.
- * SidebarNav no longer takes `active`/`onSelect`: real navigation only.
- *
- * KPI grid + "Toutes les livraisons" list are copied from
- * resources/js/components/logistics-dashboard/pages/DeliveriesPage.jsx
- * unchanged in JSX/classes, with its two hardcoded data imports
- * (deliveryStats, deliveriesFull) replaced by real Inertia props from the
- * `Delivery`/`DeliveryLine` models.
- *
- * ## "Agent Transport, version standard" — planning + tracking, added below
- *
- * A later task added real planning + per-stop tracking mutations. Per
- * CLAUDE.md's design freeze, the original KPI grid + "Toutes les
- * livraisons" list above are left completely untouched — the two new
- * sections below ("Planification" and "Détail des tournées") are pure
- * ADDITIONS, built by copying the exact card shape
- * (`rounded-2xl border ... p-4 sm:p-5`), input/button classes
- * (`inputClass`/`primaryButtonClass`/`secondaryButtonClass`, copied verbatim
- * from Achats.jsx/Fournisseurs.jsx) and per-field error convention
- * (`text-[11px] text-red-500`, copied verbatim from Fournisseurs.jsx)
- * already established elsewhere in this design system — the same precedent
- * as Achats.jsx growing an inline reception form beyond its own original
- * read-only mock. `FlashBanner` is added for the same reason Achats.jsx
- * added it: this page now has mutations whose outcome needs a visible
- * confirmation.
- *
- * No drag-and-drop / reorderable-list component exists anywhere in this
- * frontend (verified against docs/frontend-inventory.md and a repo-wide
- * search) — manual route-order override therefore uses a simple
- * "monter/descendre" (move up/down) pair of icon buttons per stop, reusing
- * `secondaryButtonClass`, rather than building a new drag-and-drop
- * component from scratch (real scope creep for this task).
+ * KPI row; all deliveries; planning (pending orders per zone + "Planifier",
+ * useForm post); round detail with per-stop tracking (picking start/end,
+ * delivered / not delivered / postponed with a reason, manual route order
+ * via move up/down — useForm posts, preserveScroll); cost per zone
+ * (deferred prop). FlashBanner shows each mutation's outcome as a toast.
  */
-
-
-const inputClass =
-  "rounded-lg border border-slate-200 bg-slate-50 py-2 px-3 text-xs text-slate-700 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:focus:border-brand-400/60 transition-colors";
-
-const primaryButtonClass =
-  "inline-flex items-center justify-center gap-1 rounded-full bg-brand-600 hover:bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors disabled:opacity-60";
-
-const secondaryButtonClass =
-  "inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors";
-
-
 export default function Livraisons({
   deliveryStats,
   deliveriesFull,
@@ -80,136 +47,120 @@ export default function Livraisons({
 
   return (
     <AppLayout>
-          <FlashBanner />
+      <FlashBanner />
 
-          <div>
-            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
-          </div>
+      <PageHeader title={t.title} description={t.subtitle} />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {deliveryStats.map((kpi) => (
-              <KpiCard key={kpi.key} kpi={kpi} />
+      <KpiRow count={deliveryStats.length}>
+        {deliveryStats.map((kpi) => (
+          <KpiCard key={kpi.key} kpi={kpi} />
+        ))}
+      </KpiRow>
+
+      <Panel flush title={t.all}>
+        <ul className="divide-y divide-line-subtle">
+          {deliveriesFull.map((s) => {
+            const tone = toneForColor(s.statusColor);
+            return (
+              <li key={s.ref} className="flex items-center gap-3 px-4 py-3 transition-colors duration-150 hover:bg-hover">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-body text-fg">
+                    <span className="font-mono text-meta font-medium">{s.ref}</span> · {s.route}
+                  </p>
+                  <p className="num text-meta text-fg-muted">{s.date}</p>
+                </div>
+                <span className={`flex shrink-0 items-center gap-1.5 text-meta font-medium ${toneClasses(tone).text}`}>
+                  <StatusDot tone={tone} />
+                  {tr(d, s.status)}
+                </span>
+              </li>
+            );
+          })}
+          {deliveriesFull.length === 0 && <li className="px-4 py-10 text-center text-body text-fg-muted">{t.none}</li>}
+        </ul>
+      </Panel>
+
+      {/* Planification (Agent Transport, version standard) */}
+      <Panel flush title={t.planning} description={t.planningHint}>
+        <Table>
+          <thead>
+            <tr>
+              <Th>{t.zone}</Th>
+              <Th align="end">{t.pendingOrders}</Th>
+              <Th align="end">{t.totalQty}</Th>
+            </tr>
+          </thead>
+          <tbody>
+            {poolParZone.map((z) => (
+              <Tr key={z.zone}>
+                <Td>{z.zone}</Td>
+                <Td numeric>{z.nombreCommandes}</Td>
+                <Td numeric>{z.quantiteTotale}</Td>
+              </Tr>
             ))}
-          </div>
+            {poolParZone.length === 0 && (
+              <tr>
+                <td colSpan={3} className="px-4 py-6 text-center text-body text-fg-muted">
+                  {t.noPending}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </Table>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.all}</h2>
-            <ul className="divide-y divide-slate-100 dark:divide-white/5">
-              {deliveriesFull.map((s) => (
-                <li key={s.ref} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-600/15 text-brand-600 dark:text-brand-400">
-                    <Truck className="h-4.5 w-4.5" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-slate-800 dark:text-slate-100 truncate">
-                      {s.ref} · {s.route}
-                    </p>
-                    <p className="text-[11px] text-slate-400 dark:text-slate-500">{s.date}</p>
-                  </div>
-                  <span className={`flex shrink-0 items-center gap-1.5 text-xs font-medium ${toneClasses(toneForColor(s.statusColor)).text}`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${toneClasses(toneForColor(s.statusColor)).dot}`} />
-                    {tr(d, s.status)}
-                  </span>
-                </li>
-              ))}
-              {deliveriesFull.length === 0 && (
-                <li className="py-10 text-center text-slate-400 dark:text-slate-500">
-                  {t.none}
-                </li>
-              )}
-            </ul>
-          </div>
-
-          {/* --- Planification (Agent Transport, version standard) --- */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-1">{t.planning}</h2>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mb-4">{t.planningHint}</p>
-
-            <div className="overflow-x-auto mb-4">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">{t.zone}</th>
-                    <th className="pb-2 font-medium text-end">{t.pendingOrders}</th>
-                    <th className="pb-2 font-medium text-end">{t.totalQty}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {poolParZone.map((z) => (
-                    <tr key={z.zone} className="border-t border-slate-100 dark:border-white/5">
-                      <td className="py-2 text-slate-700 dark:text-slate-200">{z.zone}</td>
-                      <td className="py-2 text-end text-slate-500 dark:text-slate-400">{z.nombreCommandes}</td>
-                      <td className="py-2 text-end text-slate-500 dark:text-slate-400">{z.quantiteTotale}</td>
-                    </tr>
-                  ))}
-                  {poolParZone.length === 0 && (
-                    <tr>
-                      <td colSpan={3} className="py-6 text-center text-slate-400 dark:text-slate-500">
-                        {t.noPending}
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mb-3">
-              {t.vehiclesAvail(vehicules.length)}
-            </p>
-
-            <form onSubmit={planifier} className="flex flex-wrap items-end gap-2">
-              <div>
-                <label className="block text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
-                  {t.deliveryDate}
-                </label>
-                <input
+        <div className="space-y-3 border-t border-line-subtle p-4">
+          <p className="text-meta text-fg-muted">{t.vehiclesAvail(vehicules.length)}</p>
+          <form onSubmit={planifier} className="flex flex-wrap items-end gap-2">
+            <Field label={t.deliveryDate} error={planifierForm.errors.date_livraison} className="w-48">
+              {(ids) => (
+                <Input
+                  {...ids}
+                  size="sm"
                   type="date"
                   value={planifierForm.data.date_livraison}
                   onChange={(e) => planifierForm.setData("date_livraison", e.target.value)}
-                  className={inputClass}
                 />
-                {planifierForm.errors.date_livraison && (
-                  <p className="text-[11px] text-red-500 mt-1">{planifierForm.errors.date_livraison}</p>
-                )}
-              </div>
-              <button type="submit" disabled={planifierForm.processing} className={primaryButtonClass}>
-                {t.plan}
-              </button>
-            </form>
-          </div>
-
-          {/* --- Détail des tournées + suivi --- */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.detail}</h2>
-            <div className="space-y-4">
-              {tournees.map((tn) => (
-                <Tournee key={tn.id} tournee={tn} deliveryLineStatusLabels={deliveryLineStatusLabels} />
-              ))}
-              {tournees.length === 0 && (
-                <p className="py-6 text-center text-slate-400 dark:text-slate-500">{t.noRound}</p>
               )}
-            </div>
-          </div>
+            </Field>
+            <Button type="submit" variant="primary" size="sm" disabled={planifierForm.processing}>
+              {t.plan}
+            </Button>
+          </form>
+        </div>
+      </Panel>
 
-          {/* --- Coût par zone --- */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-1">{t.costByZone}</h2>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mb-4">{t.costHint}</p>
-            <Deferred
-              data="coutParZone"
-              fallback={
-                <div className="animate-pulse space-y-2">
-                  {[0, 1, 2].map((i) => (
-                    <div key={i} className="h-10 rounded-lg bg-slate-100 dark:bg-white/5" />
-                  ))}
+      {/* Détail des tournées + suivi */}
+      <Panel title={t.detail}>
+        <div className="space-y-4">
+          {tournees.map((tn) => (
+            <Tournee key={tn.id} tournee={tn} deliveryLineStatusLabels={deliveryLineStatusLabels} />
+          ))}
+          {tournees.length === 0 && <p className="py-6 text-center text-body text-fg-muted">{t.noRound}</p>}
+        </div>
+      </Panel>
+
+      {/* Coût par zone */}
+      <Panel flush title={t.costByZone} description={t.costHint}>
+        <Deferred
+          data="coutParZone"
+          fallback={
+            <div aria-hidden="true">
+              <div className="h-8 border-b border-line" />
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="flex h-10 items-center gap-4 border-b border-line-subtle px-4">
+                  <Skeleton className="h-3 w-32" />
+                  <Skeleton className="ms-auto h-3 w-16" />
+                  <Skeleton className="h-3 w-20" />
+                  <Skeleton className="h-3 w-20" />
                 </div>
-              }
-            >
-              <CoutParZone lignes={coutParZone ?? []} />
-            </Deferred>
-          </div>
-        </AppLayout>
+              ))}
+            </div>
+          }
+        >
+          <CoutParZone lignes={coutParZone ?? []} />
+        </Deferred>
+      </Panel>
+    </AppLayout>
   );
 }
 
@@ -218,35 +169,37 @@ function CoutParZone({ lignes }) {
   const { locale } = useLanguage();
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-            <th className="pb-2 font-medium">{t.zone}</th>
-            <th className="pb-2 font-medium text-end">{t.deliveries}</th>
-            <th className="pb-2 font-medium text-end">{t.totalCost}</th>
-            <th className="pb-2 font-medium text-end">{t.avgCost}</th>
+    <Table>
+      <thead>
+        <tr>
+          <Th>{t.zone}</Th>
+          <Th align="end">{t.deliveries}</Th>
+          <Th align="end">{t.totalCost}</Th>
+          <Th align="end">{t.avgCost}</Th>
+        </tr>
+      </thead>
+      <tbody>
+        {lignes.map((l) => (
+          <Tr key={l.zone}>
+            <Td>{l.zone}</Td>
+            <Td numeric>{l.nombreLivraisons}</Td>
+            <Td numeric>
+              {l.coutTotalDh.toLocaleString(locale)} {t.dh}
+            </Td>
+            <Td numeric>
+              {l.coutMoyenParLivraisonDh.toLocaleString(locale)} {t.dh}
+            </Td>
+          </Tr>
+        ))}
+        {lignes.length === 0 && (
+          <tr>
+            <td colSpan={4} className="px-4 py-6 text-center text-body text-fg-muted">
+              {t.noCost}
+            </td>
           </tr>
-        </thead>
-        <tbody>
-          {lignes.map((l) => (
-            <tr key={l.zone} className="border-t border-slate-100 dark:border-white/5">
-              <td className="py-2 text-slate-700 dark:text-slate-200">{l.zone}</td>
-              <td className="py-2 text-end text-slate-500 dark:text-slate-400">{l.nombreLivraisons}</td>
-              <td className="py-2 text-end text-slate-500 dark:text-slate-400">{l.coutTotalDh.toLocaleString(locale)} {t.dh}</td>
-              <td className="py-2 text-end text-slate-500 dark:text-slate-400">{l.coutMoyenParLivraisonDh.toLocaleString(locale)} {t.dh}</td>
-            </tr>
-          ))}
-          {lignes.length === 0 && (
-            <tr>
-              <td colSpan={4} className="py-6 text-center text-slate-400 dark:text-slate-500">
-                {t.noCost}
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-    </div>
+        )}
+      </tbody>
+    </Table>
   );
 }
 
@@ -260,85 +213,82 @@ function Tournee({ tournee, deliveryLineStatusLabels }) {
   const terminer = () => terminerForm.post(route("livraisons.picking.terminer", tournee.id), { preserveScroll: true, preserveState: true });
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="text-sm font-medium text-slate-800 dark:text-slate-100">
-          {tournee.ref} · {tournee.vehicleNom} · {tournee.zoneNom}
-          <span className="ms-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">{tournee.date}</span>
-          <span className="ms-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
-            {t.fill} : {tournee.tauxRemplissage.toLocaleString(locale, { maximumFractionDigits: 1 })} % ({tournee.quantiteTotale} / {tournee.capacite})
-          </span>
-          {tournee.pickingEnCours && (
-            <span className="ms-2 inline-flex items-center gap-1 text-[11px] font-normal text-amber-600 dark:text-amber-400">
-              <PackageSearch className="h-3 w-3" />
-              {t.pickingOn}
+    <section className="rounded-md border border-line">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line-subtle bg-raised px-4 py-3">
+        <div className="min-w-0 space-y-1">
+          <p className="text-body font-medium text-fg">
+            <span className="font-mono">{tournee.ref}</span> · {tournee.vehicleNom} · {tournee.zoneNom}
+          </p>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-fg-muted">
+            <span className="num">{tournee.date}</span>
+            <span className="num">
+              {t.fill} : {tournee.tauxRemplissage.toLocaleString(locale, { maximumFractionDigits: 1 })} % ({tournee.quantiteTotale} / {tournee.capacite})
             </span>
-          )}
-          {!tournee.pickingEnCours && tournee.pickingDerniereDureeLabel && (
-            <span className="ms-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
-              {t.lastPicking} : {tournee.pickingDerniereDureeLabel}
+            {tournee.pickingEnCours && (
+              <span className="inline-flex items-center gap-1 font-medium text-warning">
+                <PackageSearch aria-hidden="true" className="h-3.5 w-3.5" />
+                {t.pickingOn}
+              </span>
+            )}
+            {!tournee.pickingEnCours && tournee.pickingDerniereDureeLabel && (
+              <span>
+                {t.lastPicking} : {tournee.pickingDerniereDureeLabel}
+              </span>
+            )}
+            <span className="num">
+              {tournee.coutDh !== null
+                ? t.estCostValue(
+                    tournee.coutDh.toLocaleString(locale, { maximumFractionDigits: 0 }),
+                    tournee.coutDistanceKm.toLocaleString(locale, { maximumFractionDigits: 1 })
+                  )
+                : t.estCostNA}
             </span>
-          )}
-          <span className="ms-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
-            {tournee.coutDh !== null
-              ? t.estCostValue(
-                  tournee.coutDh.toLocaleString(locale, { maximumFractionDigits: 0 }),
-                  tournee.coutDistanceKm.toLocaleString(locale, { maximumFractionDigits: 1 })
-                )
-              : t.estCostNA}
-          </span>
+          </p>
         </div>
         <div className="flex items-center gap-2">
           {tournee.pickingEnCours ? (
-            <button onClick={terminer} disabled={terminerForm.processing} className={secondaryButtonClass}>
-              <PackageSearch className="h-3.5 w-3.5" />
+            <Button size="sm" onClick={terminer} disabled={terminerForm.processing}>
+              <PackageSearch aria-hidden="true" className="h-4 w-4" />
               {t.endPicking}
-            </button>
+            </Button>
           ) : (
-            <button onClick={demarrer} disabled={demarrerForm.processing} className={secondaryButtonClass}>
-              <PackageSearch className="h-3.5 w-3.5" />
+            <Button size="sm" onClick={demarrer} disabled={demarrerForm.processing}>
+              <PackageSearch aria-hidden="true" className="h-4 w-4" />
               {t.startPicking}
-            </button>
+            </Button>
           )}
-          <a
-            href={route("livraisons.feuille-de-route", tournee.id)}
-            target="_blank"
-            rel="noreferrer"
-            className={secondaryButtonClass}
-          >
-            <Printer className="h-3.5 w-3.5" />
+          <Button as="a" size="sm" href={route("livraisons.feuille-de-route", tournee.id)} target="_blank" rel="noreferrer">
+            <Printer aria-hidden="true" className="h-4 w-4" />
             {t.routeSheet}
-          </a>
+          </Button>
         </div>
-      </div>
+      </header>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-              <th className="pb-2 font-medium">{t.order}</th>
-              <th className="pb-2 font-medium">{t.customer}</th>
-              <th className="pb-2 font-medium">{t.city}</th>
-              <th className="pb-2 font-medium text-end">{t.qty}</th>
-              <th className="pb-2 font-medium text-end">{t.status}</th>
-              <th className="pb-2 font-medium text-end">{t.actions}</th>
+      <Table>
+        <thead>
+          <tr>
+            <Th className="w-16">{t.order}</Th>
+            <Th>{t.customer}</Th>
+            <Th>{t.city}</Th>
+            <Th align="end">{t.qty}</Th>
+            <Th>{t.status}</Th>
+            <Th align="end">{t.actions}</Th>
+          </tr>
+        </thead>
+        <tbody>
+          {tournee.lines.map((ligne) => (
+            <LigneRow key={ligne.id} ligne={ligne} deliveryLineStatusLabels={deliveryLineStatusLabels} />
+          ))}
+          {tournee.lines.length === 0 && (
+            <tr>
+              <td colSpan={6} className="px-4 py-6 text-center text-body text-fg-muted">
+                {t.noStop}
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {tournee.lines.map((ligne) => (
-              <LigneRow key={ligne.id} ligne={ligne} deliveryLineStatusLabels={deliveryLineStatusLabels} />
-            ))}
-            {tournee.lines.length === 0 && (
-              <tr>
-                <td colSpan={6} className="py-6 text-center text-slate-400 dark:text-slate-500">
-                  {t.noStop}
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-    </div>
+          )}
+        </tbody>
+      </Table>
+    </section>
   );
 }
 
@@ -371,59 +321,58 @@ function LigneRow({ ligne, deliveryLineStatusLabels }) {
 
   return (
     <>
-      <tr className="border-t border-slate-100 dark:border-white/5">
-        <td className="py-2.5 text-slate-500 dark:text-slate-400">{ligne.ordre}</td>
-        <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{ligne.customerNom}</td>
-        <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{ligne.ville}</td>
-        <td className="py-2.5 text-end text-slate-500 dark:text-slate-400">{ligne.quantite ?? "—"}</td>
-        <td className="py-2.5 text-end">
-          <span className={chipClass(toneFor("deliveryLine", ligne.statut))}>
-            {tr(d, deliveryLineStatusLabels[ligne.statut])}
-          </span>
-          {ligne.motif && <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">{ligne.motif}</div>}
-        </td>
-        <td className="py-2.5 text-end">
-          <div className="flex justify-end flex-wrap items-center gap-1.5">
-            <button onClick={monter} className={secondaryButtonClass} aria-label={t.up}>
-              <ChevronUp className="h-3.5 w-3.5" />
-            </button>
-            <button onClick={descendre} className={secondaryButtonClass} aria-label={t.down}>
-              <ChevronDown className="h-3.5 w-3.5" />
-            </button>
-            <button onClick={marquer("livree")} disabled={marquerForm.processing} className={primaryButtonClass}>
+      <Tr>
+        <Td numeric className="text-start text-fg-muted">
+          {ligne.ordre}
+        </Td>
+        <Td className="whitespace-nowrap">{ligne.customerNom}</Td>
+        <Td className="whitespace-nowrap text-fg-secondary">{ligne.ville}</Td>
+        <Td numeric>{ligne.quantite ?? "—"}</Td>
+        <Td>
+          <StatusChip tone={toneFor("deliveryLine", ligne.statut)}>{tr(d, deliveryLineStatusLabels[ligne.statut])}</StatusChip>
+          {ligne.motif && <div className="mt-0.5 text-meta text-fg-muted">{ligne.motif}</div>}
+        </Td>
+        <Td align="end">
+          <div className="flex flex-nowrap items-center justify-end gap-1">
+            <IconButton size="sm" variant="ghost" onClick={monter} aria-label={t.up}>
+              <ChevronUp className="h-4 w-4" />
+            </IconButton>
+            <IconButton size="sm" variant="ghost" onClick={descendre} aria-label={t.down}>
+              <ChevronDown className="h-4 w-4" />
+            </IconButton>
+            <Button size="xs" variant="primary" onClick={marquer("livree")} disabled={marquerForm.processing}>
               {t.delivered}
-            </button>
-            <button onClick={marquer("non_livree")} className={secondaryButtonClass}>
+            </Button>
+            <Button size="xs" onClick={marquer("non_livree")}>
               {t.notDelivered}
-            </button>
-            <button onClick={marquer("reportee")} className={secondaryButtonClass}>
+            </Button>
+            <Button size="xs" onClick={marquer("reportee")}>
               {t.postponed}
-            </button>
+            </Button>
           </div>
-        </td>
-      </tr>
+        </Td>
+      </Tr>
       {motifOuvert && (
-        <tr className="border-t border-slate-100 dark:border-white/5">
-          <td colSpan={6} className="py-2">
-            <form
-              onSubmit={marquer(motifOuvert)}
-              className="flex flex-wrap items-start gap-2 rounded-lg border border-slate-200 dark:border-white/10 p-2"
-            >
+        <tr>
+          <td colSpan={6} className="border-b border-line-subtle bg-raised px-4 py-3">
+            <form onSubmit={marquer(motifOuvert)} className="flex flex-wrap items-start gap-2">
               <div>
-                <input
+                <Input
+                  size="sm"
                   value={marquerForm.data.motif}
                   onChange={(e) => marquerForm.setData("motif", e.target.value)}
                   placeholder={motifOuvert === "non_livree" ? t.reasonNot : t.reasonPost}
-                  className={`${inputClass} w-64`}
+                  invalid={Boolean(marquerForm.errors.motif)}
+                  className="w-64"
                 />
-                {marquerForm.errors.motif && <p className="text-[11px] text-red-500 mt-1">{marquerForm.errors.motif}</p>}
+                <FieldError>{marquerForm.errors.motif}</FieldError>
               </div>
-              <button type="submit" disabled={marquerForm.processing} className={primaryButtonClass}>
+              <Button type="submit" size="sm" variant="primary" disabled={marquerForm.processing}>
                 {t.confirm}
-              </button>
-              <button type="button" onClick={() => setMotifOuvert(null)} className={secondaryButtonClass}>
+              </Button>
+              <Button size="sm" onClick={() => setMotifOuvert(null)}>
                 {t.cancel}
-              </button>
+              </Button>
             </form>
           </td>
         </tr>

@@ -76,3 +76,4 @@ These are not mock data. They are recorded because the redesign is forbidden to
 | # | File | What | Real target |
 |---|---|---|---|
 | E1 | `components/logistics-dashboard/TopProducts.jsx`, `SupplierTable.jsx`, `AlertsPanel.jsx`, `ShipmentsPanel.jsx`, `AiRecommendations.jsx` | "Voir tout →" links with `href="#"`: they go nowhere | Alerts → `/alertes`; suppliers → `/fournisseurs`; deliveries → `/livraisons`; top products and recommendations: no page exists. Wiring them is a behaviour change, so it is left for a follow-up |
+| D4 | `Pages/Livraisons.jsx` (planning table, « Quantité totale ») | Pending quantities per zone are printed raw from the server, showing floating-point noise (`6380.5600000000025`, `994.5769999999999`). Formatting the figure would change numeric presentation, which is untouchable in this redesign; fix server-side (round in the presenter) or format with the locale like the other quantities |
