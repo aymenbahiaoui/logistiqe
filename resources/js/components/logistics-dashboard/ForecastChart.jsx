@@ -1,6 +1,9 @@
+import { useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { forecastData } from "../../data/dashboardData";
 import { useLanguage, useT } from "../../i18n/LanguageContext";
+import ChartFrame, { toggleKey } from "../charts/ChartFrame";
+import { SERIES, SERIES_BG, axisProps, barCursor, gridProps, tooltipClass } from "../charts/chartTheme";
 
 const DICT = {
   fr: { title: "Prévision de la demande (prochaines 4 semaines)", forecast: "Demande prévue", sales: "Ventes estimées", week: "S" },
@@ -8,16 +11,19 @@ const DICT = {
   ar: { title: "توقع الطلب (الأسابيع الأربعة القادمة)", forecast: "الطلب المتوقع", sales: "المبيعات المقدرة", week: "أ" },
 };
 
+// Palette position of each series (legend swatch, bars and tooltip agree).
+const SERIES_INDEX = { demandePrevue: 0, ventesEstimees: 4 };
+
 function CustomTooltip({ active, payload, label }) {
   const { locale } = useLanguage();
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-lg dark:border-white/10 dark:bg-navy-800">
-      <p className="mb-1.5 font-semibold text-slate-900 dark:text-white">{label}</p>
+    <div className={tooltipClass}>
+      <p className="mb-1 font-medium text-fg">{label}</p>
       {payload.map((entry) => (
-        <p key={entry.dataKey} className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
-          {entry.name} : {entry.value.toLocaleString(locale)}
+        <p key={entry.dataKey} className="flex items-center gap-2 text-fg-secondary">
+          <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${SERIES_BG[SERIES_INDEX[entry.dataKey]]}`} />
+          {entry.name} : <span className="num font-medium text-fg">{entry.value.toLocaleString(locale)}</span>
         </p>
       ))}
     </div>
@@ -26,54 +32,49 @@ function CustomTooltip({ active, payload, label }) {
 
 export default function ForecastChart() {
   const t = useT(DICT);
+  const [hidden, setHidden] = useState(() => new Set());
   const weekLabel = (w) => (typeof w === "string" ? w.replace(/^S(?=\d)/, t.week) : w);
 
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-          {t.title}
-        </h2>
-        <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-brand-600" />
-            {t.forecast}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-blue-800/50" />
-            {t.sales}
-          </span>
-        </div>
-      </div>
+  const series = [
+    { key: "demandePrevue", label: t.forecast, index: SERIES_INDEX.demandePrevue },
+    { key: "ventesEstimees", label: t.sales, index: SERIES_INDEX.ventesEstimees },
+  ];
 
-      <div style={{ height: 230 }}>
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={forecastData} margin={{ top: 10, right: 10, bottom: 0, left: -12 }} barGap={4}>
-            <CartesianGrid vertical={false} className="stroke-slate-200 dark:stroke-white/10" />
-            <XAxis
-              dataKey="week"
-              tickFormatter={weekLabel}
-              tick={{ fontSize: 11, fill: "currentColor" }}
-              className="text-slate-400 dark:text-slate-500"
-              tickLine={false}
-              axisLine={false}
-            />
-            <YAxis
-              domain={[0, 20000]}
-              ticks={[0, 5000, 10000, 15000, 20000]}
-              tickFormatter={(v) => `${v / 1000}K`}
-              tick={{ fontSize: 11, fill: "currentColor" }}
-              className="text-slate-400 dark:text-slate-500"
-              tickLine={false}
-              axisLine={false}
-              width={36}
-            />
-            <Tooltip content={<CustomTooltip />} cursor={{ fill: "currentColor", className: "text-slate-100 dark:text-white/5" }} />
-            <Bar dataKey="demandePrevue" name={t.forecast} fill="#2563eb" radius={[4, 4, 0, 0]} maxBarSize={8} />
-            <Bar dataKey="ventesEstimees" name={t.sales} fill="#1e40af" fillOpacity={0.5} radius={[4, 4, 0, 0]} maxBarSize={8} />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-    </div>
+  return (
+    <ChartFrame title={t.title} series={series} hidden={hidden} onToggle={(key) => setHidden((h) => toggleKey(h, key))}>
+      <ResponsiveContainer width="100%" height="100%">
+        {/* Bars start at zero (fixed domain [0, 20000] of the dataset). */}
+        <BarChart data={forecastData} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barGap={4}>
+          <CartesianGrid {...gridProps} />
+          <XAxis dataKey="week" tickFormatter={weekLabel} {...axisProps} />
+          <YAxis
+            domain={[0, 20000]}
+            ticks={[0, 5000, 10000, 15000, 20000]}
+            tickFormatter={(v) => `${v / 1000}K`}
+            {...axisProps}
+            width={44}
+          />
+          <Tooltip content={<CustomTooltip />} cursor={barCursor} isAnimationActive={false} />
+          <Bar
+            dataKey="demandePrevue"
+            name={t.forecast}
+            hide={hidden.has("demandePrevue")}
+            fill={SERIES[SERIES_INDEX.demandePrevue]}
+            radius={[2, 2, 0, 0]}
+            maxBarSize={12}
+            isAnimationActive={false}
+          />
+          <Bar
+            dataKey="ventesEstimees"
+            name={t.sales}
+            hide={hidden.has("ventesEstimees")}
+            fill={SERIES[SERIES_INDEX.ventesEstimees]}
+            radius={[2, 2, 0, 0]}
+            maxBarSize={12}
+            isAnimationActive={false}
+          />
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartFrame>
   );
 }

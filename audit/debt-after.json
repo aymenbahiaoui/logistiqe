@@ -18,14 +18,14 @@
     {
       "metric": "`rounded-full`",
       "phase1": "184",
-      "inScope": 102,
+      "inScope": 98,
       "excluded": 71,
       "target": "avatars and status dots only"
     },
     {
       "metric": "`rounded-2xl`",
       "phase1": "101",
-      "inScope": 64,
+      "inScope": 60,
       "excluded": 31,
       "target": "0"
     },
@@ -39,7 +39,7 @@
     {
       "metric": "Grey shades (distinct colour values)",
       "phase1": "34 ¹",
-      "inScope": 33,
+      "inScope": 32,
       "excluded": 25,
       "target": "11 neutral token steps"
     },
@@ -60,7 +60,7 @@
     {
       "metric": "Hex colours in JS/JSX",
       "phase1": "19",
-      "inScope": 12,
+      "inScope": 1,
       "excluded": 2,
       "target": "0"
     },
@@ -74,28 +74,28 @@
     {
       "metric": "Inline `style={…}`",
       "phase1": "23",
-      "inScope": 17,
+      "inScope": 10,
       "excluded": 8,
       "target": "0 except runtime-computed (listed)"
     },
     {
       "metric": "Arbitrary px values (distinct)",
       "phase1": "19",
-      "inScope": 12,
+      "inScope": 10,
       "excluded": 4,
       "target": "0"
     },
     {
       "metric": "Arbitrary px values (occurrences)",
       "phase1": "—",
-      "inScope": 175,
+      "inScope": 169,
       "excluded": 27,
       "target": "0"
     },
     {
       "metric": "Shadow utilities (occurrences)",
       "phase1": "75 ²",
-      "inScope": 18,
+      "inScope": 17,
       "excluded": 43,
       "target": "overlays and sticky headers only"
     },
@@ -159,7 +159,7 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 239,
+      "inScope": 232,
       "excluded": 147,
       "target": "0 (4px scale)"
     },

@@ -12,3 +12,4 @@
 | 2 | Tokens | `832b31e` | index.css, app.blade.php, ThemeContext.jsx, LanguageContext.jsx, ui-prefs.json, app.jsx; deleted tailwind.config.js, resources/css/app.css; package.json (2 font devDeps) | D6–D15 | GREEN |
 | 3 | Primitives + status module | `208eb8d` | components/ui/* (17 files), FlashBanner, 14 files de-mapped (see commit), common.js (+dismiss), extract-strings.mjs | D16–D20 | GREEN; smoke: 0 console errors / 23 routes |
 | 4 | AppLayout | `aaf65a4` | components/layout/AppLayout.jsx (new), SidebarNav, TopBar, Footer, LanguageSwitcher, index.css, 20 pages (shell removed), audit/scripts/rebaseline.mjs, shoot.mjs | D21–D33 | GREEN; scroll restore ok, sidebar collapse ok, drawer ok, print ok |
+| 5 | Table system | `553aa6a` | components/ui/table/DataTable.jsx, useTableSettings.js, status.js, index.css, common.js (+3 a11y keys), audit/scripts/ledger-add.mjs | D34–D42 | GREEN |

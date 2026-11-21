@@ -143,3 +143,21 @@ The landing root paints its own background (`bg-white dark:bg-navy-950`), so not
 **D41 — Exceptions get a 2px inline-start edge in the row's tone.** `rowTone(row)` marks e.g. a stock-out risk with a danger edge on the identifier cell (logical border, mirrors in RTL). Visible in a 200-row scan without turning the table into a traffic light; the status chip still carries the word.
 
 **D42 — Three a11y strings for the table controls.** `commonDict.compactView`, `visibleColumns` and `rowActions` (fr/en/ar) name the icon-only density toggle, column menu and row menu. They are logged in the ledger as a11y additions.
+
+## Phase 6 — Chart system
+
+**D43 — One Recharts theme, kept out of the chart library's chunk.** `components/charts/chartTheme.js` holds plain values (series colours, grid, axis, cursor, tooltip classes) and never imports recharts, so pages and skeletons can use it without bundling the library. Colours are `var(--chart-n)` tokens set on SVG attributes, so charts follow the theme without re-rendering. The gate's bundle check still passes: no page or entry chunk reaches Recharts statically.
+
+**D44 — Legend chips above the plot, clickable.** Each chip is a button (`aria-pressed`) that hides or shows its series. The legend row has a fixed 24px height and the plot a fixed 224px, matching the skeletons, so no shift.
+
+**D45 — Units and time ranges only where the copy has them.** ForecastChart's title already carries its range ("prochaines 4 semaines"). DemandChart and the stock donut have no unit or range in their dictionaries, and inventing one is forbidden, so their headers show the existing title only. Listed in VERIFICATION.md.
+
+**D46 — Instant render.** Animations are off on every series, tooltip included. Line dots are removed (a dot appears on hover via `activeDot`).
+
+**D47 — Sizes on the 4px scale.** Plot height 230 → 224px; donut 170 → 176px. Each skeleton changed with its chart.
+
+**D48 — Y-axis labels no longer clipped.** The inherited `left: -12` margin with a 36px axis cut the first digit of three-digit labels ("250" read "!50", seen in the Phase 6 screenshot). Margin 0, axis width 44px.
+
+**D49 — Series styling.** DemandChart: actual sales on chart-1 (solid), AI forecast on chart-2 (dashed). The `strokeDasharray="5 4"` value is kept byte for byte because the extractor counts it as a literal. ForecastChart: forecast demand on chart-1, estimated sales on chart-5 (slate). The pairs differ in hue and lightness, and the forecast also by dash.
+
+**D50 — Donut colours by position.** The mock dataset carries its own hex/rgba colours. The chart now takes the palette by segment order and ignores them; the data itself is untouched (known-debt A1).

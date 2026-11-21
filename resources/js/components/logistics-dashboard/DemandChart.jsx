@@ -1,27 +1,25 @@
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
+import { useState } from "react";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { demandChartData, defaultActiveChartIndex } from "../../data/dashboardData";
 import { useLanguage, useT } from "../../i18n/LanguageContext";
 import { dashboardDict, tr } from "../../i18n/dashboardDict";
+import ChartFrame, { toggleKey } from "../charts/ChartFrame";
+import { SERIES, SERIES_BG, axisProps, gridProps, lineCursor, tooltipClass } from "../charts/chartTheme";
+
+// Palette position of each series (legend swatch, line and tooltip agree).
+const SERIES_INDEX = { ventesReelles: 0, previsionsIA: 1 };
 
 function CustomTooltip({ active, payload, label }) {
   const { locale } = useLanguage();
   const t = useT(dashboardDict);
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-lg dark:border-white/10 dark:bg-navy-800">
-      <p className="mb-1.5 font-semibold text-slate-900 dark:text-white">{tr(t, label)}</p>
+    <div className={tooltipClass}>
+      <p className="mb-1 font-medium text-fg">{tr(t, label)}</p>
       {payload.map((entry) => (
-        <p key={entry.dataKey} className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
-          {entry.name} : {entry.value.toLocaleString(locale)}
+        <p key={entry.dataKey} className="flex items-center gap-2 text-fg-secondary">
+          <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${SERIES_BG[SERIES_INDEX[entry.dataKey]]}`} />
+          {entry.name} : <span className="num font-medium text-fg">{entry.value.toLocaleString(locale)}</span>
         </p>
       ))}
     </div>
@@ -54,6 +52,7 @@ function pasArrondi(valeurBrute) {
 
 export default function DemandChart({ data: rawData = demandChartData, activeIndex = defaultActiveChartIndex }) {
   const t = useT(dashboardDict);
+  const [hidden, setHidden] = useState(() => new Set());
   // Day labels like "5 Mai": translate the month token (see dashboardDict).
   const data = rawData.map((d) => ({
     ...d,
@@ -75,79 +74,55 @@ export default function DemandChart({ data: rawData = demandChartData, activeInd
   const domainMax = step * paliers;
   const ticks = Array.from({ length: paliers + 1 }, (_, i) => i * step);
 
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-          {t.demandTitle}
-        </h2>
-        <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-brand-600" />
-            {t.realSales}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-blue-800" />
-            {t.aiForecast}
-          </span>
-        </div>
-      </div>
+  const series = [
+    { key: "ventesReelles", label: t.realSales, index: SERIES_INDEX.ventesReelles },
+    { key: "previsionsIA", label: t.aiForecast, index: SERIES_INDEX.previsionsIA, dashed: true },
+  ];
 
-      <div style={{ height: 230 }}>
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 10, right: 10, bottom: 0, left: -12 }}>
-            <defs>
-              <linearGradient id="ventesReellesFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2563eb" stopOpacity={0.25} />
-                <stop offset="100%" stopColor="#2563eb" stopOpacity={0} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid vertical={false} className="stroke-slate-200 dark:stroke-white/10" />
-            <XAxis
-              dataKey="date"
-              tick={{ fontSize: 11, fill: "currentColor" }}
-              className="text-slate-400 dark:text-slate-500"
-              tickLine={false}
-              axisLine={false}
-            />
-            <YAxis
-              domain={[0, domainMax]}
-              ticks={ticks}
-              tickFormatter={(v) => (v >= 1000 ? `${v / 1000}K` : `${v}`)}
-              tick={{ fontSize: 11, fill: "currentColor" }}
-              className="text-slate-400 dark:text-slate-500"
-              tickLine={false}
-              axisLine={false}
-              width={36}
-            />
-            <Tooltip
-              content={<CustomTooltip />}
-              defaultIndex={activeIndex}
-              cursor={{ stroke: "currentColor", className: "text-slate-300 dark:text-white/20" }}
-            />
-            <Line
-              type="monotone"
-              dataKey="ventesReelles"
-              name={t.realSales}
-              stroke="#2563eb"
-              strokeWidth={2.5}
-              dot={{ r: 3, fill: "#2563eb", strokeWidth: 0 }}
-              activeDot={{ r: 5 }}
-              fill="url(#ventesReellesFill)"
-            />
-            <Line
-              type="monotone"
-              dataKey="previsionsIA"
-              name={t.aiForecast}
-              stroke="#1e40af"
-              strokeWidth={2}
-              strokeDasharray="5 4"
-              dot={{ r: 3, fill: "#1e40af", strokeWidth: 0 }}
-              activeDot={{ r: 5 }}
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-    </div>
+  return (
+    <ChartFrame
+      title={t.demandTitle}
+      series={series}
+      hidden={hidden}
+      onToggle={(key) => setHidden((h) => toggleKey(h, key))}
+    >
+      <ResponsiveContainer width="100%" height="100%">
+        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <CartesianGrid {...gridProps} />
+          <XAxis dataKey="date" {...axisProps} />
+          <YAxis
+            domain={[0, domainMax]}
+            ticks={ticks}
+            tickFormatter={(v) => (v >= 1000 ? `${v / 1000}K` : `${v}`)}
+            {...axisProps}
+            width={44}
+          />
+          <Tooltip content={<CustomTooltip />} defaultIndex={activeIndex} cursor={lineCursor} isAnimationActive={false} />
+          <Line
+            type="monotone"
+            dataKey="ventesReelles"
+            name={t.realSales}
+            hide={hidden.has("ventesReelles")}
+            stroke={SERIES[SERIES_INDEX.ventesReelles]}
+            strokeWidth={2}
+            dot={false}
+            activeDot={{ r: 4, strokeWidth: 0 }}
+            isAnimationActive={false}
+          />
+          <Line
+            type="monotone"
+            dataKey="previsionsIA"
+            name={t.aiForecast}
+            hide={hidden.has("previsionsIA")}
+            stroke={SERIES[SERIES_INDEX.previsionsIA]}
+            strokeWidth={2}
+            strokeDasharray="5 4"
+            dot={false}
+            activeDot={{ r: 4, strokeWidth: 0 }}
+            isAnimationActive={false}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </ChartFrame>
   );
 }
