@@ -1,9 +1,13 @@
 
 import AppLayout from "../components/layout/AppLayout";
+import Panel from "../components/ui/Panel";
+import Tabs from "../components/ui/Tabs";
+import Skeleton from "../components/ui/Skeleton";
+import { Table, Th, Td } from "../components/ui/table/Table";
 import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { Link, Deferred } from "@inertiajs/react";
 
-import KpiCard from "../components/logistics-dashboard/KpiCard";
+import KpiCard, { KpiRow } from "../components/logistics-dashboard/KpiCard";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
 import { useLanguage, useT } from "../i18n/LanguageContext";
 import { dashboardDict, tr } from "../i18n/dashboardDict";
@@ -104,232 +108,223 @@ export default function FournisseurDetail({
 
   return (
     <AppLayout>
-          <FlashBanner />
+      <FlashBanner />
 
-          <div className="flex flex-wrap items-start justify-between gap-3">
+      {/* Header: identifier, status, key facts line */}
+      <div>
+        <Link href={route("fournisseurs.index")} className="inline-flex items-center gap-1 text-meta text-fg-muted hover:text-fg">
+          {t.back}
+        </Link>
+        <div className="mt-1 flex flex-wrap items-center gap-3">
+          <h1 className="text-title font-semibold text-fg">{fournisseur.nom}</h1>
+          <span className={chipClass(fournisseur.actif ? "success" : "neutral")}>
+            {fournisseur.actif ? t.active : t.inactive}
+          </span>
+        </div>
+        <p className="text-body text-fg-muted">
+          {fournisseur.contact || "—"} · {fournisseur.conditionsPaiement || "—"}
+        </p>
+      </div>
+
+      {/* Definition row: lead times + order conditions */}
+      <section className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line lg:grid-cols-5">
+        <div className="bg-surface p-4 lg:col-span-2">
+          <h2 className="label-caps mb-3 text-fg-muted">{t.leadTitle}</h2>
+          <dl className="grid grid-cols-2 gap-4">
             <div>
-              <Link
-                href={route("fournisseurs.index")}
-                className="text-xs text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400"
-              >
-                {t.back}
-              </Link>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white mt-1">{fournisseur.nom}</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                {fournisseur.contact || "—"} · {fournisseur.conditionsPaiement || "—"}
-              </p>
+              <dt className="text-meta text-fg-muted">{t.announced}</dt>
+              <dd className="num text-heading font-semibold text-fg">{t.daysN(delaiAnnonceJours)}</dd>
             </div>
-            <span
-              className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${
-                fournisseur.actif
-                  ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-                  : "bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300"
-              }`}
-            >
-              {fournisseur.actif ? t.active : t.inactive}
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.leadTitle}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
-                <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  {t.announced}
-                </p>
-                <p className="text-lg font-semibold text-slate-900 dark:text-white">{t.daysN(delaiAnnonceJours)}</p>
-              </div>
-              <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
-                <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  {t.actual}
-                </p>
-                <p className="text-lg font-semibold text-slate-900 dark:text-white">
-                  {delaiReelConstateJours !== null ? t.daysN(delaiReelConstateJours) : "—"}
-                </p>
-                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
-                  {delaiReelConstateJours !== null ? t.actualNote : t.notEnough(echantillonMinimumDelai)}
-                </p>
-              </div>
+            <div>
+              <dt className="text-meta text-fg-muted">{t.actual}</dt>
+              <dd className="num text-heading font-semibold text-fg">
+                {delaiReelConstateJours !== null ? t.daysN(delaiReelConstateJours) : "—"}
+              </dd>
+              <dd className="mt-1 text-meta text-fg-muted">
+                {delaiReelConstateJours !== null ? t.actualNote : t.notEnough(echantillonMinimumDelai)}
+              </dd>
             </div>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.conditions}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
-                <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  {t.minOrder}
-                </p>
-                <p className="text-lg font-semibold text-slate-900 dark:text-white">
-                  {fournisseur.montantMinimumCommande !== null ? `${fournisseur.montantMinimumCommande.toLocaleString(locale)} ${t.dh}` : "—"}
-                </p>
-              </div>
-              <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
-                <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  {t.minQty}
-                </p>
-                <p className="text-lg font-semibold text-slate-900 dark:text-white">
-                  {fournisseur.quantiteMinimumCommande !== null ? fournisseur.quantiteMinimumCommande : "—"}
-                </p>
-              </div>
-              <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
-                <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  {t.franco}
-                </p>
-                <p className="text-lg font-semibold text-slate-900 dark:text-white">
-                  {fournisseur.francoDePortDh !== null ? `${fournisseur.francoDePortDh.toLocaleString(locale)} ${t.dh}` : "—"}
-                </p>
-              </div>
+          </dl>
+        </div>
+        <div className="bg-surface p-4 lg:col-span-3">
+          <h2 className="label-caps mb-3 text-fg-muted">{t.conditions}</h2>
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <dt className="text-meta text-fg-muted">{t.minOrder}</dt>
+              <dd className="num text-heading font-semibold text-fg">
+                {fournisseur.montantMinimumCommande !== null ? `${fournisseur.montantMinimumCommande.toLocaleString(locale)} ${t.dh}` : "—"}
+              </dd>
             </div>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.reliability}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-              {fiabiliteStats.map((kpi) => (
-                <KpiCard key={kpi.key} kpi={kpi} />
-              ))}
+            <div>
+              <dt className="text-meta text-fg-muted">{t.minQty}</dt>
+              <dd className="num text-heading font-semibold text-fg">
+                {fournisseur.quantiteMinimumCommande !== null ? fournisseur.quantiteMinimumCommande : "—"}
+              </dd>
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{tr(d, fiabilite.explication)}</p>
-          </div>
+            <div>
+              <dt className="text-meta text-fg-muted">{t.franco}</dt>
+              <dd className="num text-heading font-semibold text-fg">
+                {fournisseur.francoDePortDh !== null ? `${fournisseur.francoDePortDh.toLocaleString(locale)} ${t.dh}` : "—"}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.products}</h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">SKU</th>
-                    <th className="pb-2 font-medium">{t.product}</th>
-                    <th className="pb-2 font-medium text-end">{t.buyPrice}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {produits.map((p) => (
-                    <tr
-                      key={p.id}
-                      className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100"
-                    >
-                      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{p.reference}</td>
-                      <td className="py-2.5 text-slate-700 dark:text-slate-200">{p.designation}</td>
-                      <td className="py-2.5 text-end font-medium text-slate-900 dark:text-white whitespace-nowrap">
-                        {p.prixAchat.toLocaleString(locale)} €
-                      </td>
-                    </tr>
-                  ))}
-                  {produits.length === 0 && (
+      {/* Reliability: the score is never shown without its breakdown */}
+      <section className="space-y-3">
+        <h2 className="text-heading font-semibold text-fg">{t.reliability}</h2>
+        <KpiRow count={fiabiliteStats.length}>
+          {fiabiliteStats.map((kpi) => (
+            <KpiCard key={kpi.key} kpi={kpi} />
+          ))}
+        </KpiRow>
+        <p className="max-w-4xl text-body text-fg-secondary">{tr(d, fiabilite.explication)}</p>
+      </section>
+
+      {/* Related records */}
+      <Panel>
+        <Tabs
+          tabs={[
+            {
+              key: "products",
+              label: t.products,
+              count: produits.length,
+              content: (
+                <Table inset>
+                  <thead>
                     <tr>
-                      <td colSpan={3} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        {t.noProducts}
-                      </td>
+                      <Th>SKU</Th>
+                      <Th>{t.product}</Th>
+                      <Th align="end">{t.buyPrice}</Th>
                     </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.priceTrend}</h2>
-            <Deferred
-              data="evolutionPrix"
-              fallback={<div className="h-16 animate-pulse rounded-lg bg-slate-100 dark:bg-white/5" />}
-            >
-              <EvolutionPrixTable produits={evolutionPrix ?? []} />
-            </Deferred>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.incidentsTitle}</h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">{t.order}</th>
-                    <th className="pb-2 font-medium">{t.date}</th>
-                    <th className="pb-2 font-medium">{t.product}</th>
-                    <th className="pb-2 font-medium">{t.reason}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {incidents.map((incident, i) => (
-                    <tr
-                      key={i}
-                      className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100"
-                    >
-                      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{incident.commande}</td>
-                      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{incident.date || "—"}</td>
-                      <td className="py-2.5 text-slate-700 dark:text-slate-200">{incident.produit}</td>
-                      <td className="py-2.5 text-slate-500 dark:text-slate-400">{incident.motif || "—"}</td>
-                    </tr>
-                  ))}
-                  {incidents.length === 0 && (
+                  </thead>
+                  <tbody>
+                    {produits.map((p) => (
+                      <tr key={p.id} className="transition-colors duration-150 hover:bg-hover">
+                        <Td className="whitespace-nowrap font-mono text-meta text-fg-secondary">{p.reference}</Td>
+                        <Td>{p.designation}</Td>
+                        <Td className="whitespace-nowrap text-end font-medium">
+                          {p.prixAchat.toLocaleString(locale)} €
+                        </Td>
+                      </tr>
+                    ))}
+                    {produits.length === 0 && (
+                      <tr>
+                        <Td colSpan={3} className="py-10 text-center text-fg-muted">
+                          {t.noProducts}
+                        </Td>
+                      </tr>
+                    )}
+                  </tbody>
+                </Table>
+              ),
+            },
+            {
+              key: "price",
+              label: t.priceTrend,
+              content: (
+                <Deferred
+                  data="evolutionPrix"
+                  fallback={
+                    <div aria-hidden="true" className="space-y-2">
+                      {[0, 1, 2].map((i) => (
+                        <Skeleton key={i} className="h-10 w-full" />
+                      ))}
+                    </div>
+                  }
+                >
+                  <EvolutionPrixTable produits={evolutionPrix ?? []} />
+                </Deferred>
+              ),
+            },
+            {
+              key: "incidents",
+              label: t.incidentsTitle,
+              count: incidents.length,
+              content: (
+                <Table inset>
+                  <thead>
                     <tr>
-                      <td colSpan={4} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        {t.noIncidents}
-                      </td>
+                      <Th>{t.order}</Th>
+                      <Th>{t.date}</Th>
+                      <Th>{t.product}</Th>
+                      <Th>{t.reason}</Th>
                     </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.history}</h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">{t.orderNo}</th>
-                    <th className="pb-2 font-medium text-end">{t.status}</th>
-                    <th className="pb-2 font-medium">{t.orderDate}</th>
-                    <th className="pb-2 font-medium">{t.promised}</th>
-                    <th className="pb-2 font-medium">{t.receivedDate}</th>
-                    <th className="pb-2 font-medium">{t.lines}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {commandes.map((c) => (
-                    <tr
-                      key={c.id}
-                      className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100"
-                    >
-                      <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{c.po}</td>
-                      <td className="py-2.5 text-end">
-                        <span
-                          className={chipClass(toneFor("purchaseOrder", c.statut))}
-                        >
-                          {tr(d, purchaseOrderStatusLabels[c.statut])}
-                        </span>
-                      </td>
-                      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{c.dateCommande || "—"}</td>
-                      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{c.datePromise || "—"}</td>
-                      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                        {c.dateReceptionReelle || "—"}
-                      </td>
-                      <td className="py-2.5 text-slate-500 dark:text-slate-400">
-                        {c.lignes.map((l, i) => (
-                          <div key={i} className="whitespace-nowrap">
-                            {l.produit} : {l.quantiteCommandee} / {l.quantiteRecue}
-                            {l.incident && <span className="ms-1 text-red-500">{t.incidentTag}</span>}
-                          </div>
-                        ))}
-                      </td>
-                    </tr>
-                  ))}
-                  {commandes.length === 0 && (
+                  </thead>
+                  <tbody>
+                    {incidents.map((incident, i) => (
+                      <tr key={i} className="transition-colors duration-150 hover:bg-hover">
+                        <Td className="whitespace-nowrap font-mono text-meta text-fg-secondary">{incident.commande}</Td>
+                        <Td className="whitespace-nowrap text-fg-secondary">{incident.date || "—"}</Td>
+                        <Td>{incident.produit}</Td>
+                        <Td className="text-fg-secondary">{incident.motif || "—"}</Td>
+                      </tr>
+                    ))}
+                    {incidents.length === 0 && (
+                      <tr>
+                        <Td colSpan={4} className="py-10 text-center text-fg-muted">
+                          {t.noIncidents}
+                        </Td>
+                      </tr>
+                    )}
+                  </tbody>
+                </Table>
+              ),
+            },
+            {
+              key: "history",
+              label: t.history,
+              count: commandes.length,
+              content: (
+                <Table inset>
+                  <thead>
                     <tr>
-                      <td colSpan={6} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        {t.noOrders}
-                      </td>
+                      <Th>{t.orderNo}</Th>
+                      <Th>{t.status}</Th>
+                      <Th>{t.orderDate}</Th>
+                      <Th>{t.promised}</Th>
+                      <Th>{t.receivedDate}</Th>
+                      <Th>{t.lines}</Th>
                     </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </AppLayout>
+                  </thead>
+                  <tbody>
+                    {commandes.map((c) => (
+                      <tr key={c.id} className="align-top transition-colors duration-150 hover:bg-hover">
+                        <Td className="whitespace-nowrap font-mono text-meta text-fg-secondary">{c.po}</Td>
+                        <Td>
+                          <span className={chipClass(toneFor("purchaseOrder", c.statut))}>
+                            {tr(d, purchaseOrderStatusLabels[c.statut])}
+                          </span>
+                        </Td>
+                        <Td className="whitespace-nowrap text-fg-secondary">{c.dateCommande || "—"}</Td>
+                        <Td className="whitespace-nowrap text-fg-secondary">{c.datePromise || "—"}</Td>
+                        <Td className="whitespace-nowrap text-fg-secondary">{c.dateReceptionReelle || "—"}</Td>
+                        <Td className="py-2 text-fg-secondary">
+                          {c.lignes.map((l, i) => (
+                            <div key={i} className="whitespace-nowrap">
+                              {l.produit} : {l.quantiteCommandee} / {l.quantiteRecue}
+                              {l.incident && <span className="ms-1 font-medium text-danger">{t.incidentTag}</span>}
+                            </div>
+                          ))}
+                        </Td>
+                      </tr>
+                    ))}
+                    {commandes.length === 0 && (
+                      <tr>
+                        <Td colSpan={6} className="py-10 text-center text-fg-muted">
+                          {t.noOrders}
+                        </Td>
+                      </tr>
+                    )}
+                  </tbody>
+                </Table>
+              ),
+            },
+          ]}
+        />
+      </Panel>
+    </AppLayout>
   );
 }
 
@@ -338,17 +333,17 @@ function EvolutionPrixTable({ produits }) {
   const disponibles = produits.filter((p) => p.disponible);
 
   if (disponibles.length === 0) {
-    return <p className="text-sm text-slate-400 dark:text-slate-500">{t.noPriceHistory}</p>;
+    return <p className="text-body text-fg-muted">{t.noPriceHistory}</p>;
   }
 
   return (
-    <ul className="divide-y divide-slate-100 dark:divide-white/10">
+    <ul className="divide-y divide-line-subtle">
       {disponibles.map((p) => (
-        <li key={p.productId} className="py-2.5 flex items-center justify-between gap-3">
-          <span className="text-sm text-slate-700 dark:text-slate-200">{p.productNom}</span>
+        <li key={p.productId} className="flex items-center justify-between gap-3 py-3">
+          <span className="text-body text-fg-secondary">{p.productNom}</span>
           <span
-            className={`text-sm font-semibold whitespace-nowrap ${
-              p.hausseDurable ? "text-amber-600 dark:text-amber-400" : "text-slate-500 dark:text-slate-400"
+            className={`text-body font-semibold whitespace-nowrap ${
+              p.hausseDurable ? "text-warning" : "text-fg-muted"
             }`}
           >
             {p.variationPourcentage > 0 ? "+" : ""}

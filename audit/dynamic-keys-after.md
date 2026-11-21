@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/extract-strings.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: bcf6dc84ed5d77bf80caccc97e072b841d41f50b (working tree has uncommitted changes under resources/)
+- generated at HEAD: f699e080622fccc995b7ee1576e5dcd52fbbf57b (working tree has uncommitted changes under resources/)
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -67,9 +67,9 @@ Kinds:
 | Pages/Dlc.jsx:115 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, lot.actionRecommandee)` |
 | Pages/Error.jsx:9 | `t` | i18n/pages/error.js#errorDict | computed | `t.messages[status]` |
 | Pages/FeuilleDeRoute.jsx:43 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, tournee.statutLabel)` |
-| Pages/FournisseurDetail.jsx:65 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, fiabilite.confidenceLabel)` |
-| Pages/FournisseurDetail.jsx:193 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, fiabilite.explication)` |
-| Pages/FournisseurDetail.jsx:303 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, purchaseOrderStatusLabels[c.statut])` |
+| Pages/FournisseurDetail.jsx:69 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, fiabilite.confidenceLabel)` |
+| Pages/FournisseurDetail.jsx:182 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, fiabilite.explication)` |
+| Pages/FournisseurDetail.jsx:297 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, purchaseOrderStatusLabels[c.statut])` |
 | Pages/Livraisons.jsx:74 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.status)` |
 | Pages/Livraisons.jsx:332 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, deliveryLineStatusLabels[ligne.statut])` |
 | Pages/Objectifs.jsx:121 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, objectif.porteeLabel)` |
