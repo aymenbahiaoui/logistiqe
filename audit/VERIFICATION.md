@@ -268,3 +268,16 @@ small status chips and no decoration, in both directions and both themes.
 Whether a stock manager would take it for software their team already uses is
 for a person to confirm. The screens listed in visual-risk.md are where to look
 first.
+
+---
+
+## Addendum — landing page (L1–L5, requested after Phase 13)
+
+Decisions: same design system as the app; framer-motion removed; deck numbers kept as a quiet index (D81–D83).
+
+- **Scope:** the landing files left the exclusion list (`scope.mjs`) and the baseline was re-read at `01c484d` (`rebaseline.mjs`). The landing copy is now guarded by the same gate.
+- **Diffs after L5** (`node audit/scripts/verify-report.mjs`): keys-used 26 lines, 0 unaccounted (unchanged from Phase 13: no landing call site added or dropped); keys 12 lines, all a11y; literals **empty**; dynamic sites 63/63 kept (the 63rd is a landing `t.ambition.journey` read).
+- **Debt, landing included in scope** (`audit/debt-after.md`): font sizes **6**; radii 5 (as in §2 note 1, plus diagram circles); rounded-2xl/xl **0**; gradients **0**; blur **0**; hover lift **0**; arbitrary px **0**; shadows **2** tokens; primary strings 6 (the Button primitive + five non-buttons: checked task box, checked menu item, avatar, map vehicle marker, roadmap step markers); framer-motion imports in built code **0**.
+- **Screens** (`audit/screens/l4`, `l5`, `l5b`): landing in fr/ar, dark/light, 1440px full height and 390px; login. No console error, no layout shift, no horizontal overflow.
+- **Bundle:** all JS 1,444.1 → **1,309.1 kB** (framer-motion gone), CSS 100.5 → **82.8 kB**; entry chunk unchanged (357.0 kB). Runtime dependencies: `lucide-react`, `recharts`.
+- **Gate:** red twice in L4, both logged (D82): CSS glow values reclassified as code (baseline −6 literal lines), and four files corrupted by a PowerShell helper, restored from HEAD before any commit.

@@ -2,6 +2,7 @@ import { MapPin, ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import Logo from "./Logo";
 import SlideNumber from "./SlideNumber";
+import { buttonClass } from "./ui/Button";
 import { useSiteT } from "../i18n/useSiteT";
 
 export default function Ambition() {
@@ -21,7 +22,7 @@ export default function Ambition() {
               {t.ambition.titleBefore}
               <span className="text-accent-text">{t.ambition.titleHighlight}</span>
             </h2>
-            <p className="mt-4 max-w-2xl text-heading sm:text-lg leading-relaxed text-fg-secondary">
+            <p className="mt-4 max-w-2xl text-heading leading-relaxed text-fg-secondary">
               {t.ambition.description}
             </p>
           </Reveal>
@@ -66,7 +67,7 @@ export default function Ambition() {
         <Reveal delay={0.45} className="mt-14 flex justify-center">
           <a
             href="#partnership"
-            className="inline-flex items-center gap-2 rounded-sm bg-accent hover:bg-accent-hover transition-colors px-6 py-3 text-body font-semibold text-accent-fg"
+            className={buttonClass("primary", "md")}
           >
             {t.ambition.cta}
             <ArrowRight className="h-4 w-4" />

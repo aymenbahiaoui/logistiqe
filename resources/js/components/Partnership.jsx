@@ -2,6 +2,7 @@ import { Handshake, Check, ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
+import { buttonClass } from "./ui/Button";
 import { useSiteT } from "../i18n/useSiteT";
 
 export default function Partnership() {
@@ -11,7 +12,7 @@ export default function Partnership() {
     <section id="partnership" className="relative overflow-hidden bg-raised py-16 px-6">
       <div className="mx-auto max-w-4xl">
         <Reveal>
-          <div className="rounded-3xl border border-line bg-surface p-8 sm:p-12">
+          <div className="rounded-lg border border-line bg-surface p-8 sm:p-12">
             <div className="grid sm:grid-cols-[auto_1fr] gap-8 items-start">
               <div className="flex h-16 w-16 items-center justify-center rounded-md bg-accent-subtle text-accent-text mx-auto sm:mx-0">
                 <Handshake className="h-8 w-8" />
@@ -36,7 +37,7 @@ export default function Partnership() {
                 <div className="mt-8 flex justify-center">
                   <a
                     href="https://intel-sigma.vercel.app/contact"
-                    className="inline-flex items-center gap-2 rounded-sm bg-accent hover:bg-accent-hover transition-colors px-6 py-3 text-body font-semibold text-accent-fg"
+                    className={buttonClass("primary", "md")}
                   >
                     {t.partnership.cta}
                     <ArrowRight className="h-4 w-4" />

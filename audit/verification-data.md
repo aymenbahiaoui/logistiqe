@@ -2,7 +2,7 @@
 
 - command: `node audit/scripts/verify-report.mjs`
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: 50a3134c9d82036d7fc942204575a5fc8471e6dd
+- generated at HEAD: da04f7ad18411954022d3050868dc4f72c8caf13
 
 ## Diff: keys-used-before.txt -> keys-used-after.txt
 
@@ -60,7 +60,7 @@
 
 Empty: no difference.
 
-## Dynamic translation sites (62 at baseline)
+## Dynamic translation sites (63 at baseline)
 
 Matched on file + kind + expression (line numbers move). Verdict "kept" means the same read of the same dictionary still runs in the same file.
 
@@ -87,46 +87,47 @@ Matched on file + kind + expression (line numbers move). Verdict "kept" means th
 | 19 | components/logistics-dashboard/TasksPanel.jsx:25 | tr | `tr(t, task.label)` | kept (line 25 -> 27) |
 | 20 | components/logistics-dashboard/TasksPanel.jsx:54 | tr | `tr(t, task.label)` | kept (line 54 -> 49) |
 | 21 | components/logistics-dashboard/TopProducts.jsx:40 | tr | `tr(t, p.name)` | kept (line 40 -> 40) |
-| 22 | Pages/Achats.jsx:194 | tr | `tr(d, po.montantManquantDh)` | kept (line 194 -> 156) |
-| 23 | Pages/Achats.jsx:225 | tr | `tr(d, po.amount)` | kept (line 225 -> 187) |
-| 24 | Pages/Achats.jsx:233 | tr | `tr(d, po.montantManquantDh)` | kept (line 233 -> 195) |
-| 25 | Pages/Achats.jsx:241 | tr | `tr(d, purchaseOrderStatusLabels[po.status])` | kept (line 241 -> 203) |
-| 26 | Pages/AlertsJournal.jsx:139 | tr | `tr(d, s.label)` | kept (line 139 -> 112) |
-| 27 | Pages/AlertsJournal.jsx:158 | tr | `tr(d, n.label)` | kept (line 158 -> 131) |
-| 28 | Pages/AlertsJournal.jsx:252 | tr | `tr(d, alerte.statutLabel)` | kept (line 252 -> 219) |
-| 29 | Pages/Analyses.jsx:139 | tr | `tr(common, insight.title)` | kept (line 139 -> 110) |
-| 30 | Pages/Analyses.jsx:140 | tr | `tr(common, insight.subtitle)` | kept (line 140 -> 111) |
-| 31 | Pages/Dlc.jsx:148 | tr | `tr(d, dlcEscalationLabels[lot.niveauEscalade])` | kept (line 148 -> 112) |
-| 32 | Pages/Dlc.jsx:151 | tr | `tr(d, lot.actionRecommandee)` | kept (line 151 -> 115) |
-| 33 | Pages/Error.jsx:9 | computed | `t.messages[status]` | kept (line 9 -> 10) |
-| 34 | Pages/FeuilleDeRoute.jsx:73 | tr | `tr(common, tournee.statutLabel)` | kept (line 73 -> 44) |
-| 35 | Pages/FournisseurDetail.jsx:75 | tr | `tr(d, fiabilite.confidenceLabel)` | kept (line 75 -> 69) |
-| 36 | Pages/FournisseurDetail.jsx:225 | tr | `tr(d, fiabilite.explication)` | kept (line 225 -> 182) |
-| 37 | Pages/FournisseurDetail.jsx:335 | tr | `tr(d, purchaseOrderStatusLabels[c.statut])` | kept (line 335 -> 297) |
-| 38 | Pages/Livraisons.jsx:156 | tr | `tr(d, s.status)` | kept (line 156 -> 74) |
-| 39 | Pages/Livraisons.jsx:429 | tr | `tr(d, deliveryLineStatusLabels[ligne.statut])` | kept (line 429 -> 332) |
-| 40 | Pages/Objectifs.jsx:149 | tr | `tr(d, objectif.porteeLabel)` | kept (line 149 -> 119) |
-| 41 | Pages/Objectifs.jsx:157 | tr | `tr(d, objectif.porteeLabel)` | kept (line 157 -> 127) |
-| 42 | Pages/Objectifs.jsx:160 | tr | `tr(d, objectif.montantCibleDh)` | kept (line 160 -> 130) |
-| 43 | Pages/Objectifs.jsx:167 | tr | `tr(d, objectif.montantRealiseDh)` | kept (line 167 -> 137) |
-| 44 | Pages/Objectifs.jsx:301 | tr | `tr(d, s.label)` | kept (line 301 -> 271) |
-| 45 | Pages/Rapports.jsx:76 | tr | `tr(common, r.title)` | kept (line 76 -> 49) |
-| 46 | Pages/Rapports.jsx:77 | tr | `tr(common, r.description)` | kept (line 77 -> 50) |
-| 47 | Pages/Rapports.jsx:100 | tr | `tr(common, r.name)` | kept (line 100 -> 73) |
-| 48 | Pages/Rapports.jsx:102 | tr | `tr(common, r.date)` | kept (line 102 -> 75) |
-| 49 | Pages/Rapports.jsx:102 | tr | `tr(common, r.size)` | kept (line 102 -> 75) |
-| 50 | Pages/Rapports.jsx:106 | tr | `tr(common, r.name)` | kept (line 106 -> 79) |
-| 51 | Pages/Roi.jsx:191 | tr | `tr(common, transport.coutParLivraisonDh)` | kept (line 191 -> 175) |
-| 52 | Pages/Roi.jsx:192 | tr | `tr(common, transport.coutTotalDh)` | kept (line 192 -> 176) |
-| 53 | Pages/Roi.jsx:246 | tr | `tr(common, gain.type)` | kept (line 246 -> 230) |
-| 54 | Pages/Roi.jsx:247 | tr | `tr(common, gain.confiance)` | kept (line 247 -> 231) |
-| 55 | Pages/Roi.jsx:249 | tr | `tr(common, gain.methode)` | kept (line 249 -> 233) |
-| 56 | Pages/Roi.jsx:258 | tr | `tr(common, gain.montant)` | kept (line 258 -> 242) |
-| 57 | Pages/Stock.jsx:156 | tr | `tr(d, s.label)` | kept (line 156 -> 141) |
-| 58 | Pages/Stock.jsx:262 | tr | `tr(d, stockStatusLabels[item.status])` | kept (line 262 -> 78) |
-| 59 | Pages/ZonesStockage.jsx:98 | tr | `tr(d, opt.label)` | kept (line 98 -> 93) |
-| 60 | Pages/ZonesStockage.jsx:128 | whole-dictionary-escapes | `formatDuree(s, locale, t)` | kept (line 128 -> 123) |
-| 61 | Pages/ZonesStockage.jsx:369 | tr | `tr(d, r.explication)` | kept (line 369 -> 338) |
-| 62 | Pages/ZonesStockage.jsx:440 | tr | `tr(d, zone.typeLabel)` | kept (line 440 -> 409) |
+| 22 | components/Navbar.jsx:24 | computed | `t.nav.links[i]` | kept (line 24 -> 19) |
+| 23 | Pages/Achats.jsx:194 | tr | `tr(d, po.montantManquantDh)` | kept (line 194 -> 156) |
+| 24 | Pages/Achats.jsx:225 | tr | `tr(d, po.amount)` | kept (line 225 -> 187) |
+| 25 | Pages/Achats.jsx:233 | tr | `tr(d, po.montantManquantDh)` | kept (line 233 -> 195) |
+| 26 | Pages/Achats.jsx:241 | tr | `tr(d, purchaseOrderStatusLabels[po.status])` | kept (line 241 -> 203) |
+| 27 | Pages/AlertsJournal.jsx:139 | tr | `tr(d, s.label)` | kept (line 139 -> 112) |
+| 28 | Pages/AlertsJournal.jsx:158 | tr | `tr(d, n.label)` | kept (line 158 -> 131) |
+| 29 | Pages/AlertsJournal.jsx:252 | tr | `tr(d, alerte.statutLabel)` | kept (line 252 -> 219) |
+| 30 | Pages/Analyses.jsx:139 | tr | `tr(common, insight.title)` | kept (line 139 -> 110) |
+| 31 | Pages/Analyses.jsx:140 | tr | `tr(common, insight.subtitle)` | kept (line 140 -> 111) |
+| 32 | Pages/Dlc.jsx:148 | tr | `tr(d, dlcEscalationLabels[lot.niveauEscalade])` | kept (line 148 -> 112) |
+| 33 | Pages/Dlc.jsx:151 | tr | `tr(d, lot.actionRecommandee)` | kept (line 151 -> 115) |
+| 34 | Pages/Error.jsx:9 | computed | `t.messages[status]` | kept (line 9 -> 10) |
+| 35 | Pages/FeuilleDeRoute.jsx:73 | tr | `tr(common, tournee.statutLabel)` | kept (line 73 -> 44) |
+| 36 | Pages/FournisseurDetail.jsx:75 | tr | `tr(d, fiabilite.confidenceLabel)` | kept (line 75 -> 69) |
+| 37 | Pages/FournisseurDetail.jsx:225 | tr | `tr(d, fiabilite.explication)` | kept (line 225 -> 182) |
+| 38 | Pages/FournisseurDetail.jsx:335 | tr | `tr(d, purchaseOrderStatusLabels[c.statut])` | kept (line 335 -> 297) |
+| 39 | Pages/Livraisons.jsx:156 | tr | `tr(d, s.status)` | kept (line 156 -> 74) |
+| 40 | Pages/Livraisons.jsx:429 | tr | `tr(d, deliveryLineStatusLabels[ligne.statut])` | kept (line 429 -> 332) |
+| 41 | Pages/Objectifs.jsx:149 | tr | `tr(d, objectif.porteeLabel)` | kept (line 149 -> 119) |
+| 42 | Pages/Objectifs.jsx:157 | tr | `tr(d, objectif.porteeLabel)` | kept (line 157 -> 127) |
+| 43 | Pages/Objectifs.jsx:160 | tr | `tr(d, objectif.montantCibleDh)` | kept (line 160 -> 130) |
+| 44 | Pages/Objectifs.jsx:167 | tr | `tr(d, objectif.montantRealiseDh)` | kept (line 167 -> 137) |
+| 45 | Pages/Objectifs.jsx:301 | tr | `tr(d, s.label)` | kept (line 301 -> 271) |
+| 46 | Pages/Rapports.jsx:76 | tr | `tr(common, r.title)` | kept (line 76 -> 49) |
+| 47 | Pages/Rapports.jsx:77 | tr | `tr(common, r.description)` | kept (line 77 -> 50) |
+| 48 | Pages/Rapports.jsx:100 | tr | `tr(common, r.name)` | kept (line 100 -> 73) |
+| 49 | Pages/Rapports.jsx:102 | tr | `tr(common, r.date)` | kept (line 102 -> 75) |
+| 50 | Pages/Rapports.jsx:102 | tr | `tr(common, r.size)` | kept (line 102 -> 75) |
+| 51 | Pages/Rapports.jsx:106 | tr | `tr(common, r.name)` | kept (line 106 -> 79) |
+| 52 | Pages/Roi.jsx:191 | tr | `tr(common, transport.coutParLivraisonDh)` | kept (line 191 -> 175) |
+| 53 | Pages/Roi.jsx:192 | tr | `tr(common, transport.coutTotalDh)` | kept (line 192 -> 176) |
+| 54 | Pages/Roi.jsx:246 | tr | `tr(common, gain.type)` | kept (line 246 -> 230) |
+| 55 | Pages/Roi.jsx:247 | tr | `tr(common, gain.confiance)` | kept (line 247 -> 231) |
+| 56 | Pages/Roi.jsx:249 | tr | `tr(common, gain.methode)` | kept (line 249 -> 233) |
+| 57 | Pages/Roi.jsx:258 | tr | `tr(common, gain.montant)` | kept (line 258 -> 242) |
+| 58 | Pages/Stock.jsx:156 | tr | `tr(d, s.label)` | kept (line 156 -> 141) |
+| 59 | Pages/Stock.jsx:262 | tr | `tr(d, stockStatusLabels[item.status])` | kept (line 262 -> 78) |
+| 60 | Pages/ZonesStockage.jsx:98 | tr | `tr(d, opt.label)` | kept (line 98 -> 93) |
+| 61 | Pages/ZonesStockage.jsx:128 | whole-dictionary-escapes | `formatDuree(s, locale, t)` | kept (line 128 -> 123) |
+| 62 | Pages/ZonesStockage.jsx:369 | tr | `tr(d, r.explication)` | kept (line 369 -> 338) |
+| 63 | Pages/ZonesStockage.jsx:440 | tr | `tr(d, zone.typeLabel)` | kept (line 440 -> 409) |
 
 Missing: **0**. Dynamic sites present after but not at baseline: **0**.

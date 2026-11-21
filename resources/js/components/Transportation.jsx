@@ -51,7 +51,7 @@ export default function Transportation() {
           <div className="mt-10 grid sm:grid-cols-2">
             {features.map(({ icon: Icon, label }, i) => (
               <Reveal key={label} delay={i * 0.05}>
-                <div className="flex items-center gap-3 border-b border-line py-3.5">
+                <div className="flex items-center gap-3 border-b border-line py-4">
                   <Icon className="h-5 w-5 shrink-0 text-accent-text" />
                   <span className="text-body font-medium text-fg-secondary">
                     {label}

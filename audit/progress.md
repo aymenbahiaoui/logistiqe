@@ -38,3 +38,4 @@
 | L1 | Landing in scope | `c42bd37` | audit/scripts/scope.mjs, extract-strings.mjs, rebaseline.mjs, regenerated -before files | D81 | GREEN |
 | L2 | Landing shell | `bd5ffd8` | Welcome, Navbar, SectionHeading, SlideNumber, Reveal | D81 | GREEN |
 | L3 | Landing hero | `8781d4f` | Hero.jsx, HeroGraphic.jsx | D81 | GREEN |
+| L4 | Landing sections | `da04f7a` | 14 landing sections, audit/scripts/codemod-landing.mjs, extract-strings.mjs | D82 | GREEN (attempt 2 each) |

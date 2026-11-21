@@ -4,14 +4,14 @@
     {
       "metric": "Font sizes (distinct)",
       "phase1": "16",
-      "inScope": 7,
+      "inScope": 6,
       "excluded": 6,
       "target": "6"
     },
     {
       "metric": "Border radii (distinct)",
       "phase1": "9",
-      "inScope": 6,
+      "inScope": 5,
       "excluded": 4,
       "target": "3 (4 / 6 / 8 px)"
     },
@@ -151,7 +151,7 @@
     {
       "metric": "Primary button class strings (accent bg + white text)",
       "phase1": "~95 ³",
-      "inScope": 8,
+      "inScope": 6,
       "excluded": 5,
       "target": "1 Button primitive"
     }
@@ -159,13 +159,13 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 37,
+      "inScope": 36,
       "excluded": 103,
       "target": "0 (4px scale)"
     },
     {
       "metric": "Off-scale spacing utilities (distinct)",
-      "inScope": 12,
+      "inScope": 11,
       "excluded": 10,
       "target": "0"
     },
