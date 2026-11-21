@@ -1,7 +1,7 @@
 # label: after
 # command: node audit/scripts/extract-strings.mjs --label after
 # baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-# generated at HEAD: c42bd371c253ae17651e800d21f8cf3a2a4f2fe4 (working tree has uncommitted changes under resources/)
+# generated at HEAD: bd5ffd85fb2d41c1a037b2702d4f6f98842447c4 (working tree has uncommitted changes under resources/)
 # excluded (landing): 
 # excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 # exclusion list defined in: audit/scripts/scope.mjs

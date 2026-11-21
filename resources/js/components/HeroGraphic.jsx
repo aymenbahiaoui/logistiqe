@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Truck, Gauge, MapPin } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { useSiteT } from "../i18n/useSiteT";
@@ -51,57 +50,37 @@ for (let i = 1; i < waypoints.length - 1; i++) {
 const last = waypoints[waypoints.length - 1];
 path += ` L ${last.x} ${last.y}`;
 
-// Truck keyframe timing proportional to the distance between waypoints.
-const legs = waypoints.slice(1).map((p, i) => Math.hypot(p.x - waypoints[i].x, p.y - waypoints[i].y));
-const total = legs.reduce((a, b) => a + b, 0);
-const times = [0];
-legs.forEach((d) => times.push(times[times.length - 1] + d / total));
+// The vehicle marker sits on the route between Kénitra and Larache (static).
+const truckAt = waypoints[3];
 
+/**
+ * Hero diagram: the Casablanca → Tangier corridor on a flat map, drawn with
+ * the theme tokens. Static — no looping truck, no floating chips.
+ */
 export default function HeroGraphic() {
   const { lang } = useLanguage();
   const t = useSiteT();
   const cityDots = Object.values(cities).map((c) => ({ ...project(c.coord), side: c.side, name: c.label[lang] ?? c.label.fr }));
 
   return (
-    <div dir="ltr" className="relative mx-auto aspect-square w-full max-w-md">
-      <div className="absolute inset-0 overflow-hidden rounded-[2rem] border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03]">
-        <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
-          <polygon
-            points={toPoints(morocco)}
-            className="fill-slate-200/70 stroke-slate-300 dark:fill-white/[0.06] dark:stroke-white/15"
-            strokeWidth="0.35"
-            strokeLinejoin="round"
-          />
-          <polygon
-            points={toPoints(spain)}
-            className="fill-slate-200/70 stroke-slate-300 dark:fill-white/[0.06] dark:stroke-white/15"
-            strokeWidth="0.35"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
-      <div className="absolute inset-6 rounded-full border border-dashed border-slate-200 dark:border-white/10" />
+    <div dir="ltr" className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-lg border border-line bg-surface">
+      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
+        <polygon points={toPoints(morocco)} className="fill-hover stroke-line-strong" strokeWidth="0.35" strokeLinejoin="round" />
+        <polygon points={toPoints(spain)} className="fill-hover stroke-line-strong" strokeWidth="0.35" strokeLinejoin="round" />
+      </svg>
 
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
-        <path
-          d={path}
-          fill="none"
-          stroke="#3b7dfa"
-          strokeWidth="0.6"
-          strokeDasharray="2.2 2.2"
-          opacity="0.7"
-        />
+        <path d={path} fill="none" className="stroke-accent" strokeWidth="0.6" strokeDasharray="2.2 2.2" />
         {cityDots.map((c) => (
           <g key={c.name}>
-            <circle cx={c.x} cy={c.y} r="1.4" fill="#3b7dfa" />
+            <circle cx={c.x} cy={c.y} r="1.4" className="fill-accent" />
             <text
               x={c.side === "end" ? c.x - 2.6 : c.x + 2.6}
               y={c.y + 1}
               fontSize="3.2"
               fontWeight="600"
               textAnchor={c.side}
-              className="fill-slate-600 dark:fill-slate-300"
-              style={{ paintOrder: "stroke" }}
+              className="fill-fg-secondary"
             >
               {c.name}
             </text>
@@ -109,39 +88,22 @@ export default function HeroGraphic() {
         ))}
       </svg>
 
-      <motion.div
-        className="absolute flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/40"
-        initial={{ left: `${waypoints[0].x}%`, top: `${waypoints[0].y}%` }}
-        animate={{
-          left: waypoints.map((p) => `${p.x}%`),
-          top: waypoints.map((p) => `${p.y}%`),
-        }}
-        transition={{ duration: 9, repeat: Infinity, ease: "linear", times }}
+      <div
+        className="absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-accent-fg"
+        style={{ left: `${truckAt.x}%`, top: `${truckAt.y}%` }}
       >
-        <Truck className="h-5 w-5" />
-      </motion.div>
+        <Truck aria-hidden="true" className="h-4 w-4" />
+      </div>
 
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-        className="absolute top-6 right-4 flex items-center gap-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-navy-900/90 px-3 py-2 shadow-lg"
-      >
-        <Gauge className="h-4 w-4 text-brand-500 dark:text-brand-400" />
-        <span className="text-xs font-medium text-ink-900 dark:text-white whitespace-nowrap">
-          {t.hero.chips.onTime}
-        </span>
-      </motion.div>
+      <div className="absolute end-4 top-4 flex items-center gap-2 rounded-sm border border-line bg-surface px-3 py-2">
+        <Gauge aria-hidden="true" className="h-4 w-4 text-accent-text" />
+        <span className="whitespace-nowrap text-meta font-medium text-fg">{t.hero.chips.onTime}</span>
+      </div>
 
-      <motion.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-8 right-0 flex items-center gap-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-navy-900/90 px-3 py-2 shadow-lg"
-      >
-        <MapPin className="h-4 w-4 text-brand-500 dark:text-brand-400" />
-        <span className="text-xs font-medium text-ink-900 dark:text-white whitespace-nowrap">
-          {t.hero.chips.route}
-        </span>
-      </motion.div>
+      <div className="absolute bottom-4 end-4 flex items-center gap-2 rounded-sm border border-line bg-surface px-3 py-2">
+        <MapPin aria-hidden="true" className="h-4 w-4 text-accent-text" />
+        <span className="whitespace-nowrap text-meta font-medium text-fg">{t.hero.chips.route}</span>
+      </div>
     </div>
   );
 }

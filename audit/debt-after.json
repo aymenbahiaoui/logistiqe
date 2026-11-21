@@ -4,21 +4,21 @@
     {
       "metric": "Font sizes (distinct)",
       "phase1": "16",
-      "inScope": 15,
+      "inScope": 14,
       "excluded": 6,
       "target": "6"
     },
     {
       "metric": "Border radii (distinct)",
       "phase1": "9",
-      "inScope": 9,
+      "inScope": 8,
       "excluded": 4,
       "target": "3 (4 / 6 / 8 px)"
     },
     {
       "metric": "`rounded-full`",
       "phase1": "184",
-      "inScope": 39,
+      "inScope": 34,
       "excluded": 43,
       "target": "avatars and status dots only"
     },
@@ -32,14 +32,14 @@
     {
       "metric": "`rounded-xl`",
       "phase1": "61",
-      "inScope": 8,
+      "inScope": 6,
       "excluded": 14,
       "target": "0"
     },
     {
       "metric": "Grey shades (distinct colour values)",
       "phase1": "34 ¹",
-      "inScope": 35,
+      "inScope": 32,
       "excluded": 17,
       "target": "11 neutral token steps"
     },
@@ -53,14 +53,14 @@
     {
       "metric": "Hues (distinct shade values)",
       "phase1": "69 ¹",
-      "inScope": 35,
+      "inScope": 34,
       "excluded": 48,
       "target": "—"
     },
     {
       "metric": "Hex colours in JS/JSX",
       "phase1": "19",
-      "inScope": 3,
+      "inScope": 1,
       "excluded": 0,
       "target": "0"
     },
@@ -95,21 +95,21 @@
     {
       "metric": "Shadow utilities (occurrences)",
       "phase1": "75 ²",
-      "inScope": 27,
+      "inScope": 23,
       "excluded": 25,
       "target": "overlays and sticky headers only"
     },
     {
       "metric": "Shadow utilities (distinct)",
       "phase1": "—",
-      "inScope": 10,
+      "inScope": 9,
       "excluded": 3,
       "target": "2 tokens"
     },
     {
       "metric": "Blur utilities",
       "phase1": "9 ²",
-      "inScope": 2,
+      "inScope": 0,
       "excluded": 0,
       "target": "0"
     },
@@ -151,7 +151,7 @@
     {
       "metric": "Primary button class strings (accent bg + white text)",
       "phase1": "~95 ³",
-      "inScope": 9,
+      "inScope": 8,
       "excluded": 5,
       "target": "1 Button primitive"
     }
@@ -159,13 +159,13 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 46,
+      "inScope": 42,
       "excluded": 103,
       "target": "0 (4px scale)"
     },
     {
       "metric": "Off-scale spacing utilities (distinct)",
-      "inScope": 19,
+      "inScope": 16,
       "excluded": 10,
       "target": "0"
     },
@@ -177,7 +177,7 @@
     },
     {
       "metric": "framer-motion imports",
-      "inScope": 7,
+      "inScope": 5,
       "excluded": 12,
       "target": "0 in scope; landing keeps it"
     }

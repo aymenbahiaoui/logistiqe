@@ -36,3 +36,4 @@
 | 12 | Sweep | `50a3134` | 30 files (spacing), index.css (legacy tokens), ui/Button.jsx (buttonClass), Imports/Mapping+Review, AgentDemo, SupportSessionBanner, known-debt | D76–D80 | GREEN (attempt 2) |
 | 13 | Verification | (this commit) | audit/VERIFICATION.md, verification-data.md, verify-report.mjs, shoot.mjs (navAll, focusRing), shoot-plan-final.json, TopBar search aria-label, Forecast tile, known-debt F2, visual-risk final | — | GREEN; 76 shots 0 problems; 489 tests pass |
 | L1 | Landing in scope | `c42bd37` | audit/scripts/scope.mjs, extract-strings.mjs, rebaseline.mjs, regenerated -before files | D81 | GREEN |
+| L2 | Landing shell | `bd5ffd8` | Welcome, Navbar, SectionHeading, SlideNumber, Reveal | D81 | GREEN |
