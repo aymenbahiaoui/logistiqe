@@ -31,7 +31,7 @@ export default function ThemeToggle({ className = "" }) {
       onClick={toggle}
       title={themeLabel}
       aria-label={themeLabel}
-      className={`flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors ${className}`}
+      className={`flex items-center gap-2 text-body text-fg-muted hover:text-fg transition-colors ${className}`}
     >
       {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>

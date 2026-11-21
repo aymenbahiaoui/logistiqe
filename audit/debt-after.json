@@ -4,42 +4,42 @@
     {
       "metric": "Font sizes (distinct)",
       "phase1": "16",
-      "inScope": 15,
+      "inScope": 13,
       "excluded": 12,
       "target": "6"
     },
     {
       "metric": "Border radii (distinct)",
       "phase1": "9",
-      "inScope": 9,
+      "inScope": 6,
       "excluded": 7,
       "target": "3 (4 / 6 / 8 px)"
     },
     {
       "metric": "`rounded-full`",
       "phase1": "184",
-      "inScope": 26,
+      "inScope": 18,
       "excluded": 71,
       "target": "avatars and status dots only"
     },
     {
       "metric": "`rounded-2xl`",
       "phase1": "101",
-      "inScope": 4,
+      "inScope": 3,
       "excluded": 31,
       "target": "0"
     },
     {
       "metric": "`rounded-xl`",
       "phase1": "61",
-      "inScope": 8,
+      "inScope": 0,
       "excluded": 22,
       "target": "0"
     },
     {
       "metric": "Grey shades (distinct colour values)",
       "phase1": "34 ¹",
-      "inScope": 28,
+      "inScope": 26,
       "excluded": 25,
       "target": "11 neutral token steps"
     },
@@ -53,7 +53,7 @@
     {
       "metric": "Hues (distinct shade values)",
       "phase1": "69 ¹",
-      "inScope": 45,
+      "inScope": 28,
       "excluded": 58,
       "target": "—"
     },
@@ -88,28 +88,28 @@
     {
       "metric": "Arbitrary px values (occurrences)",
       "phase1": "—",
-      "inScope": 12,
+      "inScope": 10,
       "excluded": 27,
       "target": "0"
     },
     {
       "metric": "Shadow utilities (occurrences)",
       "phase1": "75 ²",
-      "inScope": 13,
+      "inScope": 9,
       "excluded": 43,
       "target": "overlays and sticky headers only"
     },
     {
       "metric": "Shadow utilities (distinct)",
       "phase1": "—",
-      "inScope": 4,
+      "inScope": 2,
       "excluded": 8,
       "target": "2 tokens"
     },
     {
       "metric": "Blur utilities",
       "phase1": "9 ²",
-      "inScope": 4,
+      "inScope": 0,
       "excluded": 3,
       "target": "0"
     },
@@ -123,7 +123,7 @@
     {
       "metric": "Hover lift (`hover:-translate-*`)",
       "phase1": "6",
-      "inScope": 1,
+      "inScope": 0,
       "excluded": 0,
       "target": "0"
     },
@@ -144,7 +144,7 @@
     {
       "metric": "`<table>` elements",
       "phase1": "34 ²",
-      "inScope": 5,
+      "inScope": 4,
       "excluded": 12,
       "target": "all via shared table primitives"
     },
@@ -159,13 +159,13 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 91,
+      "inScope": 62,
       "excluded": 147,
       "target": "0 (4px scale)"
     },
     {
       "metric": "Off-scale spacing utilities (distinct)",
-      "inScope": 21,
+      "inScope": 17,
       "excluded": 24,
       "target": "0"
     },
@@ -177,7 +177,7 @@
     },
     {
       "metric": "framer-motion imports",
-      "inScope": 1,
+      "inScope": 0,
       "excluded": 21,
       "target": "0 in scope; landing keeps it"
     }

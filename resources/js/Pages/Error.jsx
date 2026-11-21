@@ -9,36 +9,36 @@ export default function Error({ status }) {
   const m = t.messages[status] ?? t.fallback;
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-50 dark:bg-navy-950 px-6 py-10 flex flex-col">
+    <div className="relative min-h-screen overflow-hidden bg-raised px-6 py-10 flex flex-col">
       <div className="relative flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Logo className="h-8 w-8" />
-          <span className="text-slate-900 dark:text-white font-semibold tracking-wide text-sm leading-none">
+          <span className="text-fg font-semibold text-body leading-none">
             INTELLIGENCE
             <br />
-            <span className="text-brand-600 dark:text-brand-400">{t.brand}</span>
+            <span className="text-accent-text">{t.brand}</span>
           </span>
         </Link>
       </div>
 
       <div className="relative flex-1 flex items-center justify-center py-10">
-        <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white shadow-xl dark:border-white/10 dark:bg-white/[0.03] dark:backdrop-blur-sm dark:shadow-2xl p-8 sm:p-10 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 dark:bg-red-500/10">
-            <AlertTriangle className="h-6 w-6 text-red-500" />
+        <div className="w-full max-w-md rounded-lg border border-line bg-surface p-6 sm:p-8 text-center">
+          <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-danger-subtle">
+            <AlertTriangle className="h-6 w-6 text-danger" />
           </div>
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-brand-600 dark:text-brand-300 mb-2">
+          <p className="label-caps mb-2 text-accent-text">
             {t.error} {status}
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-display font-semibold text-fg">
             {m.title}
           </h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{m.description}</p>
+          <p className="mt-2 text-body text-fg-muted">{m.description}</p>
 
           <Link
             href="/"
-            className="group mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition-colors"
+            className="group mt-8 inline-flex items-center justify-center gap-2 h-9 rounded-sm bg-accent hover:bg-accent-hover px-4 text-body font-medium text-accent-fg transition-colors"
           >
-            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1" />
+            <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
             {t.back}
           </Link>
         </div>

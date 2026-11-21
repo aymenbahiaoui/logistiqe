@@ -279,6 +279,40 @@
   --landing-grid-line: rgba(255, 255, 255, 0.05);
 }
 
+/* ---------------------------------------------------------------- print --- */
+/* Unlayered, after .dark, so it wins over the dark theme's variables. */
+/* Paper is white whatever the screen theme: in print, the dark theme takes
+   the light theme's values so every token prints dark-on-white. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000;
+  }
+  .dark {
+    color-scheme: light;
+    --canvas: #ffffff;
+    --surface: #ffffff;
+    --raised: #ffffff;
+    --hover: #ffffff;
+    --pressed: #f3f4f6;
+    --line-subtle: #d9dee5;
+    --line: #c3c9d2;
+    --line-strong: #7e8897;
+    --fg-muted: #374151;
+    --fg-secondary: #1f2937;
+    --fg: #000000;
+    --accent-text: #1d4ed8;
+    --success: #067647;
+    --warning: #a14200;
+    --danger: #b42318;
+    --info: #0b5fa5;
+  }
+}
+
 /* ----------------------------------------------------------------- base --- */
 @layer base {
   html {
@@ -335,15 +369,6 @@
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-  }
-
-  /* Paper is white whatever the screen theme. */
-  @media print {
-    html,
-    body {
-      background: #ffffff !important;
-      color: #000000;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

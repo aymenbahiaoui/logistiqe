@@ -1,59 +1,39 @@
-import { motion } from "framer-motion";
 import { Link } from "@inertiajs/react";
 import { ArrowLeft } from "lucide-react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import { useSiteT } from "../i18n/useSiteT";
 
+/**
+ * Shell for the auth screens (login, register, forgot / reset password).
+ * A plain canvas, the wordmark, theme toggle and back link, and one bordered
+ * card — no animated blobs, grid texture, blur or entrance animation.
+ */
 export default function AuthLayout({ children }) {
   const t = useSiteT();
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-50 dark:bg-navy-950 px-6 py-10 flex flex-col">
-      <div className="pointer-events-none absolute inset-0">
-        <motion.div
-          className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-brand-500/15 dark:bg-brand-600/20 blur-3xl"
-          animate={{ scale: [1, 1.15, 1], opacity: [0.35, 0.55, 0.35] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-0 -right-24 h-[28rem] w-[28rem] rounded-full bg-brand-400/10 dark:bg-brand-500/10 blur-3xl"
-          animate={{ scale: [1, 1.1, 1], opacity: [0.25, 0.45, 0.25] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        />
-        <div className="absolute inset-0 grid-fade hidden dark:block" />
-      </div>
-
-      <div className="relative flex items-center justify-between">
+    <div className="app-shell flex min-h-screen flex-col bg-canvas px-4 py-6 text-body text-fg sm:px-6">
+      <div className="flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <Logo className="h-8 w-8" />
-          <span className="text-slate-900 dark:text-white font-semibold tracking-wide text-sm leading-none">
+          <Logo className="h-7 w-7" />
+          <span className="text-label font-semibold leading-tight tracking-wide text-fg">
             INTELLIGENCE
             <br />
-            <span className="text-brand-600 dark:text-brand-400">LOGISTIQUE</span>
+            <span className="text-fg-muted">LOGISTIQUE</span>
           </span>
         </Link>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4">
           <ThemeToggle />
-          <Link
-            href="/"
-            className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
+          <Link href="/" className="flex items-center gap-1 text-body text-fg-muted transition-colors duration-150 hover:text-fg">
+            <ArrowLeft aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
             {t.auth.backHome}
           </Link>
         </div>
       </div>
 
-      <div className="relative flex-1 flex items-center justify-center py-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full max-w-md rounded-3xl border border-slate-200 bg-white shadow-xl dark:border-white/10 dark:bg-white/[0.03] dark:backdrop-blur-sm dark:shadow-2xl p-8 sm:p-10"
-        >
-          {children}
-        </motion.div>
+      <div className="flex flex-1 items-center justify-center py-10">
+        <div className="w-full max-w-md rounded-lg border border-line bg-surface p-6 sm:p-8">{children}</div>
       </div>
     </div>
   );

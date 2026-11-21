@@ -70,7 +70,7 @@ const MAP = {
 };
 
 // Tokens removed outright (decoration).
-const DROP = /^(?:hover:|group-hover:)?(?:-?translate-[xy]-\S+)$|^(?:hover:)?shadow(?:-\S+)?$|^blur(?:-\S+)?$|^backdrop-blur(?:-\S+)?$|^bg-gradient-\S+$|^(?:from|via|to)-\S+$|^ease-out$|^outline-none$/;
+const DROP = /^(?:rtl:)?(?:hover:|group-hover:)(?:rtl:)?(?:-?translate-[xy]-\S+)$|^(?:hover:)?shadow(?:-\S+)?$|^blur(?:-\S+)?$|^backdrop-blur(?:-\S+)?$|^bg-gradient-\S+$|^(?:from|via|to)-\S+$|^ease-out$|^outline-none$/;
 
 function mapToken(tok, whole) {
   if (tok.startsWith("dark:")) {

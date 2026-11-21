@@ -48,3 +48,7 @@ Needs a person:
 ## Imports Mapping step: not rendered locally
 
 `/imports/6/mapping` returns a server 500 with the demo data: the seeded import's file is missing (known-debt F1). The page was restyled with the same codemods as the other three steps, but a person must upload one real file to see it.
+
+## Error page: not reachable locally
+
+With `APP_DEBUG=true`, Laravel renders its own debug page for 404/500, so `Pages/Error.jsx` never shows on the local app. It was restyled and builds, but a person should view it on an environment with `APP_DEBUG=false`.

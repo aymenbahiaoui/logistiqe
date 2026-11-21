@@ -1,5 +1,6 @@
 import { Truck } from "lucide-react";
 import AppLayout from "../components/layout/AppLayout";
+import { Table, Th, Td } from "../components/ui/table/Table";
 import { useLanguage, useT } from "../i18n/LanguageContext";
 import { dashboardDict, tr } from "../i18n/dashboardDict";
 import { routeSheetDict } from "../i18n/pages/analytics";
@@ -34,57 +35,57 @@ export default function FeuilleDeRoute({ tournee }) {
 
   return (
     <AppLayout>
-          <div className="print:mb-4">
-            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white print:text-black">
+          <div className="print:mb-6">
+            <h1 className="text-title font-semibold text-fg print:text-black">
               {t.title} · {tournee.ref}
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 print:text-black">
+            <p className="text-body text-fg-muted print:text-black">
               {t.vehicle} : {tournee.vehicleNom} · {t.zone} : {tournee.zoneNom} · {t.date} : {tournee.date} · {t.status} :{" "}
               {tr(common, tournee.statutLabel)} · {t.fill} : {tournee.tauxRemplissage.toLocaleString(locale, { maximumFractionDigits: 1 })} % ({tournee.quantiteTotale} / {tournee.capacite})
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03] print:border-0 print:p-0 print:rounded-none">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4 print:hidden">
+          <div className="rounded-md border border-line bg-surface p-4 print:border-0 print:p-0 print:rounded-none">
+            <h2 className="mb-4 text-heading font-semibold text-fg print:hidden">
               {t.stops}
             </h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <Table inset>
                 <thead>
-                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap print:text-black">
-                    <th className="pb-2 font-medium">{t.order}</th>
-                    <th className="pb-2 font-medium">{t.customer}</th>
-                    <th className="pb-2 font-medium">{t.city}</th>
-                    <th className="pb-2 font-medium text-end">{t.qty}</th>
+                  <tr>
+                    <Th>{t.order}</Th>
+                    <Th>{t.customer}</Th>
+                    <Th>{t.city}</Th>
+                    <Th align="end">{t.qty}</Th>
                   </tr>
                 </thead>
                 <tbody>
                   {tournee.lines.map((ligne) => (
-                    <tr key={ligne.id} className="border-t border-slate-100 dark:border-white/5 print:border-slate-300">
-                      <td className="py-2.5 text-slate-500 dark:text-slate-400 print:text-black">{ligne.ordre}</td>
-                      <td className="py-2.5 text-slate-700 dark:text-slate-200 print:text-black whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Truck className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400 print:hidden" />
+                    <tr key={ligne.id} className="break-inside-avoid">
+                      <Td className="text-fg-muted print:text-black">{ligne.ordre}</Td>
+                      <Td className="text-fg-secondary print:text-black whitespace-nowrap">
+                        <span className="inline-flex items-center gap-2">
+                          <Truck className="h-3.5 w-3.5 text-accent-text print:hidden" />
                           {ligne.customerNom}
                         </span>
-                      </td>
-                      <td className="py-2.5 text-slate-500 dark:text-slate-400 print:text-black whitespace-nowrap">
+                      </Td>
+                      <Td className="text-fg-muted print:text-black whitespace-nowrap">
                         {ligne.ville}
-                      </td>
-                      <td className="py-2.5 text-end text-slate-500 dark:text-slate-400 print:text-black">
+                      </Td>
+                      <Td className="text-end font-medium text-fg print:text-black">
                         {ligne.quantite ?? "—"}
-                      </td>
+                      </Td>
                     </tr>
                   ))}
                   {tournee.lines.length === 0 && (
                     <tr>
-                      <td colSpan={4} className="py-10 text-center text-slate-400 dark:text-slate-500">
+                      <Td colSpan={4} className="py-10 text-center text-fg-muted">
                         {t.none}
-                      </td>
+                      </Td>
                     </tr>
                   )}
                 </tbody>
-              </table>
+              </Table>
             </div>
           </div>
     </AppLayout>
