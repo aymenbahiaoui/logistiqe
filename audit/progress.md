@@ -24,3 +24,8 @@
 | 8.7 | Vehicules | `d9dda65` | Pages/Vehicules.jsx | D59, D61, D65 | GREEN |
 | 8.8 | ZonesStockage | `166e333` | Pages/ZonesStockage.jsx | D66 | GREEN; CLS 0 |
 | 8.9 | Clients | `49a2689` | Pages/Clients.jsx | D59, D61, D65 | GREEN |
+| 8.10 | Fournisseurs (list) | `bcf6dc8` | Pages/Fournisseurs.jsx | D59, D61, D65 | GREEN |
+| 8.11 | Forecast | `813ebc9` | Pages/Forecast.jsx | D67 | GREEN |
+| 8.12 | Analyses | `0cda610` | Pages/Analyses.jsx | D67 | GREEN |
+| 8.13 | Objectifs | `e8bc3b5` | Pages/Objectifs.jsx | D67 | GREEN |
+| 8.14 | Rapports | `47d5cca` | Pages/Rapports.jsx | D67 | GREEN |
