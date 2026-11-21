@@ -299,6 +299,15 @@
       "phase": "Phase 5",
       "reason": "row overflow menu button aria-label",
       "a11y": true
+    },
+    {
+      "file": "keys-used",
+      "op": "add",
+      "line": "components/logistics-dashboard/TopBar.jsx#dict.search | components/logistics-dashboard/TopBar.jsx",
+      "count": 1,
+      "phase": "Phase 13",
+      "reason": "aria-label of the global search input (placeholder alone is not an accessible name), reusing the existing search string",
+      "a11y": true
     }
   ]
 }

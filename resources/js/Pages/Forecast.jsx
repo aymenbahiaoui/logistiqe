@@ -64,7 +64,7 @@ export default function Forecast({ forecastPageStats, stockoutRisks, demandChart
                 <ul className="space-y-3">
                   {stockoutRisks.map((r) => (
                     <li key={r.sku} className="flex items-start gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-warning-subtle text-warning">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-warning-subtle text-warning">
                         <Package className="h-4.5 w-4.5" />
                       </span>
                       <div>

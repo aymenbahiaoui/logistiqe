@@ -83,3 +83,4 @@ These are not mock data. They are recorded because the redesign is forbidden to
 | # | Where | What | Note |
 |---|---|---|---|
 | F1 | `/imports/{id}/mapping` (`App\Services\Import\SpreadsheetReader::openCsv`) | Server 500 for the seeded import 6: its file `storage/app/private/dolorum.csv` does not exist (seed data points to a file that was never stored). The Mapping step therefore cannot be rendered with the local demo data | Backend / seed data, untouched. Restyled by the codemods like the other steps; needs one real upload to be seen (audit/visual-risk.md) |
+| F2 | `/verify-email`, `/confirm-password` (`routes/auth.php`) | Both routes render Inertia pages (`Auth/VerifyEmail`, `Auth/ConfirmPassword`) that do not exist in `resources/js/Pages/Auth`; commit `9d7ac04` removed unrouted Breeze scaffolding before the redesign | Not created by the redesign (a page with new copy would be a feature). Either restore the two pages or remove the routes |

@@ -286,6 +286,57 @@ if (plan.mobileDrawer) {
   report.checks.mobileDrawer = { ...opened, closedOnEscape: closed, ok: opened.open && opened.focusInside && closed };
 }
 
+if (plan.navAll) {
+  // Click every sidebar link (Inertia navigation) and record where it lands.
+  await viewport(1440, 900);
+  await prefs("fr", "dark");
+  await goto(`${base}${plan.navAll.path}`);
+  const hrefs = await evaluate("[...document.querySelectorAll('[data-sidebar] nav a[href]')].map((a) => a.getAttribute('href'))");
+  const visits = [];
+  for (const href of hrefs) {
+    errors = [];
+    await evaluate(`(() => { const a = [...document.querySelectorAll('[data-sidebar] nav a[href]')].find((x) => x.getAttribute('href') === ${JSON.stringify(href)}); a.click(); return true; })()`);
+    await sleep(600);
+    await idle();
+    const path = await evaluate("location.pathname");
+    const active = await evaluate("document.querySelector('[data-sidebar] nav a[aria-current=page]')?.getAttribute('href') ?? null");
+    visits.push({ href, landed: path, activeMarked: active === href, errors: [...errors] });
+  }
+  report.checks.navAll = { links: visits.length, ok: visits.every((v) => href2path(v.href) === v.landed && v.activeMarked && !v.errors.length), visits };
+}
+
+function href2path(href) {
+  try {
+    return new URL(href, base).pathname;
+  } catch {
+    return href;
+  }
+}
+
+if (plan.focusRing) {
+  // Tab through the first N focusable elements and read the focus style actually drawn.
+  await viewport(1440, 900);
+  for (const theme of ["dark", "light"]) {
+    await prefs("fr", theme);
+    await goto(`${base}${plan.focusRing.path}`);
+    await evaluate("document.activeElement && document.activeElement.blur(); true");
+    const stops = [];
+    for (let i = 0; i < (plan.focusRing.count ?? 25); i++) {
+      await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+      await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+      await sleep(60);
+      stops.push(
+        await evaluate(`(() => { const el = document.activeElement; if (!el || el === document.body) return null;
+          const s = getComputedStyle(el);
+          const ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== 'none');
+          return { tag: el.tagName.toLowerCase(), name: (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 40), outline: s.outlineStyle + ' ' + s.outlineWidth, visible: ring }; })()`)
+      );
+    }
+    const real = stops.filter(Boolean);
+    report.checks[`focusRing-${theme}`] = { path: plan.focusRing.path, tabbed: real.length, withVisibleRing: real.filter((s) => s.visible).length, ok: real.length > 0 && real.every((s) => s.visible), stops: real };
+  }
+}
+
 if (plan.printPdf) {
   await viewport(1440, 900);
   for (const theme of ["light", "dark"]) {

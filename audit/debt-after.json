@@ -18,7 +18,7 @@
     {
       "metric": "`rounded-full`",
       "phase1": "184",
-      "inScope": 14,
+      "inScope": 13,
       "excluded": 71,
       "target": "avatars and status dots only"
     },

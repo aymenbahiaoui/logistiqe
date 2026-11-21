@@ -1,7 +1,7 @@
 # label: after
 # command: node audit/scripts/extract-strings.mjs --label after
 # baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-# generated at HEAD: ddce18015cc89a765b3b84c22bd57b01030162d5 (working tree has uncommitted changes under resources/)
+# generated at HEAD: 50a3134c9d82036d7fc942204575a5fc8471e6dd (working tree has uncommitted changes under resources/)
 # excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 # excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 # exclusion list defined in: audit/scripts/scope.mjs
@@ -28,7 +28,7 @@ components/logistics-dashboard/TopBar.jsx#dict.logout | components/logistics-das
 components/logistics-dashboard/TopBar.jsx#dict.notifications | components/logistics-dashboard/TopBar.jsx | 1
 components/logistics-dashboard/TopBar.jsx#dict.openMenu | components/logistics-dashboard/TopBar.jsx | 1
 components/logistics-dashboard/TopBar.jsx#dict.role | components/logistics-dashboard/TopBar.jsx | 1
-components/logistics-dashboard/TopBar.jsx#dict.search | components/logistics-dashboard/TopBar.jsx | 1
+components/logistics-dashboard/TopBar.jsx#dict.search | components/logistics-dashboard/TopBar.jsx | 2
 components/logistics-dashboard/TopBar.jsx#dict.settings | components/logistics-dashboard/TopBar.jsx | 1
 components/logistics-dashboard/TopBar.jsx#dict.themeDark | components/logistics-dashboard/TopBar.jsx | 1
 components/logistics-dashboard/TopBar.jsx#dict.themeLight | components/logistics-dashboard/TopBar.jsx | 1

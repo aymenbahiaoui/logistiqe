@@ -52,3 +52,16 @@ Needs a person:
 ## Error page: not reachable locally
 
 With `APP_DEBUG=true`, Laravel renders its own debug page for 404/500, so `Pages/Error.jsx` never shows on the local app. It was restyled and builds, but a person should view it on an environment with `APP_DEBUG=false`.
+
+## Final state (Phase 13)
+
+Command: `node audit/scripts/shoot.mjs --label final --plan audit/scripts/shoot-plan-final.json` (62 shots) and `--plan audit/scripts/shoot-plan-public.json` (14 shots). 0 shots with a console error, layout shift or horizontal overflow; all checks passed (scroll restoration, sidebar collapse, mobile drawer, all 15 sidebar links, 25/25 focus stops with a visible ring in both themes, route sheet printed from both themes).
+
+Still needs a person, in order of risk:
+
+1. **Arabic, every list page:** reading density with IBM Plex Sans Arabic next to Inter figures; LTR-isolated amounts now read in written order (D62), so check it feels natural to an Arabic-speaking operator.
+2. **Stock** at 1440px: truncated product / warehouse / proposal text (full text on hover, D57). Is the cut acceptable for daily use?
+3. **CRUD tables:** edit/delete are icon buttons now (D65). Check that operators find them.
+4. **Imports Mapping** (needs one real upload; seed data 500s, F1) and **Error page** (needs `APP_DEBUG=false`).
+5. **Browsers and devices:** Safari, Firefox, a real phone and tablet; 200% zoom; Windows text scaling; a screen reader pass on Stock and Livraisons.
+6. **Landing page** (out of scope) in Arabic: the font change reaches it; layout unchanged.

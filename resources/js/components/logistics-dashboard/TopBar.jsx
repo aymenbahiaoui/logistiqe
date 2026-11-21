@@ -155,6 +155,7 @@ export default function TopBar({ onMenuClick, className }) {
             ref={searchRef}
             type="text"
             placeholder={t.search}
+            aria-label={t.search}
             className="h-8 w-full rounded-sm border border-line bg-canvas ps-8 pe-12 text-body text-fg placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30"
           />
           <kbd className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 rounded-sm border border-line bg-surface px-1 font-sans text-label text-fg-muted">

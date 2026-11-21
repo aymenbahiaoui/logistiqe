@@ -30,3 +30,4 @@ languages) plus a new `keys-used-after.txt` line.
 | Phase 5 | keys-used | `i18n/pages/common.js#commonDict.compactView \| components/ui/table/DataTable.jsx` | density toggle aria-label and title |
 | Phase 5 | keys-used | `i18n/pages/common.js#commonDict.visibleColumns \| components/ui/table/DataTable.jsx` | column menu button aria-label and title |
 | Phase 5 | keys-used | `i18n/pages/common.js#commonDict.rowActions \| components/ui/table/DataTable.jsx` | row overflow menu button aria-label |
+| Phase 13 | keys-used | `components/logistics-dashboard/TopBar.jsx#dict.search \| components/logistics-dashboard/TopBar.jsx` | aria-label of the global search input (placeholder alone is not an accessible name), reusing the existing search string |

@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/measure-debt.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: ddce18015cc89a765b3b84c22bd57b01030162d5 (working tree has uncommitted changes under resources/)
+- generated at HEAD: 50a3134c9d82036d7fc942204575a5fc8471e6dd (working tree has uncommitted changes under resources/)
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | Font sizes (distinct) | 16 | 6 | 12 | 6 |
 | Border radii (distinct) | 9 | 5 | 7 | 3 (4 / 6 / 8 px) |
-| `rounded-full` | 184 | 14 | 71 | avatars and status dots only |
+| `rounded-full` | 184 | 13 | 71 | avatars and status dots only |
 | `rounded-2xl` | 101 | 0 | 31 | 0 |
 | `rounded-xl` | 61 | 0 | 22 | 0 |
 | Grey shades (distinct colour values) | 34 ¹ | 15 | 25 | 11 neutral token steps |
@@ -63,7 +63,7 @@ Additional metrics (no Phase 1 figure):
 
 **Font sizes:** `text-body` 134 · `text-meta` 111 · `text-label` 71 · `text-heading` 42 · `text-display` 10 · `text-title` 6
 
-**Radii:** `sm` 88 · `md` 70 · `full` 14 · `lg` 3 · `none` 1
+**Radii:** `sm` 88 · `md` 71 · `full` 13 · `lg` 3 · `none` 1
 
 **Grey values:** `fg-muted` 237 · `fg` 166 · `line` 92 · `surface` 86 · `fg-secondary` 84 · `hover` 51 · `line-strong` 37 · `line-subtle` 36 · `raised` 18 · `canvas` 10 · `black` 7 · `pressed` 6 · `canvas/10` 1 · `canvas/40` 1 · `white` 1
 
