@@ -321,6 +321,16 @@
     stroke-width: 1.5;
   }
 
+  /* Native selects in the app: the forms plugin draws its chevron on the
+     physical right; place it on the inline end and keep text clear of it. */
+  .app-shell select:not(.bg-none) {
+    padding-inline-end: 2rem !important;
+    background-position: right 0.5rem center;
+  }
+  [dir="rtl"] .app-shell select:not(.bg-none) {
+    background-position: left 0.5rem center;
+  }
+
   /* One visible focus ring for every interactive element. */
   :focus-visible {
     outline: 2px solid var(--focus);
@@ -360,6 +370,16 @@
    grows past the viewport (header + toolbar + page chrome ≈ 14rem). */
 @utility max-h-table {
   max-height: calc(100dvh - 14rem);
+}
+
+/* In Arabic, server-formatted figures use a plain space between digit groups
+   ("14 446 DH"); inside a right-to-left line the bidi algorithm reorders the
+   groups ("446 14"). Inline numeric spans are isolated as left-to-right so
+   the figure reads as written; the surrounding cell keeps its alignment. */
+[dir="rtl"] span.num,
+[dir="rtl"] bdi.num {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 @utility label-caps {

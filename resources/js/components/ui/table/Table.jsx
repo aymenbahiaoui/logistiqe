@@ -7,10 +7,19 @@ import { cx } from "../cx";
  * 1px row borders, hover highlight, right-aligned tabular numbers.
  * Cells pad 12px, with 16px at the row edges to line up with Panel padding.
  */
-export function Table({ className, children }) {
+export function Table({ inset = false, className, children }) {
+  // `inset`: the table sits inside a padded panel, so its edge cells drop the 16px edge padding.
   return (
     <div className="overflow-x-auto">
-      <table className={cx("w-full border-separate border-spacing-0 text-body", className)}>{children}</table>
+      <table
+        className={cx(
+          "w-full border-separate border-spacing-0 text-body",
+          inset && "[&_:is(th,td):first-child]:ps-0 [&_:is(th,td):last-child]:pe-0",
+          className
+        )}
+      >
+        {children}
+      </table>
     </div>
   );
 }
@@ -50,7 +59,7 @@ export function Td({ align = "start", numeric = false, className, children, ...p
       )}
       {...props}
     >
-      {children}
+      {numeric ? <span className="num">{children}</span> : children}
     </td>
   );
 }

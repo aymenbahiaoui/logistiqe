@@ -393,7 +393,7 @@ export default function DataTable({
                             col.className
                           )}
                         >
-                          {col.cell(row, index)}
+                          {col.numeric ? <span className="num">{col.cell(row, index)}</span> : col.cell(row, index)}
                         </td>
                       ))}
                       {rowActions && <td className={cx("border-b border-line-subtle pe-4 text-end", ROW_CLASS[density])}>{actionsMenu(row)}</td>}

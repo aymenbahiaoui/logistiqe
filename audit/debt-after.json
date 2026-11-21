@@ -18,21 +18,21 @@
     {
       "metric": "`rounded-full`",
       "phase1": "184",
-      "inScope": 71,
+      "inScope": 69,
       "excluded": 71,
       "target": "avatars and status dots only"
     },
     {
       "metric": "`rounded-2xl`",
       "phase1": "101",
-      "inScope": 43,
+      "inScope": 41,
       "excluded": 31,
       "target": "0"
     },
     {
       "metric": "`rounded-xl`",
       "phase1": "61",
-      "inScope": 31,
+      "inScope": 29,
       "excluded": 22,
       "target": "0"
     },
@@ -81,14 +81,14 @@
     {
       "metric": "Arbitrary px values (distinct)",
       "phase1": "19",
-      "inScope": 7,
+      "inScope": 6,
       "excluded": 4,
       "target": "0"
     },
     {
       "metric": "Arbitrary px values (occurrences)",
       "phase1": "—",
-      "inScope": 119,
+      "inScope": 110,
       "excluded": 27,
       "target": "0"
     },
@@ -144,7 +144,7 @@
     {
       "metric": "`<table>` elements",
       "phase1": "34 ²",
-      "inScope": 18,
+      "inScope": 17,
       "excluded": 12,
       "target": "all via shared table primitives"
     },
@@ -159,7 +159,7 @@
   "extra": [
     {
       "metric": "Off-scale spacing utilities (occurrences)",
-      "inScope": 198,
+      "inScope": 191,
       "excluded": 147,
       "target": "0 (4px scale)"
     },

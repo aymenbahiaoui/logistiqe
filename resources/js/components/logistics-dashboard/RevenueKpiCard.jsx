@@ -19,7 +19,9 @@ export default function RevenueKpiCard({ revenueKpi = revenueKpiMock }) {
       <div className="min-w-0">
         <p className="label-caps text-fg-muted">{tr(t, revenueKpi.label)}</p>
         <div className="mt-2 flex items-baseline gap-2">
-          <p className="num text-display font-semibold text-fg">{revenueKpi.value}</p>
+          <p className="text-display font-semibold text-fg">
+            <span className="num">{revenueKpi.value}</span>
+          </p>
           <span className="num inline-flex items-center gap-0.5 text-meta font-medium text-fg-secondary">
             <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" />
             {revenueKpi.change}

@@ -63,6 +63,7 @@ const MAP = {
   "mt-0.5": "mt-1", "mt-1.5": "mt-2", "mb-0.5": "mb-1", "mb-1.5": "mb-2", "ms-0.5": "ms-1", "me-0.5": "me-1",
   "gap-1.5": "gap-2", "gap-2.5": "gap-3", "space-y-0.5": "space-y-1", "space-y-1.5": "space-y-2", "gap-x-1.5": "gap-x-2", "gap-y-1.5": "gap-y-2",
   "sm:p-5": "", "p-5": "p-4",
+  "min-w-[140px]": "min-w-36", "min-w-[120px]": "min-w-32", "w-[140px]": "w-36", "w-[120px]": "w-32", "max-w-[200px]": "max-w-52",
   // motion
   "transition-all": "transition-colors", "duration-300": "duration-150", "duration-200": "duration-150", "duration-100": "duration-150",
   "tracking-wider": "", "tracking-wide": "",

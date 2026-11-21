@@ -17,3 +17,4 @@
 | 7 | Dashboard | `f47fbba` | LogisticsDashboard.jsx, KpiCard (+KpiRow), KpiCardSkeleton, RevenueKpiCard, 7 panels, ui/table/Table.jsx, ui/TextLink.jsx, known-debt E1 | D51–D56 | GREEN; dashboard CLS 0 |
 | 8.1 | Stock | `0cda539` | Pages/Stock.jsx, ui/Input.jsx (py-0), ui/Button.jsx (xs) | D57 | GREEN |
 | 8.2 | Livraisons | `1267329` | Pages/Livraisons.jsx, shoot.mjs, known-debt D4 | D58 | GREEN |
+| 8.3 | AlertsJournal | `5408477` | Pages/AlertsJournal.jsx, audit/scripts/codemod-tokens.mjs | D59, D60 | GREEN |

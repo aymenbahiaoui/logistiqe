@@ -18,10 +18,12 @@ export default function KpiCard({ kpi }) {
     <div className="relative flex min-w-0 flex-col bg-surface p-4">
       {kpi.highlight && <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-warning" />}
       <p className="label-caps truncate text-fg-muted">{tr(t, kpi.label)}</p>
-      <p className="num mt-2 whitespace-nowrap text-display font-semibold text-fg">{tr(t, kpi.value)}</p>
+      <p className="mt-2 whitespace-nowrap text-display font-semibold text-fg">
+        <span className="num">{tr(t, kpi.value)}</span>
+      </p>
       <span
         className={cx(
-          "num mt-1 inline-flex h-4.5 items-center gap-0.5 whitespace-nowrap text-meta font-medium",
+          "num mt-1 inline-flex h-4.5 self-start items-center gap-0.5 whitespace-nowrap text-meta font-medium",
           kpi.changeGood ? "text-success" : "text-danger"
         )}
       >
