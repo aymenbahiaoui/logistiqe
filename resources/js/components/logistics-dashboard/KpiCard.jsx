@@ -1,74 +1,55 @@
-import {
-  Boxes,
-  ClipboardList,
-  Truck,
-  AlertTriangle,
-  Euro,
-  RefreshCcw,
-  Warehouse,
-  Users,
-  ShoppingCart,
-  Clock3,
-  PackageCheck,
-  FileClock,
-  ArrowUp,
-  ArrowDown,
-} from "lucide-react";
+import { ArrowUp, ArrowDown } from "lucide-react";
 import { useT } from "../../i18n/LanguageContext";
 import { dashboardDict, tr } from "../../i18n/dashboardDict";
+import { cx } from "../ui/cx";
 
-const icons = {
-  Boxes,
-  ClipboardList,
-  Truck,
-  AlertTriangle,
-  Euro,
-  RefreshCcw,
-  Warehouse,
-  Users,
-  ShoppingCart,
-  Clock3,
-  PackageCheck,
-  FileClock,
-};
-
-
+/**
+ * One cell of a KPI row (see KpiRow): 11px uppercase label, large tabular
+ * value, delta with direction, and the note. No icon tile, halo, shadow or
+ * hover lift. The cell has a fixed height (note clamped to two lines, full
+ * text in `title`) so KpiCardSkeleton reserves exactly the same space.
+ * `kpi.highlight` (an at-risk metric) gets a 2px warning bar on top.
+ */
 export default function KpiCard({ kpi }) {
   const t = useT(dashboardDict);
-  const Icon = icons[kpi.icon];
+  const note = tr(t, kpi.note);
 
   return (
-    <div
-      className={`group relative overflow-hidden rounded-2xl border p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-800/10 ${
-        kpi.highlight
-          ? "border-amber-500/25 bg-amber-500/[0.06]"
-          : "border-slate-200 bg-white hover:border-blue-800/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-blue-400/40"
-      }`}
-    >
-      <span className={`absolute inset-x-0 top-0 h-[3px] bg-accent`} />
-      <span className={`pointer-events-none absolute -top-6 -start-6 h-24 w-24 rounded-full blur-2xl bg-accent/20`} />
+    <div className="relative flex min-w-0 flex-col bg-surface p-4">
+      {kpi.highlight && <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-warning" />}
+      <p className="label-caps truncate text-fg-muted">{tr(t, kpi.label)}</p>
+      <p className="num mt-2 whitespace-nowrap text-display font-semibold text-fg">{tr(t, kpi.value)}</p>
+      <span
+        className={cx(
+          "num mt-1 inline-flex h-4.5 items-center gap-0.5 whitespace-nowrap text-meta font-medium",
+          kpi.changeGood ? "text-success" : "text-danger"
+        )}
+      >
+        {kpi.changeDirection === "up" ? (
+          <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" />
+        ) : (
+          <ArrowDown aria-hidden="true" className="h-3.5 w-3.5" />
+        )}
+        {kpi.change}
+      </span>
+      <p title={note} className="mt-1 line-clamp-2 h-9 text-meta text-fg-muted">
+        {note}
+      </p>
+    </div>
+  );
+}
 
-      <div className="relative flex items-start justify-between">
-        <div className={`flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5 bg-accent-subtle text-accent-text`}>
-          <Icon className="h-5 w-5" />
-        </div>
-        <span
-          className={`flex items-center gap-1 text-xs font-semibold ${
-            kpi.changeGood ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"
-          }`}
-        >
-          {kpi.changeDirection === "up" ? (
-            <ArrowUp className="h-3.5 w-3.5" />
-          ) : (
-            <ArrowDown className="h-3.5 w-3.5" />
-          )}
-          {kpi.change}
-        </span>
-      </div>
+/**
+ * KpiRow — the one container for a row of KPI cells: a single bordered block
+ * with 1px dividers (gap-px over the line colour, which works in both reading
+ * directions and when the row wraps).
+ */
+const COLS = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-2 xl:grid-cols-4", 5: "sm:grid-cols-3 xl:grid-cols-5", 6: "sm:grid-cols-3 xl:grid-cols-6" };
 
-      <p className="relative mt-3 text-2xl font-bold text-slate-900 dark:text-white">{tr(t, kpi.value)}</p>
-      <p className="relative text-sm text-slate-500 dark:text-slate-400">{tr(t, kpi.label)}</p>
-      <p className="relative mt-1 text-[11px] text-slate-400 dark:text-slate-500">{tr(t, kpi.note)}</p>
+export function KpiRow({ count = 4, className, children }) {
+  return (
+    <div className={cx("grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line", COLS[count] ?? COLS[4], className)}>
+      {children}
     </div>
   );
 }

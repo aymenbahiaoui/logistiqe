@@ -1,49 +1,64 @@
 import { suppliers } from "../../data/dashboardData";
-import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../ui/status";
+import { toneClasses, toneFor } from "../ui/status";
+import { StatusDot } from "../ui/Chip";
+import Panel from "../ui/Panel";
+import TextLink from "../ui/TextLink";
+import { Table, Th, Tr, Td } from "../ui/table/Table";
 import { useT } from "../../i18n/LanguageContext";
 import { dashboardDict, tr } from "../../i18n/dashboardDict";
 
-
-
+// Mock data (audit/known-debt.md A3), shown as found.
 export default function SupplierTable() {
   const t = useT(dashboardDict);
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.supplierPerf}</h2>
-        <a href="#" className="text-xs font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 transition-colors">
+    <Panel
+      flush
+      title={t.supplierPerf}
+      actions={
+        <TextLink href="#">
           {t.seeAll} <span className="inline-block rtl:rotate-180">→</span>
-        </a>
-      </div>
-
-      <table className="w-full text-sm">
+        </TextLink>
+      }
+    >
+      <Table>
         <thead>
-          <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-            <th className="pb-2 font-medium text-start" title={t.supplier}>{t.supplier}</th>
-            <th className="pb-2 font-medium text-end" title={t.deliveryOnTime}>{t.delivery}</th>
-            <th className="pb-2 font-medium text-end" title={t.quality}>{t.quality}</th>
-            <th className="pb-2 font-medium text-end" title={t.globalScore}>{t.score}</th>
+          <tr>
+            <Th title={t.supplier}>{t.supplier}</Th>
+            <Th align="end" title={t.deliveryOnTime}>
+              {t.delivery}
+            </Th>
+            <Th align="end" title={t.quality}>
+              {t.quality}
+            </Th>
+            <Th align="end" title={t.globalScore}>
+              {t.score}
+            </Th>
           </tr>
         </thead>
         <tbody>
-          {suppliers.map((s) => (
-            <tr
-              key={s.name}
-              className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100"
-            >
-              <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{tr(t, s.name)}</td>
-              <td className={`py-2.5 text-end font-medium ${toneClasses(toneFor("supplierLevel", s.level)).text}`}>{s.onTime}%</td>
-              <td className={`py-2.5 text-end font-medium ${toneClasses(toneFor("supplierLevel", s.level)).text}`}>{s.quality}%</td>
-              <td className="py-2.5 text-end">
-                <span className={`inline-flex items-center gap-1.5 font-semibold ${toneClasses(toneFor("supplierLevel", s.level)).text}`}>
-                  <span className={`h-1.5 w-1.5 rounded-full ${toneClasses(toneFor("supplierLevel", s.level)).dot}`} />
-                  {s.score}%
-                </span>
-              </td>
-            </tr>
-          ))}
+          {suppliers.map((s) => {
+            const tone = toneFor("supplierLevel", s.level);
+            const text = toneClasses(tone).text;
+            return (
+              <Tr key={s.name}>
+                <Td className="whitespace-nowrap">{tr(t, s.name)}</Td>
+                <Td numeric className={text}>
+                  {s.onTime}%
+                </Td>
+                <Td numeric className={text}>
+                  {s.quality}%
+                </Td>
+                <Td numeric>
+                  <span className={`inline-flex items-center gap-1.5 font-medium ${text}`}>
+                    <StatusDot tone={tone} />
+                    {s.score}%
+                  </span>
+                </Td>
+              </Tr>
+            );
+          })}
         </tbody>
-      </table>
-    </div>
+      </Table>
+    </Panel>
   );
 }

@@ -1,70 +1,48 @@
-import { ShoppingCart, Package, Warehouse, Truck, PackageCheck, CheckCircle2, ChevronRight } from "lucide-react";
+import { ShoppingCart, Package, Warehouse, Truck, PackageCheck, ChevronRight } from "lucide-react";
 import { logisticsFlow, pendingDeliveries } from "../../data/dashboardData";
 import { useT } from "../../i18n/LanguageContext";
 import { dashboardDict, tr } from "../../i18n/dashboardDict";
+import Panel from "../ui/Panel";
 
 const icons = { ShoppingCart, Package, Warehouse, Truck, PackageCheck };
 
-
-const NODE_SIZE = 52;
-
+/**
+ * Flow stages as a horizontal sequence (mock data, audit/known-debt.md A4,
+ * shown as found). Each stage: icon, completion %, label, metric. Stages are
+ * joined by a 1px line and a chevron (mirrored in RTL); the last step is the
+ * pending-deliveries count.
+ */
 export default function LogisticsFlow() {
   const t = useT(dashboardDict);
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-      <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-6">{t.flowTitle}</h2>
-
-      <div className="flex items-start overflow-x-auto pb-2">
-        {logisticsFlow.map((step, i) => {
+    <Panel title={t.flowTitle}>
+      <ol className="flex items-start overflow-x-auto pb-1">
+        {logisticsFlow.map((step) => {
           const Icon = icons[step.icon];
-          const next = logisticsFlow[i + 1];
           return (
-            <div key={step.key} className="flex items-start">
+            <li key={step.key} className="flex items-start">
               <div className="flex w-28 shrink-0 flex-col items-center text-center">
-                <div
-                  className={`relative flex items-center justify-center rounded-full border-2 bg-white dark:bg-navy-900 border-accent`}
-                  style={{ height: NODE_SIZE, width: NODE_SIZE }}
-                >
-                  <Icon className={`h-5 w-5 text-accent-text`} />
-                  <span className="absolute -bottom-1 -end-1 flex h-4 w-4 items-center justify-center rounded-full bg-white dark:bg-navy-900">
-                    <CheckCircle2 className="h-4 w-4 text-blue-800 dark:text-blue-400" />
-                  </span>
-                </div>
-                <p className="mt-2 text-[15px] font-semibold text-slate-900 dark:text-white">{step.percent}%</p>
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-300">{tr(t, step.label)}</p>
-                <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">{tr(t, step.metric)}</p>
+                <span className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-raised">
+                  <Icon aria-hidden="true" className="h-5 w-5 text-accent-text" />
+                </span>
+                <p className="num mt-2 text-heading font-semibold text-fg">{step.percent}%</p>
+                <p className="text-meta font-medium text-fg-secondary">{tr(t, step.label)}</p>
+                <p className="mt-0.5 text-label text-fg-muted">{tr(t, step.metric)}</p>
               </div>
-
-              {next && (
-                <div className="flex items-center pt-6 w-10 shrink-0 justify-center">
-                  <div
-                    className="h-0.5 w-6"
-                    style={{ background: "var(--accent)" }}
-                  />
-                  <ChevronRight className="h-3.5 w-3.5 text-slate-300 dark:text-slate-600 -ml-1" />
-                </div>
-              )}
-            </div>
+              <span aria-hidden="true" className="flex w-8 shrink-0 items-center justify-center pt-4">
+                <span className="h-px w-4 bg-line-strong" />
+                <ChevronRight className="-ms-1 h-3.5 w-3.5 text-fg-muted rtl:rotate-180" />
+              </span>
+            </li>
           );
         })}
-
-        <div className="flex items-center pt-6 w-10 shrink-0 justify-center">
-          <div
-            className="h-0.5 w-6"
-            style={{ background: "var(--line)" }}
-          />
-          <ChevronRight className="h-3.5 w-3.5 text-slate-300 dark:text-slate-600 -ml-1" />
-        </div>
-        <div className="flex w-16 shrink-0 flex-col items-center text-center">
-          <div
-            className="flex items-center justify-center rounded-full border-2 border-dashed border-slate-300 text-sm font-bold text-slate-500 dark:border-white/20 dark:text-slate-400"
-            style={{ height: NODE_SIZE, width: NODE_SIZE }}
-          >
+        <li className="flex w-20 shrink-0 flex-col items-center text-center">
+          <span className="num flex h-10 w-10 items-center justify-center rounded-md border border-dashed border-line-strong text-body font-semibold text-fg-secondary">
             {pendingDeliveries}
-          </div>
-          <p className="mt-2 text-[11px] text-slate-400 dark:text-slate-500">{t.pendingDeliveries}</p>
-        </div>
-      </div>
-    </div>
+          </span>
+          <p className="mt-2 text-label text-fg-muted">{t.pendingDeliveries}</p>
+        </li>
+      </ol>
+    </Panel>
   );
 }

@@ -3,7 +3,11 @@ import { Check } from "lucide-react";
 import { dailyTasks } from "../../data/dashboardData";
 import { useT } from "../../i18n/LanguageContext";
 import { dashboardDict, tr } from "../../i18n/dashboardDict";
+import Panel from "../ui/Panel";
+import { StatusChip } from "../ui/Chip";
+import { cx } from "../ui/cx";
 
+// Mock data (audit/known-debt.md A7), shown as found. Ticking is local state only, as before.
 export default function TasksPanel() {
   const t = useT(dashboardDict);
   const [done, setDone] = useState({});
@@ -11,10 +15,8 @@ export default function TasksPanel() {
   const toggle = (id) => setDone((prev) => ({ ...prev, [id]: !prev[id] }));
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
-      <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">{t.tasksTitle}</h2>
-
-      <ul className="space-y-1">
+    <Panel flush title={t.tasksTitle}>
+      <ul className="divide-y divide-line-subtle">
         {dailyTasks.map((task) => {
           const checked = !!done[task.id];
           return (
@@ -31,40 +33,29 @@ export default function TasksPanel() {
                   toggle(task.id);
                 }
               }}
-              className="flex items-center gap-3 rounded-lg py-1.5 px-1 -mx-1 cursor-pointer hover:bg-slate-50 dark:hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-brand-500/40 transition-colors"
+              className="flex cursor-pointer items-center gap-3 px-4 py-2 transition-colors duration-150 hover:bg-hover"
             >
               <span
                 aria-hidden="true"
-                className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border-2 transition-colors ${
-                  checked
-                    ? "border-brand-600 bg-brand-600"
-                    : "border-slate-300 dark:border-white/20"
-                }`}
+                className={cx(
+                  "flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border",
+                  checked ? "border-accent bg-accent text-accent-fg" : "border-line-strong bg-surface"
+                )}
               >
-                {checked && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
+                {checked && <Check className="h-3 w-3" />}
               </span>
 
-              <span
-                className={`flex-1 text-sm transition-colors ${
-                  checked
-                    ? "text-slate-400 line-through dark:text-slate-500"
-                    : "text-slate-700 dark:text-slate-200"
-                }`}
-              >
+              <span className={cx("flex-1 text-body", checked ? "text-fg-muted line-through" : "text-fg")}>
                 {tr(t, task.label)}
               </span>
 
-              {task.priority === "high" && !checked && (
-                <span className="shrink-0 rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold text-red-600 dark:text-red-400">
-                  {t.highPriority}
-                </span>
-              )}
+              {task.priority === "high" && !checked && <StatusChip tone="danger">{t.highPriority}</StatusChip>}
 
-              <span className="shrink-0 text-[11px] text-slate-400 dark:text-slate-500">{task.time}</span>
+              <span className="num shrink-0 text-meta text-fg-muted">{task.time}</span>
             </li>
           );
         })}
       </ul>
-    </div>
+    </Panel>
   );
 }

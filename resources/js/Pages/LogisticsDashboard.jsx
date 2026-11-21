@@ -1,7 +1,8 @@
 import { Suspense, lazy } from "react";
 import { Deferred } from "@inertiajs/react";
 import AppLayout from "../components/layout/AppLayout";
-import KpiCard from "../components/logistics-dashboard/KpiCard";
+import KpiCard, { KpiRow } from "../components/logistics-dashboard/KpiCard";
+import Skeleton from "../components/ui/Skeleton";
 import KpiCardSkeleton from "../components/logistics-dashboard/KpiCardSkeleton";
 import RevenueKpiCard from "../components/logistics-dashboard/RevenueKpiCard";
 import TopProducts from "../components/logistics-dashboard/TopProducts";
@@ -56,33 +57,38 @@ export default function LogisticsDashboard({
     <AppLayout
       aside={
         <>
-            <Deferred
-              data="alertsFeed"
-              fallback={
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-white/[0.03] animate-pulse">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="h-3.5 w-32 rounded bg-slate-200 dark:bg-white/10" />
-                    <div className="h-3 w-12 rounded bg-slate-200 dark:bg-white/10" />
-                  </div>
-                  <div className="space-y-3">
-                    {[0, 1, 2].map((i) => (
-                      <div key={i} className="flex items-start gap-3">
-                        <div className="h-9 w-9 shrink-0 rounded-full bg-slate-200 dark:bg-white/10" />
-                        <div className="min-w-0 flex-1 space-y-1.5">
-                          <div className="h-3 w-3/4 rounded bg-slate-200 dark:bg-white/10" />
-                          <div className="h-2.5 w-1/2 rounded bg-slate-200 dark:bg-white/10" />
+          {/* Fallback = AlertsPanel's box: header, then 3 rows of 20px + 18px lines with 12px padding. */}
+          <Deferred
+            data="alertsFeed"
+            fallback={
+              <section aria-hidden="true" className="rounded-md border border-line bg-surface">
+                <header className="flex min-h-12 items-center justify-between border-b border-line-subtle px-4 py-3">
+                  <Skeleton className="h-4 w-32" />
+                  <Skeleton className="h-3 w-16" />
+                </header>
+                <ul className="divide-y divide-line-subtle">
+                  {[0, 1, 2].map((i) => (
+                    <li key={i} className="flex items-start gap-3 px-4 py-3">
+                      <Skeleton className="mt-0.5 h-4 w-4 shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex h-5 items-center">
+                          <Skeleton className="h-3 w-3/4" />
                         </div>
-                        <div className="h-2.5 w-8 shrink-0 rounded bg-slate-200 dark:bg-white/10" />
+                        <div className="flex h-4.5 items-center">
+                          <Skeleton className="h-2.5 w-1/2" />
+                        </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              }
-            >
-              <AlertsPanel alertsFeed={alertsFeed} />
-            </Deferred>
-            <TasksPanel />
-            <ShipmentsPanel />
+                      <Skeleton className="h-3 w-12 shrink-0" />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            }
+          >
+            <AlertsPanel alertsFeed={alertsFeed} />
+          </Deferred>
+          <TasksPanel />
+          <ShipmentsPanel />
         </>
       }
     >
@@ -102,24 +108,26 @@ function DashboardHome({ kpis = kpisMock, revenueKpi, narrative, demandChartData
     <>
       <PageHeader narrative={narrative} />
 
-      <Deferred
-        data="kpis"
-        fallback={
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[0, 1, 2, 3].map((i) => (
-              <KpiCardSkeleton key={i} />
+      <div className="space-y-4">
+        <Deferred
+          data="kpis"
+          fallback={
+            <KpiRow count={4}>
+              {[0, 1, 2, 3].map((i) => (
+                <KpiCardSkeleton key={i} />
+              ))}
+            </KpiRow>
+          }
+        >
+          <KpiRow count={4}>
+            {(kpis ?? []).map((kpi) => (
+              <KpiCard key={kpi.key} kpi={kpi} />
             ))}
-          </div>
-        }
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {(kpis ?? []).map((kpi) => (
-            <KpiCard key={kpi.key} kpi={kpi} />
-          ))}
-        </div>
-      </Deferred>
+          </KpiRow>
+        </Deferred>
 
-      <RevenueKpiCard revenueKpi={revenueKpi} />
+        <RevenueKpiCard revenueKpi={revenueKpi} />
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2">
@@ -153,24 +161,39 @@ function DashboardHome({ kpis = kpisMock, revenueKpi, narrative, demandChartData
   );
 }
 
+/**
+ * Title + the AI narrative (deferred). The narrative slot is a fixed three
+ * lines (60px), clamped with the full text in `title`, so its arrival never
+ * moves the KPI row below it. The name is hardcoded mock copy
+ * (audit/known-debt.md C1), shown as found.
+ */
 function PageHeader({ narrative }) {
   const t = useT(dashboardDict);
   return (
-    <div>
-      <h1 className="text-[26px] font-bold text-slate-900 dark:text-white">{t.greeting} Bahiaoui Aymen</h1>
-      <Deferred
-        data="narrative"
-        fallback={
-          <div className="mt-1 space-y-1.5 animate-pulse">
-            <div className="h-3 w-full max-w-md rounded bg-slate-200 dark:bg-white/10" />
-            <div className="h-3 w-2/3 max-w-xs rounded bg-slate-200 dark:bg-white/10" />
-          </div>
-        }
-      >
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          {narrative ?? t.overview}
-        </p>
-      </Deferred>
+    <div className="max-w-4xl">
+      <h1 className="text-title font-semibold text-fg">{t.greeting} Bahiaoui Aymen</h1>
+      <div className="mt-1 h-15">
+        <Deferred
+          data="narrative"
+          fallback={
+            <div aria-hidden="true" className="space-y-2 pt-1">
+              <Skeleton className="h-3 w-full" />
+              <Skeleton className="h-3 w-5/6" />
+              <Skeleton className="h-3 w-2/3" />
+            </div>
+          }
+        >
+          <NarrativeText text={narrative ?? t.overview} />
+        </Deferred>
+      </div>
     </div>
+  );
+}
+
+function NarrativeText({ text }) {
+  return (
+    <p title={text} className="line-clamp-3 text-body text-fg-muted">
+      {text}
+    </p>
   );
 }

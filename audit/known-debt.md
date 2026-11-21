@@ -70,3 +70,9 @@ These are not mock data. They are recorded because the redesign is forbidden to
 | D1 | `Pages/Stock.jsx:272`, `Pages/Produits.jsx:326, 329`, `Pages/FournisseurDetail.jsx:248`, `Pages/Dlc.jsx:142` | Amounts are suffixed with a hardcoded `€`. Elsewhere, server-formatted amounts use `DH`, which `dashboardDict.js` turns into `MAD` / `د.م.` in en / ar. Same product, two currencies |
 | D2 | `Pages/Auth/ForgotPassword.jsx:22, 25, 62`, `Pages/Auth/ResetPassword.jsx:29, 73, 99` | Both screens read part of their copy through `useSiteT()`, but six strings are French written directly in JSX ("Mot de passe oublié", "Indiquez votre adresse email, …", "Envoyer le lien de réinitialisation", "Réinitialiser le mot de passe" ×2, "Confirmer le mot de passe"). They stay French in en / ar |
 | D3 | `components/logistics-dashboard/TopBar.jsx:121–124`, `Footer.jsx`, `components/AuthLayout.jsx`, `Pages/Error.jsx` | Brand wordmark "INTELLIGENCE" / "LOGISTIQUE" written directly in JSX (brand name, intentionally not translated) |
+
+## E. Inert links found during the redesign (restyled as found)
+
+| # | File | What | Real target |
+|---|---|---|---|
+| E1 | `components/logistics-dashboard/TopProducts.jsx`, `SupplierTable.jsx`, `AlertsPanel.jsx`, `ShipmentsPanel.jsx`, `AiRecommendations.jsx` | "Voir tout →" links with `href="#"`: they go nowhere | Alerts → `/alertes`; suppliers → `/fournisseurs`; deliveries → `/livraisons`; top products and recommendations: no page exists. Wiring them is a behaviour change, so it is left for a follow-up |

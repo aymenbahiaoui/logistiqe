@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/extract-strings.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: 553aa6a27038111b5b86fa62a03791a2763cd402 (working tree has uncommitted changes under resources/)
+- generated at HEAD: adff04a4f4abb61ffec237f3b1cf87b9b0744fd8 (working tree has uncommitted changes under resources/)
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -33,26 +33,26 @@ Kinds:
 
 | File:line | Binding | Dictionary | Kind | Expression |
 |---|---|---|---|---|
-| components/logistics-dashboard/AiRecommendations.jsx:33 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, r.title)` |
-| components/logistics-dashboard/AiRecommendations.jsx:34 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, r.subtitle)` |
-| components/logistics-dashboard/AlertsPanel.jsx:31 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, a.title)` |
+| components/logistics-dashboard/AiRecommendations.jsx:35 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, r.title)` |
+| components/logistics-dashboard/AiRecommendations.jsx:36 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, r.subtitle)` |
+| components/logistics-dashboard/AlertsPanel.jsx:33 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, a.title)` |
 | components/logistics-dashboard/DemandChart.jsx:18 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, label)` |
 | components/logistics-dashboard/DemandChart.jsx:59 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, part)` |
-| components/logistics-dashboard/KpiCard.jsx:69 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, kpi.value)` |
-| components/logistics-dashboard/KpiCard.jsx:70 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, kpi.label)` |
-| components/logistics-dashboard/KpiCard.jsx:71 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, kpi.note)` |
-| components/logistics-dashboard/LogisticsFlow.jsx:34 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, step.label)` |
-| components/logistics-dashboard/LogisticsFlow.jsx:35 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, step.metric)` |
-| components/logistics-dashboard/RevenueKpiCard.jsx:23 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, revenueKpi.label)` |
-| components/logistics-dashboard/ShipmentsPanel.jsx:11 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, part)` |
-| components/logistics-dashboard/ShipmentsPanel.jsx:29 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, s.route)` |
-| components/logistics-dashboard/ShipmentsPanel.jsx:35 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, s.status)` |
+| components/logistics-dashboard/KpiCard.jsx:15 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, kpi.note)` |
+| components/logistics-dashboard/KpiCard.jsx:20 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, kpi.label)` |
+| components/logistics-dashboard/KpiCard.jsx:21 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, kpi.value)` |
+| components/logistics-dashboard/LogisticsFlow.jsx:29 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, step.label)` |
+| components/logistics-dashboard/LogisticsFlow.jsx:30 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, step.metric)` |
+| components/logistics-dashboard/RevenueKpiCard.jsx:20 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, revenueKpi.label)` |
+| components/logistics-dashboard/ShipmentsPanel.jsx:12 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, part)` |
+| components/logistics-dashboard/ShipmentsPanel.jsx:30 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, s.route)` |
+| components/logistics-dashboard/ShipmentsPanel.jsx:36 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, s.status)` |
 | components/logistics-dashboard/SidebarNav.jsx:276 | `t` | components/logistics-dashboard/SidebarNav.jsx#dict | computed | `t.sections[section.key]` |
 | components/logistics-dashboard/SidebarNav.jsx:284 | `t` | components/logistics-dashboard/SidebarNav.jsx#dict | computed | `t.items[item.key]` |
 | components/logistics-dashboard/StockDonut.jsx:44 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, entry.label)` |
-| components/logistics-dashboard/SupplierTable.jsx:34 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, s.name)` |
-| components/logistics-dashboard/TasksPanel.jsx:25 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, task.label)` |
-| components/logistics-dashboard/TasksPanel.jsx:54 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, task.label)` |
+| components/logistics-dashboard/SupplierTable.jsx:44 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, s.name)` |
+| components/logistics-dashboard/TasksPanel.jsx:27 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, task.label)` |
+| components/logistics-dashboard/TasksPanel.jsx:49 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, task.label)` |
 | components/logistics-dashboard/TopProducts.jsx:40 | `t` | i18n/dashboardDict.js#dashboardDict | tr | `tr(t, p.name)` |
 | Pages/Achats.jsx:158 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.montantManquantDh)` |
 | Pages/Achats.jsx:189 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.amount)` |

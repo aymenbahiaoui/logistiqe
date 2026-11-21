@@ -161,3 +161,17 @@ The landing root paints its own background (`bg-white dark:bg-navy-950`), so not
 **D49 — Series styling.** DemandChart: actual sales on chart-1 (solid), AI forecast on chart-2 (dashed). The `strokeDasharray="5 4"` value is kept byte for byte because the extractor counts it as a literal. ForecastChart: forecast demand on chart-1, estimated sales on chart-5 (slate). The pairs differ in hue and lightness, and the forecast also by dash.
 
 **D50 — Donut colours by position.** The mock dataset carries its own hex/rgba colours. The chart now takes the palette by segment order and ignores them; the data itself is untouched (known-debt A1).
+
+## Phase 7 — Dashboard
+
+**D51 — The KPI cards became one KPI row.** `KpiRow` is one bordered container with 1px dividers (`gap-px` over the line colour, which works in both directions and when the row wraps). Each `KpiCard` cell has an 11px uppercase label, a 24px tabular value, the delta with direction on its own line, and the note clamped to two lines (full text in `title`). Halo, blur, top bar, icon tile and hover lift are gone. The delta first shared the value's line, but in the narrow 1440px layout the value got truncated (`… 113` in Arabic). A truncated figure is unacceptable, so the delta moved under it. The cell height is fixed, and `KpiCardSkeleton` is the identical box. Dashboard CLS went from 0.024 to **0** in fr/ar, dark/light, 390/1440/1600px.
+
+**D52 — The AI narrative has a fixed three-line slot.** The deferred narrative arriving under the title pushed the KPI row down. Its slot is now 60px, the text clamped to three lines with the full text in `title`. This trades a little visible text on narrow screens for zero layout shift; the full narrative stays reachable on hover.
+
+**D53 — Small widget tables use a light Table primitive.** TopProducts and SupplierTable are fixed five-row widgets. They render through `components/ui/table/Table.jsx` (the same header, border, hover and number rules), not the full DataTable, whose toolbar, density and column menu would be noise in a widget.
+
+**D54 — Mock panels restyled as found.** All nine keep their mock sources (known-debt A1–A9). Their "Voir tout" links point to `#`; they were kept (wiring them would be a behaviour change) and logged as known-debt E1.
+
+**D55 — Decorative tiles removed, meaningful icons kept.** Removed: the SKU-initials badge (TopProducts), the round icon tiles (recommendations, shipments) and the KPI icon tiles. Kept as a plain 16px icon, coloured by the status vocabulary: the alert-type icon in the alerts feed.
+
+**D56 — Alert rows are one line each, full text on hover.** The title and detail lines are truncated with `title` attributes, so the three rows have a fixed height and the Deferred fallback (same structure) reserves exactly their space.
