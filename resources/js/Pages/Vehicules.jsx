@@ -1,7 +1,10 @@
 import { useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
+import { Table, Th, Td } from "../components/ui/table/Table";
+import { IconButton, labelProps } from "../components/ui/Button";
+import PageHeader from "../components/ui/PageHeader";
 import { useForm } from "@inertiajs/react";
-import { Plus } from "lucide-react";
+import { Plus, Pencil, Trash2 } from "lucide-react";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
 import { useLanguage, useT } from "../i18n/LanguageContext";
 import { commonDict } from "../i18n/pages/common";
@@ -29,13 +32,13 @@ import { vehiculesDict } from "../i18n/pages/catalog";
  * established by Produits.jsx / Fournisseurs.jsx / AlertsJournal.jsx.
  */
 const inputClass =
-  "rounded-lg border border-slate-200 bg-slate-50 py-2 px-3 text-xs text-slate-700 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:focus:border-brand-400/60 transition-colors";
+  "h-8 rounded-sm border border-line-strong bg-surface px-3 py-0 text-body text-fg placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30";
 
 const primaryButtonClass =
-  "inline-flex items-center justify-center gap-1 rounded-full bg-brand-600 hover:bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors disabled:opacity-60";
+  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent bg-accent px-3 text-body font-medium text-accent-fg transition-colors duration-150 hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-50";
 
 const secondaryButtonClass =
-  "inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors";
+  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-line-strong bg-surface px-3 text-body font-medium text-fg transition-colors duration-150 hover:bg-hover disabled:pointer-events-none disabled:opacity-50";
 
 function ChampsVehicule({ form }) {
   const t = useT(vehiculesDict);
@@ -50,7 +53,7 @@ function ChampsVehicule({ form }) {
           placeholder={c.name}
           className={`${inputClass} w-40`}
         />
-        {form.errors.nom && <p className="text-[11px] text-red-500 mt-1">{form.errors.nom}</p>}
+        {form.errors.nom && <p className="text-label text-danger mt-1">{form.errors.nom}</p>}
       </div>
       <div>
         <input
@@ -62,7 +65,7 @@ function ChampsVehicule({ form }) {
           placeholder={t.capacity}
           className={`${inputClass} w-32`}
         />
-        {form.errors.capacite && <p className="text-[11px] text-red-500 mt-1">{form.errors.capacite}</p>}
+        {form.errors.capacite && <p className="text-label text-danger mt-1">{form.errors.capacite}</p>}
       </div>
       <div>
         <input
@@ -71,7 +74,7 @@ function ChampsVehicule({ form }) {
           placeholder={t.type}
           className={`${inputClass} w-32`}
         />
-        {form.errors.type && <p className="text-[11px] text-red-500 mt-1">{form.errors.type}</p>}
+        {form.errors.type && <p className="text-label text-danger mt-1">{form.errors.type}</p>}
       </div>
       <div>
         <input
@@ -83,7 +86,7 @@ function ChampsVehicule({ form }) {
           placeholder={t.costPerKm}
           className={`${inputClass} w-32`}
         />
-        {form.errors.cout_par_km_dh && <p className="text-[11px] text-red-500 mt-1">{form.errors.cout_par_km_dh}</p>}
+        {form.errors.cout_par_km_dh && <p className="text-label text-danger mt-1">{form.errors.cout_par_km_dh}</p>}
       </div>
     </>
   );
@@ -117,13 +120,10 @@ export default function Vehicules({ vehicules }) {
           <FlashBanner />
 
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
-            </div>
+            <PageHeader title={t.title} description={t.subtitle} />
             <button
               onClick={() => setAjoutOuvert((o) => !o)}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-60 shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-4 py-2 text-meta font-semibold text-accent-fg transition-colors disabled:opacity-60 shrink-0"
             >
               <Plus className="h-3.5 w-3.5" />
               {t.add}
@@ -131,11 +131,11 @@ export default function Vehicules({ vehicules }) {
           </div>
 
           {ajoutOuvert && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">{t.newVehicle}</h2>
+            <div className="rounded-md border border-line bg-surface p-4">
+              <h2 className="text-heading font-semibold text-fg mb-3">{t.newVehicle}</h2>
               <form onSubmit={soumettreAjout} className="flex flex-wrap items-start gap-2">
                 <ChampsVehicule form={ajoutForm} />
-                <div className="flex gap-2 pt-0.5">
+                <div className="flex gap-2 pt-1">
                   <button type="submit" disabled={ajoutForm.processing} className={primaryButtonClass}>
                     {c.create}
                   </button>
@@ -147,16 +147,16 @@ export default function Vehicules({ vehicules }) {
             </div>
           )}
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.fleet}</h2>
+          <div className="rounded-md border border-line bg-surface p-4">
+            <h2 className="text-heading font-semibold text-fg mb-4">{t.fleet}</h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <Table inset>
                 <thead>
-                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">{t.vehicle}</th>
-                    <th className="pb-2 font-medium text-end">{t.capacity}</th>
-                    <th className="pb-2 font-medium">{t.type}</th>
-                    <th className="pb-2 font-medium text-end">{c.actions}</th>
+                  <tr>
+                    <Th>{t.vehicle}</Th>
+                    <Th align="end">{t.capacity}</Th>
+                    <Th>{t.type}</Th>
+                    <Th align="end">{c.actions}</Th>
                   </tr>
                 </thead>
                 <tbody>
@@ -165,13 +165,13 @@ export default function Vehicules({ vehicules }) {
                   ))}
                   {vehicules.length === 0 && (
                     <tr>
-                      <td colSpan={4} className="py-10 text-center text-slate-400 dark:text-slate-500">
+                      <Td colSpan={4} className="py-10 text-center text-fg-muted">
                         {t.empty}
-                      </td>
+                      </Td>
                     </tr>
                   )}
                 </tbody>
-              </table>
+              </Table>
             </div>
           </div>
         </AppLayout>
@@ -210,11 +210,11 @@ function VehiculeRow({ vehicule }) {
 
   if (modifierOuvert) {
     return (
-      <tr className="border-t border-slate-100 dark:border-white/5">
-        <td colSpan={4} className="py-3">
+      <tr className="">
+        <Td colSpan={4} className="py-3">
           <form onSubmit={soumettreModifier} className="flex flex-wrap items-start gap-2">
             <ChampsVehicule form={editForm} />
-            <div className="flex gap-2 pt-0.5">
+            <div className="flex gap-2 pt-1">
               <button type="submit" disabled={editForm.processing} className={primaryButtonClass}>
                 {c.save}
               </button>
@@ -223,28 +223,28 @@ function VehiculeRow({ vehicule }) {
               </button>
             </div>
           </form>
-        </td>
+        </Td>
       </tr>
     );
   }
 
   return (
-    <tr className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100">
-      <td className="py-2.5 text-slate-700 dark:text-slate-200 font-medium whitespace-nowrap">{vehicule.nom}</td>
-      <td className="py-2.5 text-end text-slate-500 dark:text-slate-400 whitespace-nowrap">
+    <tr className="hover:bg-hover transition-colors duration-150">
+      <Td className="text-fg-secondary font-medium whitespace-nowrap">{vehicule.nom}</Td>
+      <Td className="text-end text-fg-muted whitespace-nowrap">
         {vehicule.capacite.toLocaleString(locale)}
-      </td>
-      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{vehicule.type}</td>
-      <td className="py-2.5 text-end">
+      </Td>
+      <Td className="text-fg-muted whitespace-nowrap">{vehicule.type}</Td>
+      <Td className="text-end">
         <div className="flex justify-end gap-2">
-          <button onClick={() => setModifierOuvert(true)} className={secondaryButtonClass}>
-            {c.edit}
-          </button>
-          <button onClick={supprimer} disabled={deleteForm.processing} className={secondaryButtonClass}>
-            {c.delete}
-          </button>
+          <IconButton size="sm" variant="ghost" onClick={() => setModifierOuvert(true)} {...labelProps(c.edit)}>
+            <Pencil className="h-4 w-4" />
+          </IconButton>
+          <IconButton size="sm" variant="ghost" onClick={supprimer} disabled={deleteForm.processing} {...labelProps(c.delete)} className="hover:text-danger">
+            <Trash2 className="h-4 w-4" />
+          </IconButton>
         </div>
-      </td>
+      </Td>
     </tr>
   );
 }
