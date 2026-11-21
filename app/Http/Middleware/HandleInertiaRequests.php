@@ -84,6 +84,10 @@ class HandleInertiaRequests extends Middleware
             // on every page without each Page component knowing about it —
             // see resources/js/app.jsx's `resolve` wrapper.
             'supportSession' => $request->session()->get('support_session'),
+            // Gates environment-only UI such as the demo-account hint on
+            // resources/js/Pages/Auth/Login.jsx, which must never render in
+            // production (audit/SECURITY.md, item C6).
+            'appEnv' => config('app.env'),
         ];
     }
 
