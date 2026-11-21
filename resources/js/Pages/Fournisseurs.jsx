@@ -1,7 +1,11 @@
 import { useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
+import { Table, Th, Td } from "../components/ui/table/Table";
+import { chipClass } from "../components/ui/status";
+import { IconButton, labelProps } from "../components/ui/Button";
+import PageHeader from "../components/ui/PageHeader";
 import { useForm, Link } from "@inertiajs/react";
-import { Plus } from "lucide-react";
+import { Plus, Pencil, Trash2 } from "lucide-react";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
 import { useT } from "../i18n/LanguageContext";
 import { commonDict } from "../i18n/pages/common";
@@ -31,13 +35,13 @@ import { fournisseursDict } from "../i18n/pages/ops";
  * component exists anywhere else in this codebase to reuse.
  */
 const inputClass =
-  "rounded-lg border border-slate-200 bg-slate-50 py-2 px-3 text-xs text-slate-700 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:focus:border-brand-400/60 transition-colors";
+  "h-8 rounded-sm border border-line-strong bg-surface px-3 py-0 text-body text-fg placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30";
 
 const primaryButtonClass =
-  "inline-flex items-center justify-center gap-1 rounded-full bg-brand-600 hover:bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors disabled:opacity-60";
+  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent bg-accent px-3 text-body font-medium text-accent-fg transition-colors duration-150 hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-50";
 
 const secondaryButtonClass =
-  "inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors";
+  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-line-strong bg-surface px-3 text-body font-medium text-fg transition-colors duration-150 hover:bg-hover disabled:pointer-events-none disabled:opacity-50";
 
 export default function Fournisseurs({ fournisseurs }) {
   const [ajoutOuvert, setAjoutOuvert] = useState(false);
@@ -70,13 +74,10 @@ export default function Fournisseurs({ fournisseurs }) {
           <FlashBanner />
 
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
-            </div>
+            <PageHeader title={t.title} description={t.subtitle} />
             <button
               onClick={() => setAjoutOuvert((o) => !o)}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-60 shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent hover:bg-accent-hover px-4 py-2 text-meta font-semibold text-accent-fg transition-colors disabled:opacity-60 shrink-0"
             >
               <Plus className="h-3.5 w-3.5" />
               {t.add}
@@ -84,8 +85,8 @@ export default function Fournisseurs({ fournisseurs }) {
           </div>
 
           {ajoutOuvert && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">{t.newSupplier}</h2>
+            <div className="rounded-md border border-line bg-surface p-4">
+              <h2 className="text-heading font-semibold text-fg mb-3">{t.newSupplier}</h2>
               <form onSubmit={soumettreAjout} className="flex flex-wrap items-start gap-2">
                 <div>
                   <input
@@ -94,7 +95,7 @@ export default function Fournisseurs({ fournisseurs }) {
                     placeholder={c.name}
                     className={inputClass}
                   />
-                  {ajoutForm.errors.nom && <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.nom}</p>}
+                  {ajoutForm.errors.nom && <p className="text-label text-danger mt-1">{ajoutForm.errors.nom}</p>}
                 </div>
                 <div>
                   <input
@@ -103,7 +104,7 @@ export default function Fournisseurs({ fournisseurs }) {
                     placeholder={t.contact}
                     className={inputClass}
                   />
-                  {ajoutForm.errors.contact && <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.contact}</p>}
+                  {ajoutForm.errors.contact && <p className="text-label text-danger mt-1">{ajoutForm.errors.contact}</p>}
                 </div>
                 <div>
                   <input
@@ -115,7 +116,7 @@ export default function Fournisseurs({ fournisseurs }) {
                     className={`${inputClass} w-44`}
                   />
                   {ajoutForm.errors.delai_annonce_jours && (
-                    <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.delai_annonce_jours}</p>
+                    <p className="text-label text-danger mt-1">{ajoutForm.errors.delai_annonce_jours}</p>
                   )}
                 </div>
                 <div>
@@ -126,7 +127,7 @@ export default function Fournisseurs({ fournisseurs }) {
                     className={`${inputClass} w-48`}
                   />
                   {ajoutForm.errors.conditions_paiement && (
-                    <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.conditions_paiement}</p>
+                    <p className="text-label text-danger mt-1">{ajoutForm.errors.conditions_paiement}</p>
                   )}
                 </div>
                 <div>
@@ -139,7 +140,7 @@ export default function Fournisseurs({ fournisseurs }) {
                     className={`${inputClass} w-48`}
                   />
                   {ajoutForm.errors.montant_minimum_commande && (
-                    <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.montant_minimum_commande}</p>
+                    <p className="text-label text-danger mt-1">{ajoutForm.errors.montant_minimum_commande}</p>
                   )}
                 </div>
                 <div>
@@ -152,7 +153,7 @@ export default function Fournisseurs({ fournisseurs }) {
                     className={`${inputClass} w-52`}
                   />
                   {ajoutForm.errors.quantite_minimum_commande && (
-                    <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.quantite_minimum_commande}</p>
+                    <p className="text-label text-danger mt-1">{ajoutForm.errors.quantite_minimum_commande}</p>
                   )}
                 </div>
                 <div>
@@ -165,10 +166,10 @@ export default function Fournisseurs({ fournisseurs }) {
                     className={`${inputClass} w-44`}
                   />
                   {ajoutForm.errors.franco_de_port_dh && (
-                    <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.franco_de_port_dh}</p>
+                    <p className="text-label text-danger mt-1">{ajoutForm.errors.franco_de_port_dh}</p>
                   )}
                 </div>
-                <div className="flex gap-2 pt-0.5">
+                <div className="flex gap-2 pt-1">
                   <button type="submit" disabled={ajoutForm.processing} className={primaryButtonClass}>
                     {c.create}
                   </button>
@@ -180,18 +181,18 @@ export default function Fournisseurs({ fournisseurs }) {
             </div>
           )}
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.directory}</h2>
+          <div className="rounded-md border border-line bg-surface p-4">
+            <h2 className="text-heading font-semibold text-fg mb-4">{t.directory}</h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <Table inset>
                 <thead>
-                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">{c.supplier}</th>
-                    <th className="pb-2 font-medium">{t.contact}</th>
-                    <th className="pb-2 font-medium text-end">{t.leadTime}</th>
-                    <th className="pb-2 font-medium">{t.payment}</th>
-                    <th className="pb-2 font-medium text-end">{c.status}</th>
-                    <th className="pb-2 font-medium text-end">{c.actions}</th>
+                  <tr>
+                    <Th>{c.supplier}</Th>
+                    <Th>{t.contact}</Th>
+                    <Th align="end">{t.leadTime}</Th>
+                    <Th>{t.payment}</Th>
+                    <Th align="end">{c.status}</Th>
+                    <Th align="end">{c.actions}</Th>
                   </tr>
                 </thead>
                 <tbody>
@@ -200,13 +201,13 @@ export default function Fournisseurs({ fournisseurs }) {
                   ))}
                   {fournisseurs.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="py-10 text-center text-slate-400 dark:text-slate-500">
+                      <Td colSpan={6} className="py-10 text-center text-fg-muted">
                         {t.empty}
-                      </td>
+                      </Td>
                     </tr>
                   )}
                 </tbody>
-              </table>
+              </Table>
             </div>
           </div>
         </AppLayout>
@@ -248,8 +249,8 @@ function FournisseurRow({ fournisseur }) {
 
   if (modifierOuvert) {
     return (
-      <tr className="border-t border-slate-100 dark:border-white/5">
-        <td colSpan={6} className="py-3">
+      <tr className="">
+        <Td colSpan={6} className="py-3">
           <form onSubmit={soumettreModifier} className="flex flex-wrap items-start gap-2">
             <div>
               <input
@@ -258,7 +259,7 @@ function FournisseurRow({ fournisseur }) {
                 placeholder={c.name}
                 className={inputClass}
               />
-              {editForm.errors.nom && <p className="text-[11px] text-red-500 mt-1">{editForm.errors.nom}</p>}
+              {editForm.errors.nom && <p className="text-label text-danger mt-1">{editForm.errors.nom}</p>}
             </div>
             <div>
               <input
@@ -267,7 +268,7 @@ function FournisseurRow({ fournisseur }) {
                 placeholder={t.contact}
                 className={inputClass}
               />
-              {editForm.errors.contact && <p className="text-[11px] text-red-500 mt-1">{editForm.errors.contact}</p>}
+              {editForm.errors.contact && <p className="text-label text-danger mt-1">{editForm.errors.contact}</p>}
             </div>
             <div>
               <input
@@ -279,7 +280,7 @@ function FournisseurRow({ fournisseur }) {
                 className={`${inputClass} w-44`}
               />
               {editForm.errors.delai_annonce_jours && (
-                <p className="text-[11px] text-red-500 mt-1">{editForm.errors.delai_annonce_jours}</p>
+                <p className="text-label text-danger mt-1">{editForm.errors.delai_annonce_jours}</p>
               )}
             </div>
             <div>
@@ -290,7 +291,7 @@ function FournisseurRow({ fournisseur }) {
                 className={`${inputClass} w-48`}
               />
               {editForm.errors.conditions_paiement && (
-                <p className="text-[11px] text-red-500 mt-1">{editForm.errors.conditions_paiement}</p>
+                <p className="text-label text-danger mt-1">{editForm.errors.conditions_paiement}</p>
               )}
             </div>
             <div>
@@ -303,7 +304,7 @@ function FournisseurRow({ fournisseur }) {
                 className={`${inputClass} w-48`}
               />
               {editForm.errors.montant_minimum_commande && (
-                <p className="text-[11px] text-red-500 mt-1">{editForm.errors.montant_minimum_commande}</p>
+                <p className="text-label text-danger mt-1">{editForm.errors.montant_minimum_commande}</p>
               )}
             </div>
             <div>
@@ -316,7 +317,7 @@ function FournisseurRow({ fournisseur }) {
                 className={`${inputClass} w-52`}
               />
               {editForm.errors.quantite_minimum_commande && (
-                <p className="text-[11px] text-red-500 mt-1">{editForm.errors.quantite_minimum_commande}</p>
+                <p className="text-label text-danger mt-1">{editForm.errors.quantite_minimum_commande}</p>
               )}
             </div>
             <div>
@@ -329,19 +330,19 @@ function FournisseurRow({ fournisseur }) {
                 className={`${inputClass} w-44`}
               />
               {editForm.errors.franco_de_port_dh && (
-                <p className="text-[11px] text-red-500 mt-1">{editForm.errors.franco_de_port_dh}</p>
+                <p className="text-label text-danger mt-1">{editForm.errors.franco_de_port_dh}</p>
               )}
             </div>
-            <label className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 pt-2">
+            <label className="flex items-center gap-2 text-meta text-fg-secondary pt-2">
               <input
                 type="checkbox"
                 checked={editForm.data.actif}
                 onChange={(e) => editForm.setData("actif", e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 accent-brand-600 dark:border-white/20"
+                className="h-3.5 w-3.5 rounded-sm border-line-strong text-accent"
               />
               {t.active}
             </label>
-            <div className="flex gap-2 pt-0.5">
+            <div className="flex gap-2 pt-1">
               <button type="submit" disabled={editForm.processing} className={primaryButtonClass}>
                 {c.save}
               </button>
@@ -350,45 +351,41 @@ function FournisseurRow({ fournisseur }) {
               </button>
             </div>
           </form>
-        </td>
+        </Td>
       </tr>
     );
   }
 
   return (
-    <tr className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100">
-      <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{fournisseur.nom}</td>
-      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{fournisseur.contact || "—"}</td>
-      <td className="py-2.5 text-end text-slate-500 dark:text-slate-400 whitespace-nowrap">
+    <tr className="hover:bg-hover transition-colors duration-150">
+      <Td className="text-fg-secondary whitespace-nowrap">{fournisseur.nom}</Td>
+      <Td className="text-fg-muted whitespace-nowrap">{fournisseur.contact || "—"}</Td>
+      <Td className="text-end text-fg-muted whitespace-nowrap">
         {fournisseur.delaiAnnonceJours} {t.days}
-      </td>
-      <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+      </Td>
+      <Td className="text-fg-muted whitespace-nowrap">
         {fournisseur.conditionsPaiement || "—"}
-      </td>
-      <td className="py-2.5 text-end">
+      </Td>
+      <Td className="text-end">
         <span
-          className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${
-            fournisseur.actif
-              ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-              : "bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300"
-          }`}
+          className={chipClass(fournisseur.actif ? "success" : "neutral")}
         >
           {fournisseur.actif ? t.active : t.inactive}
         </span>
-      </td>
-      <td className="py-2.5 text-end">
+      </Td>
+      <Td className="text-end">
         <div className="flex justify-end gap-2">
           <Link href={route("fournisseurs.show", fournisseur.id)} className={secondaryButtonClass}>
             {t.view}
           </Link>
-          <button onClick={() => setModifierOuvert(true)} className={secondaryButtonClass}>
-            {c.edit}
-          </button>
-          <button onClick={supprimer} disabled={deleteForm.processing} className={secondaryButtonClass}>
-            {c.delete}
-          </button>
+          <IconButton size="sm" variant="ghost" onClick={() => setModifierOuvert(true)} {...labelProps(c.edit)}>
+            <Pencil className="h-4 w-4" />
+          </IconButton>
+          <IconButton size="sm" variant="ghost" onClick={supprimer} disabled={deleteForm.processing} {...labelProps(c.delete)} className="hover:text-danger">
+            <Trash2 className="h-4 w-4" />
+          </IconButton>
         </div>
-      </td>
+      </Td>
     </tr>
   );
 }
