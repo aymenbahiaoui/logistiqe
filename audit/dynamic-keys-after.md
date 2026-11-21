@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/extract-strings.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: 0cda5391743e43efef9fe94bfb06854fe9b7d38f (working tree has uncommitted changes under resources/)
+- generated at HEAD: 12673295460ccb2da52358ffe0aaffdaaf19e0db (working tree has uncommitted changes under resources/)
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -58,9 +58,9 @@ Kinds:
 | Pages/Achats.jsx:189 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.amount)` |
 | Pages/Achats.jsx:197 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, po.montantManquantDh)` |
 | Pages/Achats.jsx:205 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, purchaseOrderStatusLabels[po.status])` |
-| Pages/AlertsJournal.jsx:105 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.label)` |
-| Pages/AlertsJournal.jsx:124 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, n.label)` |
-| Pages/AlertsJournal.jsx:214 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, alerte.statutLabel)` |
+| Pages/AlertsJournal.jsx:111 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, s.label)` |
+| Pages/AlertsJournal.jsx:130 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, n.label)` |
+| Pages/AlertsJournal.jsx:218 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, alerte.statutLabel)` |
 | Pages/Analyses.jsx:110 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, insight.title)` |
 | Pages/Analyses.jsx:111 | `common` | i18n/dashboardDict.js#dashboardDict | tr | `tr(common, insight.subtitle)` |
 | Pages/Dlc.jsx:113 | `d` | i18n/dashboardDict.js#dashboardDict | tr | `tr(d, dlcEscalationLabels[lot.niveauEscalade])` |

@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/measure-debt.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: 0cda5391743e43efef9fe94bfb06854fe9b7d38f (working tree has uncommitted changes under resources/)
+- generated at HEAD: 12673295460ccb2da52358ffe0aaffdaaf19e0db (working tree has uncommitted changes under resources/)
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -15,9 +15,9 @@
 |---|---|---|---|---|
 | Font sizes (distinct) | 16 | 16 | 12 | 6 |
 | Border radii (distinct) | 9 | 9 | 7 | 3 (4 / 6 / 8 px) |
-| `rounded-full` | 184 | 82 | 71 | avatars and status dots only |
-| `rounded-2xl` | 101 | 44 | 31 | 0 |
-| `rounded-xl` | 61 | 32 | 22 | 0 |
+| `rounded-full` | 184 | 71 | 71 | avatars and status dots only |
+| `rounded-2xl` | 101 | 43 | 31 | 0 |
+| `rounded-xl` | 61 | 31 | 22 | 0 |
 | Grey shades (distinct colour values) | 34 ¹ | 31 | 25 | 11 neutral token steps |
 | Hues (distinct families) | — | 10 | 5 | 1 accent + 5 semantic |
 | Hues (distinct shade values) | 69 ¹ | 66 | 58 | — |
@@ -25,7 +25,7 @@
 | Hex colours in app.blade.php | — | 0 | — | 0 |
 | Inline `style={…}` | 23 | 6 | 8 | 0 except runtime-computed (listed) |
 | Arbitrary px values (distinct) | 19 | 7 | 4 | 0 |
-| Arbitrary px values (occurrences) | — | 131 | 27 | 0 |
+| Arbitrary px values (occurrences) | — | 119 | 27 | 0 |
 | Shadow utilities (occurrences) | 75 ² | 13 | 43 | overlays and sticky headers only |
 | Shadow utilities (distinct) | — | 4 | 8 | 2 tokens |
 | Blur utilities | 9 ² | 4 | 3 | 0 |
@@ -34,7 +34,7 @@
 | App shell copies (files importing SidebarNav) | 20 | 1 | 0 | 1 shared AppLayout |
 | Local colour maps (status / level / tone, any name) | per page | 0 | 16 | 0 outside the shared status module |
 | `<table>` elements | 34 ² | 18 | 12 | all via shared table primitives |
-| Primary button class strings (accent bg + white text) | ~95 ³ | 33 | 13 | 1 Button primitive |
+| Primary button class strings (accent bg + white text) | ~95 ³ | 29 | 13 | 1 Button primitive |
 
 ¹ Phase 1 counted `prefix-colour` pairs (`text-slate-500` and `bg-slate-500` as two); this table counts distinct colour values regardless of utility prefix, which is what the token-step target means.  
 ² Phase 1 used a regex over raw source text, including comments and docblocks; these counts read string contents only.  
@@ -44,8 +44,8 @@ Additional metrics (no Phase 1 figure):
 
 | Metric | In scope | Excluded | Target |
 |---|---|---|---|
-| Off-scale spacing utilities (occurrences) | 206 | 147 | 0 (4px scale) |
-| Off-scale spacing utilities (distinct) | 22 | 24 | 0 |
+| Off-scale spacing utilities (occurrences) | 198 | 147 | 0 (4px scale) |
+| Off-scale spacing utilities (distinct) | 23 | 24 | 0 |
 | Numeric `fontSize` props (charts, distinct) | 1 | 1 | within the 6 type sizes |
 | framer-motion imports | 1 | 21 | 0 in scope; landing keeps it |
 
@@ -61,19 +61,19 @@ Additional metrics (no Phase 1 figure):
 
 ## In-scope detail
 
-**Font sizes:** `text-sm` 147 · `text-xs` 106 · `text-[11px]` 89 · `text-body` 39 · `text-meta` 38 · `text-[22px]` 21 · `text-label` 15 · `text-[13px]` 9 · `text-2xl` 8 · `text-lg` 8 · `text-[10px]` 6 · `text-3xl` 5 · `text-heading` 4 · `text-[12px]` 3 · `text-display` 2 · `text-title` 2
+**Font sizes:** `text-sm` 145 · `text-xs` 94 · `text-[11px]` 84 · `text-body` 48 · `text-meta` 45 · `text-[22px]` 20 · `text-label` 18 · `text-2xl` 8 · `text-lg` 8 · `text-[13px]` 7 · `text-3xl` 5 · `text-heading` 4 · `text-[12px]` 3 · `text-[10px]` 2 · `text-display` 2 · `text-title` 2
 
-**Radii:** `full` 82 · `2xl` 44 · `sm` 32 · `xl` 32 · `lg` 23 · `md` 14 · `DEFAULT` 11 · `3xl` 2 · `none` 1
+**Radii:** `full` 71 · `2xl` 43 · `sm` 37 · `xl` 31 · `lg` 20 · `md` 14 · `DEFAULT` 11 · `3xl` 2 · `none` 1
 
-**Grey values:** `slate-400` 206 · `slate-500` 203 · `white` 193 · `slate-200` 133 · `white/10` 115 · `slate-900` 110 · `white/5` 72 · `fg-muted` 64 · `slate-100` 64 · `fg` 54 · `slate-300` 46 · `white/[0.03]` 44 · `slate-50` 40 · `line` 39 · `slate-600` 36 · `slate-700` 35 · `fg-secondary` 28 · `line-subtle` 26 · `hover` 24 · `surface` 22 · `raised` 14 · `white/[0.04]` 12 · `line-strong` 9 · `black` 8 · `navy-950` 6 · `white/20` 6 · `slate-800` 4 · `canvas` 3 · `pressed` 1 · `white/15` 1 · `white/40` 1
+**Grey values:** `slate-400` 193 · `slate-500` 190 · `white` 183 · `slate-200` 127 · `white/10` 110 · `slate-900` 107 · `fg-muted` 74 · `white/5` 65 · `fg` 61 · `slate-100` 59 · `slate-300` 43 · `white/[0.03]` 43 · `line` 40 · `slate-50` 38 · `slate-700` 34 · `slate-600` 33 · `fg-secondary` 31 · `line-subtle` 29 · `hover` 27 · `surface` 26 · `raised` 14 · `line-strong` 13 · `white/[0.04]` 12 · `black` 8 · `navy-950` 6 · `white/20` 6 · `slate-800` 4 · `canvas` 3 · `pressed` 1 · `white/15` 1 · `white/40` 1
 
-**Hue families:** `brand` 193 · `red` 111 · `emerald` 38 · `accent` 27 · `amber` 26 · `blue` 21 · `danger` 18 · `success` 10 · `warning` 10 · `info` 8
+**Hue families:** `brand` 177 · `red` 109 · `accent` 36 · `emerald` 32 · `amber` 22 · `blue` 21 · `danger` 20 · `success` 11 · `warning` 10 · `info` 8
 
-**Hue values:** `brand-600` 57 · `red-500` 40 · `brand-400` 35 · `brand-500` 30 · `red-600` 22 · `red-400` 21 · `brand-400/60` 18 · `brand-300` 15 · `brand-700` 12 · `danger` 12 · `accent` 11 · `brand-500/20` 9 · `accent-text` 7 · `blue-800` 7 · `emerald-100` 7 · `emerald-300` 7 · `emerald-500/15` 7 · `emerald-700` 7 · `amber-400` 6 · `amber-600` 6 · `success` 6 · `warning` 6 · `brand-500/40` 5 · `red-300` 5 · `red-700` 5 · `accent-fg` 4 · `accent-subtle` 4 · `amber-500/15` 4 · `blue-400` 4 · `brand-600/15` 4 · `emerald-400` 4 · `emerald-600` 4 · `info` 4 · `red-100` 4 · `red-500/15` 4 · `amber-100` 3 · `amber-300` 3 · `amber-700` 3 · `blue-800/15` 3 · `danger-line` 3 · `danger-subtle` 3 · `red-50` 3 · `red-500/10` 3 · `blue-800/30` 2 · `blue-800/50` 2 · `blue-800/70` 2 · `brand-600/10` 2 · `emerald-500` 2 · `info-line` 2 · `info-subtle` 2 · `red-200` 2 · `success-line` 2 · `success-subtle` 2 · `warning-line` 2 · `warning-subtle` 2 · `accent-hover` 1 · `amber-500` 1 · `blue-900` 1 · `brand-200` 1 · `brand-400/10` 1 · `brand-50` 1 · `brand-500/10` 1 · `brand-500/15` 1 · `brand-600/20` 1 · `red-500/20` 1 · `red-500/30` 1
+**Hue values:** `brand-600` 52 · `red-500` 38 · `brand-400` 32 · `brand-500` 27 · `red-600` 22 · `red-400` 21 · `brand-400/60` 17 · `brand-300` 15 · `accent` 14 · `danger` 14 · `brand-700` 10 · `accent-text` 9 · `brand-500/20` 9 · `blue-800` 7 · `success` 7 · `accent-subtle` 6 · `amber-400` 6 · `amber-600` 6 · `emerald-100` 6 · `emerald-300` 6 · `emerald-500/15` 6 · `emerald-700` 6 · `warning` 6 · `accent-fg` 5 · `brand-500/40` 5 · `red-300` 5 · `red-700` 5 · `blue-400` 4 · `emerald-400` 4 · `info` 4 · `red-100` 4 · `red-500/15` 4 · `amber-500/15` 3 · `blue-800/15` 3 · `danger-line` 3 · `danger-subtle` 3 · `emerald-600` 3 · `red-50` 3 · `red-500/10` 3 · `accent-hover` 2 · `amber-100` 2 · `amber-300` 2 · `amber-700` 2 · `blue-800/30` 2 · `blue-800/50` 2 · `blue-800/70` 2 · `brand-600/10` 2 · `brand-600/15` 2 · `info-line` 2 · `info-subtle` 2 · `red-200` 2 · `success-line` 2 · `success-subtle` 2 · `warning-line` 2 · `warning-subtle` 2 · `amber-500` 1 · `blue-900` 1 · `brand-200` 1 · `brand-400/10` 1 · `brand-50` 1 · `brand-500/10` 1 · `brand-500/15` 1 · `brand-600/20` 1 · `emerald-500` 1 · `red-500/20` 1 · `red-500/30` 1
 
-**Arbitrary px:** `[11px]` 89 · `[22px]` 21 · `[13px]` 9 · `[10px]` 6 · `[12px]` 3 · `[140px]` 2 · `[420px]` 1
+**Arbitrary px:** `[11px]` 84 · `[22px]` 20 · `[13px]` 7 · `[12px]` 3 · `[10px]` 2 · `[140px]` 2 · `[420px]` 1
 
-**Off-scale spacing:** `py-2.5` 83 · `py-1.5` 32 · `gap-1.5` 21 · `mt-0.5` 13 · `mb-1.5` 11 · `pt-0.5` 10 · `mt-1.5` 8 · `px-2.5` 6 · `py-0.5` 4 · `px-1.5` 3 · `gap-0.5` 2 · `px-3.5` 2 · `space-y-1.5` 2 · `end-2.5` 1 · `gap-px` 1 · `left-24` 1 · `mb-px` 1 · `pe-16` 1 · `px-0.5` 1 · `right-24` 1 · `space-y-px` 1 · `top-24` 1
+**Off-scale spacing:** `py-2.5` 83 · `py-1.5` 24 · `gap-1.5` 23 · `mb-1.5` 11 · `mt-0.5` 10 · `pt-0.5` 10 · `mt-1.5` 8 · `px-2.5` 6 · `ms-7` 4 · `px-1.5` 3 · `gap-0.5` 2 · `px-3.5` 2 · `space-y-1.5` 2 · `end-2.5` 1 · `gap-px` 1 · `left-24` 1 · `mb-px` 1 · `pe-16` 1 · `px-0.5` 1 · `py-0.5` 1 · `right-24` 1 · `space-y-px` 1 · `top-24` 1
 
 **Chart fontSize values:** `11` 1
 

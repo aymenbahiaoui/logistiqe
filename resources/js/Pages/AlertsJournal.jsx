@@ -1,5 +1,8 @@
 import { useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
+import PageHeader from "../components/ui/PageHeader";
+import Panel from "../components/ui/Panel";
+import Select from "../components/ui/Select";
 import { chipClass, iconClass, toneClasses, toneFor, toneForColor } from "../components/ui/status";
 import { router, useForm, usePage } from "@inertiajs/react";
 import { AlertOctagon, AlertTriangle, Info, ChevronDown, ChevronUp, ShieldCheck } from "lucide-react";
@@ -42,8 +45,12 @@ const niveauIcon = {
 };
 
 
+// Shared button looks (same classes as components/ui/Button, size sm).
+const BUTTON_PRIMARY = "inline-flex h-8 items-center justify-center gap-1.5 rounded-sm border border-transparent bg-accent px-3 text-body font-medium text-accent-fg transition-colors duration-150 hover:bg-accent-hover disabled:opacity-50";
+const BUTTON_SECONDARY = "inline-flex h-8 items-center justify-center gap-1.5 rounded-sm border border-line-strong bg-surface px-3 text-body font-medium text-fg transition-colors duration-150 hover:bg-hover disabled:opacity-50";
+
 const inputClass =
-  "rounded-lg border border-slate-200 bg-slate-50 py-2 px-3 text-xs text-slate-700 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:focus:border-brand-400/60 transition-colors";
+  "h-8 rounded-sm border border-line-strong bg-surface py-0 px-3 text-body text-fg transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30";
 
 // Phase 2 §5 "niveaux d'autorisation" — UI-only hint mirroring
 // App\Services\Commercial\AutorisationPolicy's role ranking, so the
@@ -74,20 +81,18 @@ export default function AlertsJournal({ alertes, filtres, filtreOptions }) {
 
   return (
     <AppLayout>
-          <div>
-            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
-          </div>
+          <PageHeader title={t.title} description={t.subtitle} />
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <div className="flex flex-col lg:flex-row lg:items-center gap-3 mb-4">
-              <div className="flex flex-wrap rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/5 p-1 text-xs font-medium w-fit">
+          <Panel flush>
+            <div className="flex min-h-11 flex-wrap items-center gap-2 border-b border-line-subtle px-4 py-2">
+              <div role="group" className="inline-flex max-w-full flex-wrap overflow-hidden rounded-sm border border-line-strong bg-surface">
                 <button
                   onClick={() => appliquerFiltre("statut", "")}
-                  className={`rounded-lg px-3 py-1.5 transition-colors ${
+                  aria-pressed={!filtres.statut}
+                  className={`inline-flex h-8 items-center px-3 text-body transition-colors duration-150 ${
                     !filtres.statut
-                      ? "bg-brand-600 text-white"
-                      : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                      ? "bg-accent-subtle font-medium text-accent-text"
+                      : "text-fg-secondary hover:bg-hover hover:text-fg"
                   }`}
                 >
                   {t.allF}
@@ -96,10 +101,11 @@ export default function AlertsJournal({ alertes, filtres, filtreOptions }) {
                   <button
                     key={s.value}
                     onClick={() => appliquerFiltre("statut", s.value)}
-                    className={`rounded-lg px-3 py-1.5 transition-colors whitespace-nowrap ${
+                    aria-pressed={filtres.statut === s.value}
+                    className={`inline-flex h-8 items-center whitespace-nowrap border-s border-line px-3 text-body transition-colors duration-150 ${
                       filtres.statut === s.value
-                        ? "bg-brand-600 text-white"
-                        : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                        ? "bg-accent-subtle font-medium text-accent-text"
+                        : "text-fg-secondary hover:bg-hover hover:text-fg"
                     }`}
                   >
                     {tr(d, s.label)}
@@ -107,24 +113,24 @@ export default function AlertsJournal({ alertes, filtres, filtreOptions }) {
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-2 lg:ms-auto items-center">
-                <select value={filtres.agent || ""} onChange={(e) => appliquerFiltre("agent", e.target.value)} className={inputClass}>
+              <div className="flex flex-wrap items-center gap-2 lg:ms-auto">
+                <Select size="sm" wrapperClassName="w-44" value={filtres.agent || ""} onChange={(e) => appliquerFiltre("agent", e.target.value)}>
                   <option value="">{t.allAgents}</option>
                   {filtreOptions.agents.map((a) => (
                     <option key={a} value={a}>
                       {a}
                     </option>
                   ))}
-                </select>
+                </Select>
 
-                <select value={filtres.niveau || ""} onChange={(e) => appliquerFiltre("niveau", e.target.value)} className={inputClass}>
+                <Select size="sm" wrapperClassName="w-44" value={filtres.niveau || ""} onChange={(e) => appliquerFiltre("niveau", e.target.value)}>
                   <option value="">{t.allLevels}</option>
                   {filtreOptions.niveaux.map((n) => (
                     <option key={n.value} value={n.value}>
                       {tr(d, n.label)}
                     </option>
                   ))}
-                </select>
+                </Select>
 
                 <input
                   type="date"
@@ -132,7 +138,7 @@ export default function AlertsJournal({ alertes, filtres, filtreOptions }) {
                   onChange={(e) => appliquerFiltre("date_debut", e.target.value)}
                   className={inputClass}
                 />
-                <span className="text-xs text-slate-400 dark:text-slate-500">→</span>
+                <span className="text-meta text-fg-muted">→</span>
                 <input
                   type="date"
                   value={filtres.date_fin || ""}
@@ -142,17 +148,17 @@ export default function AlertsJournal({ alertes, filtres, filtreOptions }) {
               </div>
             </div>
 
-            <ul className="space-y-1">
+            <ul className="divide-y divide-line-subtle">
               {alertes.map((a) =>
                 a.grouped ? <GroupedAlertRow key={a.id} groupe={a} /> : <AlertRow key={a.id} alerte={a} />
               )}
               {alertes.length === 0 && (
-                <li className="py-10 text-center text-slate-400 dark:text-slate-500 text-sm">
+                <li className="px-4 py-10 text-center text-body text-fg-muted">
                   {t.empty}
                 </li>
               )}
             </ul>
-          </div>
+          </Panel>
         </AppLayout>
   );
 }
@@ -202,29 +208,23 @@ function AlertRow({ alerte }) {
   const peutAgir = alerte.statut === "ouverte";
 
   return (
-    <li className="flex flex-col gap-2 py-3 border-b border-slate-100 dark:border-white/5 last:border-0">
+    <li className="flex flex-col gap-2 px-4 py-3">
       <div className="flex items-start gap-3">
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.subtle} ${c.text}`}>
-          <Icon className="h-4.5 w-4.5" />
-        </span>
+        <Icon aria-hidden="true" className={`mt-0.5 h-4 w-4 shrink-0 ${c.text}`} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className={`text-[13px] font-medium ${c.text}`}>{alerte.titre}</p>
+            <p className="text-body font-medium text-fg">{alerte.titre}</p>
             <span className={chipClass(toneFor("alertStatus", alerte.statut))}>
               {tr(d, alerte.statutLabel)}
             </span>
             {alerte.estNouvelle && (
-              <span className="inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium bg-brand-600/15 text-brand-700 dark:text-brand-400">
+              <span className={chipClass("info")}>
                 {t.isNew}
               </span>
             )}
             {alerte.niveauAutorisationRequis && (
               <span
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                  alerte.valideLe
-                    ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-                    : "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
-                }`}
+                className={chipClass(alerte.valideLe ? "success" : "warning")}
               >
                 <ShieldCheck className="h-3 w-3" />
                 {alerte.valideLe
@@ -232,35 +232,35 @@ function AlertRow({ alerte }) {
                   : t.awaiting(alerte.niveauAutorisationRequisLabel)}
               </span>
             )}
-            <span className="text-[10px] text-slate-400 dark:text-slate-500">{alerte.agentEmetteur}</span>
+            <span className="text-label text-fg-muted">{alerte.agentEmetteur}</span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{alerte.explication}</p>
+          <p className="text-meta text-fg-muted mt-1">{alerte.explication}</p>
           {alerte.actionRecommandee && (
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+            <p className="text-meta text-fg-secondary mt-1">
               <span className="font-medium">{t.recommended}</span>
               {alerte.actionRecommandee}
               {alerte.echeance ? ` (${alerte.echeance})` : ""}
             </p>
           )}
           {alerte.statut === "ignoree" && alerte.motifIgnoree && (
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">{t.reason(alerte.motifIgnoree)}</p>
+            <p className="text-label text-fg-muted mt-1">{t.reason(alerte.motifIgnoree)}</p>
           )}
           {alerte.reporteeJusquAu && (
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">{t.postponedTo(alerte.reporteeJusquAu)}</p>
+            <p className="text-label text-fg-muted mt-1">{t.postponedTo(alerte.reporteeJusquAu)}</p>
           )}
         </div>
-        <span className="shrink-0 text-[11px] text-slate-400 dark:text-slate-500 whitespace-nowrap">
+        <span className="num shrink-0 whitespace-nowrap text-meta text-fg-muted">
           {alerte.derniereDetectionLe}
         </span>
       </div>
 
       {peutAgir && (
-        <div className="ms-12 flex flex-wrap items-center gap-2">
+        <div className="ms-7 flex flex-wrap items-center gap-2">
           {alerte.niveauAutorisationRequis && !alerte.valideLe && peutValiderRole(roleUtilisateur, alerte.niveauAutorisationRequis) && (
             <button
               onClick={valider}
               disabled={validerForm.processing}
-              className="inline-flex items-center justify-center gap-1 rounded-full bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors disabled:opacity-60"
+              className={`${BUTTON_SECONDARY} text-success`}
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               {t.validate}
@@ -269,7 +269,7 @@ function AlertRow({ alerte }) {
           <button
             onClick={marquerTraitee}
             disabled={traiterForm.processing}
-            className="inline-flex items-center justify-center gap-1 rounded-full bg-brand-600 hover:bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors disabled:opacity-60"
+            className={BUTTON_PRIMARY}
           >
             {t.markDone}
           </button>
@@ -278,7 +278,7 @@ function AlertRow({ alerte }) {
               setOuvrirIgnorer((o) => !o);
               setOuvrirReporter(false);
             }}
-            className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
+            className={BUTTON_SECONDARY}
           >
             {t.ignore}
           </button>
@@ -287,7 +287,7 @@ function AlertRow({ alerte }) {
               setOuvrirReporter((o) => !o);
               setOuvrirIgnorer(false);
             }}
-            className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
+            className={BUTTON_SECONDARY}
           >
             {t.postpone}
           </button>
@@ -295,29 +295,29 @@ function AlertRow({ alerte }) {
       )}
 
       {ouvrirIgnorer && (
-        <form onSubmit={soumettreIgnorer} className="ms-12 flex flex-wrap items-start gap-2">
+        <form onSubmit={soumettreIgnorer} className="ms-7 flex flex-wrap items-start gap-2">
           <textarea
             value={ignorerForm.data.motif}
             onChange={(e) => ignorerForm.setData("motif", e.target.value)}
             placeholder={t.ignoreReason}
             rows={2}
-            className={`${inputClass} w-full max-w-sm`}
+            className="w-full max-w-sm rounded-sm border border-line-strong bg-surface px-3 py-2 text-body text-fg transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-focus/30"
           />
           <button
             type="submit"
             disabled={ignorerForm.processing}
-            className="inline-flex items-center justify-center gap-1 rounded-full bg-brand-600 hover:bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors disabled:opacity-60"
+            className={BUTTON_PRIMARY}
           >
             {t.confirm}
           </button>
           {ignorerForm.errors.motif && (
-            <p className="text-[11px] text-red-500 w-full">{ignorerForm.errors.motif}</p>
+            <p className="w-full text-meta text-danger">{ignorerForm.errors.motif}</p>
           )}
         </form>
       )}
 
       {ouvrirReporter && (
-        <form onSubmit={soumettreReporter} className="ms-12 flex flex-wrap items-center gap-2">
+        <form onSubmit={soumettreReporter} className="ms-7 flex flex-wrap items-center gap-2">
           <input
             type="date"
             value={reporterForm.data.reportee_jusqu_au}
@@ -327,12 +327,12 @@ function AlertRow({ alerte }) {
           <button
             type="submit"
             disabled={reporterForm.processing}
-            className="inline-flex items-center justify-center gap-1 rounded-full bg-brand-600 hover:bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors disabled:opacity-60"
+            className={BUTTON_PRIMARY}
           >
             {t.confirm}
           </button>
           {reporterForm.errors.reportee_jusqu_au && (
-            <p className="text-[11px] text-red-500 w-full">{reporterForm.errors.reportee_jusqu_au}</p>
+            <p className="w-full text-meta text-danger">{reporterForm.errors.reportee_jusqu_au}</p>
           )}
         </form>
       )}
@@ -351,33 +351,31 @@ function GroupedAlertRow({ groupe }) {
   const Icon = niveauIcon[groupe.niveau] || Info;
 
   return (
-    <li className="flex flex-col gap-2 py-3 border-b border-slate-100 dark:border-white/5 last:border-0">
+    <li className="flex flex-col gap-2 px-4 py-3">
       <button onClick={() => setOuvert((o) => !o)} className="flex items-start gap-3 text-start w-full">
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.subtle} ${c.text}`}>
-          <Icon className="h-4.5 w-4.5" />
-        </span>
+        <Icon aria-hidden="true" className={`mt-0.5 h-4 w-4 shrink-0 ${c.text}`} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className={`text-[13px] font-medium ${c.text}`}>{groupe.titre}</p>
+            <p className="text-body font-medium text-fg">{groupe.titre}</p>
             {groupe.estNouvelle && (
-              <span className="inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium bg-brand-600/15 text-brand-700 dark:text-brand-400">
+              <span className={chipClass("info")}>
                 {t.isNew}
               </span>
             )}
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-meta text-fg-muted mt-1">
             {ouvert ? t.collapse : t.expand}
           </p>
         </div>
         {ouvert ? (
-          <ChevronUp className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+          <ChevronUp className="h-4 w-4 shrink-0 text-fg-muted" />
         ) : (
-          <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+          <ChevronDown className="h-4 w-4 shrink-0 text-fg-muted" />
         )}
       </button>
 
       {ouvert && (
-        <ul className="ms-12 space-y-1 divide-y divide-slate-100 dark:divide-white/5">
+        <ul className="ms-7 space-y-1 divide-y divide-line-subtle">
           {groupe.detail.map((a) => (
             <AlertRow key={a.id} alerte={a} />
           ))}
