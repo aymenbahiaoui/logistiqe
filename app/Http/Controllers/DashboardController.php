@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\Executive\ExecutiveSummaryPresenter;
 use App\Services\Executive\ExecutiveSummaryService;
+use App\Services\Forecasting\DemandChartSeriesBuilder;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -24,17 +25,27 @@ use Inertia\Response;
  * surstock/rotation/couverture aggregates, top alertes, narrative) are
  * deferred via Inertia::defer(), the same pattern already established by
  * App\Http\Controllers\ForecastController for this codebase's other
- * "costlier" block (its demand chart). All three deferred props share the
+ * "costlier" block (its demand chart). All four deferred props share the
  * default defer group, so the frontend resolves them together in a single
  * follow-up request; ExecutiveSummaryService::resumer() is cached, so only
  * the first of the (up to three) calls within that request actually
  * recomputes anything.
+ *
+ * The fourth deferred prop is demandChartData: the "Évolution de la demande
+ * et des ventes" chart used to render the frontend mock fixture
+ * (resources/js/data/dashboardData.js), which is the default DemandChart.jsx
+ * falls back to when the page passes it nothing — as this one did. It now
+ * gets the same real, retrospective series the "Prévisions
+ * IA" page shows, via App\Services\Forecasting\DemandChartSeriesBuilder —
+ * the service that method was extracted into so both screens can share it.
+ * defaultActiveChartIndex is a constant-derived integer, so it stays eager.
  */
 class DashboardController extends Controller
 {
     public function __construct(
         private readonly ExecutiveSummaryService $executiveSummaryService,
         private readonly ExecutiveSummaryPresenter $presenter,
+        private readonly DemandChartSeriesBuilder $demandChartSeriesBuilder,
     ) {}
 
     public function index(Request $request): Response
@@ -49,6 +60,8 @@ class DashboardController extends Controller
             'kpis' => Inertia::defer(fn () => $this->presenter->kpiCards($this->executiveSummaryService->resumer($companyId)->kpis)),
             'alertsFeed' => Inertia::defer(fn () => $this->presenter->alertsFeed($this->executiveSummaryService->resumer($companyId)->topAlertes)),
             'narrative' => Inertia::defer(fn () => $this->executiveSummaryService->resumer($companyId)->narrative),
+            'demandChartData' => Inertia::defer(fn () => $this->demandChartSeriesBuilder->construire($companyId)),
+            'defaultActiveChartIndex' => $this->demandChartSeriesBuilder->indexActifParDefaut(),
         ]);
     }
 }

@@ -15,7 +15,7 @@ import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const leftIcons = [TrendingUp, Route, Coins, ScanEye, ClipboardList];
 const rightIcons = [BarChart4, ShieldAlert, FileText, Lightbulb, RefreshCw];
@@ -36,7 +36,7 @@ function Item({ icon: Icon, label, align }) {
 }
 
 export default function AI() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const left = t.ai.left.map((label, i) => ({ icon: leftIcons[i], label }));
   const right = t.ai.right.map((label, i) => ({ icon: rightIcons[i], label }));
 
@@ -47,6 +47,7 @@ export default function AI() {
           center
           eyebrow={t.ai.eyebrow}
           title={t.ai.title}
+          description={t.ai.description}
         />
 
         <div className="mt-16 grid sm:grid-cols-3 gap-10 items-center">

@@ -6,6 +6,9 @@ import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
 import KpiCard from "../components/logistics-dashboard/KpiCard";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
+import { useLanguage, useT } from "../i18n/LanguageContext";
+import { dashboardDict, tr } from "../i18n/dashboardDict";
+import { supplierDetailDict } from "../i18n/pages/supplierDetail";
 
 // Same 6-value status palette as resources/js/Pages/Achats.jsx's
 // statusStyles — copied verbatim rather than re-invented, per CLAUDE.md's
@@ -50,6 +53,9 @@ export default function FournisseurDetail({
   evolutionPrix,
 }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const t = useT(supplierDetailDict);
+  const d = useT(dashboardDict);
+  const { locale } = useLanguage();
 
   // icon/color values below are constrained to the fixed sets
   // resources/js/components/logistics-dashboard/KpiCard.jsx actually
@@ -61,46 +67,46 @@ export default function FournisseurDetail({
   const fiabiliteStats = [
     {
       key: "score",
-      label: "Score de fiabilité",
+      label: t.scoreLabel,
       value: fiabilite.score !== null ? `${fiabilite.score}/100` : "—",
       change: "—",
       changeDirection: "up",
       changeGood: true,
-      note: `Confiance : ${fiabilite.confidenceLabel}`,
+      note: t.confidence(tr(d, fiabilite.confidenceLabel)),
       icon: "PackageCheck",
       color: "blue",
       highlight: fiabilite.score !== null && fiabilite.score < 50,
     },
     {
       key: "ecart",
-      label: "Écart moyen vs. promis",
-      value: fiabilite.ecartMoyenJours !== null ? `${fiabilite.ecartMoyenJours} j` : "—",
+      label: t.gapLabel,
+      value: fiabilite.ecartMoyenJours !== null ? `${fiabilite.ecartMoyenJours} ${t.d}` : "—",
       change: "—",
       changeDirection: "up",
       changeGood: true,
-      note: "Jours de retard (+) ou d'avance (-) en moyenne.",
+      note: t.gapNote,
       icon: "Clock3",
       color: "amber",
     },
     {
       key: "retard",
-      label: "Taux de retard",
+      label: t.lateLabel,
       value: fiabilite.tauxRetard !== null ? `${fiabilite.tauxRetard}%` : "—",
       change: "—",
       changeDirection: "up",
       changeGood: false,
-      note: "Part des commandes réceptionnées livrées en retard.",
+      note: t.lateNote,
       icon: "AlertTriangle",
       color: "violet",
     },
     {
       key: "incidents",
-      label: "Incidents qualité/quantité",
+      label: t.incidentsLabel,
       value: String(fiabilite.nombreIncidents),
       change: "—",
       changeDirection: "up",
       changeGood: fiabilite.nombreIncidents === 0,
-      note: "Nombre de lignes reçues avec un incident signalé.",
+      note: t.incidentsNote,
       icon: "ClipboardList",
       color: "cyan",
     },
@@ -116,20 +122,20 @@ export default function FournisseurDetail({
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={d.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <FlashBanner />
 
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -138,7 +144,7 @@ export default function FournisseurDetail({
                 href={route("fournisseurs.index")}
                 className="text-xs text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400"
               >
-                ← Retour aux fournisseurs
+                {t.back}
               </Link>
               <h1 className="text-[22px] font-bold text-slate-900 dark:text-white mt-1">{fournisseur.nom}</h1>
               <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -152,49 +158,47 @@ export default function FournisseurDetail({
                   : "bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300"
               }`}
             >
-              {fournisseur.actif ? "Actif" : "Inactif"}
+              {fournisseur.actif ? t.active : t.inactive}
             </span>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Délai de livraison</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.leadTitle}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
                 <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  Délai annoncé
+                  {t.announced}
                 </p>
-                <p className="text-lg font-semibold text-slate-900 dark:text-white">{delaiAnnonceJours} jour(s)</p>
+                <p className="text-lg font-semibold text-slate-900 dark:text-white">{t.daysN(delaiAnnonceJours)}</p>
               </div>
               <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
                 <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  Délai réellement constaté
+                  {t.actual}
                 </p>
                 <p className="text-lg font-semibold text-slate-900 dark:text-white">
-                  {delaiReelConstateJours !== null ? `${delaiReelConstateJours} jour(s)` : "—"}
+                  {delaiReelConstateJours !== null ? t.daysN(delaiReelConstateJours) : "—"}
                 </p>
                 <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
-                  {delaiReelConstateJours !== null
-                    ? "Moyenne commande → réception réelle sur l'historique de commandes complétées."
-                    : `Pas assez de commandes complétées (minimum ${echantillonMinimumDelai}) : délai annoncé retenu par défaut.`}
+                  {delaiReelConstateJours !== null ? t.actualNote : t.notEnough(echantillonMinimumDelai)}
                 </p>
               </div>
             </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Conditions de commande</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.conditions}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
                 <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  Minimum de commande
+                  {t.minOrder}
                 </p>
                 <p className="text-lg font-semibold text-slate-900 dark:text-white">
-                  {fournisseur.montantMinimumCommande !== null ? `${fournisseur.montantMinimumCommande.toLocaleString("fr-FR")} DH` : "—"}
+                  {fournisseur.montantMinimumCommande !== null ? `${fournisseur.montantMinimumCommande.toLocaleString(locale)} ${t.dh}` : "—"}
                 </p>
               </div>
               <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
                 <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  Minimum de commande (quantité)
+                  {t.minQty}
                 </p>
                 <p className="text-lg font-semibold text-slate-900 dark:text-white">
                   {fournisseur.quantiteMinimumCommande !== null ? fournisseur.quantiteMinimumCommande : "—"}
@@ -202,34 +206,34 @@ export default function FournisseurDetail({
               </div>
               <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
                 <p className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  Franco de port
+                  {t.franco}
                 </p>
                 <p className="text-lg font-semibold text-slate-900 dark:text-white">
-                  {fournisseur.francoDePortDh !== null ? `${fournisseur.francoDePortDh.toLocaleString("fr-FR")} DH` : "—"}
+                  {fournisseur.francoDePortDh !== null ? `${fournisseur.francoDePortDh.toLocaleString(locale)} ${t.dh}` : "—"}
                 </p>
               </div>
             </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Fiabilité</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.reliability}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
               {fiabiliteStats.map((kpi) => (
                 <KpiCard key={kpi.key} kpi={kpi} />
               ))}
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{fiabilite.explication}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{tr(d, fiabilite.explication)}</p>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Produits fournis</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.products}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
                     <th className="pb-2 font-medium">SKU</th>
-                    <th className="pb-2 font-medium">Produit</th>
-                    <th className="pb-2 font-medium text-right">Prix d'achat</th>
+                    <th className="pb-2 font-medium">{t.product}</th>
+                    <th className="pb-2 font-medium text-end">{t.buyPrice}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -240,15 +244,15 @@ export default function FournisseurDetail({
                     >
                       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{p.reference}</td>
                       <td className="py-2.5 text-slate-700 dark:text-slate-200">{p.designation}</td>
-                      <td className="py-2.5 text-right font-medium text-slate-900 dark:text-white whitespace-nowrap">
-                        {p.prixAchat.toLocaleString("fr-FR")} €
+                      <td className="py-2.5 text-end font-medium text-slate-900 dark:text-white whitespace-nowrap">
+                        {p.prixAchat.toLocaleString(locale)} €
                       </td>
                     </tr>
                   ))}
                   {produits.length === 0 && (
                     <tr>
                       <td colSpan={3} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucun produit fourni par ce fournisseur pour le moment.
+                        {t.noProducts}
                       </td>
                     </tr>
                   )}
@@ -258,7 +262,7 @@ export default function FournisseurDetail({
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Évolution des prix</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.priceTrend}</h2>
             <Deferred
               data="evolutionPrix"
               fallback={<div className="h-16 animate-pulse rounded-lg bg-slate-100 dark:bg-white/5" />}
@@ -268,15 +272,15 @@ export default function FournisseurDetail({
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Incidents / retours qualité</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.incidentsTitle}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">Commande</th>
-                    <th className="pb-2 font-medium">Date</th>
-                    <th className="pb-2 font-medium">Produit</th>
-                    <th className="pb-2 font-medium">Motif</th>
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <th className="pb-2 font-medium">{t.order}</th>
+                    <th className="pb-2 font-medium">{t.date}</th>
+                    <th className="pb-2 font-medium">{t.product}</th>
+                    <th className="pb-2 font-medium">{t.reason}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -294,7 +298,7 @@ export default function FournisseurDetail({
                   {incidents.length === 0 && (
                     <tr>
                       <td colSpan={4} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucun incident signalé pour ce fournisseur.
+                        {t.noIncidents}
                       </td>
                     </tr>
                   )}
@@ -304,17 +308,17 @@ export default function FournisseurDetail({
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Historique des commandes</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.history}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">N° commande</th>
-                    <th className="pb-2 font-medium text-right">Statut</th>
-                    <th className="pb-2 font-medium">Date commande</th>
-                    <th className="pb-2 font-medium">Date promise</th>
-                    <th className="pb-2 font-medium">Date réception réelle</th>
-                    <th className="pb-2 font-medium">Lignes (commandé / reçu)</th>
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <th className="pb-2 font-medium">{t.orderNo}</th>
+                    <th className="pb-2 font-medium text-end">{t.status}</th>
+                    <th className="pb-2 font-medium">{t.orderDate}</th>
+                    <th className="pb-2 font-medium">{t.promised}</th>
+                    <th className="pb-2 font-medium">{t.receivedDate}</th>
+                    <th className="pb-2 font-medium">{t.lines}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -324,11 +328,11 @@ export default function FournisseurDetail({
                       className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100"
                     >
                       <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{c.po}</td>
-                      <td className="py-2.5 text-right">
+                      <td className="py-2.5 text-end">
                         <span
                           className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${statusStyles[c.statut]}`}
                         >
-                          {purchaseOrderStatusLabels[c.statut]}
+                          {tr(d, purchaseOrderStatusLabels[c.statut])}
                         </span>
                       </td>
                       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{c.dateCommande || "—"}</td>
@@ -340,7 +344,7 @@ export default function FournisseurDetail({
                         {c.lignes.map((l, i) => (
                           <div key={i} className="whitespace-nowrap">
                             {l.produit} : {l.quantiteCommandee} / {l.quantiteRecue}
-                            {l.incident && <span className="ml-1 text-red-500">(incident)</span>}
+                            {l.incident && <span className="ms-1 text-red-500">{t.incidentTag}</span>}
                           </div>
                         ))}
                       </td>
@@ -349,7 +353,7 @@ export default function FournisseurDetail({
                   {commandes.length === 0 && (
                     <tr>
                       <td colSpan={6} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucune commande enregistrée pour ce fournisseur.
+                        {t.noOrders}
                       </td>
                     </tr>
                   )}
@@ -366,15 +370,11 @@ export default function FournisseurDetail({
 }
 
 function EvolutionPrixTable({ produits }) {
+  const t = useT(supplierDetailDict);
   const disponibles = produits.filter((p) => p.disponible);
 
   if (disponibles.length === 0) {
-    return (
-      <p className="text-sm text-slate-400 dark:text-slate-500">
-        Pas assez d'historique de prix pour ce fournisseur pour le moment — les prix ne sont conservés que
-        depuis la mise en place de ce suivi.
-      </p>
-    );
+    return <p className="text-sm text-slate-400 dark:text-slate-500">{t.noPriceHistory}</p>;
   }
 
   return (

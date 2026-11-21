@@ -5,6 +5,10 @@ import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
+import { useT } from "../i18n/LanguageContext";
+import { dashboardDict } from "../i18n/dashboardDict";
+import { commonDict } from "../i18n/pages/common";
+import { fournisseursDict } from "../i18n/pages/ops";
 
 /**
  * "Fournisseurs" page — /fournisseurs (App\Http\Controllers\SupplierController).
@@ -41,6 +45,9 @@ const secondaryButtonClass =
 export default function Fournisseurs({ fournisseurs }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [ajoutOuvert, setAjoutOuvert] = useState(false);
+  const t = useT(fournisseursDict);
+  const c = useT(commonDict);
+  const d = useT(dashboardDict);
 
   const ajoutForm = useForm({
     nom: "",
@@ -73,47 +80,45 @@ export default function Fournisseurs({ fournisseurs }) {
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={d.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <FlashBanner />
 
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Fournisseurs</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Performance et fiabilité de votre réseau de fournisseurs.
-              </p>
+              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
             </div>
             <button
               onClick={() => setAjoutOuvert((o) => !o)}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-60 shrink-0"
             >
               <Plus className="h-3.5 w-3.5" />
-              Ajouter un fournisseur
+              {t.add}
             </button>
           </div>
 
           {ajoutOuvert && (
             <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">Nouveau fournisseur</h2>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">{t.newSupplier}</h2>
               <form onSubmit={soumettreAjout} className="flex flex-wrap items-start gap-2">
                 <div>
                   <input
                     value={ajoutForm.data.nom}
                     onChange={(e) => ajoutForm.setData("nom", e.target.value)}
-                    placeholder="Nom"
+                    placeholder={c.name}
                     className={inputClass}
                   />
                   {ajoutForm.errors.nom && <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.nom}</p>}
@@ -122,7 +127,7 @@ export default function Fournisseurs({ fournisseurs }) {
                   <input
                     value={ajoutForm.data.contact}
                     onChange={(e) => ajoutForm.setData("contact", e.target.value)}
-                    placeholder="Contact"
+                    placeholder={t.contact}
                     className={inputClass}
                   />
                   {ajoutForm.errors.contact && <p className="text-[11px] text-red-500 mt-1">{ajoutForm.errors.contact}</p>}
@@ -133,7 +138,7 @@ export default function Fournisseurs({ fournisseurs }) {
                     min="0"
                     value={ajoutForm.data.delai_annonce_jours}
                     onChange={(e) => ajoutForm.setData("delai_annonce_jours", e.target.value)}
-                    placeholder="Délai d'annonce (jours)"
+                    placeholder={t.leadTimeDays}
                     className={`${inputClass} w-44`}
                   />
                   {ajoutForm.errors.delai_annonce_jours && (
@@ -144,7 +149,7 @@ export default function Fournisseurs({ fournisseurs }) {
                   <input
                     value={ajoutForm.data.conditions_paiement}
                     onChange={(e) => ajoutForm.setData("conditions_paiement", e.target.value)}
-                    placeholder="Conditions de paiement"
+                    placeholder={t.payment}
                     className={`${inputClass} w-48`}
                   />
                   {ajoutForm.errors.conditions_paiement && (
@@ -157,7 +162,7 @@ export default function Fournisseurs({ fournisseurs }) {
                     min="0"
                     value={ajoutForm.data.montant_minimum_commande}
                     onChange={(e) => ajoutForm.setData("montant_minimum_commande", e.target.value)}
-                    placeholder="Minimum de commande (DH)"
+                    placeholder={t.minAmount}
                     className={`${inputClass} w-48`}
                   />
                   {ajoutForm.errors.montant_minimum_commande && (
@@ -170,7 +175,7 @@ export default function Fournisseurs({ fournisseurs }) {
                     min="0"
                     value={ajoutForm.data.quantite_minimum_commande}
                     onChange={(e) => ajoutForm.setData("quantite_minimum_commande", e.target.value)}
-                    placeholder="Minimum de commande (quantité)"
+                    placeholder={t.minQty}
                     className={`${inputClass} w-52`}
                   />
                   {ajoutForm.errors.quantite_minimum_commande && (
@@ -183,7 +188,7 @@ export default function Fournisseurs({ fournisseurs }) {
                     min="0"
                     value={ajoutForm.data.franco_de_port_dh}
                     onChange={(e) => ajoutForm.setData("franco_de_port_dh", e.target.value)}
-                    placeholder="Franco de port (DH)"
+                    placeholder={t.franco}
                     className={`${inputClass} w-44`}
                   />
                   {ajoutForm.errors.franco_de_port_dh && (
@@ -192,10 +197,10 @@ export default function Fournisseurs({ fournisseurs }) {
                 </div>
                 <div className="flex gap-2 pt-0.5">
                   <button type="submit" disabled={ajoutForm.processing} className={primaryButtonClass}>
-                    Créer
+                    {c.create}
                   </button>
                   <button type="button" onClick={() => setAjoutOuvert(false)} className={secondaryButtonClass}>
-                    Annuler
+                    {c.cancel}
                   </button>
                 </div>
               </form>
@@ -203,17 +208,17 @@ export default function Fournisseurs({ fournisseurs }) {
           )}
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Annuaire des fournisseurs</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.directory}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">Fournisseur</th>
-                    <th className="pb-2 font-medium">Contact</th>
-                    <th className="pb-2 font-medium text-right">Délai d'annonce</th>
-                    <th className="pb-2 font-medium">Conditions de paiement</th>
-                    <th className="pb-2 font-medium text-right">Statut</th>
-                    <th className="pb-2 font-medium text-right">Actions</th>
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <th className="pb-2 font-medium">{c.supplier}</th>
+                    <th className="pb-2 font-medium">{t.contact}</th>
+                    <th className="pb-2 font-medium text-end">{t.leadTime}</th>
+                    <th className="pb-2 font-medium">{t.payment}</th>
+                    <th className="pb-2 font-medium text-end">{c.status}</th>
+                    <th className="pb-2 font-medium text-end">{c.actions}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -223,7 +228,7 @@ export default function Fournisseurs({ fournisseurs }) {
                   {fournisseurs.length === 0 && (
                     <tr>
                       <td colSpan={6} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucun fournisseur pour le moment.
+                        {t.empty}
                       </td>
                     </tr>
                   )}
@@ -241,6 +246,8 @@ export default function Fournisseurs({ fournisseurs }) {
 
 function FournisseurRow({ fournisseur }) {
   const [modifierOuvert, setModifierOuvert] = useState(false);
+  const t = useT(fournisseursDict);
+  const c = useT(commonDict);
 
   const editForm = useForm({
     nom: fournisseur.nom,
@@ -265,7 +272,7 @@ function FournisseurRow({ fournisseur }) {
 
   const supprimer = (e) => {
     e.preventDefault();
-    if (window.confirm(`Supprimer le fournisseur « ${fournisseur.nom} » ?`)) {
+    if (window.confirm(c.confirmDelete(t.kind, fournisseur.nom))) {
       deleteForm.delete(route("fournisseurs.destroy", fournisseur.id), { preserveScroll: true });
     }
   };
@@ -279,6 +286,7 @@ function FournisseurRow({ fournisseur }) {
               <input
                 value={editForm.data.nom}
                 onChange={(e) => editForm.setData("nom", e.target.value)}
+                placeholder={c.name}
                 className={inputClass}
               />
               {editForm.errors.nom && <p className="text-[11px] text-red-500 mt-1">{editForm.errors.nom}</p>}
@@ -287,6 +295,7 @@ function FournisseurRow({ fournisseur }) {
               <input
                 value={editForm.data.contact}
                 onChange={(e) => editForm.setData("contact", e.target.value)}
+                placeholder={t.contact}
                 className={inputClass}
               />
               {editForm.errors.contact && <p className="text-[11px] text-red-500 mt-1">{editForm.errors.contact}</p>}
@@ -297,6 +306,7 @@ function FournisseurRow({ fournisseur }) {
                 min="0"
                 value={editForm.data.delai_annonce_jours}
                 onChange={(e) => editForm.setData("delai_annonce_jours", e.target.value)}
+                placeholder={t.leadTimeDays}
                 className={`${inputClass} w-44`}
               />
               {editForm.errors.delai_annonce_jours && (
@@ -307,6 +317,7 @@ function FournisseurRow({ fournisseur }) {
               <input
                 value={editForm.data.conditions_paiement}
                 onChange={(e) => editForm.setData("conditions_paiement", e.target.value)}
+                placeholder={t.payment}
                 className={`${inputClass} w-48`}
               />
               {editForm.errors.conditions_paiement && (
@@ -319,7 +330,7 @@ function FournisseurRow({ fournisseur }) {
                 min="0"
                 value={editForm.data.montant_minimum_commande}
                 onChange={(e) => editForm.setData("montant_minimum_commande", e.target.value)}
-                placeholder="Minimum de commande (DH)"
+                placeholder={t.minAmount}
                 className={`${inputClass} w-48`}
               />
               {editForm.errors.montant_minimum_commande && (
@@ -332,7 +343,7 @@ function FournisseurRow({ fournisseur }) {
                 min="0"
                 value={editForm.data.quantite_minimum_commande}
                 onChange={(e) => editForm.setData("quantite_minimum_commande", e.target.value)}
-                placeholder="Minimum de commande (quantité)"
+                placeholder={t.minQty}
                 className={`${inputClass} w-52`}
               />
               {editForm.errors.quantite_minimum_commande && (
@@ -345,7 +356,7 @@ function FournisseurRow({ fournisseur }) {
                 min="0"
                 value={editForm.data.franco_de_port_dh}
                 onChange={(e) => editForm.setData("franco_de_port_dh", e.target.value)}
-                placeholder="Franco de port (DH)"
+                placeholder={t.franco}
                 className={`${inputClass} w-44`}
               />
               {editForm.errors.franco_de_port_dh && (
@@ -359,14 +370,14 @@ function FournisseurRow({ fournisseur }) {
                 onChange={(e) => editForm.setData("actif", e.target.checked)}
                 className="h-3.5 w-3.5 rounded border-slate-300 accent-brand-600 dark:border-white/20"
               />
-              Actif
+              {t.active}
             </label>
             <div className="flex gap-2 pt-0.5">
               <button type="submit" disabled={editForm.processing} className={primaryButtonClass}>
-                Enregistrer
+                {c.save}
               </button>
               <button type="button" onClick={() => setModifierOuvert(false)} className={secondaryButtonClass}>
-                Annuler
+                {c.cancel}
               </button>
             </div>
           </form>
@@ -379,13 +390,13 @@ function FournisseurRow({ fournisseur }) {
     <tr className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100">
       <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{fournisseur.nom}</td>
       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{fournisseur.contact || "—"}</td>
-      <td className="py-2.5 text-right text-slate-500 dark:text-slate-400 whitespace-nowrap">
-        {fournisseur.delaiAnnonceJours} j
+      <td className="py-2.5 text-end text-slate-500 dark:text-slate-400 whitespace-nowrap">
+        {fournisseur.delaiAnnonceJours} {t.days}
       </td>
       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">
         {fournisseur.conditionsPaiement || "—"}
       </td>
-      <td className="py-2.5 text-right">
+      <td className="py-2.5 text-end">
         <span
           className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${
             fournisseur.actif
@@ -393,19 +404,19 @@ function FournisseurRow({ fournisseur }) {
               : "bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300"
           }`}
         >
-          {fournisseur.actif ? "Actif" : "Inactif"}
+          {fournisseur.actif ? t.active : t.inactive}
         </span>
       </td>
-      <td className="py-2.5 text-right">
+      <td className="py-2.5 text-end">
         <div className="flex justify-end gap-2">
           <Link href={route("fournisseurs.show", fournisseur.id)} className={secondaryButtonClass}>
-            Voir la fiche
+            {t.view}
           </Link>
           <button onClick={() => setModifierOuvert(true)} className={secondaryButtonClass}>
-            Modifier
+            {c.edit}
           </button>
           <button onClick={supprimer} disabled={deleteForm.processing} className={secondaryButtonClass}>
-            Supprimer
+            {c.delete}
           </button>
         </div>
       </td>

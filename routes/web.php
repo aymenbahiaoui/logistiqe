@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AchatController;
+use App\Http\Controllers\AgentDemoController;
 use App\Http\Controllers\AlertController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\CustomerController;
@@ -41,6 +42,10 @@ Route::middleware(['auth', 'support.session', 'company.active'])->group(function
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/forecast', [ForecastController::class, 'index'])->name('forecast');
+
+    // Scripted AI-agent demonstration — no feature gate, no computed props
+    // (see AgentDemoController's docblock).
+    Route::get('/agent-demo', [AgentDemoController::class, 'index'])->name('agent-demo');
 
     Route::prefix('objectifs')->name('objectifs.')->group(function () {
         Route::get('/', [SalesTargetController::class, 'index'])->name('index');
@@ -135,6 +140,7 @@ Route::middleware(['auth', 'support.session', 'company.active'])->group(function
 
     Route::prefix('rapports')->name('rapports.')->group(function () {
         Route::get('/', [ReportController::class, 'index'])->name('index');
+        Route::get('/{type}/generer', [ReportController::class, 'generer'])->name('generer');
     });
 
     Route::prefix('parametres')->name('parametres.')->group(function () {

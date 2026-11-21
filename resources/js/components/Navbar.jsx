@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "@inertiajs/react";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
-import { useLanguage } from "../i18n/LanguageContext";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useSiteT } from "../i18n/useSiteT";
 
 const hrefs = ["#about", "#platform", "#ai", "#business", "#roadmap"];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { lang, toggle, t } = useLanguage();
+  const t = useSiteT();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -53,14 +54,7 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <button
-            onClick={toggle}
-            aria-label="Toggle language"
-            className="flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300 hover:text-ink-900 dark:hover:text-white transition-colors"
-          >
-            <Globe className="h-4 w-4" />
-            {lang === "en" ? "FR" : "EN"}
-          </button>
+          <LanguageSwitcher buttonClassName="text-sm text-slate-600 dark:text-slate-300 hover:text-ink-900 dark:hover:text-white transition-colors" />
           <ThemeToggle />
           <Link
             href="/login"
@@ -78,14 +72,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-4 md:hidden">
           <ThemeToggle />
-          <button
-            onClick={toggle}
-            aria-label="Toggle language"
-            className="flex items-center gap-1 text-sm text-slate-600 dark:text-slate-300"
-          >
-            <Globe className="h-4 w-4" />
-            {lang === "en" ? "FR" : "EN"}
-          </button>
+          <LanguageSwitcher buttonClassName="text-sm text-slate-600 dark:text-slate-300" />
           <button
             aria-label="Toggle menu"
             className="text-ink-900 dark:text-white"

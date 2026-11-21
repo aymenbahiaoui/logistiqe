@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Search, Eye, PauseCircle, PlayCircle } from "lucide-react";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 
 export default function CompaniesPage({ companies, onToggleStatus, onManageCompany }) {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const s = t.dashboard.supervisor;
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");

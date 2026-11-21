@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Users, Star, FileText, Clock3 } from "lucide-react";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 
 const statIcons = [Users, Star, FileText, Clock3];
 const statusStyles = {
@@ -10,7 +10,7 @@ const statusStyles = {
 const card = "rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none";
 
 export default function SuppliersPage() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const p = t.dashboard.suppliers;
 
   return (

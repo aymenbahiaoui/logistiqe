@@ -1,8 +1,11 @@
+import { arTranslations } from "./translations.ar";
+
 export const translations = {
+  ar: arTranslations,
   en: {
     nav: {
       links: ["About", "Platform", "AI", "Business", "Roadmap"],
-      cta: "Partner with us",
+      cta: "Become a client",
     },
     hero: {
       headingBefore: "AI-Powered ",
@@ -10,8 +13,8 @@ export const translations = {
       headingAfter: " Operating System",
       tagline: "Transforming Logistics. Intelligently.",
       description:
-        "A single AI-driven platform to manage inventory, warehouses, transportation, and suppliers — in real time.",
-      ctaPrimary: "Become a partner",
+        "One AI-driven platform to run inventory, warehouses, transportation, procurement and suppliers in real time — and know the next best action.",
+      ctaPrimary: "Become a client",
       ctaSecondary: "Discover the platform",
       poweredByLabel: "Powered by",
       poweredByName: "Intelligence Agency",
@@ -24,20 +27,20 @@ export const translations = {
       eyebrow: "About Intelligence Agency",
       title: "We build AI-powered enterprise software",
       description:
-        "We help organizations automate operations, optimize decisions, and improve business performance — one intelligent platform at a time.",
+        "Intelligence Agency builds enterprise software powered by AI. Intelligence Logistique is its logistics module, alongside ERP, human resources and sales.",
       ecosystemLabel: "Our Ecosystem",
       ecosystem: [
-        "Intelligence ERP",
+        "Intelligence Finance",
         "Intelligence RH",
         "Intelligence Logistique",
-        "Future AI Enterprise Solutions",
+        "Intelligence Sales",
       ],
     },
     challenge: {
       eyebrow: "The Logistics Challenge",
       title: "Many organizations still struggle with outdated logistics",
       description:
-        "Fragmented tools and manual work quietly drain time, money, and trust across the supply chain.",
+        "Fragmented tools, spreadsheets and manual follow-up: little visibility, errors piling up and decisions taken too late.",
       problems: [
         "Manual logistics processes & spreadsheets",
         "Poor warehouse visibility",
@@ -58,7 +61,7 @@ export const translations = {
       eyebrow: "Our Vision",
       title: "Build the AI Logistics Operating System",
       description:
-        "A single intelligent platform managing all logistics operations in real time — connecting every module through one AI core.",
+        "One platform where inventory, warehouses, transportation, purchasing and suppliers connect through an AI core that analyzes data and supports decisions.",
       nodes: [
         "Inventory",
         "Warehouses",
@@ -73,7 +76,7 @@ export const translations = {
       eyebrow: "Platform Modules · Part 1",
       title: "Every logistics operation, in one place",
       description:
-        "Purpose-built modules that work together so nothing falls through the cracks.",
+        "Four modules cover the full flow of goods, from stock control to procurement, and share the same data in real time.",
       items: [
         {
           title: "Inventory Management",
@@ -125,7 +128,7 @@ export const translations = {
       eyebrow: "Transportation Management",
       title: "Full visibility from dock to doorstep",
       description:
-        "Track fleets, optimize routes, and keep customers informed — automatically.",
+        "Vehicles, drivers, maintenance, routes and fuel in one place. Every delivery confirmed, every delay flagged before it costs you.",
       features: [
         "Fleet Management",
         "Driver Management",
@@ -142,7 +145,7 @@ export const translations = {
       eyebrow: "AI Agents",
       title: "Specialized AI agents, working together",
       description:
-        "Each agent focuses on one part of logistics — orchestrated as a single intelligence.",
+        "Each agent specializes in one area — inventory, warehouse, transportation, procurement, suppliers. An orchestrator coordinates them into coherent recommendations instead of isolated alerts.",
       orchestrator: "ORCHESTRATOR",
       agents: [
         "Inventory Agent",
@@ -159,7 +162,7 @@ export const translations = {
       eyebrow: "Platform Architecture",
       title: "A single stack, built for scale",
       description:
-        "From end users to the executive dashboard, every layer is connected in real time.",
+        "Access from web, desktop or mobile through a secure API gateway. Business services, AI agents, database and analytics stay connected in real time.",
       row1: ["Users", "Web / Desktop / Mobile", "API Gateway"],
       row2: ["Business Services", "AI Agents", "Database"],
       row3: ["Analytics", "Executive Dashboard"],
@@ -167,6 +170,8 @@ export const translations = {
     ai: {
       eyebrow: "Artificial Intelligence",
       title: "Our AI transforms data into actionable intelligence",
+      description:
+        "It forecasts demand, optimizes delivery routes, detects anomalies, monitors risks and generates your executive reports — getting sharper with every outcome.",
       left: [
         "Predict inventory demand",
         "Optimize delivery routes",
@@ -185,6 +190,8 @@ export const translations = {
     benefits: {
       eyebrow: "Business Benefits",
       title: "Impact you can measure",
+      description:
+        "Higher productivity, lower logistics costs, accurate inventory and real-time visibility — all on a scalable cloud platform.",
       items: [
         "Increase Operational Productivity",
         "Reduce Logistics Costs",
@@ -199,6 +206,8 @@ export const translations = {
     customers: {
       eyebrow: "Target Customers",
       title: "Built for every industry that moves goods",
+      description:
+        "From manufacturing to retail, healthcare to logistics providers: any organization that moves, stores or sells goods.",
       items: [
         "Manufacturing",
         "Distribution",
@@ -215,6 +224,8 @@ export const translations = {
     businessModel: {
       eyebrow: "Business Model",
       title: "Flexible ways to grow with us",
+      description:
+        "Cloud SaaS, Enterprise license or premium AI: pick the model that fits, with implementation, training and support included.",
       plans: [
         { title: "Cloud SaaS", desc: "Monthly Subscription" },
         { title: "Enterprise License", desc: "Private Cloud / On-Premise" },
@@ -224,78 +235,65 @@ export const translations = {
       ],
     },
     roadmap: {
-      eyebrow: "Product Roadmap",
-      title: "A clear path from foundation to full autonomy",
+      eyebrow: "Deployment",
+      title: "Operational in 7 weeks",
+      description:
+        "Four phases in seven weeks: calibration, configuration and deployment, training, then performance monitoring.",
       phases: [
         {
-          phase: "Phase 1",
-          range: "0 – 6 months",
+          phase: "Calibration",
+          range: "Week 1",
           items: [
-            "Inventory",
-            "Warehouse (WMS)",
-            "Purchasing",
-            "Suppliers",
-            "Dashboard & Reports",
+            "We analyze your current processes and set improvement priorities and success indicators with your teams.",
           ],
         },
         {
-          phase: "Phase 2",
-          range: "6 – 12 months",
+          phase: "Configuration and deployment",
+          range: "Weeks 2 to 4",
           items: [
-            "Transportation (TMS)",
-            "Fleet Management",
-            "Delivery Tracking",
-            "Mobile Applications",
+            "We integrate your data, configure the solution to fit your organization and validate it with your teams.",
           ],
         },
         {
-          phase: "Phase 3",
-          range: "12 – 18 months",
+          phase: "Training and onboarding",
+          range: "Weeks 5 to 6",
           items: [
-            "AI Agents",
-            "Demand Forecasting",
-            "Route Optimization",
-            "Predictive Analytics",
-            "Executive Intelligence",
+            "We train your teams on real cases: analytics, alerts and recommendations, day to day.",
           ],
         },
         {
-          phase: "Phase 4",
-          range: "18 – 24 months",
+          phase: "Performance monitoring",
+          range: "From week 7",
           items: [
-            "IoT Integration",
-            "Robotics Support",
-            "Computer Vision",
-            "Warehouse Automation",
-            "Smart Devices",
+            "We track the indicators defined together, measure progress and adjust the settings continuously.",
           ],
         },
       ],
     },
     partnership: {
-      eyebrow: "Partnership Opportunity",
-      title: "We are looking for strategic partners",
+      eyebrow: "Become a client",
+      title: "Ready to run your logistics with AI?",
       description:
-        "Partners who can contribute through their expertise, network, and industry knowledge.",
+        "Let's talk about your operations. We analyze your processes, show you the platform on your own data and support you through to the first results.",
       points: [
-        "Business expertise & industry knowledge",
-        "Client introductions & pilot projects",
-        "Product validation & feedback",
-        "B2B commercial development",
-        "Long-term strategic collaboration",
+        "Platform demo on your own data",
+        "Analysis of your current logistics processes",
+        "Deployment in seven weeks",
+        "Training and support for your teams",
+        "Performance monitoring after go-live",
       ],
-      quote:
-        "Together, we will build a platform designed by logistics professionals for logistics professionals.",
+      cta: "Become a client",
     },
     ambition: {
       eyebrow: "Our Ambition",
       titleBefore: "Become the leading ",
       titleHighlight: "AI Logistics Platform",
-      journey: ["Morocco", "Africa", "Middle East", "Global Market"],
+      description:
+        "From Morocco to Africa, Europe, the UK and then Asia — building the reference AI logistics platform step by step.",
+      journey: ["Morocco", "Africa", "Europe", "UK", "Asia"],
       cta: "Start the conversation",
       tagline: "The Future of Intelligent Logistics",
       footerRights: "© {year} Intelligence Agency. All rights reserved.",
-      footerTag: "Intelligence ERP · Intelligence RH · Intelligence Logistique",
     },
     nav_extra: {
       login: "Log in",
@@ -647,7 +645,7 @@ export const translations = {
   fr: {
     nav: {
       links: ["À propos", "Plateforme", "IA", "Entreprise", "Feuille de route"],
-      cta: "Devenir partenaire",
+      cta: "Devenir client",
     },
     hero: {
       headingBefore: "Système d'exploitation ",
@@ -655,8 +653,8 @@ export const translations = {
       headingAfter: " alimenté par l'IA",
       tagline: "Transformer la logistique. Intelligemment.",
       description:
-        "Une plateforme unique pilotée par l'IA pour gérer les stocks, les entrepôts, le transport et les fournisseurs — en temps réel.",
-      ctaPrimary: "Devenir partenaire",
+        "Une plateforme IA unique pour piloter stocks, entrepôts, transport, achats et fournisseurs en temps réel — et savoir quelle action mener.",
+      ctaPrimary: "Devenir client",
       ctaSecondary: "Découvrir la plateforme",
       poweredByLabel: "Propulsé par",
       poweredByName: "Intelligence Agency",
@@ -669,20 +667,20 @@ export const translations = {
       eyebrow: "À propos d'Intelligence Agency",
       title: "Nous concevons des logiciels d'entreprise propulsés par l'IA",
       description:
-        "Nous aidons les organisations à automatiser leurs opérations, optimiser leurs décisions et améliorer leur performance — une plateforme intelligente à la fois.",
+        "Intelligence Agency conçoit des logiciels d'entreprise propulsés par l'IA. Intelligence Logistique en est le module logistique, aux côtés de l'ERP, des RH et des ventes.",
       ecosystemLabel: "Notre écosystème",
       ecosystem: [
-        "Intelligence ERP",
+        "Intelligence Finance",
         "Intelligence RH",
         "Intelligence Logistique",
-        "Futures solutions IA pour l'entreprise",
+        "Intelligence Sales",
       ],
     },
     challenge: {
       eyebrow: "Le défi logistique",
       title: "De nombreuses organisations peinent encore avec une logistique dépassée",
       description:
-        "Des outils fragmentés et un travail manuel drainent silencieusement le temps, l'argent et la confiance tout au long de la chaîne logistique.",
+        "Outils fragmentés, tableurs et suivi manuel : une visibilité faible, des erreurs qui s'accumulent et des décisions qui arrivent trop tard.",
       problems: [
         "Processus logistiques manuels et tableurs",
         "Faible visibilité sur les entrepôts",
@@ -703,7 +701,7 @@ export const translations = {
       eyebrow: "Notre vision",
       title: "Construire le système d'exploitation logistique IA",
       description:
-        "Une plateforme intelligente unique pour piloter toutes les opérations logistiques en temps réel — reliant chaque module à un socle IA central.",
+        "Une plateforme unique où inventaire, entrepôts, transport, achats et fournisseurs sont reliés par un socle IA qui analyse les données et aide à décider.",
       nodes: [
         "Inventaire",
         "Entrepôts",
@@ -718,7 +716,7 @@ export const translations = {
       eyebrow: "Modules de la plateforme · Partie 1",
       title: "Toute l'opération logistique, en un seul endroit",
       description:
-        "Des modules conçus sur mesure qui fonctionnent ensemble pour que rien ne passe entre les mailles du filet.",
+        "Quatre modules couvrent tout le flux de marchandises, du contrôle des stocks à l'approvisionnement, et partagent les mêmes données en temps réel.",
       items: [
         {
           title: "Gestion des stocks",
@@ -770,7 +768,7 @@ export const translations = {
       eyebrow: "Gestion du transport",
       title: "Visibilité totale du quai jusqu'à la porte du client",
       description:
-        "Suivez les flottes, optimisez les itinéraires et informez vos clients — automatiquement.",
+        "Véhicules, chauffeurs, entretien, itinéraires et carburant au même endroit. Chaque livraison confirmée, chaque retard signalé avant qu'il ne coûte cher.",
       features: [
         "Gestion de flotte",
         "Gestion des chauffeurs",
@@ -787,7 +785,7 @@ export const translations = {
       eyebrow: "Agents IA",
       title: "Des agents IA spécialisés, qui travaillent ensemble",
       description:
-        "Chaque agent se concentre sur un aspect de la logistique — orchestrés comme une intelligence unique.",
+        "Chaque agent est spécialisé dans un domaine — inventaire, entrepôt, transport, approvisionnement, fournisseurs. Un orchestrateur les coordonne pour des recommandations cohérentes, pas des alertes isolées.",
       orchestrator: "ORCHESTRATEUR",
       agents: [
         "Agent Inventaire",
@@ -804,7 +802,7 @@ export const translations = {
       eyebrow: "Architecture de la plateforme",
       title: "Une seule stack, conçue pour évoluer",
       description:
-        "Des utilisateurs finaux jusqu'au tableau de bord exécutif, chaque couche est connectée en temps réel.",
+        "Accès depuis le web, le bureau ou le mobile via une passerelle API sécurisée. Services métier, agents IA, base de données et analytique restent connectés en temps réel.",
       row1: ["Utilisateurs", "Web / Bureau / Mobile", "Passerelle API"],
       row2: ["Services métier", "Agents IA", "Base de données"],
       row3: ["Analytique", "Tableau de bord exécutif"],
@@ -812,6 +810,8 @@ export const translations = {
     ai: {
       eyebrow: "Intelligence Artificielle",
       title: "Notre IA transforme les données en intelligence actionnable",
+      description:
+        "Elle prévoit la demande, optimise les itinéraires, détecte les anomalies, surveille les risques et génère vos rapports exécutifs — en gagnant en précision à chaque résultat.",
       left: [
         "Prévoir la demande d'inventaire",
         "Optimiser les itinéraires de livraison",
@@ -830,6 +830,8 @@ export const translations = {
     benefits: {
       eyebrow: "Bénéfices pour l'entreprise",
       title: "Un impact que vous pouvez mesurer",
+      description:
+        "Plus de productivité, moins de coûts logistiques, des stocks précis et une visibilité en temps réel — sur une plateforme cloud évolutive.",
       items: [
         "Augmenter la productivité opérationnelle",
         "Réduire les coûts logistiques",
@@ -844,6 +846,8 @@ export const translations = {
     customers: {
       eyebrow: "Clients cibles",
       title: "Conçu pour tous les secteurs qui déplacent des marchandises",
+      description:
+        "De l'industrie au commerce de détail, de la santé aux prestataires logistiques : toute organisation qui déplace, stocke ou vend des marchandises.",
       items: [
         "Industrie manufacturière",
         "Distribution",
@@ -860,6 +864,8 @@ export const translations = {
     businessModel: {
       eyebrow: "Modèle économique",
       title: "Des façons flexibles de grandir avec nous",
+      description:
+        "Cloud SaaS, licence Entreprise ou IA premium : vous choisissez le modèle adapté, avec la mise en œuvre, la formation et le support qui vont avec.",
       plans: [
         { title: "Cloud SaaS", desc: "Abonnement mensuel" },
         { title: "Licence Entreprise", desc: "Cloud privé / Sur site" },
@@ -869,78 +875,65 @@ export const translations = {
       ],
     },
     roadmap: {
-      eyebrow: "Feuille de route produit",
-      title: "Un chemin clair, des fondations à l'autonomie complète",
+      eyebrow: "Déploiement",
+      title: "Opérationnel en 7 semaines",
+      description:
+        "Quatre phases en sept semaines : calibrage, paramétrage et déploiement, formation, puis suivi des performances.",
       phases: [
         {
-          phase: "Phase 1",
-          range: "0 – 6 mois",
+          phase: "Calibrage",
+          range: "Semaine 1",
           items: [
-            "Inventaire",
-            "Entrepôt (WMS)",
-            "Achats",
-            "Fournisseurs",
-            "Tableau de bord et rapports",
+            "Nous analysons vos processus actuels et fixons avec vos équipes les priorités et les indicateurs de réussite.",
           ],
         },
         {
-          phase: "Phase 2",
-          range: "6 – 12 mois",
+          phase: "Paramétrage et déploiement",
+          range: "Semaines 2 à 4",
           items: [
-            "Transport (TMS)",
-            "Gestion de flotte",
-            "Suivi des livraisons",
-            "Applications mobiles",
+            "Nous intégrons vos données, configurons la solution selon votre organisation et la validons avec vos équipes.",
           ],
         },
         {
-          phase: "Phase 3",
-          range: "12 – 18 mois",
+          phase: "Formation et prise en main",
+          range: "Semaines 5 à 6",
           items: [
-            "Agents IA",
-            "Prévision de la demande",
-            "Optimisation des itinéraires",
-            "Analytique prédictive",
-            "Intelligence exécutive",
+            "Nous formons vos équipes sur des cas concrets : analyses, alertes et recommandations au quotidien.",
           ],
         },
         {
-          phase: "Phase 4",
-          range: "18 – 24 mois",
+          phase: "Suivi des performances",
+          range: "À partir de la semaine 7",
           items: [
-            "Intégration IoT",
-            "Support robotique",
-            "Vision par ordinateur",
-            "Automatisation d'entrepôt",
-            "Appareils intelligents",
+            "Nous suivons les indicateurs définis ensemble, mesurons les progrès et ajustons les paramètres en continu.",
           ],
         },
       ],
     },
     partnership: {
-      eyebrow: "Opportunité de partenariat",
-      title: "Nous recherchons des partenaires stratégiques",
+      eyebrow: "Devenir client",
+      title: "Prêts à piloter votre logistique avec l'IA ?",
       description:
-        "Des partenaires capables de contribuer par leur expertise, leur réseau et leur connaissance du secteur.",
+        "Parlons de vos opérations. Nous analysons vos processus, vous montrons la plateforme sur vos données et vous accompagnons jusqu'aux premiers résultats.",
       points: [
-        "Expertise métier et connaissance du secteur",
-        "Mises en relation clients et projets pilotes",
-        "Validation produit et retours",
-        "Développement commercial B2B",
-        "Collaboration stratégique à long terme",
+        "Démonstration de la plateforme sur vos données",
+        "Analyse de vos processus logistiques actuels",
+        "Déploiement en sept semaines",
+        "Formation et accompagnement de vos équipes",
+        "Suivi des performances après la mise en route",
       ],
-      quote:
-        "Ensemble, nous construirons une plateforme conçue par des professionnels de la logistique pour des professionnels de la logistique.",
+      cta: "Devenir client",
     },
     ambition: {
       eyebrow: "Notre ambition",
       titleBefore: "Devenir la première ",
       titleHighlight: "plateforme logistique IA",
-      journey: ["Maroc", "Afrique", "Moyen-Orient", "Marché mondial"],
+      description:
+        "Du Maroc vers l'Afrique, l'Europe, le Royaume-Uni puis l'Asie — pour bâtir, pas à pas, la plateforme logistique IA de référence.",
+      journey: ["Maroc", "Afrique", "Europe", "Royaume-Uni", "Asie"],
       cta: "Démarrer la conversation",
       tagline: "L'avenir de la logistique intelligente",
       footerRights: "© {year} Intelligence Agency. Tous droits réservés.",
-      footerTag: "Intelligence ERP · Intelligence RH · Intelligence Logistique",
     },
     nav_extra: {
       login: "Connexion",

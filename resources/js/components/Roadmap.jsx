@@ -1,10 +1,10 @@
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 export default function Roadmap() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const phases = t.roadmap.phases;
 
   return (
@@ -13,6 +13,7 @@ export default function Roadmap() {
         <SectionHeading
           eyebrow={t.roadmap.eyebrow}
           title={t.roadmap.title}
+          description={t.roadmap.description}
         />
 
         <div className="mt-16 relative">
@@ -33,9 +34,8 @@ export default function Roadmap() {
                     {items.map((item) => (
                       <li
                         key={item}
-                        className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2"
+                        className="text-sm text-slate-500 dark:text-slate-400"
                       >
-                        <span className="h-1 w-1 rounded-full bg-brand-400 shrink-0" />
                         {item}
                       </li>
                     ))}

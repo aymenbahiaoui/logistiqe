@@ -2,12 +2,12 @@ import { Package, Warehouse, ShoppingCart, Users } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const moduleIcons = [Package, Warehouse, ShoppingCart, Users];
 
 export default function Modules() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const modules = t.modules.items.map((m, i) => ({
     icon: moduleIcons[i],
     ...m,

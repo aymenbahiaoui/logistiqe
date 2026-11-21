@@ -13,7 +13,7 @@ import {
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const customerIcons = [
   Factory,
@@ -29,7 +29,7 @@ const customerIcons = [
 ];
 
 export default function Customers() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const customers = t.customers.items.map((label, i) => ({
     icon: customerIcons[i],
     label,
@@ -42,6 +42,7 @@ export default function Customers() {
           center
           eyebrow={t.customers.eyebrow}
           title={t.customers.title}
+          description={t.customers.description}
         />
 
         <div className="mt-14 grid grid-cols-2 sm:grid-cols-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-transparent divide-y divide-slate-200 dark:divide-white/10 sm:divide-y-0">

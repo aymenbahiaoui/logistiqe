@@ -24,6 +24,59 @@ export function ThemeProvider({ children }) {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
+  // Browser tab icon — keyed on the BROWSER/OS colour scheme, deliberately
+  // NOT on the in-app toggle above: the tab strip is painted by the browser,
+  // so the mark has to contrast with that, not with the page. Dark browser ->
+  // logodark.png (white mark); light browser -> logolight.png (navy mark).
+  //
+  // Two traps, both of which silently produce "the icon never changes":
+  //
+  // 1. The declarative form — two <link rel="icon"> tags scoped with
+  //    `media="(prefers-color-scheme: …)"` — is a no-op in Chrome and Edge,
+  //    which ignore `media` on an icon link altogether (only Safari honours
+  //    it). Hence matchMedia here rather than markup in app.blade.php.
+  // 2. Mutating `link.href` in place is unreliable: Chrome keeps painting the
+  //    icon it already cached. Replacing the element AND giving each variant
+  //    its own URL (the `?v=` suffix) forces an actual repaint.
+  //
+  // Empty dep array: this never re-runs on a theme toggle; the matchMedia
+  // listener is what keeps it in sync when the OS/browser scheme changes.
+  useEffect(() => {
+    let mq;
+    try {
+      mq = window.matchMedia("(prefers-color-scheme: dark)");
+    } catch {
+      return undefined;
+    }
+
+    const apply = (browserIsDark) => {
+      try {
+        const variant = browserIsDark ? "dark" : "light";
+        const href = browserIsDark ? "/images/logodark.png" : "/images/logolight.png";
+        // Exact attribute match, so rel="apple-touch-icon" is left alone.
+        document.querySelectorAll('link[rel="icon"]').forEach((link) => link.remove());
+        const icon = document.createElement("link");
+        icon.rel = "icon";
+        icon.type = "image/png";
+        icon.href = `${href}?v=${variant}`;
+        document.head.appendChild(icon);
+      } catch {
+        // ignore
+      }
+    };
+
+    apply(mq.matches);
+
+    const onChange = (event) => apply(event.matches);
+    // addListener/removeListener is the pre-Safari-14 spelling.
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    }
+    mq.addListener(onChange);
+    return () => mq.removeListener(onChange);
+  }, []);
+
   const value = useMemo(
     () => ({
       theme,

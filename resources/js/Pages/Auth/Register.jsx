@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Link, useForm } from "@inertiajs/react";
 import { User, Building2, Mail, Lock, ArrowRight } from "lucide-react";
 import AuthLayout from "../../components/AuthLayout";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 
 export default function Register() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const form = useForm({ name: "", company: "", email: "", password: "" });
   const [agreed, setAgreed] = useState(false);
 

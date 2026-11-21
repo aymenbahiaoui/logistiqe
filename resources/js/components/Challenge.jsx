@@ -13,13 +13,13 @@ import {
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const problemIcons = [FileSpreadsheet, EyeOff, PackageX, Clock, TrendingUp, Users];
 const resultIcons = [TrendingDown, Gauge, Frown, BarChart3];
 
 export default function Challenge() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const problems = t.challenge.problems.map((label, i) => ({
     icon: problemIcons[i],
     label,

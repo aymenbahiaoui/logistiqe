@@ -4,6 +4,10 @@
 export const sidebarNav = [
   { key: "dashboard", label: "Tableau de bord", icon: "LayoutDashboard" },
   { key: "forecast", label: "Prévisions IA", icon: "Sparkles" },
+  // Scripted AI-agent demonstration (App\Http\Controllers\AgentDemoController)
+  // — a presentation surface, not a data-backed page. Same object shape as
+  // every other entry.
+  { key: "agentDemo", label: "Démo agent IA", icon: "Bot" },
   // Prompt 20 — objectifs commerciaux + détection de sous-performance à
   // trois références. Same object shape as every other entry.
   { key: "objectifs", label: "Objectifs", icon: "ClipboardList" },

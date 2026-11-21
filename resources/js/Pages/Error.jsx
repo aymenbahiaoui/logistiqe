@@ -1,31 +1,12 @@
 import { Link } from "@inertiajs/react";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
 import Logo from "../components/Logo";
-
-const messages = {
-  404: {
-    title: "Page introuvable",
-    description: "La page que vous cherchez n'existe pas ou a été déplacée.",
-  },
-  403: {
-    title: "Accès refusé",
-    description: "Vous n'avez pas la permission d'accéder à cette page.",
-  },
-  500: {
-    title: "Erreur serveur",
-    description: "Une erreur inattendue s'est produite. Merci de réessayer plus tard.",
-  },
-  503: {
-    title: "Service indisponible",
-    description: "L'application est actuellement en maintenance. Merci de revenir bientôt.",
-  },
-};
+import { useT } from "../i18n/LanguageContext";
+import { errorDict } from "../i18n/pages/error";
 
 export default function Error({ status }) {
-  const m = messages[status] ?? {
-    title: "Une erreur est survenue",
-    description: "Merci de réessayer, ou de revenir à l'accueil.",
-  };
+  const t = useT(errorDict);
+  const m = t.messages[status] ?? t.fallback;
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-50 dark:bg-navy-950 px-6 py-10 flex flex-col">
@@ -35,7 +16,7 @@ export default function Error({ status }) {
           <span className="text-slate-900 dark:text-white font-semibold tracking-wide text-sm leading-none">
             INTELLIGENCE
             <br />
-            <span className="text-brand-600 dark:text-brand-400">LOGISTIQUE</span>
+            <span className="text-brand-600 dark:text-brand-400">{t.brand}</span>
           </span>
         </Link>
       </div>
@@ -46,7 +27,7 @@ export default function Error({ status }) {
             <AlertTriangle className="h-6 w-6 text-red-500" />
           </div>
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-brand-600 dark:text-brand-300 mb-2">
-            Erreur {status}
+            {t.error} {status}
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
             {m.title}
@@ -57,8 +38,8 @@ export default function Error({ status }) {
             href="/"
             className="group mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition-colors"
           >
-            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-            Retour à l'accueil
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1" />
+            {t.back}
           </Link>
         </div>
       </div>

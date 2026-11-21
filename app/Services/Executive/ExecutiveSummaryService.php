@@ -337,7 +337,7 @@ final class ExecutiveSummaryService
      * App\Jobs\RecalculateStockClassification::donneesRotation() (the
      * schema keeps no historical daily stock snapshot to average over) and
      * the same "recompute retrospectively, no lookahead" technique already
-     * used by App\Http\Controllers\ForecastController::buildDemandChartData().
+     * used by App\Services\Forecasting\DemandChartSeriesBuilder::construire().
      *
      * One grouped `sales` query (regardless of portfolio size) plus one
      * grouped `stock_items` query feed everything below — no N+1.
@@ -447,7 +447,7 @@ final class ExecutiveSummaryService
 
             // No-lookahead: only facts up to the prior period's end feed the
             // prior-period velocity, mirroring
-            // ForecastController::buildDemandChartData()'s retrospective
+            // DemandChartSeriesBuilder::construire()'s retrospective
             // technique.
             $faitsAvant = array_values(array_filter(
                 $faits,

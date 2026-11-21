@@ -3,10 +3,10 @@ import { Link } from "@inertiajs/react";
 import { ArrowLeft } from "lucide-react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 export default function AuthLayout({ children }) {
-  const { t } = useLanguage();
+  const t = useSiteT();
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-50 dark:bg-navy-950 px-6 py-10 flex flex-col">

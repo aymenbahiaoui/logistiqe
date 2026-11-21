@@ -2,12 +2,12 @@ import { Cloud, KeySquare, Sparkles, Wrench, Headset } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const planIcons = [Cloud, KeySquare, Sparkles, Wrench, Headset];
 
 export default function BusinessModel() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const plans = t.businessModel.plans.map((p, i) => ({
     icon: planIcons[i],
     ...p,
@@ -21,6 +21,7 @@ export default function BusinessModel() {
           center
           eyebrow={t.businessModel.eyebrow}
           title={t.businessModel.title}
+          description={t.businessModel.description}
         />
 
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-5 gap-5">

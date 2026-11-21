@@ -1,463 +1,1003 @@
-<html lang="en"><head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Put localhost on the Internet with a free, encrypted Cloudflare Quick Tunnel. No account, DNS, or open ports required.">
-  <title>Cloudflare Quick Tunnels</title>
-  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="32x32">
-  <style>
-    @font-face { font-family: 'STK Bureau'; src: url('/fonts/stk-bureau-book.woff2') format('woff2'); font-weight: 300; font-display: swap; }
-    @font-face { font-family: 'STK Bureau'; src: url('/fonts/stk-bureau-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-    @font-face { font-family: 'Paper Mono'; src: url('/fonts/paper-mono.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Guide d'utilisation — Intelligence Logistique</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root {
+    --navy: #0b1b3a; --blue: #1e40af; --brand: #2563eb; --cyan: #0891b2;
+    --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --soft: #f1f5f9;
+    --ok: #047857; --warn: #b45309; --bad: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; }
+  h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; }
+  h1 { font-size: 22pt; margin: 0 0 6mm; padding-bottom: 3mm; border-bottom: 3px solid var(--cyan); }
+  h2 { font-size: 14pt; margin: 8mm 0 3mm; color: var(--blue); }
+  h3 { font-size: 11.5pt; margin: 5mm 0 2mm; }
+  h4 { font-size: 10.5pt; margin: 4mm 0 1.5mm; color: var(--ink); }
+  p { margin: 0 0 2.5mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  code, .kbd { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: var(--soft); border: 1px solid var(--line); border-radius: 3px; padding: 0 1.2mm; }
+  .chapter { page-break-before: always; }
+  .num { color: var(--cyan); margin-right: 2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th { background: #dbeafe; color: var(--navy); text-align: left; font-weight: 600; padding: 1.6mm 2mm; border: 1px solid #bfdbfe; }
+  td { padding: 1.5mm 2mm; border: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+  .box { border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0 4mm; page-break-inside: avoid; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tip { background: #ecfeff; border-left: 4px solid var(--cyan); }
+  .note { background: #eff6ff; border-left: 4px solid var(--brand); }
+  .warn { background: #fffbeb; border-left: 4px solid #f59e0b; }
+  .box-title { font-weight: 700; display: block; margin-bottom: 1mm; color: var(--navy); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 9mm; margin-bottom: 2mm; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0.2mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 9pt; text-align: center; line-height: 6mm; }
+  .badge { display: inline-block; border-radius: 10px; padding: 0 2.2mm; font-size: 8.5pt; font-weight: 600; white-space: nowrap; }
+  .b-ok { background: #d1fae5; color: var(--ok); } .b-warn { background: #fef3c7; color: var(--warn); }
+  .b-bad { background: #fee2e2; color: var(--bad); } .b-blue { background: #dbeafe; color: var(--blue); }
+  .b-grey { background: #e2e8f0; color: #475569; }
+  .path { font-weight: 600; color: var(--blue); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5mm; margin: 2mm 0 4mm; }
+  .flow span.st { border: 1px solid #93c5fd; background: #eff6ff; color: var(--navy); border-radius: 2mm; padding: 1mm 2.5mm; font-size: 9.5pt; font-weight: 600; }
+  .flow span.ar { color: var(--cyan); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .card { border: 1px solid var(--line); border-radius: 2mm; padding: 3mm 4mm; page-break-inside: avoid; }
+  .card h4 { margin-top: 0; }
 
-    :root {
-      --orange-900: #f46021;
-      --orange-600: #f69000;
-      --orange-500: #ffb834;
-      --orange-300: #ffd581;
-      --orange-800: #fea700;
-      --orange-100: #ffefd4;
-      --text-base: #292929;
-      --text-default: #707070;
-      --text-muted: #8f8f8f;
-      --text-faint: #d1d1d1;
-      --border: #f4f4f4;
-      --border-muted: #f5f5f5;
-      --border-dashed: #ebebeb;
-      --grid: #f4f4f4;
-      --surface: #fdfdfd;
-      --faint: #f7f7f7;
-      --base: #fff;
-      --success: #25855a;
-      --blue: #1570c8;
-      --purple: #7559b8;
-      --sans: 'STK Bureau', Arial, sans-serif;
-      --mono: 'Paper Mono', 'Courier New', monospace;
-      --page: 1200px;
-      --ease-cf: cubic-bezier(.6,.6,0,1);
-      --shadow-elevation: inset 0 0 0 1px transparent,0 24px 32px -12px oklab(0% 0 0/.03),0 6px 12px 0 oklab(0% 0 0/.01),0 3px 6px 0 oklab(0% 0 0/.01),0 0 0 1px oklab(0% 0 0/.04);
-      --shadow-button-primary: inset 0 -1px 3px 0 oklab(84.5135% .0481 .0956/.12),inset 0 -.5px .5px 0 oklab(84.5135% .0481 .0956/.24),inset 0 -.25px .25px 0 oklab(74.7246% .0841 .1355/.4),inset 0 4px 8px 0 oklab(84.5135% .0481 .0956/.12),inset 0 1px 3px 0 oklab(84.5135% .0481 .0956/.24),inset 0 .5px .5px 0 oklab(84.5135% .0481 .0956/.32),inset 0 .25px .25px 0 #f69032,0 6px 10px -4px oklab(64.7844% .1534 .1154/.24),0 2px 4px -1px oklab(64.7844% .1534 .1154/.12),0 1px 1px -.5px oklab(64.7844% .1534 .1154/.12),0 .5px .5px 0 oklab(64.7844% .1534 .1154/.12);
-    }
+  /* Cover */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #0b1b3a 0%, #13306b 55%, #0e7490 100%); color: #fff; margin: -1mm; padding: 22mm 18mm; border-radius: 3mm; }
+  .cover .logo { display: flex; align-items: center; gap: 4mm; }
+  .cover .logo .mark { width: 14mm; height: 14mm; border-radius: 3mm; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13pt; }
+  .cover .logo .name { font-weight: 700; letter-spacing: .12em; font-size: 11pt; line-height: 1.2; }
+  .cover h1 { color: #fff; border: 0; font-size: 34pt; margin: 0 0 4mm; padding: 0; }
+  .cover .sub { font-size: 14pt; color: #a5f3fc; margin-bottom: 10mm; }
+  .cover .desc { font-size: 11pt; color: #dbeafe; max-width: 140mm; }
+  .cover .meta { font-size: 9.5pt; color: #bae6fd; border-top: 1px solid rgba(255,255,255,.25); padding-top: 4mm; }
 
-    @supports (color: color(display-p3 0 0 0)) {
-      :root { --orange-900: color(display-p3 .9569 .3765 .1294); --orange-600: color(display-p3 .9882 .6118 0); --orange-500: color(display-p3 1 .7216 .2039); --orange-300: color(display-p3 1 .8353 .5059); }
-    }
-
-    * { box-sizing: border-box; }
-    html { overflow-x: hidden; scroll-behavior: smooth; }
-    body { margin: 0; overflow-x: hidden; background: var(--base); color: var(--text-base); font-family: var(--sans); font-size: 16px; font-weight: 300; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
-    button { color: inherit; font: inherit; }
-    h1, h2, h3, p { margin: 0; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    ::selection { background: var(--orange-900); color: #fff; }
-    :focus-visible { outline: 2px solid var(--orange-900); outline-offset: 3px; }
-
-    main { position: relative; }
-    main::before { position: absolute; z-index: 0; top: 0; bottom: 0; left: 50%; width: min(var(--page),100%); border-inline: 1px dashed var(--border-dashed); content: ''; transform: translateX(-50%); pointer-events: none; }
-
-    .page { position: relative; width: min(var(--page), 100%); margin-inline: auto; border-inline: 1px solid var(--border); }
-    .page-label { position: absolute; top: 29px; width: max-content; color: var(--text-faint); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; user-select: none; }
-    .page-label.left { right: calc(100% + 40px); }
-    .register-dot { position: absolute; z-index: 4; width: 2px; height: 2px; border-radius: 50%; background: var(--orange-900); }
-    .register-dot.tl { top: 8px; left: 8px; }
-    .register-dot.tr { top: 8px; right: 8px; }
-    .section { position: relative; scroll-margin-top: 80px; border-bottom: 1px solid var(--border); }
-    .section-grid { background-color: var(--surface); background-image: linear-gradient(var(--grid) .5px,transparent .5px),linear-gradient(90deg,var(--grid) .5px,transparent .5px); background-size: 80px 80px; }
-
-    .dashed-wide::before, .dashed-wide::after { position: absolute; top: -1px; width: 100vw; height: 1px; background: repeating-linear-gradient(90deg,var(--border-dashed) 0 3px,transparent 3px 8px); content: ''; }
-    .dashed-wide::before { right: 100%; }
-    .dashed-wide::after { left: 100%; }
-
-    .button { position: relative; isolation: isolate; display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 10px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 400; line-height: 20px; white-space: nowrap; cursor: pointer; transition: all .2s var(--ease-cf); }
-    .button:active { transform: translateY(1px) scale(.98); }
-    .button-primary { background: var(--orange-900); color: #fff; box-shadow: var(--shadow-button-primary); }
-    .button-primary::before, .button-primary::after { position: absolute; inset: 0; border-radius: inherit; content: ''; opacity: .24; transition: opacity .2s var(--ease-cf); }
-    .button-primary::before { background: linear-gradient(to bottom,var(--orange-600),transparent 40%); background: linear-gradient(to bottom in oklab,var(--orange-600),transparent 40%); }
-    .button-primary::after { background: linear-gradient(to top,var(--orange-600),transparent 40%); background: linear-gradient(to top in oklab,var(--orange-600),transparent 40%); }
-    .button-primary:hover::before, .button-primary:hover::after { opacity: .32; }
-    .button-primary:active::before, .button-primary:active::after { opacity: .08; }
-    .button-primary:focus-visible { outline: 0; box-shadow: var(--shadow-button-primary),0 0 0 2.5px var(--base),0 0 0 3.5px var(--orange-900); }
-    .button-secondary { background: var(--base); box-shadow: 0 8px 12px -2px transparent, 0 4px 8px -2px rgba(0,0,0,.02), 0 2px 4px -1px rgba(0,0,0,.02), 0 0 0 1px rgba(0,0,0,.05); }
-    .button-secondary:hover { box-shadow: 0 8px 12px -2px rgba(0,0,0,.03), 0 4px 8px -2px rgba(0,0,0,.03), 0 0 0 1px rgba(0,0,0,.07); }
-    .button-secondary:focus-visible { outline: 0; box-shadow: 0 4px 8px -2px #00000005,0 2px 4px -1px #00000005,0 1px 1px -.5px #00000005,0 0 0 1px #0000000a,0 0 0 2.5px var(--base),0 0 0 3.5px var(--orange-900); }
-    .button span { position: relative; z-index: 1; padding-inline: 6px; }
-    .button svg { position: relative; z-index: 1; width: 16px; height: 16px; }
-
-    .header-spacer { height: 80px; }
-    .header { position: fixed; inset: 0 0 auto; z-index: 50; height: 80px; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); }
-    .header-inner { position: relative; width: min(var(--page),100%); height: 80px; margin-inline: auto; padding: 24px 40px; display: flex; align-items: center; border-inline: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .header::after { position: absolute; inset: auto 0 0; height: 1px; background: repeating-linear-gradient(90deg,var(--border-dashed) 0 3px,transparent 3px 8px); content: ''; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 400; }
-    .brand svg { width: 34px; color: var(--orange-900); }
-    .brand-product { padding-left: 10px; border-left: 1px solid var(--border); font-size: 14px; }
-    .nav { display: flex; gap: 2px; margin-left: 28px; }
-    .nav a { padding: 6px 12px; border-radius: 999px; font-size: 13px; }
-    .nav a:hover { background: var(--faint); }
-    .header-actions { margin-left: auto; }
-
-    .hero { min-height: 600px; }
-    .hero-copy { position: absolute; z-index: 3; bottom: 88px; left: 80px; width: 440px; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
-    .hero-eyebrow { margin-bottom: 24px; color: var(--text-faint); font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; line-height: 16px; text-transform: uppercase; }
-    .hero-eyebrow span { word-spacing: 4.75px; }
-    .hero-eyebrow b { color: var(--orange-900); font-weight: inherit; }
-    .hero h1 { max-width: 560px; font-size: 56px; font-weight: 400; letter-spacing: -.025em; line-height: 60px; text-wrap: balance; }
-    .hero-copy > p { max-width: 500px; margin-top: 24px; color: var(--text-default); font-size: 19px; line-height: 1.25; text-wrap: pretty; }
-    .hero-actions { display: flex; gap: 12px; margin-top: 32px; }
-
-    .tunnel-ui { position: absolute; top: 50%; right: 80px; z-index: 2; width: 480px; transform: translateY(-50%); }
-    .sequence-block { position: relative; padding: 18px 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--base); animation: sequence-in .45s cubic-bezier(.16,1,.3,1) both; }
-    .sequence-block + .sequence-block { margin-top: 12px; }
-    .sequence-block:nth-child(2) { animation-delay: .85s; }
-    .sequence-block:nth-child(3) { animation-delay: 1.55s; }
-    .sequence-head { display: flex; align-items: center; gap: 8px; margin-bottom: 13px; color: var(--text-muted); font-family: var(--mono); font-size: 10px; letter-spacing: .04em; line-height: 16px; text-transform: uppercase; }
-    .sequence-head span:last-child { margin-left: auto; }
-    .sequence-running { width: 6px; height: 6px; border-radius: 50%; background: var(--orange-900); animation: pulse 1s ease-in-out 2; }
-    .command-pill { min-width: 0; padding: 6px 8px 6px 12px; display: flex; align-items: center; gap: 7px; border: 1px solid var(--border); border-radius: 999px; background: var(--base); font-family: var(--mono); font-size: 13px; line-height: 24px; }
-    .command-pill .prompt { color: var(--text-muted); user-select: none; }
-    .command-pill code { min-width: 0; flex: 1; overflow: hidden; color: #171717; font: inherit; text-overflow: ellipsis; white-space: nowrap; }
-    .command-pill .copy-icon { border: 0; border-radius: 50%; }
-    .sequence-status { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: center; }
-    .result-check { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #edf8f2; color: var(--success); font-size: 13px; }
-    .sequence-status strong { display: block; font-size: 15px; font-weight: 400; }
-    .sequence-status small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 11px; line-height: 16px; }
-    .sequence-url { display: flex; align-items: center; gap: 10px; }
-    .sequence-url code { min-width: 0; flex: 1; overflow-wrap: anywhere; color: var(--orange-900); font-family: var(--mono); font-size: 12px; line-height: 20px; }
-
-    .benefits { display: grid; grid-template-columns: repeat(3,1fr); }
-    .benefit { position: relative; min-height: 262px; padding: 40px; background: var(--base); }
-    .benefit + .benefit { border-left: 1px solid var(--border); }
-    .benefit svg { width: 24px; height: 24px; color: var(--orange-900); }
-    .benefit h3 { margin-top: 28px; font-size: 18px; font-weight: 400; }
-    .benefit p { margin-top: 8px; color: var(--text-default); font-size: 14px; line-height: 1.3; text-wrap: balance; }
-
-    .section-intro { min-height: 400px; padding: 80px; display: grid; grid-template-columns: 560px 1fr; gap: 80px; align-items: start; background: var(--base); }
-    .kicker { position: relative; display: inline-block; padding-inline: 6px; background: var(--orange-900); color: #fff; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; line-height: 16px; text-transform: uppercase; }
-    .kicker::after, .kicker::before { position: absolute; left: calc(100% + 2px); width: 2px; height: 12px; top: 2px; background: var(--orange-500); content: ''; }
-    .kicker::before { left: calc(100% + 6px); height: 8px; top: 4px; background: var(--orange-300); }
-    .section-intro h2 { max-width: 560px; margin-top: 24px; font-size: 52px; font-weight: 400; letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; }
-    .section-intro h2 .muted { color: var(--text-muted); }
-    .section-intro h2 .accent { color: var(--orange-900); }
-    .section-intro p { max-width: 500px; padding-top: 106px; color: var(--text-base); font-size: 17px; line-height: 1.42; text-wrap: pretty; }
-
-    .flow-stage { min-height: 640px; padding: 40px; border-top: 1px solid var(--border); background-color: var(--surface); background-image: linear-gradient(var(--grid) .5px,transparent .5px),linear-gradient(90deg,var(--grid) .5px,transparent .5px); background-size: 80px 80px; }
-    .architecture { position: relative; min-height: 560px; padding: 56px 48px 40px; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--border); background: var(--base); box-shadow: var(--shadow-elevation); }
-    .architecture::before, .architecture::after { position: absolute; z-index: 2; width: 14px; height: 14px; border: 1px solid #ccc; border-radius: 3px; background: var(--base); content: ''; }
-    .architecture::before { top: -7px; left: -7px; }
-    .architecture::after { right: -7px; bottom: -7px; }
-    .architecture-labels { display: grid; grid-template-columns: 1fr 1.15fr 1.4fr; color: var(--text-muted); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-align: center; text-transform: uppercase; }
-    .architecture-labels span { justify-self: center; padding: 3px 8px; background: #f4f4f4; }
-    .architecture-labels span:nth-child(2) { background: var(--orange-100); color: var(--orange-900); }
-    .architecture-flow { margin-top: 44px; display: grid; grid-template-columns: minmax(130px,1fr) 64px minmax(150px,1.15fr) 64px minmax(230px,1.4fr); align-items: center; }
-    .arch-node { position: relative; min-height: 112px; padding: 18px; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--border); background: var(--base); }
-    .arch-node small { color: var(--text-muted); font-family: var(--mono); font-size: 10px; letter-spacing: .04em; line-height: 16px; text-transform: uppercase; }
-    .arch-node strong { margin-top: 9px; font-size: 16px; font-weight: 400; }
-    .arch-node span { margin-top: 5px; color: var(--text-default); font-size: 12px; line-height: 18px; }
-    .arch-node.edge { border-color: var(--orange-300); background: #fffaf6; }
-    .arch-node.edge small, .arch-node.edge strong { color: var(--orange-900); }
-    .private-zone { padding: 20px; border: 1px dashed #ccc; background: rgba(253,253,252,.9); }
-    .private-zone-label { margin-bottom: 12px; color: var(--text-muted); font-family: var(--mono); font-size: 10px; letter-spacing: .04em; line-height: 16px; text-transform: uppercase; }
-    .private-pair { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: center; }
-    .private-pair .arch-node { min-height: 86px; padding: 13px; }
-    .local-link { height: 1px; background: var(--orange-900); }
-    .arch-route { position: relative; height: 1px; overflow: visible; background: repeating-linear-gradient(90deg,var(--orange-900) 0 4px,transparent 4px 8px); animation: march .75s linear infinite; }
-    .arch-route::after { position: absolute; top: -3px; right: 0; width: 6px; height: 6px; border-top: 1px solid var(--orange-900); border-right: 1px solid var(--orange-900); content: ''; transform: rotate(45deg); }
-    .architecture-meta { margin-top: 48px; display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--border); background: var(--base); }
-    .architecture-meta div { padding: 12px 16px; display: flex; align-items: center; gap: 9px; color: var(--text-default); font-size: 11px; }
-    .architecture-meta div + div { border-left: 1px solid var(--border); }
-    .architecture-meta i { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
-
-    .code-layout { min-height: 560px; padding: 40px; display: grid; grid-template-columns: 1fr 2fr; gap: 40px; background-color: var(--surface); background-image: linear-gradient(var(--grid) .5px,transparent .5px),linear-gradient(90deg,var(--grid) .5px,transparent .5px); background-size: 80px 80px; }
-    .code-copy { padding: 40px 0; }
-    .code-copy h2 { margin-top: 24px; font-size: 48px; font-weight: 400; letter-spacing: -.025em; line-height: 1.08; }
-    .code-copy > p { margin-top: 24px; color: var(--text-default); line-height: 1.3; }
-    .code-copy > p code { padding: 2px 5px; border: 1px solid var(--border); border-radius: 5px; background: var(--base); font-family: var(--mono); font-size: 12px; }
-    .code-notes { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .code-notes span { padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--base); color: var(--text-muted); font-family: var(--mono); font-size: 9px; }
-    .code-card { align-self: center; overflow: hidden; border-radius: 0; background: var(--base); box-shadow: var(--shadow-elevation); }
-    .code-bar { height: 40px; display: flex; align-items: center; border-bottom: 1px solid var(--border); font-family: var(--sans); font-size: 13px; line-height: 20px; }
-    .code-bar > span:first-child { position: relative; align-self: stretch; padding: 10px 16px; color: var(--orange-900); }
-    .code-bar > span:first-child::after { position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: var(--orange-900); content: ''; }
-    .code-bar > span:last-of-type { margin-left: auto; color: var(--text-muted); font-family: var(--mono); font-size: 10px; }
-    .code-bar .copy-icon { width: 40px; height: 40px; margin-left: 8px; border-block: 0; border-right: 0; border-radius: 0; color: var(--orange-900); }
-    .code-command { min-height: 80px; padding: 0 28px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 13px; line-height: 24px; }
-    .code-command .prompt { color: var(--text-faint); }
-    .code-command code { color: var(--orange-900); font: inherit; overflow-wrap: anywhere; }
-    .code-output { min-height: 152px; padding: 24px 28px; font-family: var(--mono); font-size: 13px; line-height: 24px; }
-    .output-status { display: flex; align-items: center; gap: 8px; color: var(--success); }
-    .output-status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px #edf8f2; }
-    .output-url { display: block; margin-top: 16px; color: var(--orange-900); overflow-wrap: anywhere; }
-    .output-meta { margin-top: 8px; color: var(--text-muted); font-size: 11px; }
-
-    .install-head { padding: 80px; display: flex; align-items: end; justify-content: space-between; background: var(--base); }
-    .install-head h2 { max-width: 680px; margin-top: 24px; font-size: 52px; font-weight: 400; letter-spacing: -.025em; line-height: 1.08; }
-    .os-tabs { display: flex; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
-    .os-tab { padding: 7px 13px; border: 0; border-radius: 999px; background: transparent; color: var(--text-muted); font-size: 11px; cursor: pointer; }
-    .os-tab.active { background: var(--base); color: var(--text-base); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-    .steps-stage { padding: 40px; border-top: 1px solid var(--border); background-color: var(--surface); background-image: linear-gradient(var(--grid) .5px,transparent .5px),linear-gradient(90deg,var(--grid) .5px,transparent .5px); background-size: 80px 80px; }
-    .steps { display: grid; grid-template-columns: repeat(3,1fr); background: var(--base); box-shadow: var(--shadow-elevation); }
-    .step { min-width: 0; min-height: 280px; padding: 40px; background: var(--base); }
-    .step + .step { border-left: 1px solid var(--border); }
-    .step-num { color: var(--orange-900); font-family: var(--mono); font-size: 10px; }
-    .step h3 { margin-top: 32px; font-size: 18px; font-weight: 400; }
-    .step p { min-height: 42px; margin-top: 10px; color: var(--text-default); font-size: 13px; }
-    .command { width: 100%; max-width: 100%; min-width: 0; min-height: 48px; margin-top: 24px; padding-left: 16px; display: flex; align-items: center; gap: 8px; overflow: hidden; background: var(--base); box-shadow: 0 4px 8px -2px #00000005,0 2px 4px -1px #00000005,0 1px 1px -.5px #00000005,0 0 0 1px #0000000a; font-family: var(--mono); }
-    .command::before { color: var(--text-muted); content: '$'; font-size: 11px; user-select: none; }
-    .command code { min-width: 0; flex: 1; overflow: hidden; color: var(--orange-900); font: inherit; font-size: 11px; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
-    .command .copy-icon { width: 40px; height: 48px; border-block: 0; border-right: 0; border-radius: 0; color: var(--orange-900); }
-    .copy-icon { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 6px; background: var(--base); color: var(--text-muted); cursor: pointer; }
-    .copy-icon svg { width: 13px; }
-    .copy-icon.copied { color: var(--success); }
-
-    .cta-stage { width: min(1480px,100%); margin: 80px auto 0; padding: 40px; border-block: 1px solid var(--border); background-color: var(--surface); background-image: linear-gradient(var(--grid) .5px,transparent .5px),linear-gradient(90deg,var(--grid) .5px,transparent .5px); background-size: 80px 80px; }
-    .cta { position: relative; width: min(var(--page),100%); min-height: 520px; padding: 112px 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; color: var(--text-base); text-align: center; background: var(--base); box-shadow: var(--shadow-elevation); }
-    .cta::before, .cta::after { position: absolute; top: 54%; left: 50%; width: 420px; aspect-ratio: 1; border: 1px solid rgba(244,96,33,.2); border-radius: 50%; content: ''; transform: translate(-50%,-50%) scale(.72); animation: cta-ripple 5s cubic-bezier(.2,.6,.3,1) infinite; pointer-events: none; }
-    .cta::after { animation-delay: -2.5s; }
-    .cta .kicker { z-index: 1; }
-    .cta h2 { position: relative; z-index: 1; max-width: 1080px; margin-top: 24px; font-size: 56px; font-weight: 400; letter-spacing: -.025em; line-height: 1.07; }
-    .cta p { position: relative; z-index: 1; max-width: 480px; margin-top: 24px; color: var(--text-default); font-size: 17px; line-height: 1.42; }
-    .cta-actions { position: relative; z-index: 1; display: flex; gap: 8px; margin-top: 40px; }
-
-    .marketing-footer { position: relative; z-index: 10; width: min(1480px,100%); margin-inline: auto; padding-inline: 1px; }
-    .footer-surface { padding: 32px 40px 24px; display: flex; flex-direction: column; background: var(--base); }
-    .footer-wordmark-link { margin-left: max(0px,calc((100% - 1200px)/2)); }
-    .footer-wordmark { width: 146px; height: 12px; color: var(--text-base); }
-    .footer-main { display: flex; flex: 1; flex-direction: column; gap: 64px; }
-    .footer-groups { width: min(100%,1056px); margin-left: auto; display: grid; grid-template-columns: repeat(4,minmax(0,264px)); gap: 32px; }
-    .footer-group { display: grid; grid-template-rows: 1fr 1fr; gap: 40px; }
-    .footer-section strong { display: block; padding-bottom: 12px; color: var(--text-muted); font-size: 14px; font-weight: 400; line-height: 1; }
-    .footer-section a { display: block; padding-block: 8px; color: var(--text-base); font-size: 16px; line-height: 1; transition: color .2s ease; }
-    .footer-section a:hover { color: var(--text-muted); }
-    .footer-mobile-actions, .footer-mobile-art { display: none; }
-    .footer-bottom { position: relative; margin-top: 56px; padding-top: 25px; display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--text-muted); font-size: 13px; }
-    .footer-bottom::before { position: absolute; top: 0; left: 50%; width: 100vw; height: 1px; background: repeating-linear-gradient(90deg,var(--border-dashed) 0 16px,transparent 16px 32px); content: ''; transform: translateX(-50%); }
-    .footer-legal { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0; }
-    .footer-legal a { transition: color .2s ease; }
-    .footer-legal a:hover { color: var(--text-base); }
-    .footer-legal a + a::before { margin-inline: 9px; content: '|'; color: var(--text-faint); }
-
-    @keyframes march { to { background-position: 8px 0; } }
-    @keyframes sequence-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @keyframes pulse { 50% { opacity: .3; transform: scale(.75); } }
-    @keyframes cta-ripple { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.72); } 18% { opacity: .45; } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.3); } }
-
-    @media (max-width: 1120px) {
-      .page-label { display: none; }
-      .nav { display: none; }
-      .hero { height: auto; min-height: 900px; }
-      .hero-copy { top: 64px; bottom: auto; left: 40px; width: calc(100% - 80px); }
-      .tunnel-ui { top: 450px; right: 40px; left: 40px; width: auto; transform: none; }
-      .section-intro { grid-template-columns: 1fr 1fr; }
-      .code-layout { grid-template-columns: 1fr; }
-      .code-layout { padding-bottom: 80px; }
-      .cta { padding-inline: 80px; }
-      .footer-groups { grid-template-columns: repeat(2,1fr); }
-    }
-    @media (max-width: 850px) {
-      .section-intro { padding: 64px 40px; gap: 40px; }
-      .architecture-labels { display: none; }
-      .architecture-flow { margin-top: 0; grid-template-columns: 1fr; gap: 12px; }
-      .architecture-flow > .arch-route, .architecture-flow > .private-zone { display: block; }
-      .arch-route { width: 1px; height: 24px; margin-inline: auto; background: repeating-linear-gradient(180deg,var(--orange-900) 0 4px,transparent 4px 8px); }
-      .arch-route::after { top: auto; right: -3px; bottom: 0; transform: rotate(135deg); }
-      .private-pair { grid-template-columns: 1fr; gap: 10px; }
-      .local-link { width: 1px; height: 18px; margin-inline: auto; }
-      .architecture-meta { grid-template-columns: 1fr; }
-      .architecture-meta div + div { border-top: 1px solid var(--border); border-left: 0; }
-    }
-    @media (max-width: 700px) {
-      .header-inner { padding: 20px 16px; }
-      .brand-product { display: none; }
-      .header-actions .button { min-height: 36px; padding: 8px 12px; font-size: 12px; }
-      .page { border-inline: 0; }
-      .hero { min-height: 0; padding: 48px 16px 56px; background-size: 40px 40px; }
-      .hero-copy { position: relative; top: auto; bottom: auto; left: auto; width: 100%; }
-      .hero h1 { font-size: 42px; }
-      .hero-copy > p { font-size: 16px; }
-      .hero-actions { width: 100%; flex-direction: column; }
-      .hero-actions .button { width: 100%; }
-      .tunnel-ui { position: relative; top: auto; right: auto; left: auto; width: 100%; margin-top: 48px; }
-      .sequence-block { padding: 15px; }
-      .command-pill { font-size: 10px; }
-      .benefits, .steps { grid-template-columns: 1fr; }
-      .benefit + .benefit, .step + .step { border-top: 1px solid var(--border); border-left: 0; }
-      .section-intro { min-height: auto; padding: 56px 24px; grid-template-columns: 1fr; gap: 20px; }
-      .section-intro h2, .code-copy h2, .install-head h2 { font-size: 34px; }
-      .section-intro p { padding-top: 0; font-size: 16px; }
-      .flow-stage { padding: 24px; background-size: 32px 32px; }
-      .architecture { min-height: 0; padding: 24px; }
-      .code-layout { padding: 48px 24px; }
-      .code-layout { background-size: 32px 32px; }
-      .code-card { min-width: 0; }
-      .install-head { padding: 56px 24px 32px; align-items: flex-start; flex-direction: column; gap: 28px; }
-      .os-tabs { width: 100%; }
-      .os-tab { flex: 1; }
-      .steps-stage { padding: 16px; background-size: 32px 32px; }
-      .cta-stage { margin-top: 48px; padding: 24px 16px; background-size: 32px 32px; }
-      .cta { min-height: 520px; padding: 80px 24px; }
-      .cta::before, .cta::after { width: 300px; }
-      .cta h2 { font-size: 44px; }
-      .cta-actions { width: 100%; flex-direction: column; }
-      .cta-actions .button { width: 100%; }
-      .footer-surface { min-height: 0; padding: 48px 24px 24px; }
-      .footer-wordmark-link { margin-left: 0; }
-      .footer-groups { width: 100%; margin-left: 0; grid-template-columns: 1fr; gap: 40px; }
-      .footer-group { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 24px; }
-      .footer-mobile-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-      .footer-mobile-actions a { color: var(--orange-900); font-size: 14px; }
-      .footer-mobile-art { width: 100%; margin-top: auto; padding-top: 32px; display: block; overflow: hidden; color: var(--orange-900); }
-      .footer-mobile-art svg { display: block; width: 100%; }
-      .footer-bottom { align-items: flex-start; flex-direction: column; }
-      .footer-legal { justify-content: flex-start; }
-    }
-    @media (max-height: 924px) and (min-width: 701px) {
-      .footer-surface { min-height: 100vh; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-  </style>
+  /* TOC */
+  .toc ol { list-style: none; padding-left: 0; }
+  .toc > ol > li { font-weight: 600; color: var(--navy); margin: 2mm 0 1mm; }
+  .toc ol ol { padding-left: 8mm; font-weight: 400; color: var(--ink); }
+  .toc ol ol li { margin: 0.5mm 0; }
+</style>
 </head>
 <body>
-  <div class="header-spacer"></div>
-  <header class="header">
-    <div class="header-inner">
-      <a class="brand" href="https://www.cloudflare.com/" target="_blank" rel="noopener" aria-label="Cloudflare home">
-        <svg viewBox="0 0 62 29" fill="currentColor" aria-hidden="true"><path d="M47.927 11.725c-.2 0-.397.007-.594.014a.271.271 0 0 0-.094.022.33.33 0 0 0-.214.229l-.846 2.924c-.365 1.257-.23 2.418.383 3.27.563.789 1.498 1.251 2.634 1.305l4.589.276a.41.41 0 0 1 .326.179.44.44 0 0 1 .046.39.58.58 0 0 1-.498.384l-4.768.276c-2.59.118-5.377 2.21-6.355 4.761l-.344.9a.253.253 0 0 0 .225.343H58.84a.435.435 0 0 0 .422-.315 11.69 11.69 0 0 0 .437-3.185c0-6.5-5.266-11.766-11.764-11.766"></path><path d="m40.76 26.62.304-1.057c.365-1.258.229-2.418-.384-3.271-.562-.788-1.497-1.25-2.633-1.304l-21.527-.276a.426.426 0 0 1-.34-.18.44.44 0 0 1-.047-.39.581.581 0 0 1 .502-.383l21.727-.276c2.58-.118 5.367-2.21 6.345-4.761l1.24-3.24a.814.814 0 0 0 .035-.43C44.572 4.733 38.925 0 32.172 0c-6.223 0-11.503 4.016-13.399 9.598a6.344 6.344 0 0 0-4.467-1.236 6.367 6.367 0 0 0-5.517 7.91C3.913 16.417 0 20.412 0 25.32c0 .445.032.882.097 1.308a.418.418 0 0 0 .415.362H40.268a.517.517 0 0 0 .491-.376"></path></svg>
-        <span>Cloudflare</span>
-        <span class="brand-product">Quick Tunnels</span>
-      </a>
-      <nav class="nav" aria-label="Primary"><a href="#overview">Overview</a><a href="#agents">Agents</a><a href="#install">Get started</a><a href="https://developers.cloudflare.com/tunnel/get-started/#quick-tunnels-development" target="_blank" rel="noopener">Docs</a></nav>
-      <div class="header-actions"><a class="button button-primary" href="#install"><span>Start a tunnel</span></a></div>
+
+<!-- ============================ COUVERTURE ============================ -->
+<section class="cover">
+  <div class="logo">
+    <div class="mark">IL</div>
+    <div class="name">INTELLIGENCE<br>LOGISTIQUE</div>
+  </div>
+  <div>
+    <h1>Guide d'utilisation</h1>
+    <div class="sub">Toutes les fonctionnalités, écran par écran</div>
+    <p class="desc">Ce guide explique comment utiliser la plateforme Intelligence Logistique au quotidien :
+      importer vos données, lire les tableaux de bord, traiter les alertes, gérer les stocks, les achats,
+      les entrepôts, les livraisons et les rapports. Il décrit aussi les règles de calcul utilisées par les
+      agents intelligents pour que vous compreniez chaque recommandation.</p>
+  </div>
+  <div class="meta">Version du guide : novembre 2026 · Langue de l'interface : français (anglais et arabe disponibles)</div>
+</section>
+
+<!-- ============================ SOMMAIRE ============================ -->
+<section class="chapter toc">
+  <h1>Sommaire</h1>
+  <ol>
+    <li><span class="num">1</span>Présentation de la plateforme
+      <ol><li>1.1 À quoi sert Intelligence Logistique</li><li>1.2 Les agents intelligents</li><li>1.3 Offres et modules</li><li>1.4 Rôles des utilisateurs</li></ol></li>
+    <li><span class="num">2</span>Premiers pas
+      <ol><li>2.1 Créer un compte et se connecter</li><li>2.2 Mot de passe oublié</li><li>2.3 Découvrir l'interface</li><li>2.4 Langue, thème et affichage mobile</li></ol></li>
+    <li><span class="num">3</span>Mettre en place vos données
+      <ol><li>3.1 Ordre de démarrage conseillé</li><li>3.2 Importer un fichier Excel ou CSV (4 étapes)</li><li>3.3 Colonnes attendues par type de données</li><li>3.4 Produits</li><li>3.5 Clients</li></ol></li>
+    <li><span class="num">4</span>Aperçu
+      <ol><li>4.1 Tableau de bord</li><li>4.2 Prévisions IA</li><li>4.3 Objectifs</li><li>4.4 Retour sur investissement</li><li>4.5 Analyses</li></ol></li>
+    <li><span class="num">5</span>Inventaire
+      <ol><li>5.1 Stocks</li><li>5.2 Suivi DLC</li><li>5.3 Entrepôts (zones de stockage)</li><li>5.4 Achats</li></ol></li>
+    <li><span class="num">6</span>Opérations
+      <ol><li>6.1 Fournisseurs et fiche fournisseur</li><li>6.2 Transport (véhicules)</li><li>6.3 Livraisons et tournées</li><li>6.4 Feuille de route</li></ol></li>
+    <li><span class="num">7</span>Journal d'alertes</li>
+    <li><span class="num">8</span>Système
+      <ol><li>8.1 Rapports</li><li>8.2 Paramètres</li></ol></li>
+    <li><span class="num">9</span>Traitements automatiques</li>
+    <li><span class="num">10</span>Annexes
+      <ol><li>10.1 Seuils par défaut</li><li>10.2 Scénarios pas à pas</li><li>10.3 Questions fréquentes</li><li>10.4 Glossaire</li></ol></li>
+  </ol>
+</section>
+
+<!-- ============================ 1. PRÉSENTATION ============================ -->
+<section class="chapter">
+  <h1><span class="num">1</span>Présentation de la plateforme</h1>
+
+  <h2>1.1 À quoi sert Intelligence Logistique</h2>
+  <p>Intelligence Logistique est une plateforme web d'aide à la décision pour les distributeurs et les entreprises
+    qui gèrent du stock. Elle centralise vos produits, ventes, stocks, fournisseurs, clients, commandes d'achat et
+    livraisons. Des <strong>agents intelligents</strong> analysent ces données en continu et vous disent
+    <em>quoi faire</em> : commander tel produit avant telle date, écouler un lot qui va périmer, relancer un
+    fournisseur souvent en retard, déplacer un produit vers une meilleure zone de l'entrepôt…</p>
+  <p>Chaque recommandation est accompagnée d'une <strong>explication en français</strong> (pourquoi l'alerte a été
+    émise, sur quels chiffres) et, quand c'est possible, d'un <strong>niveau de confiance</strong>.</p>
+
+  <div class="box note"><span class="box-title">Ce que la plateforme n'est pas</span>
+    <p>Ce n'est pas un ERP de facturation ni de comptabilité. Elle s'appuie sur les données que vous importez
+      (ventes, stocks, commandes) pour produire des analyses, des alertes et des recommandations.</p></div>
+
+  <h2>1.2 Les agents intelligents</h2>
+  <table>
+    <thead><tr><th style="width:26%">Agent</th><th>Ce qu'il fait</th><th style="width:24%">Où voir le résultat</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Agent Prévision</strong></td><td>Prévoit la demande par produit, gamme et marque. Détecte les risques de rupture (90 jours), les sous-performances commerciales et les écarts entre prévu et réel.</td><td>Prévisions IA, Objectifs, Journal d'alertes</td></tr>
+      <tr><td><strong>Agent Stock</strong></td><td>Classe chaque produit dans un statut (normal, stock faible, risque de rupture, surstock, rotation faible, DLC proche) et propose des commandes chiffrées.</td><td>Stocks</td></tr>
+      <tr><td><strong>Suivi DLC</strong></td><td>Analyse chaque lot périssable : vitesse de vente réelle, jours restants avant la DLC, valeur à risque, action recommandée.</td><td>Suivi DLC</td></tr>
+      <tr><td><strong>Agent Approvisionnement</strong></td><td>Gère le cycle des commandes d'achat, vérifie les minimums de commande, suit l'évolution des prix et note la fiabilité des fournisseurs.</td><td>Achats, Fournisseurs</td></tr>
+      <tr><td><strong>Agent Entrepôt</strong></td><td>Recommande des réimplantations (zone picking ou réserve), vérifie le respect du FIFO et mesure les temps de préparation.</td><td>Entrepôts</td></tr>
+      <tr><td><strong>Agent Transport</strong></td><td>Regroupe les commandes à livrer par zone, construit les tournées selon la capacité des véhicules, estime leur coût.</td><td>Livraisons</td></tr>
+      <tr><td><strong>Agent Exécutif</strong></td><td>Résume la situation sur le tableau de bord : indicateurs clés, alertes prioritaires et un texte de synthèse.</td><td>Tableau de bord</td></tr>
+      <tr><td><strong>Analyse géographique</strong></td><td>Répartit les ventes par zone et repère les zones en croissance, en recul, trop concentrées ou sous-exploitées.</td><td>Analyses</td></tr>
+      <tr><td><strong>Registre ROI</strong></td><td>Calcule les gains réellement attribuables à la plateforme (ventes récupérées, pertes évitées…).</td><td>Retour sur investissement</td></tr>
+    </tbody>
+  </table>
+
+  <h2>1.3 Offres et modules</h2>
+  <p>Votre abonnement détermine les modules accessibles et certains quotas. Votre offre actuelle et votre consommation
+    sont visibles dans <span class="path">Paramètres → Plan actuel</span>.</p>
+  <table>
+    <thead><tr><th>Module / quota</th><th>Essential</th><th>Business</th><th>Advanced</th></tr></thead>
+    <tbody>
+      <tr><td>Tableau de bord, Stocks, Prévisions, Objectifs, Analyses, ROI, Fournisseurs, Alertes, Rapports, Paramètres, Imports</td><td>✔</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Suivi DLC</td><td>—</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Achats (approvisionnement)</td><td>—</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Entrepôts (Agent Entrepôt)</td><td>—</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Transport et Livraisons (Agent Transport)</td><td>—</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Prévisions avancées, Recommandations IA (textes de synthèse)</td><td>—</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Produits actifs (maximum)</td><td>200</td><td>2 000</td><td>Illimité</td></tr>
+      <tr><td>Imports par mois</td><td>5</td><td>30</td><td>Illimité</td></tr>
+      <tr><td>Appels IA (textes de synthèse) par mois</td><td>0</td><td>500</td><td>Illimité</td></tr>
+    </tbody>
+  </table>
+  <div class="box tip"><span class="box-title">Module non inclus</span>
+    <p>Si vous ouvrez un module que votre offre ne comprend pas, vous êtes renvoyé vers le tableau de bord avec un
+      message explicatif. Le module <strong>Suivi DLC</strong> n'apparaît dans le menu que si votre entreprise possède
+      au moins un produit marqué « périssable ».</p></div>
+
+  <h2>1.4 Rôles des utilisateurs</h2>
+  <table>
+    <thead><tr><th style="width:22%">Rôle</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Propriétaire</strong> (Owner)</td><td>Responsable du compte. Peut valider toutes les remises recommandées, y compris celles qui dépassent le seuil « Owner ».</td></tr>
+      <tr><td><strong>Gestionnaire</strong> (Manager)</td><td>Peut valider les remises jusqu'au seuil « Manager » défini dans les contraintes commerciales.</td></tr>
+      <tr><td><strong>Opérateur</strong> (Operator)</td><td>Utilise les écrans au quotidien (traitement des alertes, réceptions, livraisons). Ne peut pas valider une remise qui demande une autorisation.</td></tr>
+    </tbody>
+  </table>
+  <p>Votre rôle est affiché (non modifiable) dans <span class="path">Paramètres → Profil</span>.</p>
+</section>
+
+<!-- ============================ 2. PREMIERS PAS ============================ -->
+<section class="chapter">
+  <h1><span class="num">2</span>Premiers pas</h1>
+
+  <h2>2.1 Créer un compte et se connecter</h2>
+  <ol class="steps">
+    <li>Ouvrez l'adresse de la plateforme dans votre navigateur, puis cliquez sur <strong>Connexion</strong>.</li>
+    <li>Saisissez votre <strong>e-mail</strong> et votre <strong>mot de passe</strong>. Cochez <em>Se souvenir de moi</em> pour rester connecté sur cet appareil.</li>
+    <li>Cliquez sur le bouton de connexion. Vous arrivez sur le <strong>Tableau de bord</strong>.</li>
+  </ol>
+  <p>Pas encore de compte ? Utilisez le lien <strong>Créer un compte</strong> sous le formulaire de connexion.</p>
+  <div class="box tip"><span class="box-title">Compte de démonstration</span>
+    <p>La page de connexion affiche un bloc « compte de démonstration ». Le bouton associé pré-remplit automatiquement
+      l'e-mail et le mot de passe de ce compte pour découvrir la plateforme avec des données d'exemple.</p></div>
+  <p>En cas d'identifiants incorrects, un message rouge s'affiche sous le formulaire ; le mot de passe est effacé par sécurité.</p>
+
+  <h2>2.2 Mot de passe oublié</h2>
+  <ol class="steps">
+    <li>Sur la page de connexion, cliquez sur <strong>Mot de passe oublié</strong>.</li>
+    <li>Saisissez votre e-mail : un lien de réinitialisation vous est envoyé.</li>
+    <li>Ouvrez le lien, choisissez un nouveau mot de passe et confirmez-le.</li>
+  </ol>
+
+  <h2>2.3 Découvrir l'interface</h2>
+  <p>Toutes les pages partagent la même structure : une <strong>barre supérieure</strong>, un <strong>menu latéral</strong>
+    à gauche et la zone de contenu au centre.</p>
+
+  <h3>La barre supérieure</h3>
+  <table>
+    <thead><tr><th style="width:28%">Élément</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td>Logo Intelligence Logistique</td><td>Retour à la page d'accueil.</td></tr>
+      <tr><td>Barre de recherche</td><td>Champ de recherche (raccourci clavier <span class="kbd">Ctrl K</span> pour y placer le curseur).</td></tr>
+      <tr><td>Sélecteur de langue</td><td>Français, anglais ou arabe (l'arabe affiche l'interface de droite à gauche).</td></tr>
+      <tr><td>Soleil / Lune</td><td>Bascule entre le thème sombre et le thème clair.</td></tr>
+      <tr><td>Cloche (notifications)</td><td>Ouvre le <strong>Journal d'alertes</strong>. Une pastille rouge indique le nombre d'alertes non lues.</td></tr>
+      <tr><td>Engrenage</td><td>Accès direct aux <strong>Paramètres</strong>.</td></tr>
+      <tr><td>Menu profil</td><td>Contient le bouton <strong>Déconnexion</strong>.</td></tr>
+      <tr><td>Date et heure</td><td>Date et heure du jour, au format de la langue choisie.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Le menu latéral</h3>
+  <p>Le menu est organisé en quatre sections. L'élément de la page en cours est mis en surbrillance.</p>
+  <table>
+    <thead><tr><th style="width:20%">Section</th><th>Entrées</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aperçu</strong></td><td>Tableau de bord · Prévisions IA · Objectifs · Retour sur investissement · Analyses</td></tr>
+      <tr><td><strong>Inventaire</strong></td><td>Stocks · Suivi DLC (si produits périssables) · Entrepôts · Achats</td></tr>
+      <tr><td><strong>Opérations</strong></td><td>Fournisseurs · Transport · Livraisons</td></tr>
+      <tr><td><strong>Système</strong></td><td>Rapports · Paramètres</td></tr>
+    </tbody>
+  </table>
+  <p>Le bouton <strong>☰</strong> en haut du menu le replie pour ne garder que les icônes (le survol affiche le nom).
+    Ce choix est mémorisé d'une page à l'autre.</p>
+
+  <div class="box note"><span class="box-title">Pages accessibles par leur adresse</span>
+    <p>Certains écrans n'ont pas d'entrée dans le menu latéral. On les ouvre en ajoutant leur chemin à l'adresse de la plateforme :</p>
+    <ul>
+      <li><code>/imports</code> — Importer des données (Excel / CSV)</li>
+      <li><code>/produits</code> — Catalogue des produits</li>
+      <li><code>/clients</code> — Liste des clients</li>
+      <li><code>/alertes</code> — Journal d'alertes (aussi accessible par la cloche)</li>
+    </ul></div>
+
+  <h3>Messages de confirmation</h3>
+  <p>Après chaque action (création, modification, envoi d'une commande…), un bandeau apparaît en haut de la page :
+    <span class="badge b-ok">vert</span> en cas de succès, <span class="badge b-bad">rouge</span> en cas d'erreur, avec un message
+    en français. Les erreurs de saisie sont affichées en rouge sous le champ concerné.</p>
+
+  <h2>2.4 Langue, thème et affichage mobile</h2>
+  <ul>
+    <li><strong>Langue :</strong> l'interface est disponible en français, anglais et arabe. Les rapports Excel sont générés dans la langue sélectionnée.</li>
+    <li><strong>Thème :</strong> sombre (bleu marine / cyan) ou clair.</li>
+    <li><strong>Mobile et tablette :</strong> le menu latéral est masqué ; touchez l'icône <strong>☰</strong> à gauche de la barre supérieure pour l'ouvrir, puis la croix pour le fermer. Les tableaux défilent horizontalement.</li>
+  </ul>
+</section>
+
+<!-- ============================ 3. DONNÉES ============================ -->
+<section class="chapter">
+  <h1><span class="num">3</span>Mettre en place vos données</h1>
+  <p>Les analyses ne sont fiables que si les données de base sont complètes. Prenez le temps de bien réaliser cette étape.</p>
+
+  <h2>3.1 Ordre de démarrage conseillé</h2>
+  <p>Certaines données font référence à d'autres (une vente cite un produit, un stock cite une zone de stockage).
+    Importez-les donc dans cet ordre :</p>
+  <div class="flow">
+    <span class="st">1. Fournisseurs</span><span class="ar">→</span>
+    <span class="st">2. Zones de stockage</span><span class="ar">→</span>
+    <span class="st">3. Produits</span><span class="ar">→</span>
+    <span class="st">4. Clients</span><span class="ar">→</span>
+    <span class="st">5. Stocks</span><span class="ar">→</span>
+    <span class="st">6. Ventes</span><span class="ar">→</span>
+    <span class="st">7. Commandes d'achat</span><span class="ar">→</span>
+    <span class="st">8. Objectifs</span>
+  </div>
+  <p>Les zones de stockage se créent depuis <span class="path">Entrepôts</span> et les véhicules depuis
+    <span class="path">Transport</span> (pas d'import pour ces deux éléments).</p>
+
+  <h2>3.2 Importer un fichier Excel ou CSV (4 étapes)</h2>
+  <p>Ouvrez <code>/imports</code>. L'assistant vous guide en quatre étapes.</p>
+
+  <h3>Étape 1 — Choisir le type et le fichier</h3>
+  <ol class="steps">
+    <li>Sélectionnez le <strong>Type de données</strong> : Produits, Ventes, Stocks, Commandes d'achat, Fournisseurs, Clients ou Objectifs commerciaux.</li>
+    <li>Déposez votre <strong>fichier .xlsx ou .csv</strong> (20 Mo maximum).</li>
+    <li>Cliquez sur <strong>Continuer</strong>.</li>
+  </ol>
+
+  <h3>Étape 2 — Correspondance des colonnes</h3>
+  <p>La plateforme lit les en-têtes de votre fichier et <strong>propose automatiquement</strong> le champ correspondant
+    à chaque colonne (elle reconnaît les synonymes, les accents et les pluriels : « Qté », « Quantité », « Quantity »…).</p>
+  <ul>
+    <li>Vérifiez chaque suggestion et corrigez-la si besoin dans la liste déroulante.</li>
+    <li>Choisissez <strong>— Ignorer —</strong> pour une colonne inutile.</li>
+    <li>Les champs marqués <strong>*</strong> sont obligatoires.</li>
+    <li>Cliquez sur <strong>Valider la correspondance</strong> (ou <strong>Recommencer</strong> pour changer de fichier).</li>
+  </ul>
+
+  <h3>Étape 3 — Rapport de validation</h3>
+  <p>Avant toute écriture, la plateforme analyse le fichier et affiche :</p>
+  <ul>
+    <li><strong>Lignes analysées</strong>, <strong>Lignes valides</strong>, <strong>Lignes rejetées</strong>, <strong>Doublons détectés</strong> ;</li>
+    <li>la liste des erreurs, avec le numéro de ligne et la raison (si la liste est longue, seules les premières erreurs sont affichées).</li>
+  </ul>
+  <p>Cochez la case <em>« J'ai vérifié le rapport d'import… »</em> puis cliquez sur <strong>Confirmer l'import</strong>.
+    Le lien <strong>Revoir la correspondance</strong> permet de revenir à l'étape 2.</p>
+
+  <h3>Étape 4 — Progression</h3>
+  <p>L'import se déroule en arrière-plan. Le statut passe de <span class="badge b-grey">En attente</span> à
+    <span class="badge b-blue">Import en cours</span> puis <span class="badge b-ok">Import terminé</span>
+    (ou <span class="badge b-bad">Échec de l'import</span>). Le nombre de lignes traitées et importées est affiché.</p>
+
+  <div class="box tip"><span class="box-title">Bon à savoir</span>
+    <ul>
+      <li>Réimporter le même fichier ne crée pas de doublons : les enregistrements existants sont mis à jour.</li>
+      <li>Après un import de stocks ou de ventes, le classement des stocks est recalculé automatiquement pour les produits concernés.</li>
+      <li>Chaque import compte dans le quota mensuel de votre offre.</li>
+    </ul></div>
+
+  <h2>3.3 Colonnes attendues par type de données</h2>
+  <p>Champs obligatoires en <strong>gras</strong>. Les champs « référence » doivent correspondre à un élément déjà existant.</p>
+  <table>
+    <thead><tr><th style="width:20%">Type</th><th>Champs</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Produits</strong></td><td><strong>Référence, Désignation, Gamme, Marque, Unité, Prix d'achat, Prix de vente</strong>, Fournisseur (nom existant), Actif (oui/non), Périssable (oui/non), Durée de vie (jours)</td></tr>
+      <tr><td><strong>Fournisseurs</strong></td><td><strong>Nom, Délai d'annonce (jours)</strong>, Contact, Conditions de paiement, Actif</td></tr>
+      <tr><td><strong>Clients</strong></td><td><strong>Nom, Ville, Zone</strong>, Adresse, Latitude, Longitude</td></tr>
+      <tr><td><strong>Ventes</strong></td><td><strong>Référence produit, Date de vente, Quantité, Montant, Ville, Zone, Canal</strong>, Client</td></tr>
+      <tr><td><strong>Stocks</strong></td><td><strong>Référence produit, Zone de stockage, Quantité disponible</strong>, Quantité réservée, Lot, DLC</td></tr>
+      <tr><td><strong>Commandes d'achat</strong></td><td><strong>Fournisseur, Référence produit, Date de commande, Quantité commandée</strong>, Date promise, Statut</td></tr>
+      <tr><td><strong>Objectifs commerciaux</strong></td><td><strong>Période (mois), Portée</strong> (global, gamme, marque, produit), Référence de la portée, Quantité cible, Montant cible (DH)</td></tr>
+    </tbody>
+  </table>
+  <div class="box warn"><span class="box-title">Pour profiter de toutes les analyses</span>
+    <ul>
+      <li><strong>Produits périssables :</strong> renseignez « Périssable = oui » à l'import produits, puis la <strong>DLC</strong> et le <strong>Lot</strong> à l'import stocks. Sans ces informations, le Suivi DLC reste vide.</li>
+      <li><strong>Coordonnées GPS des clients :</strong> indispensables pour estimer les coûts de livraison et ordonner les arrêts d'une tournée.</li>
+      <li><strong>Date promise des commandes :</strong> sert à mesurer les retards et la fiabilité des fournisseurs.</li>
+    </ul></div>
+
+  <h2>3.4 Produits (<code>/produits</code>)</h2>
+  <p>Le <strong>Catalogue produits</strong> liste vos références : Référence, Désignation, Gamme / Marque, Unité, Prix achat,
+    Prix vente, Fournisseur et Statut (<span class="badge b-ok">Actif</span> / <span class="badge b-grey">Inactif</span>).</p>
+  <ul>
+    <li><strong>Ajouter un produit :</strong> bouton en haut à droite, remplissez Référence, Désignation, Gamme, Marque, Unité, Prix achat, Prix vente et choisissez le fournisseur (ou « Aucun fournisseur »), puis <strong>Créer</strong>.</li>
+    <li><strong>Modifier :</strong> bouton <strong>Modifier</strong> sur la ligne, puis <strong>Enregistrer</strong>.</li>
+    <li><strong>Supprimer :</strong> bouton <strong>Supprimer</strong>, confirmez dans la fenêtre « Supprimer le produit … ? ».</li>
+  </ul>
+  <p>Seuls les produits <strong>actifs</strong> sont analysés par l'Agent Stock et comptent dans le quota de votre offre.
+    Les informations « périssable » et « durée de vie » se renseignent par import.</p>
+
+  <h2>3.5 Clients (<code>/clients</code>)</h2>
+  <p>Chaque client possède un Nom, une Ville, une Zone, une Adresse et, facultativement, une Latitude et une Longitude.
+    Ajout, modification et suppression fonctionnent comme pour les produits.</p>
+  <p>La <strong>Zone</strong> sert à regrouper les livraisons ; à défaut, c'est la Ville qui est utilisée.</p>
+</section>
+
+<!-- ============================ 4. APERÇU ============================ -->
+<section class="chapter">
+  <h1><span class="num">4</span>Aperçu</h1>
+
+  <h2>4.1 Tableau de bord</h2>
+  <p>C'est la page d'accueil après connexion. Elle est préparée par l'<strong>Agent Exécutif</strong>.</p>
+  <h3>Ce que vous y trouvez</h3>
+  <ul>
+    <li><strong>Message d'accueil et synthèse :</strong> sous votre nom, un court texte résume la situation de l'entreprise (texte rédigé par l'IA sur les offres qui l'incluent).</li>
+    <li><strong>Quatre indicateurs clés :</strong> produits en risque de rupture, produits en surstock, rotation (chiffre d'affaires / valeur de stock) et couverture (jours de ventes couverts par le stock actuel). Chaque carte indique l'évolution par rapport à la période précédente.</li>
+    <li><strong>Carte Chiffre d'affaires :</strong> chiffre d'affaires de la période avec une mini-courbe des dernières semaines.</li>
+    <li><strong>Panneau d'alertes (à droite) :</strong> les alertes prioritaires du moment.</li>
+    <li><strong>Panneaux complémentaires :</strong> demande, répartition du stock, top produits, fournisseurs, flux logistique, prévisions, recommandations, tâches du jour et suivi des expéditions.</li>
+  </ul>
+  <p>Les blocs les plus lourds se chargent juste après l'ouverture de la page : des formes grises animées s'affichent
+    pendant quelques instants, c'est normal.</p>
+  <div class="box warn"><span class="box-title">Remarque</span>
+    <p>Dans la version actuelle, seuls la synthèse, les quatre indicateurs, la carte Chiffre d'affaires et le panneau
+      d'alertes sont calculés à partir de vos données. Les autres panneaux du tableau de bord sont illustratifs : pour les
+      chiffres réels correspondants, utilisez les pages dédiées (Stocks, Fournisseurs, Livraisons, Prévisions IA).</p></div>
+
+  <h2>4.2 Prévisions IA</h2>
+  <p><em>Prévisions de la demande et recommandations générées par l'IA.</em></p>
+  <h3>Indicateurs</h3>
+  <table>
+    <thead><tr><th style="width:30%">Carte</th><th>Signification</th></tr></thead>
+    <tbody>
+      <tr><td>Prévisions actives</td><td>Nombre de produits, gammes et marques actifs disposant d'une prévision.</td></tr>
+      <tr><td>Risques de rupture</td><td>Alertes de rupture ouvertes dont l'échéance tombe dans les 90 jours.</td></tr>
+      <tr><td>Sous-performances détectées</td><td>Produits, gammes ou marques en déclin durable.</td></tr>
+      <tr><td>Confiance moyenne</td><td>Niveau de confiance dominant des prévisions actives.</td></tr>
+      <tr><td>Fiabilité du moteur (MAPE)</td><td>Écart moyen (en %) entre ce qui avait été prévu et ce qui a été réellement vendu. Plus il est bas, plus les prévisions sont fiables.</td></tr>
+    </tbody>
+  </table>
+  <h3>Graphique de la demande</h3>
+  <p>Il présente la demande historique et prévue. Survolez une barre pour lire la valeur.</p>
+  <h3>Risque de rupture</h3>
+  <p>La liste à droite affiche, pour chaque produit menacé : <strong>SKU – produit</strong>, « <strong>Rupture dans X jours</strong> »
+    et « <strong>Commander N unités</strong> ». Si rien n'est menacé : « Aucun risque de rupture détecté sur les 90 prochains jours ».</p>
+  <p>Les prévisions sont recalculées chaque nuit (voir chapitre 9).</p>
+
+  <h2>4.3 Objectifs</h2>
+  <p><em>Objectifs commerciaux du mois et taux d'atteinte, par portée.</em></p>
+  <h3>Indicateurs</h3>
+  <ul>
+    <li><strong>Objectifs actifs ce mois</strong> : nombre de portées suivies.</li>
+    <li><strong>Taux d'atteinte moyen</strong> : calculé au pro-rata du mois écoulé, sur les objectifs ayant un montant cible.</li>
+    <li><strong>Objectifs en retard</strong> : moins de 80 % de l'objectif pro-rata atteint.</li>
+  </ul>
+  <h3>Créer un objectif</h3>
+  <ol class="steps">
+    <li>Cliquez sur <strong>Ajouter un objectif</strong>.</li>
+    <li>Choisissez le <strong>Mois</strong> et la <strong>Portée</strong> : Global, Gamme, Marque ou Produit.</li>
+    <li>Selon la portée, choisissez le produit dans la liste, ou saisissez la gamme / la marque (des suggestions apparaissent).</li>
+    <li>Saisissez une <strong>Quantité cible</strong> et/ou un <strong>Montant cible (DH)</strong>, puis cliquez sur <strong>Créer</strong>.</li>
+  </ol>
+  <h3>Lire le tableau « Objectifs du mois »</h3>
+  <p>Colonnes : Portée, Référence, Cible (montant et quantité), Réalisé, Taux d'atteinte, Actions. Le badge du taux est coloré :</p>
+  <p><span class="badge b-bad">moins de 80 %</span> &nbsp; <span class="badge b-warn">80 à 99 %</span> &nbsp; <span class="badge b-ok">100 % et plus</span> &nbsp; <span class="badge b-grey">N/A</span> (pas de montant cible)</p>
+  <p><strong>Modifier</strong> permet de changer la quantité et le montant cibles ; <strong>Supprimer</strong> demande une confirmation.</p>
+  <div class="box tip"><span class="box-title">Lien avec les alertes</span>
+    <p>Chaque nuit, l'Agent Prévision compare les ventes à trois références : l'objectif, l'historique et la prévision.
+      En cas de sous-performance, il émet une alerte « sous-performance commerciale » avec une action recommandée (réduction
+      tarifaire, lot promotionnel, animation commerciale, relance clients ou liquidation), encadrée par vos contraintes commerciales.</p></div>
+
+  <h2>4.4 Retour sur investissement</h2>
+  <p><em>Gains réellement attribuables à la plateforme, mois par mois, avec leur méthode de calcul.</em> Ce module est inclus dans toutes les offres.</p>
+  <h3>Indicateurs</h3>
+  <ul>
+    <li><strong>Gains ce mois-ci</strong> : ventes récupérées, pertes évitées, clients récupérés et économies attribuables.</li>
+    <li><strong>ROI mensuel</strong> : pour 1 DH investi dans l'abonnement ce mois-ci, combien de DH de gains estimés.</li>
+    <li><strong>Gains cumulés</strong> : depuis l'activation de la plateforme.</li>
+    <li><strong>ROI cumulé</strong> : gains cumulés rapportés au coût total de l'abonnement.</li>
+  </ul>
+  <h3>Sections</h3>
+  <ul>
+    <li><strong>Évolution mensuelle :</strong> une barre par mois complet mesuré.</li>
+    <li><strong>KPI par domaine :</strong>
+      <ul>
+        <li><em>Achats</em> : délai annoncé moyen, délai constaté moyen, taux de commandes urgentes, évolution du prix d'achat ;</li>
+        <li><em>Transport</em> : nombre de livraisons (30 j), taux de remplissage moyen, coût par livraison, coût total (30 j) ;</li>
+        <li><em>Entrepôt</em> : temps moyen par ligne, temps moyen par commande, sessions de préparation mesurées (90 j).</li>
+      </ul>
+      « Non disponible » s'affiche quand la donnée n'existe pas encore (survolez le libellé pour connaître la raison).</li>
+    <li><strong>Gains détaillés :</strong> chaque gain avec son type (Vente récupérée, Perte évitée, Client récupéré, Économie de stock, Économie d'achat), la période, le niveau de confiance, la méthode de calcul, la source (souvent un lien vers l'élément d'origine) et le montant.</li>
+  </ul>
+
+  <h2>4.5 Analyses</h2>
+  <p><em>Performance globale, tendances par catégorie et insights générés par l'IA.</em></p>
+  <ul>
+    <li><strong>Indicateurs</strong> issus de l'analyse géographique des ventes.</li>
+    <li><strong>Insights IA</strong> : constats clés (zone en croissance, zone en recul, concentration excessive, zone sous-exploitée), avec une icône verte, orange ou bleue selon leur nature.</li>
+    <li><strong>Performance par zone</strong> : chiffre d'affaires de chaque zone et sa part en %, sous forme de barres.</li>
+  </ul>
+  <p>Par défaut, une zone est « en croissance » à partir de +15 %, « en recul » à partir de −15 %, « trop concentrée » au-delà de
+    40 % du chiffre d'affaires et « sous-exploitée » en dessous de 50 % de son potentiel.</p>
+</section>
+
+<!-- ============================ 5. INVENTAIRE ============================ -->
+<section class="chapter">
+  <h1><span class="num">5</span>Inventaire</h1>
+
+  <h2>5.1 Stocks</h2>
+  <p><em>Niveaux et santé des stocks dans tous les entrepôts.</em> Écran de l'<strong>Agent Stock</strong>.</p>
+
+  <h3>Indicateurs</h3>
+  <table>
+    <thead><tr><th style="width:28%">Carte</th><th>Signification</th></tr></thead>
+    <tbody>
+      <tr><td>SKU actifs</td><td>Nombre de produits actifs, tous statuts confondus.</td></tr>
+      <tr><td>Stock faible / rupture</td><td>Produits en stock faible ou en risque de rupture (mise en évidence s'il y en a).</td></tr>
+      <tr><td>Valeur du stock</td><td>Stock disponible × prix d'achat, produits actifs.</td></tr>
+      <tr><td>Rotation faible</td><td>Produits classés en rotation faible.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Les six statuts de stock</h3>
+  <p>Chaque produit reçoit <strong>un seul</strong> statut. Les règles sont testées dans l'ordre ci-dessous : le premier qui s'applique l'emporte.</p>
+  <table>
+    <thead><tr><th style="width:5%">#</th><th style="width:19%">Statut</th><th>Règle</th><th style="width:26%">Action recommandée</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><span class="badge b-bad">DLC proche</span></td><td>Au moins un lot atteint sa DLC dans moins de <strong>30 jours</strong> (par défaut).</td><td>Déstockage prioritaire (promotion, mise en avant).</td></tr>
+      <tr><td>2</td><td><span class="badge b-bad">Risque de rupture</span></td><td>Le stock disponible est au niveau ou en dessous du <strong>point de commande</strong>.</td><td>Proposition de commande chiffrée.</td></tr>
+      <tr><td>3</td><td><span class="badge b-warn">Stock faible</span></td><td>Le stock couvre <strong>14 jours</strong> de ventes ou moins (par défaut).</td><td>Surveiller et préparer un réapprovisionnement.</td></tr>
+      <tr><td>4</td><td><span class="badge b-blue">Surstock</span></td><td>Le stock couvre <strong>120 jours</strong> de ventes ou plus (par défaut).</td><td>Réduire les prochains achats.</td></tr>
+      <tr><td>5</td><td><span class="badge b-blue">Rotation faible</span></td><td>Le produit est en <strong>classe C</strong> de l'analyse ABC (il pèse peu dans le chiffre d'affaires par rapport au stock qu'il immobilise).</td><td>Action commerciale pour accélérer l'écoulement.</td></tr>
+      <tr><td>6</td><td><span class="badge b-ok">Normal</span></td><td>Aucune des situations précédentes.</td><td>Surveillance normale.</td></tr>
+    </tbody>
+  </table>
+  <div class="box note"><span class="box-title">Termes utilisés</span>
+    <ul>
+      <li><strong>Couverture (jours)</strong> = stock disponible ÷ vitesse de vente quotidienne récente. Si un produit ne se vend pas, la couverture ne peut pas être calculée et les statuts 3 et 4 ne s'appliquent pas.</li>
+      <li><strong>Point de commande</strong> = niveau de stock sous lequel il faut commander pour ne pas tomber en rupture pendant le délai de livraison du fournisseur (stock de sécurité compris).</li>
+      <li><strong>Analyse ABC</strong> : A = produits qui font l'essentiel du chiffre d'affaires, B = intermédiaires, C = faible contribution.</li>
+    </ul></div>
+
+  <h3>Filtrer l'inventaire</h3>
+  <ul>
+    <li><strong>Statut :</strong> boutons « Tous », « Normal », « Stock faible », « Risque de rupture », « Surstock », « Rotation faible », « DLC proche ».</li>
+    <li><strong>Gamme, Fournisseur, Zone :</strong> listes déroulantes à droite. Le filtre « Zone » affiche les produits qui ont du stock dans cette zone.</li>
+  </ul>
+  <p>Les filtres se combinent et le tableau se met à jour immédiatement.</p>
+
+  <h3>Tableau « Inventaire détaillé »</h3>
+  <p>Colonnes : SKU, Produit, Entrepôt (zones où se trouve le stock), Stock (quantité totale disponible), Statut, Proposition.</p>
+
+  <h3>Accepter une proposition de commande</h3>
+  <p>Pour les produits en <strong>Risque de rupture</strong>, la colonne Proposition indique la quantité suggérée,
+    la date limite (« avant le … »), le fournisseur et le coût estimé, avec un bouton <strong>Accepter</strong>.</p>
+  <ol class="steps">
+    <li>Cliquez sur <strong>Accepter</strong>.</li>
+    <li>La quantité est arrondie au multiple de conditionnement du produit (colis, palette) s'il est défini.</li>
+    <li>Le prix unitaire reprend le dernier prix payé à ce fournisseur pour ce produit, ou à défaut le prix d'achat du produit.</li>
+    <li>Une ligne est ajoutée au <strong>brouillon de commande groupé</strong> de ce fournisseur (créé automatiquement s'il n'existe pas).
+      Message : « Ligne ajoutée au brouillon de commande groupé pour … ».</li>
+    <li>Rendez-vous dans <span class="path">Achats</span> pour vérifier puis envoyer la commande.</li>
+  </ol>
+  <div class="box tip"><span class="box-title">Pourquoi un brouillon groupé ?</span>
+    <p>Toutes les propositions acceptées pour un même fournisseur s'ajoutent à <strong>une seule</strong> commande brouillon.
+      Vous réduisez ainsi les frais de port et vous atteignez plus facilement le minimum de commande. Accepter deux fois la même
+      proposition ne crée pas de doublon.</p></div>
+
+  <h3>Recalculer le classement</h3>
+  <p>Le classement est mis à jour automatiquement après chaque mouvement de stock et chaque import. Le bouton
+    <strong>Recalculer le classement</strong> (en haut à droite) relance le calcul complet à la demande ; le résultat apparaît
+    au bout de quelques instants (rechargez la page).</p>
+
+  <h2>5.2 Suivi DLC</h2>
+  <p><em>Lots périssables triés par urgence : vitesse de vente réelle, jours restants et valeur à risque.</em>
+    Visible uniquement si au moins un produit est marqué périssable (offres Business et Advanced).</p>
+  <h3>Tableau « Lots à risque »</h3>
+  <p>Colonnes : Produit, Lot, DLC, Jours restants, Qté à risque, Valeur à risque, Niveau, Action recommandée.</p>
+  <h3>Comment le niveau est déterminé</h3>
+  <p>Pour chaque lot, la plateforme calcule :</p>
+  <ul>
+    <li><strong>Jours restants</strong> = nombre de jours avant la DLC ;</li>
+    <li><strong>Jours nécessaires</strong> = quantité du lot ÷ vitesse de vente quotidienne du produit ;</li>
+    <li><strong>Ratio</strong> = jours restants ÷ jours nécessaires (au-dessus de 1, le lot devrait s'écouler à temps ; en dessous, non).</li>
+  </ul>
+  <table>
+    <thead><tr><th style="width:28%">Ratio (seuils par défaut)</th><th style="width:28%">Niveau</th><th>Signification</th></tr></thead>
+    <tbody>
+      <tr><td>≥ 1,5</td><td>Vente normale renforcée</td><td>Le lot s'écoule à temps ; rester vigilant.</td></tr>
+      <tr><td>entre 1,0 et 1,5</td><td>Promotion</td><td>Marge de sécurité faible : stimuler les ventes.</td></tr>
+      <tr><td>entre 0,5 et 1,0</td><td>Déstockage</td><td>Au rythme actuel, une partie du lot périmera.</td></tr>
+      <tr><td>&lt; 0,5, ou produit qui ne se vend pas</td><td>Liquidation</td><td>Intervention la plus forte nécessaire.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Quantité à risque</strong> = ce qui resterait en rayon à la date de DLC au rythme actuel.
+    <strong>Valeur à risque</strong> = quantité à risque × <strong>prix d'achat</strong> (c'est une perte potentielle, valorisée au coût).</p>
+  <p>Le calcul est refait chaque nuit ; les pertes évitées alimentent le module ROI.</p>
+
+  <h2>5.3 Entrepôts (zones de stockage)</h2>
+  <p><em>Zones de stockage de référence de votre entreprise.</em> Écran de l'<strong>Agent Entrepôt</strong> (offres Business et Advanced).</p>
+  <h3>Gérer les zones</h3>
+  <ul>
+    <li><strong>Ajouter une zone :</strong> nom, type (Réception, Picking, Réserve, Expédition) et priorité, puis <strong>Créer</strong>.</li>
+    <li>Chaque zone apparaît sous forme de carte (nom, « Priorité N », badge du type) avec les boutons <strong>Modifier</strong> et <strong>Supprimer</strong>.</li>
+  </ul>
+  <div class="box note"><span class="box-title">Priorité</span>
+    <p>Plus le chiffre est <strong>petit</strong>, plus la zone est prioritaire. Quand plusieurs zones ont le même type, la
+      plateforme recommande celle qui a la priorité la plus basse.</p></div>
+  <h3>Recommandations de réimplantation</h3>
+  <p>Tableau : Référence, Produit, Zone actuelle, Zone recommandée, Pourquoi.</p>
+  <ul>
+    <li>Un produit de <strong>classe A</strong> (forte rotation) qui n'est pas dans la meilleure zone <strong>Picking</strong> → déplacement vers cette zone, pour réduire les trajets.</li>
+    <li>Un produit de <strong>classe C</strong> (faible rotation) stocké principalement en zone Picking → déplacement vers la meilleure zone <strong>Réserve</strong>, pour libérer de la place.</li>
+    <li>« <strong>Priorité de sortie (FIFO)</strong> » : un lot plus ancien doit sortir en premier.</li>
+  </ul>
+  <h3>Contrôle FIFO</h3>
+  <p>À chaque sortie de stock, la plateforme vérifie qu'aucun lot <strong>strictement plus ancien</strong> du même produit
+    n'était encore disponible. Si c'est le cas, une violation FIFO est enregistrée et une alerte peut être émise.</p>
+  <h3>KPI entrepôt — préparation des commandes</h3>
+  <p>Calculés à partir des sessions de préparation démarrées et terminées dans <span class="path">Livraisons</span> :</p>
+  <ul>
+    <li>Temps moyen / ligne, Temps moyen / unité, Temps moyen / commande ;</li>
+    <li>Signal de réimplantation : la zone la plus lente à préparer, à examiner en priorité ;</li>
+    <li>Détail <strong>Par préparateur</strong> et <strong>Par zone</strong> (nombre de sessions et temps par ligne).</li>
+  </ul>
+
+  <h2>5.4 Achats</h2>
+  <p><em>Commandes d'achat et dépenses auprès de vos fournisseurs.</em> Offres Business et Advanced.</p>
+  <h3>Indicateurs</h3>
+  <ul>
+    <li><strong>Commandes en attente</strong> : à valider ou en cours de réception ;</li>
+    <li><strong>Achats (30 jours)</strong> : commandes passées sur les 30 derniers jours ;</li>
+    <li><strong>Fournisseurs sollicités</strong> : nombre de fournisseurs distincts ;</li>
+    <li><strong>Commandes totales</strong> : tous statuts confondus.</li>
+  </ul>
+
+  <h3>Cycle de vie d'une commande</h3>
+  <div class="flow">
+    <span class="st">Brouillon</span><span class="ar">→ Envoyer →</span>
+    <span class="st">Envoyée</span><span class="ar">→ Confirmer →</span>
+    <span class="st">Confirmée</span><span class="ar">→ Réceptionner →</span>
+    <span class="st">Partiellement reçue</span><span class="ar">→</span>
+    <span class="st">Reçue</span>
+  </div>
+  <table>
+    <thead><tr><th style="width:22%">Statut</th><th>Boutons disponibles</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-grey">Brouillon</span></td><td><strong>Envoyer</strong>, <strong>Modifier le prix</strong>, <strong>Annuler</strong></td></tr>
+      <tr><td><span class="badge b-blue">Envoyée</span></td><td><strong>Confirmer</strong> (quand le fournisseur a confirmé), <strong>Annuler</strong></td></tr>
+      <tr><td><span class="badge b-blue">Confirmée</span></td><td><strong>Réceptionner</strong>, <strong>Annuler</strong></td></tr>
+      <tr><td><span class="badge b-warn">Partiellement reçue</span></td><td><strong>Réceptionner</strong> (livraison suivante)</td></tr>
+      <tr><td><span class="badge b-ok">Reçue</span> / <span class="badge b-bad">Annulée</span></td><td>Aucune action (commande terminée).</td></tr>
+    </tbody>
+  </table>
+  <div class="box warn"><span class="box-title">Annulation</span>
+    <p>Une commande ne peut plus être annulée dès qu'une réception a été enregistrée : le stock est déjà arrivé.</p></div>
+
+  <h3>Minimum de commande</h3>
+  <p>Si le fournisseur a un minimum (montant et/ou quantité), la colonne Montant indique « X % du minimum de commande »
+    et, s'il n'est pas atteint, ce qui manque (« Manque … DH », « Manque N unité(s) »). Une ligne propose aussi les
+    <strong>produits à ajouter</strong> : ceux de ce fournisseur dont le stock est faible.</p>
+  <p>En cliquant sur <strong>Envoyer</strong> alors que le minimum n'est pas atteint, une fenêtre vous demande de confirmer :
+    l'envoi reste possible, mais en connaissance de cause.</p>
+
+  <h3>Modifier le prix (brouillon)</h3>
+  <p>Pour chaque ligne, saisissez le <strong>Prix unitaire</strong> et éventuellement une <strong>Remise %</strong>, puis
+    <strong>Enregistrer le prix</strong>.</p>
+
+  <h3>Réceptionner une commande</h3>
+  <ol class="steps">
+    <li>Cliquez sur <strong>Réceptionner</strong>. Un formulaire s'ouvre sous la commande.</li>
+    <li>Indiquez la <strong>Date de réception réelle</strong> (aujourd'hui par défaut).</li>
+    <li>Pour chaque ligne (rappel « Commandé : … · Déjà reçu : … »), saisissez la <strong>Qté reçue</strong> (pré-remplie avec la quantité restante) et le <strong>Prix reçu</strong>.</li>
+    <li>En cas de problème, cochez <strong>Incident</strong> et décrivez le motif (ex. produit endommagé).</li>
+    <li>Cliquez sur <strong>Enregistrer la réception</strong>.</li>
+  </ol>
+  <p>Si toutes les lignes sont complètes, la commande passe en <strong>Reçue</strong>, sinon en <strong>Partiellement reçue</strong>
+    (vous pourrez réceptionner le reste plus tard). Les dates et incidents alimentent la fiabilité du fournisseur, et un écart
+    de prix peut déclencher une alerte.</p>
+
+  <h3>Évolution des prix</h3>
+  <p>Le bas de la page liste les produits dont le prix d'achat a <strong>durablement augmenté</strong>, avec le pourcentage de hausse.</p>
+</section>
+
+<!-- ============================ 6. OPÉRATIONS ============================ -->
+<section class="chapter">
+  <h1><span class="num">6</span>Opérations</h1>
+
+  <h2>6.1 Fournisseurs</h2>
+  <p><em>Performance et fiabilité de votre réseau de fournisseurs.</em></p>
+  <h3>Annuaire des fournisseurs</h3>
+  <p>Colonnes : Fournisseur, Contact, Délai d'annonce, Conditions de paiement, Statut, Actions (<strong>Voir la fiche</strong>, <strong>Modifier</strong>, <strong>Supprimer</strong>).</p>
+  <h3>Ajouter un fournisseur</h3>
+  <p>Bouton <strong>Ajouter un fournisseur</strong>, puis renseignez :</p>
+  <ul>
+    <li>Nom, Contact ;</li>
+    <li><strong>Délai d'annonce (jours)</strong> : délai de livraison promis par le fournisseur ;</li>
+    <li>Conditions de paiement ;</li>
+    <li>Minimum de commande (DH), Minimum de commande (quantité), Franco de port (DH).</li>
+  </ul>
+
+  <h3>La fiche fournisseur</h3>
+  <p>Ouverte par <strong>Voir la fiche</strong> (retour avec « ← Retour aux fournisseurs »). Elle contient :</p>
+  <ul>
+    <li><strong>Score de fiabilité</strong> (sur 100) et son niveau de confiance ;</li>
+    <li><strong>Écart moyen vs. promis</strong> : jours de retard (+) ou d'avance (−) en moyenne ;</li>
+    <li><strong>Taux de retard</strong> : part des commandes réceptionnées livrées en retard ;</li>
+    <li><strong>Incidents qualité/quantité</strong> : nombre de lignes reçues avec un incident ;</li>
+    <li><strong>Délai de livraison</strong> : délai annoncé et délai réellement constaté (moyenne commande → réception). Tant qu'il n'y a pas assez de commandes terminées, le délai annoncé est retenu ;</li>
+    <li><strong>Conditions de commande</strong> : minimums et franco de port ;</li>
+    <li><strong>Produits fournis</strong> avec leur prix d'achat ;</li>
+    <li><strong>Évolution des prix</strong> de ce fournisseur ;</li>
+    <li><strong>Incidents / retours qualité</strong> : commande, date, motif ;</li>
+    <li><strong>Historique des commandes</strong> : n°, statut, date de commande, date promise, date de réception réelle, lignes (commandé / reçu, avec « (incident) »).</li>
+  </ul>
+  <div class="box note"><span class="box-title">Comment le score de fiabilité est calculé</span>
+    <p>Score = 100 − (taux de retard × 40) − (retard moyen normalisé × 30) − (taux d'incident × 30).
+      Le retard moyen est plafonné à 10 jours. Seules les commandes <strong>réceptionnées</strong> comptent. Sans historique, un
+      score neutre de 50/100 est attribué avec une confiance faible. La confiance devient fiable à partir de 5 commandes reçues.</p></div>
+  <p>Chaque nuit, une alerte « retards fournisseur récurrents » est émise pour un fournisseur qui accumule les retards
+    (3 retards par défaut).</p>
+
+  <h2>6.2 Transport (véhicules)</h2>
+  <p><em>Flotte de véhicules de référence de votre entreprise.</em> Offres Business et Advanced.</p>
+  <ul>
+    <li><strong>Ajouter un véhicule :</strong> Nom, Capacité, Type, Coût / km (DH).</li>
+    <li>Le tableau « Flotte de véhicules » permet de <strong>Modifier</strong> et <strong>Supprimer</strong>.</li>
+  </ul>
+  <div class="box tip"><span class="box-title">Capacité et coût</span>
+    <p>La <strong>capacité</strong> est exprimée dans la même unité que les quantités vendues (nombre d'unités) : c'est elle qui
+      limite le chargement d'une tournée. Le <strong>coût / km</strong> est indispensable pour estimer le coût des livraisons.</p></div>
+
+  <h2>6.3 Livraisons</h2>
+  <p><em>Suivi en temps réel de toutes les livraisons en cours et passées.</em> Écran de l'<strong>Agent Transport</strong>.</p>
+
+  <h3>Indicateurs</h3>
+  <ul>
+    <li><strong>Livraisons en cours</strong>, <strong>Livrées aujourd'hui</strong> ;</li>
+    <li><strong>En retard</strong> : date de livraison prévue déjà dépassée ;</li>
+    <li><strong>Taux de réussite</strong> : part des livraisons au statut « livrée ».</li>
+  </ul>
+
+  <h3>Toutes les livraisons</h3>
+  <p>Liste chronologique : référence, trajet (zone de départ → ville ou nombre de villes), date et statut
+    (Planifiée, En cours, Livrée, Annulée).</p>
+
+  <h3>Planifier les tournées</h3>
+  <p>La section <strong>Planification des tournées</strong> affiche les <strong>commandes en attente de livraison</strong>
+    (ventes rattachées à un client et pas encore planifiées), regroupées par <strong>zone</strong> du client (ou par ville à défaut),
+    avec le nombre de commandes et la quantité totale. Elle indique aussi le nombre de véhicules disponibles.</p>
+  <ol class="steps">
+    <li>Choisissez la <strong>Date de livraison</strong>.</li>
+    <li>Cliquez sur <strong>Planifier les tournées</strong>.</li>
+    <li>Pour chaque zone, les arrêts sont chargés dans les véhicules jusqu'à atteindre leur capacité, puis le véhicule suivant prend le relais.</li>
+    <li>Un message résume le résultat. Les commandes qui ne tiennent dans aucun véhicule restent dans la liste « en attente » pour une prochaine planification.</li>
+  </ol>
+  <div class="box warn"><span class="box-title">À savoir</span>
+    <ul>
+      <li>Tous les véhicules sont considérés comme disponibles pour chaque planification.</li>
+      <li>Une commande n'est jamais coupée entre deux véhicules.</li>
+      <li>L'ordre des arrêts utilise les coordonnées GPS des clients quand elles existent.</li>
+    </ul></div>
+
+  <h3>Détail des tournées</h3>
+  <p>Chaque tournée affiche : référence · véhicule · zone, date, <strong>Remplissage</strong> (% et quantité / capacité),
+    <strong>Coût estimé</strong> (DH et km) et l'état de la préparation.</p>
+  <ul>
+    <li><strong>Démarrer la préparation</strong> / <strong>Terminer la préparation</strong> : chronomètre la préparation de la commande en entrepôt (« Préparation en cours », puis « Dernière préparation : durée »). Ces mesures alimentent les KPI entrepôt et le ROI.</li>
+    <li><strong>Feuille de route</strong> : ouvre la version imprimable dans un nouvel onglet.</li>
+  </ul>
+  <p>Le tableau des arrêts liste : Ordre, Client, Ville, Quantité, Statut, Actions.</p>
+  <ul>
+    <li><strong>▲ / ▼</strong> (Monter / Descendre) : change l'ordre de passage.</li>
+    <li><strong>Livrée</strong> : marque l'arrêt comme livré.</li>
+    <li><strong>Non livrée</strong> ou <strong>Reportée</strong> : un champ s'ouvre pour saisir le <strong>motif</strong> (obligatoire), puis <strong>Confirmer</strong>.</li>
+  </ul>
+  <p>Statuts d'un arrêt : <span class="badge b-grey">En attente</span> <span class="badge b-ok">Livrée</span>
+    <span class="badge b-bad">Non livrée</span> <span class="badge b-warn">Reportée</span>.</p>
+
+  <h3>Coût de livraison par zone</h3>
+  <p>Estimation à vol d'oiseau (distance GPS entre arrêts × coût/km du véhicule) sur les 90 derniers jours : nombre de livraisons,
+    coût total estimé et coût moyen par livraison pour chaque zone. Elle n'est pas disponible sans coordonnées GPS des clients
+    ou sans coût/km renseigné sur le véhicule.</p>
+
+  <h2>6.4 Feuille de route</h2>
+  <p>Page prête à imprimer pour le chauffeur : Véhicule, Zone/dépôt, Date, Statut, Remplissage, puis les
+    <strong>arrêts dans l'ordre de la tournée</strong> (Ordre, Client, Ville / zone, Quantité). Utilisez la fonction
+    d'impression de votre navigateur (<span class="kbd">Ctrl P</span>).</p>
+</section>
+
+<!-- ============================ 7. ALERTES ============================ -->
+<section class="chapter">
+  <h1><span class="num">7</span>Journal d'alertes</h1>
+  <p><em>Historique des alertes émises par les agents et leur traitement.</em> Accès : cloche de la barre supérieure ou <code>/alertes</code>.</p>
+
+  <h2>7.1 Lire une alerte</h2>
+  <p>Chaque alerte comporte :</p>
+  <ul>
+    <li>une <strong>icône de niveau</strong> : <span class="badge b-bad">Action requise</span> <span class="badge b-warn">Vigilance</span> <span class="badge b-blue">Normal</span> ;</li>
+    <li>le <strong>titre</strong>, le badge de <strong>statut</strong> (<span class="badge b-warn">Ouverte</span> <span class="badge b-ok">Traitée</span> <span class="badge b-grey">Ignorée</span>) et éventuellement le badge <span class="badge b-blue">Nouveau</span> ;</li>
+    <li>l'<strong>agent émetteur</strong> ;</li>
+    <li>l'<strong>explication</strong> (pourquoi l'alerte existe) ;</li>
+    <li>l'<strong>action recommandée</strong> et son échéance ;</li>
+    <li>la date de dernière détection (à droite).</li>
+  </ul>
+
+  <h3>Principaux types d'alertes</h3>
+  <table>
+    <thead><tr><th style="width:32%">Type</th><th>Déclencheur</th></tr></thead>
+    <tbody>
+      <tr><td>Stock faible / risque de rupture (stock)</td><td>Classement de l'Agent Stock.</td></tr>
+      <tr><td>Risque de rupture (prévision)</td><td>Rupture prévue dans les 90 jours selon la demande prévue.</td></tr>
+      <tr><td>Surstock, rotation faible</td><td>Classement de l'Agent Stock.</td></tr>
+      <tr><td>Sous-performance / sous-performance commerciale</td><td>Ventes en retard par rapport à l'objectif, à l'historique ou à la prévision.</td></tr>
+      <tr><td>Écart de prévision</td><td>Écart entre prévu et réel supérieur à 20 % (par défaut).</td></tr>
+      <tr><td>Risque DLC</td><td>Analyse des lots périssables.</td></tr>
+      <tr><td>Retards fournisseur récurrents</td><td>Plusieurs retards de livraison du même fournisseur.</td></tr>
+      <tr><td>Écart de prix fournisseur</td><td>Prix reçu supérieur de plus de 10 % (par défaut) au prix attendu.</td></tr>
+      <tr><td>Violation FIFO</td><td>Un lot plus récent est sorti alors qu'un lot plus ancien était disponible.</td></tr>
+      <tr><td>Zone géographique</td><td>Zone en croissance, en recul, trop concentrée ou sous-exploitée.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7.2 Filtrer</h2>
+  <ul>
+    <li>Statut : Toutes · Ouverte · Traitée · Ignorée ;</li>
+    <li>Agent émetteur (« Tous les agents ») ;</li>
+    <li>Niveau (« Tous les niveaux ») ;</li>
+    <li>Période : date de début → date de fin.</li>
+  </ul>
+  <p>Le journal affiche les 200 alertes les plus récentes correspondant aux filtres.</p>
+
+  <h2>7.3 Traiter une alerte</h2>
+  <p>Les boutons apparaissent sur les alertes <strong>ouvertes</strong> :</p>
+  <table>
+    <thead><tr><th style="width:24%">Bouton</th><th>Effet</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Marquer traitée</strong></td><td>L'alerte passe en « Traitée ».</td></tr>
+      <tr><td><strong>Ignorer</strong></td><td>Saisissez un motif (au moins 3 caractères) puis <strong>Confirmer</strong>. Le motif reste visible sur l'alerte.</td></tr>
+      <tr><td><strong>Reporter</strong></td><td>Choisissez une date future puis <strong>Confirmer</strong>. L'alerte affiche « Reportée au … ».</td></tr>
+      <tr><td><strong>Valider la remise</strong></td><td>Uniquement sur les alertes commerciales qui demandent une autorisation (voir ci-dessous).</td></tr>
+    </tbody>
+  </table>
+  <p>Chaque action est enregistrée dans l'historique de l'alerte, avec l'utilisateur qui l'a réalisée.</p>
+
+  <h2>7.4 Validation des remises</h2>
+  <p>Quand l'Agent Prévision recommande une remise, son montant est comparé aux seuils des
+    <span class="path">Paramètres → Contraintes commerciales</span> :</p>
+  <ul>
+    <li>remise au-delà du <strong>seuil Manager</strong> (10 % par défaut) : validation par un Gestionnaire ou un Propriétaire ;</li>
+    <li>remise au-delà du <strong>seuil Owner</strong> (20 % par défaut) : validation par un Propriétaire uniquement.</li>
+  </ul>
+  <p>L'alerte affiche « En attente de validation Manager/Owner ». Seuls les utilisateurs autorisés voient le bouton
+    <strong>Valider la remise</strong>. Une fois validée : « Validé par … le … ».</p>
+
+  <h2>7.5 Alertes regroupées et nouveautés</h2>
+  <ul>
+    <li>Quand <strong>4 alertes ou plus</strong> (par défaut) du même type sont détectées le même jour, elles sont regroupées en une seule ligne (« N alertes : … »). Cliquez dessus pour voir le détail de chacune.</li>
+    <li>Le badge <strong>Nouveau</strong> signale les alertes les plus importantes apparues récemment, dans la limite de 10 nouvelles alertes mises en avant par jour (par défaut), pour éviter la saturation.</li>
+  </ul>
+</section>
+
+<!-- ============================ 8. SYSTÈME ============================ -->
+<section class="chapter">
+  <h1><span class="num">8</span>Système</h1>
+
+  <h2>8.1 Rapports</h2>
+  <p><em>Générez et téléchargez des rapports complets sur votre chaîne logistique.</em> Chaque carte possède un lien
+    <strong>Générer le rapport</strong> qui télécharge immédiatement un fichier <strong>Excel (.xlsx)</strong>, titré et daté, dans la langue
+    de l'interface (en arabe, la feuille est orientée de droite à gauche).</p>
+  <table>
+    <thead><tr><th style="width:26%">Rapport</th><th>Contenu</th></tr></thead>
+    <tbody>
+      <tr><td>Rapport d'activité</td><td>Sur 30 jours : nombre de ventes, quantité vendue, chiffre d'affaires, commandes d'achat passées, commandes en cours, livraisons et livraisons effectuées, alertes ouvertes.</td></tr>
+      <tr><td>Performance des fournisseurs</td><td>Par fournisseur : actif, délai annoncé, délai constaté moyen, commandes, commandes reçues, commandes en retard, taux de retard, lignes avec incident.</td></tr>
+      <tr><td>Analyse des coûts</td><td>Dépenses d'achat sur 90 jours par fournisseur (remises déduites), part des dépenses et total.</td></tr>
+      <tr><td>Prévision de la demande</td><td>Toutes les prévisions : type et code de la cible, produit, horizon, demande prévue, méthode, confiance, date de calcul.</td></tr>
+      <tr><td>Tableau de bord exécutif</td><td>Chiffre d'affaires 30 j, produits actifs, valeur du stock, commandes en cours, livraisons en retard, alertes ouvertes et « action requise ».</td></tr>
+      <tr><td>Rapport de livraison</td><td>Par livraison (500 dernières) : date, véhicule, zone, statut, arrêts, livrés, non livrés, reportés, taux de réussite.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>8.2 Paramètres</h2>
+  <p><em>Gérez votre profil, votre entreprise et vos préférences.</em></p>
+  <h3>Profil</h3>
+  <p>Modifiez votre <strong>Nom complet</strong> et votre <strong>Email</strong>, puis <strong>Enregistrer le profil</strong>
+    (le bouton affiche « Enregistré »). Le <strong>Rôle</strong> est affiché mais non modifiable.</p>
+  <h3>Entreprise</h3>
+  <p>Nom de l'entreprise et secteur, en lecture seule.</p>
+  <h3>Plan actuel</h3>
+  <p>Nom de votre offre et une jauge par quota (produits actifs, imports du mois, appels IA du mois) : « utilisé / limite ».
+    La jauge devient <span class="badge b-warn">orange</span> à l'approche de la limite et <span class="badge b-bad">rouge</span> quand elle est atteinte, avec un message.</p>
+  <h3>Contraintes commerciales</h3>
+  <p>Elles encadrent les recommandations de l'Agent Prévision :</p>
+  <table>
+    <thead><tr><th style="width:40%">Champ</th><th style="width:14%">Défaut</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td>Marge minimale (%)</td><td>15 %</td><td>Aucune remise recommandée ne fera passer la marge sous ce niveau.</td></tr>
+      <tr><td>Remise maximale (%)</td><td>15 %</td><td>Plafond des remises recommandées.</td></tr>
+      <tr><td>Budget promotionnel / mois (DH)</td><td>5 000</td><td>Enveloppe mensuelle que les actions recommandées ne doivent pas dépasser.</td></tr>
+      <tr><td>Seuil d'absorption (%)</td><td>50 %</td><td>Sert à signaler quand une baisse de ventes est « absorbée » par d'autres produits (cannibalisation).</td></tr>
+      <tr><td>Seuil de remise — validation Manager (%)</td><td>10 %</td><td>Au-delà, la remise doit être validée par un Gestionnaire.</td></tr>
+      <tr><td>Seuil de remise — validation Owner (%)</td><td>20 %</td><td>Au-delà, la remise doit être validée par le Propriétaire.</td></tr>
+    </tbody>
+  </table>
+  <h3>Sessions de support</h3>
+  <p>Historique des accès <strong>en lecture seule</strong> ouverts par l'éditeur pour vous assister : motif, date d'ouverture,
+    « en cours » ou « terminée le … ». Le bouton <strong>Terminer la session</strong> coupe immédiatement une session en cours
+    (après confirmation). Pendant une session de support, un bandeau est affiché et aucune modification n'est possible.</p>
+</section>
+
+<!-- ============================ 9. TRAITEMENTS ============================ -->
+<section class="chapter">
+  <h1><span class="num">9</span>Traitements automatiques</h1>
+  <p>Chaque nuit, la plateforme recalcule ses analyses. Le matin, vos écrans et vos alertes sont à jour sans aucune action de votre part.</p>
+  <table>
+    <thead><tr><th style="width:14%">Heure</th><th style="width:30%">Traitement</th><th>Résultat</th></tr></thead>
+    <tbody>
+      <tr><td>03:00</td><td>Prévisions de la demande</td><td>Nouvelles prévisions, sous-performances et alertes de risque de rupture.</td></tr>
+      <tr><td>03:05</td><td>Évaluation des écarts de prévision</td><td>Comparaison prévu / réel des périodes terminées, alertes d'écart, mise à jour de la fiabilité (MAPE).</td></tr>
+      <tr><td>03:15</td><td>Recalcul DLC</td><td>Risque par lot, historique des pertes DLC, alertes DLC.</td></tr>
+      <tr><td>03:20</td><td>Alertes fournisseurs</td><td>Détection des retards récurrents.</td></tr>
+      <tr><td>03:25</td><td>Sous-performance commerciale</td><td>Comparaison objectif / historique / prévision, action recommandée.</td></tr>
+      <tr><td>03:30</td><td>Analyse géographique</td><td>Indicateurs et insights par zone.</td></tr>
+      <tr><td>03:40</td><td>Calcul du ROI</td><td>Mise à jour du registre des gains.</td></tr>
+    </tbody>
+  </table>
+  <p>En plus de ces traitements nocturnes, certains calculs ont lieu <strong>en temps réel</strong> :</p>
+  <ul>
+    <li>classement des stocks après chaque mouvement de stock ou import ;</li>
+    <li>contrôle FIFO à chaque sortie de stock ;</li>
+    <li>contrôle des écarts de prix et de la fiabilité fournisseur à chaque réception.</li>
+  </ul>
+</section>
+
+<!-- ============================ 10. ANNEXES ============================ -->
+<section class="chapter">
+  <h1><span class="num">10</span>Annexes</h1>
+
+  <h2>10.1 Seuils par défaut</h2>
+  <p>Valeurs appliquées à chaque nouvelle entreprise. Les seuils de la section « Contraintes commerciales » se modifient dans les
+    Paramètres ; pour les autres, contactez votre administrateur ou le support.</p>
+  <table>
+    <thead><tr><th>Seuil</th><th style="width:18%">Valeur</th><th style="width:22%">Utilisé par</th></tr></thead>
+    <tbody>
+      <tr><td>Stock faible : couverture inférieure ou égale à</td><td>14 jours</td><td>Stocks</td></tr>
+      <tr><td>Surstock : couverture supérieure ou égale à</td><td>120 jours</td><td>Stocks</td></tr>
+      <tr><td>DLC proche : DLC dans moins de</td><td>30 jours</td><td>Stocks</td></tr>
+      <tr><td>Rotation faible : classe ABC</td><td>C</td><td>Stocks</td></tr>
+      <tr><td>Ratio DLC promotion / déstockage / liquidation</td><td>1,5 / 1,0 / 0,5</td><td>Suivi DLC</td></tr>
+      <tr><td>Retards récurrents fournisseur</td><td>3</td><td>Alertes fournisseurs</td></tr>
+      <tr><td>Écart de prix fournisseur</td><td>10 %</td><td>Achats</td></tr>
+      <tr><td>Écart de prévision</td><td>20 %</td><td>Prévisions</td></tr>
+      <tr><td>Baisse significative des ventes / durée</td><td>15 % / 6 semaines</td><td>Sous-performance</td></tr>
+      <tr><td>Retard sur objectif</td><td>20 %</td><td>Objectifs</td></tr>
+      <tr><td>Zone en croissance / concentration / sous-exploitation</td><td>15 % / 40 % / 50 %</td><td>Analyses</td></tr>
+      <tr><td>Client récupéré : retour après</td><td>60 jours</td><td>ROI</td></tr>
+      <tr><td>Coût de possession du stock</td><td>15 %</td><td>ROI</td></tr>
+      <tr><td>Commande urgente : délai inférieur à</td><td>5 jours</td><td>ROI, Achats</td></tr>
+      <tr><td>Regroupement des alertes (même type, même jour)</td><td>4</td><td>Journal d'alertes</td></tr>
+      <tr><td>Nouvelles alertes mises en avant par jour</td><td>10</td><td>Journal d'alertes</td></tr>
+    </tbody>
+  </table>
+
+  <h2>10.2 Scénarios pas à pas</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>Réapprovisionner un produit en risque de rupture</h4>
+      <ol>
+        <li><span class="path">Stocks</span> → filtre « Risque de rupture ».</li>
+        <li>Lisez la proposition, cliquez sur <strong>Accepter</strong>.</li>
+        <li><span class="path">Achats</span> → brouillon du fournisseur → <strong>Modifier le prix</strong> si besoin.</li>
+        <li>Vérifiez le minimum de commande, puis <strong>Envoyer</strong>.</li>
+        <li>À l'accord du fournisseur : <strong>Confirmer</strong>.</li>
+        <li>À l'arrivée : <strong>Réceptionner</strong>.</li>
+      </ol>
     </div>
-  </header>
-
-  <main>
-    <section class="page section section-grid hero" id="overview">
-      <span class="page-label left">SEC 0.1</span><i class="register-dot tl"></i><i class="register-dot tr"></i>
-      <div class="hero-copy">
-        <span class="hero-eyebrow"><span>01 · </span><b>Quick Tunnels</b></span>
-        <h1>Put localhost on the Internet</h1>
-        <p>One command creates a public, encrypted URL for anything running on your machine. No account, DNS records, or open ports.</p>
-        <div class="hero-actions"><button class="button button-primary" id="copyHero" type="button"><span>Copy the command</span></button><a class="button button-secondary" href="https://developers.cloudflare.com/tunnel/get-started/#quick-tunnels-development" target="_blank" rel="noopener"><span>View docs</span></a></div>
-      </div>
-      <div class="tunnel-ui" aria-label="Quick Tunnel status preview">
-        <div class="sequence-block">
-          <div class="sequence-head"><i class="sequence-running"></i><span>Run</span><span>Terminal</span></div>
-          <div class="command-pill"><span class="prompt">$</span><code>cloudflared tunnel --url http://localhost:8000</code><button class="copy-icon" data-copy="cloudflared tunnel --url http://localhost:8000" type="button" aria-label="Copy command"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"></rect><path d="M3.5 10.5V3.5a1 1 0 0 1 1-1H10.5" stroke="currentColor" stroke-width="1.2"></path></svg></button></div>
-        </div>
-        <div class="sequence-block">
-          <div class="sequence-head"><span>Connect</span><span>Cloudflare edge</span></div>
-          <div class="sequence-status"><span class="result-check">✓</span><div><strong>Secure connection established</strong><small>localhost:8000 · HTTPS · no inbound ports</small></div></div>
-        </div>
-        <div class="sequence-block">
-          <div class="sequence-head"><span>Share</span><span>Public URL</span></div>
-          <div class="sequence-url"><code>https://quiet-marble-otter.trycloudflare.com</code><button class="copy-icon" data-copy="https://quiet-marble-otter.trycloudflare.com" type="button" aria-label="Copy public URL"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"></rect><path d="M3.5 10.5V3.5a1 1 0 0 1 1-1H10.5" stroke="currentColor" stroke-width="1.2"></path></svg></button></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="page section dashed-wide">
-      <span class="page-label left">SEC 0.2</span><i class="register-dot tl"></i><i class="register-dot tr"></i>
-      <h2 class="sr-only">Why use Quick Tunnels</h2>
-      <div class="benefits">
-        <article class="benefit"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v5m0 8v5M3 12h5m8 0h5M5.64 5.64l3.54 3.54m5.64 5.64 3.54 3.54m0-12.72-3.54 3.54m-5.64 5.64-3.54 3.54" stroke="currentColor" stroke-width="1.4"></path><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.4"></circle></svg><h3>Ready in seconds</h3><p>No sign-up, configuration file, or DNS propagation. Run one command and get a live URL.</p></article>
-        <article class="benefit"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-8.5-9h17M12 3c2.2 2.46 3.3 5.46 3.3 9S14.2 18.54 12 21c-2.2-2.46-3.3-5.46-3.3-9S9.8 5.46 12 3Z" stroke="currentColor" stroke-width="1.4"></path></svg><h3>Cloudflare's network by default</h3><p>Automatic HTTPS, edge DDoS protection, and globally reachable traffic without exposing your IP.</p></article>
-        <article class="benefit"><svg viewBox="0 0 24 24" fill="none"><path d="m17 1 4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4m14-2v2a4 4 0 0 1-4 4H3" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"></path></svg><h3>Made for development loops</h3><p>Share previews, receive webhooks, run browser tests, or give a coding agent a real endpoint.</p></article>
-      </div>
-    </section>
-
-    <section class="page section" id="how">
-      <span class="page-label left">SEC 0.3</span><i class="register-dot tl"></i><i class="register-dot tr"></i>
-      <div class="section-intro"><div><span class="kicker">Outbound-only architecture</span><h2>Your machine stays<br><span class="muted">private.</span> The URL goes<br><span class="accent">everywhere.</span></h2></div><p>cloudflared establishes an encrypted connection to the nearest Cloudflare location.<br><br>Requests return through that connection, so your router never accepts inbound traffic.</p></div>
-      <div class="flow-stage">
-        <div class="architecture" role="img" aria-label="A public HTTPS request enters the Cloudflare network, then travels through an outbound-only cloudflared connection to localhost on your private machine.">
-          <div class="architecture-labels"><span>Public Internet</span><span>Cloudflare network</span><span>Your private network</span></div>
-          <div class="architecture-flow">
-            <div class="arch-node"><small>Request</small><strong>Teammates &amp; agents</strong><span>HTTPS from anywhere</span></div>
-            <div class="arch-route"></div>
-            <div class="arch-node edge"><small>Cloudflare edge</small><strong>Secure global ingress</strong><span>TLS · routing · DDoS</span></div>
-            <div class="arch-route"></div>
-            <div class="private-zone"><div class="private-zone-label">No inbound ports</div><div class="private-pair"><div class="arch-node"><small>Connector</small><strong>cloudflared</strong></div><div class="local-link"></div><div class="arch-node"><small>Origin</small><strong>localhost:8000</strong></div></div></div>
-          </div>
-          <div class="architecture-meta"><div><i></i>Outbound-only connection</div><div><i></i>Automatic HTTPS</div><div><i></i>Ends with the process</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="page section" id="agents">
-      <span class="page-label left">SEC 0.4</span><i class="register-dot tl"></i><i class="register-dot tr"></i>
-      <div class="code-layout">
-        <div class="code-copy"><span class="kicker">Agent-ready output</span><h2>One command in. One URL out.</h2><p>Add <code>--output json</code> when a script or coding agent needs to read the result. The tunnel still works exactly the same way.</p><div class="code-notes"><span>ephemeral</span><span>machine-readable</span><span>no cleanup</span></div></div>
-        <div class="code-card"><div class="code-bar"><span>agent-runner</span><span>TERMINAL</span><button class="copy-icon" data-copy="cloudflared tunnel --url http://localhost:8000 --output json" type="button" aria-label="Copy command"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"></rect><path d="M3.5 10.5V3.5a1 1 0 0 1 1-1H10.5" stroke="currentColor" stroke-width="1.2"></path></svg></button></div><div class="code-command"><span class="prompt">$</span><code>cloudflared tunnel --url http://localhost:8000 --output json</code></div><div class="code-output"><span class="output-status"><i></i>Tunnel ready</span><span class="output-url">https://quiet-marble-otter.trycloudflare.com</span><div class="output-meta">location: lhr01 · protocol: quic</div></div></div>
-      </div>
-    </section>
-
-    <section class="page section" id="install">
-      <span class="page-label left">SEC 0.5</span><i class="register-dot tl"></i><i class="register-dot tr"></i>
-      <div class="install-head"><div><span class="kicker">Get started</span><h2>From localhost to live in three steps</h2></div><div class="os-tabs" role="tablist" aria-label="Operating system"><button class="os-tab active" data-os="macos" type="button" aria-selected="true">macOS</button><button class="os-tab" data-os="windows" type="button" aria-selected="false">Windows</button><button class="os-tab" data-os="linux" type="button" aria-selected="false">Linux</button></div></div>
-      <div class="steps-stage"><div class="steps">
-        <article class="step"><span class="step-num">01 / INSTALL</span><h3>Install cloudflared</h3><p>Use your package manager. No Cloudflare account required.</p><div class="command"><code id="installCommand">brew install cloudflared</code><button class="copy-icon" data-copy="install" type="button" aria-label="Copy install command"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"></rect><path d="M3.5 10.5V3.5a1 1 0 0 1 1-1H10.5" stroke="currentColor" stroke-width="1.2"></path></svg></button></div></article>
-        <article class="step"><span class="step-num">02 / RUN</span><h3>Start your app</h3><p>Run any local web server on the port you already use.</p><div class="command"><code>npm run dev</code><button class="copy-icon" data-copy="npm run dev" type="button" aria-label="Copy command"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"></rect><path d="M3.5 10.5V3.5a1 1 0 0 1 1-1H10.5" stroke="currentColor" stroke-width="1.2"></path></svg></button></div></article>
-        <article class="step"><span class="step-num">03 / CONNECT</span><h3>Open the tunnel</h3><p>Copy the generated URL and send it anywhere.</p><div class="command"><code>cloudflared tunnel --url http://localhost:8000</code><button class="copy-icon" data-copy="cloudflared tunnel --url http://localhost:8000" type="button" aria-label="Copy command"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"></rect><path d="M3.5 10.5V3.5a1 1 0 0 1 1-1H10.5" stroke="currentColor" stroke-width="1.2"></path></svg></button></div></article>
-      </div></div>
-    </section>
-
-    <div class="cta-stage" id="build"><section class="page section cta"><span class="page-label left">SEC 0.6</span><span class="kicker">Start building</span><h2>Build without boundaries</h2><p>Nothing to sign up for. Your next public URL is one command away.</p><div class="cta-actions"><button class="button button-primary" id="copyFinal" type="button"><span>Copy the command</span></button><a class="button button-secondary" href="https://developers.cloudflare.com/tunnel/get-started/#quick-tunnels-development" target="_blank" rel="noopener"><span>Read the docs</span></a></div></section></div>
-  </main>
-
-  <footer class="marketing-footer">
-    <div class="footer-surface">
-      <div class="footer-main">
-        <a class="footer-wordmark-link" href="https://www.cloudflare.com/" target="_blank" rel="noopener" aria-label="Cloudflare home"><svg class="footer-wordmark" viewBox="0 0 719 59" fill="currentColor" aria-hidden="true"><path d="M77.1 1.1h15.6v42.5h27.1v13.6H77.1V1.1Zm58.8 28.2v-.1C135.9 13.1 148.9 0 166.2 0s30.1 12.9 30.1 29v.2c0 16.1-13 29.2-30.3 29.2-17.2-.1-30.1-13-30.1-29.1Zm44.6 0v-.1c0-8.1-5.8-15.1-14.4-15.1-8.5 0-14.2 6.9-14.2 15v.2c0 8.1 5.8 15.1 14.3 15.1 8.6-.1 14.3-7 14.3-15.1Zm34.9 3.3V1.1h15.8v31.2c0 8.1 4.1 11.9 10.3 11.9s10.3-3.7 10.3-11.5V1.1h15.8v31.1c0 18.1-10.3 26-26.3 26.1-15.9 0-25.9-8.1-25.9-25.7Zm76-31.5h21.7c20 0 31.7 11.5 31.7 27.7v.2c0 16.2-11.8 28.2-32 28.2h-21.3l-.1-56.1Zm21.9 42.3c9.3 0 15.5-5.1 15.5-14.2V29c0-9-6.2-14.2-15.5-14.2H307v28.5l6.3.1Zm54-42.3h44.9v13.7h-29.4v9.5h26.6v12.9h-26.6v20h-15.5V1.1Zm66.5 0h15.5v42.5h27.2v13.6h-42.7V1.1ZM517.1.7h15l23.9 56.5h-16.7l-4.1-10h-21.6l-4 10h-16.3L517.1.7Zm13.7 34.4-6.2-15.9-6.3 15.9h12.5ZM576 1.1h26.5c8.6 0 14.5 2.2 18.3 6.1 3.3 3.2 5 7.5 5 13.1v.2c0 8.6-4.6 14.3-11.5 17.2l13.4 19.6h-18l-11.3-17h-6.8v17h-15.5L576 1.1Zm25.8 27c5.3 0 8.3-2.6 8.3-6.6v-.3c0-4.4-3.2-6.6-8.4-6.6h-10.2v13.5h10.3Zm46.4-27h45.1v13.3h-29.7v8.4h26.9v12.3h-26.9V44h30.1v13.2h-45.5V1.1ZM43.1 35.9c-2.2 4.9-6.8 8.4-12.8 8.4-8.5 0-14.3-7.1-14.3-15.1V29c0-8.1 5.7-15 14.2-15 6.4 0 11.3 3.9 13.3 9.3h16.4C57.3 9.9 45.5 0 30.3 0 13 0 0 13.1 0 29.2v.2c0 16.1 12.8 29 30.1 29 14.8 0 26.4-9.6 29.4-22.4l-16.4-.1Z"></path></svg></a>
-        <div class="footer-groups">
-          <div class="footer-group"><div class="footer-section"><strong>Getting Started</strong><a href="https://www.cloudflare.com/plans/">Plans</a><a href="https://www.cloudflare.com/contact-sales/">Contact Sales</a><a href="https://www.cloudflare.com/partners/">Partners</a><a href="https://partnerlocator.cloudflare.com/dashboard">Find a Partner</a><a href="https://www.cloudflare.com/startups/">Startups</a></div><div class="footer-section"><strong>Developers</strong><a href="https://developers.cloudflare.com/">Documentation</a><a href="https://www.cloudflare.com/learning/">Learning Center</a><a href="https://www.cloudflare.com/community/">Community</a></div></div>
-          <div class="footer-group"><div class="footer-section"><strong>Resources</strong><a href="https://radar.cloudflare.com/">Cloudflare Radar</a><a href="https://www.cloudflare.com/case-studies/">Case Studies</a><a href="https://www.cloudflarestatus.com/">System Status</a><a href="https://support.cloudflare.com/">Support</a><a href="https://blog.cloudflare.com/">Blog</a></div><div class="footer-section"><strong>Solutions</strong><a href="https://www.cloudflare.com/sase/">SSE and SASE Platform</a></div></div>
-          <div class="footer-group"><div class="footer-section"><strong>Compliance</strong><a href="https://www.cloudflare.com/trust-hub/compliance-resources/">Compliance resources</a><a href="https://www.cloudflare.com/trust-hub/">Trust</a><a href="https://www.cloudflare.com/trust-hub/gdpr/">GDPR</a><a href="https://www.cloudflare.com/transparency/">Transparency Report</a><a href="https://www.cloudflare.com/trust-hub/abuse-approach/">Report Abuse</a></div><div class="footer-section"><strong>Public Interest</strong><a href="https://www.cloudflare.com/galileo/">Project Galileo</a><a href="https://www.cloudflare.com/athenian/">Athenian Project</a><a href="https://www.cloudflare.com/campaigns/">Cloudflare for Campaigns</a><a href="https://www.cloudflare.com/fair-shot/">Project Fair Shot</a></div></div>
-          <div class="footer-group"><div class="footer-section"><strong>Quick Tunnels</strong><a href="#overview">Overview</a><a href="#agents">For agents</a><a href="#install">Get started</a><a href="https://developers.cloudflare.com/tunnel/">Tunnel documentation</a></div><div class="footer-section"><strong>Company</strong><a href="https://www.cloudflare.com/about-overview/">About Cloudflare</a><a href="https://www.cloudflare.com/careers/">Careers</a><a href="https://www.cloudflare.com/press/">Press</a><a href="https://cloudflare.net/">Investor Relations</a></div></div>
-        </div>
-        <div class="footer-mobile-actions"><a href="https://dash.cloudflare.com/sign-up">Start Building</a><a href="https://dash.cloudflare.com/">Log In</a></div>
-        <div class="footer-mobile-art" aria-hidden="true"><svg viewBox="0 0 561 250" fill="none"><g opacity=".42" stroke="currentColor" stroke-width=".75" stroke-dasharray="3.11 3.11"><ellipse cx="303.718" cy="134.931" rx="134.906" ry="134.556"></ellipse><ellipse cx="140.739" cy="138.82" rx="60.825" ry="60.667"></ellipse><ellipse cx="89.273" cy="238.375" rx="88.898" ry="88.667"></ellipse><ellipse cx="455.776" cy="215.042" rx="106.053" ry="105.778"></ellipse><circle cx="467.797" cy="264.875" r="71.5"></circle><ellipse cx="355.961" cy="109.264" rx="71.742" ry="71.556"></ellipse><ellipse cx="358.524" cy="224.375" rx="31.192" ry="31.111"></ellipse><ellipse cx="465.579" cy="149.708" rx="31.192" ry="31.111"></ellipse></g><g stroke="currentColor" stroke-width=".75"><path d="M452.193 109.264c59.747 0 108.182 47.358 108.182 105.778 0 10.414-1.538 20.477-4.406 29.983-.77 2.552-3.209 4.239-5.93 4.239h-150.51c-2.232 0-3.771-2.189-2.97-4.226l2.876-7.325c9.19-23.501 35.409-42.753 59.666-43.881l45.981-2.303c2.456-.123 4.384-2.107 4.384-4.512 0-2.392-1.908-4.371-4.35-4.511l-43.178-2.483c-23.213-1.155-34.554-21.232-28.311-42.154l7.185-24.08c.731-2.449 2.916-4.231 5.522-4.369 1.94-.103 3.893-.156 5.859-.156Z"></path><path d="M302.648.375c62.302 0 114.637 41.688 129.439 98.091.622 2.369.427 4.868-.461 7.154l-11.854 30.511c-9.189 23.5-32.806 43.88-59.528 43.88l-205.84 2.312c-2.484.029-4.483 2.007-4.484 4.436 0 2.427 1.996 4.407 4.478 4.439l202.94 2.622c23.264 0 34.554 21.232 28.314 42.155l-2.619 8.804c-.79 2.657-3.28 4.485-6.111 4.485H6.794c-3.166 0-5.876-2.275-6.129-5.362a87.15 87.15 0 0 1-.29-7.083c0-45.433 35.573-82.739 80.972-86.749a58.98 58.98 0 0 1-1.427-12.806c0-32.646 27.067-59.111 60.455-59.111 13.288 0 25.572 4.194 35.55 11.299C193.691 37.677 243.713.375 302.648.375Z"></path></g></svg></div>
-      </div>
-      <div class="footer-bottom"><span>© <span id="year">2026</span> Cloudflare, Inc.</span><div class="footer-legal"><a href="https://www.cloudflare.com/privacypolicy/">Privacy Policy</a><a href="https://www.cloudflare.com/disclosure/">Report Security Issues</a><a href="https://www.cloudflare.com/website-terms/">Terms of Use</a><a href="https://www.cloudflare.com/trademark/">Trademark</a></div></div>
+    <div class="card">
+      <h4>Écouler un lot qui va périmer</h4>
+      <ol>
+        <li><span class="path">Suivi DLC</span> : repérez les lots en Déstockage ou Liquidation.</li>
+        <li>Appliquez l'action recommandée (promotion, mise en avant).</li>
+        <li><span class="path">Journal d'alertes</span> : marquez l'alerte « Risque DLC » comme traitée.</li>
+        <li>Les pertes évitées apparaîtront dans le <span class="path">ROI</span>.</li>
+      </ol>
     </div>
-  </footer>
+    <div class="card">
+      <h4>Organiser les livraisons du jour</h4>
+      <ol>
+        <li><span class="path">Livraisons</span> → choisissez la date → <strong>Planifier les tournées</strong>.</li>
+        <li>Pour chaque tournée : <strong>Démarrer</strong> puis <strong>Terminer la préparation</strong>.</li>
+        <li>Imprimez la <strong>Feuille de route</strong>.</li>
+        <li>Au retour : marquez chaque arrêt Livrée / Non livrée / Reportée (avec motif).</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4>Suivre un objectif mensuel</h4>
+      <ol>
+        <li><span class="path">Objectifs</span> → <strong>Ajouter un objectif</strong> (portée + montant).</li>
+        <li>Suivez le taux d'atteinte au fil du mois.</li>
+        <li>En cas de retard, consultez l'alerte « sous-performance commerciale » et son action recommandée.</li>
+        <li>Faites valider la remise si une autorisation est requise.</li>
+      </ol>
+    </div>
+  </div>
 
-  <script>
-    var TUNNEL_COMMAND = 'cloudflared tunnel --url http://localhost:8000';
-    var INSTALL_COMMANDS = { macos: 'brew install cloudflared', windows: 'winget install Cloudflare.cloudflared', linux: 'curl -L --output cloudflared.deb https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb && sudo dpkg -i cloudflared.deb' };
-    var COPY_ICON = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M3.5 10.5V3.5a1 1 0 0 1 1-1H10.5" stroke="currentColor" stroke-width="1.2"/></svg>';
-    var CHECK_ICON = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.3 8.1 3 3 6.5-6.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var currentOs = 'macos';
-    var year = document.getElementById('year');
-    if (year) year.textContent = new Date().getFullYear();
+  <h2>10.3 Questions fréquentes</h2>
+  <h4>Le Suivi DLC n'apparaît pas dans le menu.</h4>
+  <p>Il faut au moins un produit marqué « périssable » (import produits, colonne Périssable) et une offre Business ou Advanced.</p>
+  <h4>Un module me renvoie au tableau de bord avec un message rouge.</h4>
+  <p>Ce module n'est pas inclus dans votre offre (voir 1.3) ou votre compte entreprise est suspendu. Contactez votre administrateur.</p>
+  <h4>Mes produits restent tous « Normal ».</h4>
+  <p>Le classement a besoin de ventes récentes et de stocks. Importez vos ventes et vos stocks, puis cliquez sur
+    <strong>Recalculer le classement</strong>.</p>
+  <h4>« Coût estimé : non disponible » sur mes tournées.</h4>
+  <p>Renseignez la latitude et la longitude des clients (<code>/clients</code>) et le coût / km des véhicules (<span class="path">Transport</span>).</p>
+  <h4>Des commandes restent « en attente » après la planification.</h4>
+  <p>Elles dépassent la capacité de tous les véhicules. Ajoutez un véhicule ou augmentez sa capacité, puis replanifiez.</p>
+  <h4>Je ne vois pas le bouton « Valider la remise ».</h4>
+  <p>Votre rôle ne permet pas de valider cette remise (seuil Manager ou Owner). Demandez à un utilisateur autorisé.</p>
+  <h4>Je ne peux pas annuler une commande d'achat.</h4>
+  <p>Une réception a déjà été enregistrée : l'annulation n'est plus possible.</p>
+  <h4>Mon import est rejeté.</h4>
+  <p>Consultez le rapport de validation (étape 3) : chaque ligne rejetée indique sa raison (champ obligatoire vide, date invalide,
+    produit ou fournisseur inconnu…). Corrigez le fichier et relancez l'import. Vérifiez aussi votre quota mensuel dans les Paramètres.</p>
+  <h4>Le score d'un fournisseur reste à 50/100.</h4>
+  <p>Aucune commande de ce fournisseur n'a encore été réceptionnée. Enregistrez les réceptions avec leur date réelle.</p>
 
-    function copyText(text) { return navigator.clipboard ? navigator.clipboard.writeText(text).catch(function () {}) : Promise.resolve(); }
-    function wireTextCopy(id) {
-      var button = document.getElementById(id);
-      if (!button) return;
-      var label = button.querySelector('span');
-      button.addEventListener('click', function () { copyText(TUNNEL_COMMAND); label.textContent = 'Command copied'; clearTimeout(button.copyTimer); button.copyTimer = setTimeout(function () { label.textContent = 'Copy the command'; }, 1600); });
-    }
-    wireTextCopy('copyHero'); wireTextCopy('copyFinal');
+  <h2>10.4 Glossaire</h2>
+  <table>
+    <thead><tr><th style="width:26%">Terme</th><th>Définition</th></tr></thead>
+    <tbody>
+      <tr><td>ABC (analyse)</td><td>Classement des produits selon leur contribution au chiffre d'affaires : A (forte), B (moyenne), C (faible).</td></tr>
+      <tr><td>Couverture</td><td>Nombre de jours de ventes que le stock actuel permet d'assurer.</td></tr>
+      <tr><td>DLC</td><td>Date limite de consommation d'un lot.</td></tr>
+      <tr><td>FIFO</td><td>« Premier entré, premier sorti » : les lots les plus anciens doivent sortir en premier.</td></tr>
+      <tr><td>Franco de port</td><td>Montant de commande à partir duquel le transport est offert par le fournisseur.</td></tr>
+      <tr><td>MAPE</td><td>Erreur moyenne en pourcentage entre la prévision et la réalité.</td></tr>
+      <tr><td>Picking</td><td>Zone de préparation des commandes, proche des quais.</td></tr>
+      <tr><td>Point de commande</td><td>Niveau de stock déclenchant une commande pour éviter la rupture.</td></tr>
+      <tr><td>Réimplantation</td><td>Déplacement d'un produit vers une zone de stockage plus adaptée.</td></tr>
+      <tr><td>ROI</td><td>Retour sur investissement : gains obtenus rapportés au coût de l'abonnement.</td></tr>
+      <tr><td>Rotation</td><td>Vitesse à laquelle le stock se renouvelle (chiffre d'affaires / valeur du stock).</td></tr>
+      <tr><td>SKU</td><td>Référence unique d'un produit.</td></tr>
+      <tr><td>Tournée</td><td>Ensemble d'arrêts de livraison effectués par un véhicule à une date donnée.</td></tr>
+    </tbody>
+  </table>
+</section>
 
-    document.querySelectorAll('.os-tab').forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        currentOs = tab.dataset.os;
-        document.querySelectorAll('.os-tab').forEach(function (item) { var selected = item === tab; item.classList.toggle('active', selected); item.setAttribute('aria-selected', selected ? 'true' : 'false'); });
-        document.getElementById('installCommand').textContent = INSTALL_COMMANDS[currentOs];
-      });
-    });
-    document.querySelectorAll('.copy-icon').forEach(function (button) {
-      button.innerHTML = COPY_ICON;
-      button.addEventListener('click', function () {
-        var value = button.dataset.copy === 'install' ? INSTALL_COMMANDS[currentOs] : button.dataset.copy;
-        copyText(value); button.innerHTML = CHECK_ICON; button.classList.add('copied'); clearTimeout(button.copyTimer);
-        button.copyTimer = setTimeout(function () { button.innerHTML = COPY_ICON; button.classList.remove('copied'); }, 1600);
-      });
-    });
-  </script>
-
-
-</body></html>
+</body>
+</html>

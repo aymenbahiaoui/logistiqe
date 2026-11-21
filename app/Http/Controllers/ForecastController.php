@@ -7,13 +7,8 @@ use App\Models\Alert;
 use App\Models\Forecast;
 use App\Models\ForecastSnapshot;
 use App\Models\Product;
-use App\Models\Sale;
-use App\Services\Forecasting\DemandForecaster;
+use App\Services\Forecasting\DemandChartSeriesBuilder;
 use App\Services\Forecasting\EcartAnalyzer;
-use App\Services\Forecasting\Support\FrenchDateFormatter;
-use App\Services\Logistics\Support\DailySalesSeries;
-use Carbon\CarbonImmutable;
-use DateTimeImmutable;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -28,14 +23,18 @@ use Inertia\Response;
  * persisted (Forecast rows, Alert rows) — it does not re-run the
  * calculators for the KPI tiles or the risk list, keeping this a thin,
  * read-only presenter as required by CLAUDE.md. The single exception is
- * the historical+forecast chart series (see buildDemandChartData), which
- * is retrospective/backtested and cheap enough to compute on read, and is
- * deferred (Inertia::defer) precisely because it's the heaviest part of
- * this page.
+ * the historical+forecast chart series, which is retrospective/backtested
+ * and cheap enough to compute on read, and is deferred (Inertia::defer)
+ * precisely because it's the heaviest part of this page; it now lives in
+ * App\Services\Forecasting\DemandChartSeriesBuilder because the executive
+ * dashboard (App\Http\Controllers\DashboardController) renders the same
+ * chart and needs the same series.
  */
 class ForecastController extends Controller
 {
-    private const SEMAINES_GRAPHIQUE = 8;
+    public function __construct(
+        private readonly DemandChartSeriesBuilder $demandChartSeriesBuilder,
+    ) {}
 
     public function index(Request $request): Response
     {
@@ -44,8 +43,8 @@ class ForecastController extends Controller
         return Inertia::render('Forecast', [
             'forecastPageStats' => $this->buildStats($companyId),
             'stockoutRisks' => $this->buildStockoutRisks($companyId),
-            'demandChartData' => Inertia::defer(fn () => $this->buildDemandChartData($companyId)),
-            'defaultActiveChartIndex' => max(0, self::SEMAINES_GRAPHIQUE - 3),
+            'demandChartData' => Inertia::defer(fn () => $this->demandChartSeriesBuilder->construire($companyId)),
+            'defaultActiveChartIndex' => $this->demandChartSeriesBuilder->indexActifParDefaut(),
         ]);
     }
 
@@ -216,77 +215,5 @@ class ForecastController extends Controller
         }
 
         return (int) str_replace(' ', '', trim($matches[1]));
-    }
-
-    /**
-     * Builds the last SEMAINES_GRAPHIQUE completed weeks of realized sales
-     * quantity ("ventesReelles") alongside a RETROSPECTIVE, no-lookahead
-     * demand forecast for that same week ("previsionsIA"): for each past
-     * week, DemandForecaster is run using only sales history strictly
-     * before that week started, so the "prevision" line is what the model
-     * would genuinely have predicted at the time, not hindsight.
-     *
-     * This is the one place a Forecasting service is invoked live from a
-     * controller rather than read back from `forecasts` — a deliberate
-     * choice: `forecasts` only ever holds the CURRENT (forward-looking)
-     * belief per target+horizon (see Forecast model docblock), not a log of
-     * past per-week predictions, so there is nothing to read back for a
-     * retrospective chart. Recomputing 8 small forecasts on a page load is
-     * cheap; this is exactly the kind of "heavier" work Inertia::defer()
-     * exists for.
-     *
-     * @return array<int, array{date: string, ventesReelles: float, previsionsIA: float}>
-     */
-    private function buildDemandChartData(int $companyId): array
-    {
-        $today = CarbonImmutable::now()->startOfDay();
-
-        $productIds = Product::where('company_id', $companyId)->where('actif', true)->pluck('id');
-
-        if ($productIds->isEmpty()) {
-            return [];
-        }
-
-        $depuis = $today->subDays((self::SEMAINES_GRAPHIQUE + 1) * 7)->toDateString();
-
-        $historique = Sale::where('company_id', $companyId)
-            ->whereIn('product_id', $productIds)
-            ->where('date_vente', '>=', $depuis)
-            ->select('date_vente', 'quantite')
-            ->get()
-            ->map(static fn (Sale $vente): array => [
-                'date' => new DateTimeImmutable($vente->date_vente->format('Y-m-d')),
-                'quantite' => (float) $vente->quantite,
-            ])
-            ->all();
-
-        $forecaster = app(DemandForecaster::class);
-        $serieComplete = new DailySalesSeries($historique, $today);
-
-        $points = [];
-
-        for ($i = self::SEMAINES_GRAPHIQUE - 1; $i >= 0; $i--) {
-            $finSemaine = $today->subWeeks($i);
-            $debutSemaine = $finSemaine->subDays(6);
-
-            $reel = 0.0;
-            for ($jour = $debutSemaine; $jour <= $finSemaine; $jour = $jour->addDay()) {
-                $reel += $serieComplete->quantitePour($jour);
-            }
-
-            $historiqueAvant = array_values(array_filter(
-                $historique,
-                static fn (array $fait): bool => $fait['date'] < $debutSemaine,
-            ));
-            $prevision = $forecaster->prevoir($historiqueAvant, 7, $debutSemaine->subDay())->valeur;
-
-            $points[] = [
-                'date' => FrenchDateFormatter::jourMois($finSemaine),
-                'ventesReelles' => round($reel, 1),
-                'previsionsIA' => round($prevision, 1),
-            ];
-        }
-
-        return $points;
     }
 }

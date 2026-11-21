@@ -3,10 +3,10 @@ import { ArrowRight, PlayCircle } from "lucide-react";
 import Logo from "./Logo";
 import HeroGraphic from "./HeroGraphic";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 export default function Hero() {
-  const { t } = useLanguage();
+  const t = useSiteT();
 
   return (
     <section

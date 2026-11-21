@@ -3,13 +3,13 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
 import Logo from "./Logo";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const ecosystemIcons = [Boxes, Users2, Truck, Sparkles];
 const activeIndex = 2;
 
 export default function About() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const ecosystem = t.about.ecosystem.map((label, i) => ({
     icon: ecosystemIcons[i],
     label,

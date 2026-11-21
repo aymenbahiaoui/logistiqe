@@ -3,6 +3,9 @@ import { X, Truck } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
+import { useLanguage, useT } from "../i18n/LanguageContext";
+import { dashboardDict, tr } from "../i18n/dashboardDict";
+import { routeSheetDict } from "../i18n/pages/analytics";
 
 /**
  * "Feuille de route" — /livraisons/{delivery}/feuille-de-route
@@ -29,6 +32,9 @@ import Footer from "../components/logistics-dashboard/Footer";
  */
 export default function FeuilleDeRoute({ tournee }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const t = useT(routeSheetDict);
+  const common = useT(dashboardDict);
+  const { locale } = useLanguage();
 
   return (
     <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950 print:h-auto print:block print:bg-white">
@@ -44,42 +50,42 @@ export default function FeuilleDeRoute({ tournee }) {
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden print:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={common.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4 print:overflow-visible print:p-0">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4 print:overflow-visible print:p-0">
           <div className="print:mb-4">
             <h1 className="text-[22px] font-bold text-slate-900 dark:text-white print:text-black">
-              Feuille de route · {tournee.ref}
+              {t.title} · {tournee.ref}
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400 print:text-black">
-              Véhicule : {tournee.vehicleNom} · Zone/dépôt : {tournee.zoneNom} · Date : {tournee.date} · Statut :{" "}
-              {tournee.statutLabel} Â· Remplissage : {tournee.tauxRemplissage.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} % ({tournee.quantiteTotale} / {tournee.capacite})
+              {t.vehicle} : {tournee.vehicleNom} · {t.zone} : {tournee.zoneNom} · {t.date} : {tournee.date} · {t.status} :{" "}
+              {tr(common, tournee.statutLabel)} · {t.fill} : {tournee.tauxRemplissage.toLocaleString(locale, { maximumFractionDigits: 1 })} % ({tournee.quantiteTotale} / {tournee.capacite})
             </p>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03] print:border-0 print:p-0 print:rounded-none">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4 print:hidden">
-              Arrêts, dans l'ordre de la tournée
+              {t.stops}
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap print:text-black">
-                    <th className="pb-2 font-medium">Ordre</th>
-                    <th className="pb-2 font-medium">Client</th>
-                    <th className="pb-2 font-medium">Ville / zone</th>
-                    <th className="pb-2 font-medium text-right">Quantité</th>
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap print:text-black">
+                    <th className="pb-2 font-medium">{t.order}</th>
+                    <th className="pb-2 font-medium">{t.customer}</th>
+                    <th className="pb-2 font-medium">{t.city}</th>
+                    <th className="pb-2 font-medium text-end">{t.qty}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -95,7 +101,7 @@ export default function FeuilleDeRoute({ tournee }) {
                       <td className="py-2.5 text-slate-500 dark:text-slate-400 print:text-black whitespace-nowrap">
                         {ligne.ville}
                       </td>
-                      <td className="py-2.5 text-right text-slate-500 dark:text-slate-400 print:text-black">
+                      <td className="py-2.5 text-end text-slate-500 dark:text-slate-400 print:text-black">
                         {ligne.quantite ?? "—"}
                       </td>
                     </tr>
@@ -103,7 +109,7 @@ export default function FeuilleDeRoute({ tournee }) {
                   {tournee.lines.length === 0 && (
                     <tr>
                       <td colSpan={4} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucun arrêt.
+                        {t.none}
                       </td>
                     </tr>
                   )}

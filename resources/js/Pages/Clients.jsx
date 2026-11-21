@@ -5,6 +5,10 @@ import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
+import { useT } from "../i18n/LanguageContext";
+import { dashboardDict } from "../i18n/dashboardDict";
+import { commonDict } from "../i18n/pages/common";
+import { clientsDict } from "../i18n/pages/stock";
 
 /**
  * "Clients" page — /clients (App\Http\Controllers\CustomerController).
@@ -39,13 +43,16 @@ const secondaryButtonClass =
   "inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors";
 
 function ChampsClient({ form }) {
+  const t = useT(clientsDict);
+  const c = useT(commonDict);
+
   return (
     <>
       <div>
         <input
           value={form.data.nom}
           onChange={(e) => form.setData("nom", e.target.value)}
-          placeholder="Nom"
+          placeholder={c.name}
           className={`${inputClass} w-48`}
         />
         {form.errors.nom && <p className="text-[11px] text-red-500 mt-1">{form.errors.nom}</p>}
@@ -54,7 +61,7 @@ function ChampsClient({ form }) {
         <input
           value={form.data.ville}
           onChange={(e) => form.setData("ville", e.target.value)}
-          placeholder="Ville"
+          placeholder={c.city}
           className={`${inputClass} w-32`}
         />
         {form.errors.ville && <p className="text-[11px] text-red-500 mt-1">{form.errors.ville}</p>}
@@ -63,7 +70,7 @@ function ChampsClient({ form }) {
         <input
           value={form.data.zone}
           onChange={(e) => form.setData("zone", e.target.value)}
-          placeholder="Zone"
+          placeholder={c.zone}
           className={`${inputClass} w-32`}
         />
         {form.errors.zone && <p className="text-[11px] text-red-500 mt-1">{form.errors.zone}</p>}
@@ -72,7 +79,7 @@ function ChampsClient({ form }) {
         <input
           value={form.data.adresse}
           onChange={(e) => form.setData("adresse", e.target.value)}
-          placeholder="Adresse"
+          placeholder={c.address}
           className={`${inputClass} w-48`}
         />
         {form.errors.adresse && <p className="text-[11px] text-red-500 mt-1">{form.errors.adresse}</p>}
@@ -83,7 +90,7 @@ function ChampsClient({ form }) {
           step="0.0000001"
           value={form.data.latitude}
           onChange={(e) => form.setData("latitude", e.target.value)}
-          placeholder="Latitude"
+          placeholder={t.latitude}
           className={`${inputClass} w-28`}
         />
         {form.errors.latitude && <p className="text-[11px] text-red-500 mt-1">{form.errors.latitude}</p>}
@@ -94,7 +101,7 @@ function ChampsClient({ form }) {
           step="0.0000001"
           value={form.data.longitude}
           onChange={(e) => form.setData("longitude", e.target.value)}
-          placeholder="Longitude"
+          placeholder={t.longitude}
           className={`${inputClass} w-28`}
         />
         {form.errors.longitude && <p className="text-[11px] text-red-500 mt-1">{form.errors.longitude}</p>}
@@ -106,6 +113,9 @@ function ChampsClient({ form }) {
 export default function Clients({ clients }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [ajoutOuvert, setAjoutOuvert] = useState(false);
+  const t = useT(clientsDict);
+  const c = useT(commonDict);
+  const d = useT(dashboardDict);
 
   const ajoutForm = useForm({
     nom: "",
@@ -137,49 +147,47 @@ export default function Clients({ clients }) {
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={d.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <FlashBanner />
 
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Clients</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Annuaire des clients de votre entreprise.
-              </p>
+              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
             </div>
             <button
               onClick={() => setAjoutOuvert((o) => !o)}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-60 shrink-0"
             >
               <Plus className="h-3.5 w-3.5" />
-              Ajouter un client
+              {t.add}
             </button>
           </div>
 
           {ajoutOuvert && (
             <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">Nouveau client</h2>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">{t.newClient}</h2>
               <form onSubmit={soumettreAjout} className="flex flex-wrap items-start gap-2">
                 <ChampsClient form={ajoutForm} />
                 <div className="flex gap-2 pt-0.5">
                   <button type="submit" disabled={ajoutForm.processing} className={primaryButtonClass}>
-                    Créer
+                    {c.create}
                   </button>
                   <button type="button" onClick={() => setAjoutOuvert(false)} className={secondaryButtonClass}>
-                    Annuler
+                    {c.cancel}
                   </button>
                 </div>
               </form>
@@ -187,26 +195,26 @@ export default function Clients({ clients }) {
           )}
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Annuaire des clients</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.directory}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">Client</th>
-                    <th className="pb-2 font-medium">Ville</th>
-                    <th className="pb-2 font-medium">Zone</th>
-                    <th className="pb-2 font-medium">Adresse</th>
-                    <th className="pb-2 font-medium text-right">Actions</th>
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <th className="pb-2 font-medium">{c.customer}</th>
+                    <th className="pb-2 font-medium">{c.city}</th>
+                    <th className="pb-2 font-medium">{c.zone}</th>
+                    <th className="pb-2 font-medium">{c.address}</th>
+                    <th className="pb-2 font-medium text-end">{c.actions}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {clients.map((c) => (
-                    <ClientRow key={c.id} client={c} />
+                  {clients.map((cl) => (
+                    <ClientRow key={cl.id} client={cl} />
                   ))}
                   {clients.length === 0 && (
                     <tr>
                       <td colSpan={5} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucun client pour le moment.
+                        {t.empty}
                       </td>
                     </tr>
                   )}
@@ -224,6 +232,8 @@ export default function Clients({ clients }) {
 
 function ClientRow({ client }) {
   const [modifierOuvert, setModifierOuvert] = useState(false);
+  const t = useT(clientsDict);
+  const c = useT(commonDict);
 
   const editForm = useForm({
     nom: client.nom,
@@ -246,7 +256,7 @@ function ClientRow({ client }) {
 
   const supprimer = (e) => {
     e.preventDefault();
-    if (window.confirm(`Supprimer le client « ${client.nom} » ?`)) {
+    if (window.confirm(c.confirmDelete(t.kind, client.nom))) {
       deleteForm.delete(route("clients.destroy", client.id), { preserveScroll: true });
     }
   };
@@ -259,10 +269,10 @@ function ClientRow({ client }) {
             <ChampsClient form={editForm} />
             <div className="flex gap-2 pt-0.5">
               <button type="submit" disabled={editForm.processing} className={primaryButtonClass}>
-                Enregistrer
+                {c.save}
               </button>
               <button type="button" onClick={() => setModifierOuvert(false)} className={secondaryButtonClass}>
-                Annuler
+                {c.cancel}
               </button>
             </div>
           </form>
@@ -277,13 +287,13 @@ function ClientRow({ client }) {
       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{client.ville}</td>
       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{client.zone}</td>
       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{client.adresse || "—"}</td>
-      <td className="py-2.5 text-right">
+      <td className="py-2.5 text-end">
         <div className="flex justify-end gap-2">
           <button onClick={() => setModifierOuvert(true)} className={secondaryButtonClass}>
-            Modifier
+            {c.edit}
           </button>
           <button onClick={supprimer} disabled={deleteForm.processing} className={secondaryButtonClass}>
-            Supprimer
+            {c.delete}
           </button>
         </div>
       </td>

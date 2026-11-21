@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Building2, Users2, Ban, TrendingUp, Eye, PauseCircle, PlayCircle, ArrowRight } from "lucide-react";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 import TrendChart from "./TrendChart";
 import SegmentedBar from "./SegmentedBar";
 
@@ -8,7 +8,7 @@ const statIcons = [Building2, TrendingUp, Ban, Users2];
 const card = "rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none";
 
 export default function SupervisorOverview({ companies, onToggleStatus, onManageCompany, onNavigate }) {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const s = t.dashboard.supervisor;
   const previewCompanies = companies.slice(0, 4);
   const previewActivity = s.activity.slice(0, 5);

@@ -5,15 +5,17 @@ namespace Tests\Feature\Executive;
 use App\Models\Company;
 use App\Models\Product;
 use App\Models\User;
+use App\Services\Forecasting\DemandChartSeriesBuilder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
  * DashboardController::index() wiring: the eager CA card renders on the
  * initial load, while the heavier Agent Exécutif blocks (kpis, alertsFeed,
- * narrative) are genuinely deferred (Inertia::defer()) — i.e. NOT present on
- * the initial response, matching the pattern already established by
- * App\Http\Controllers\ForecastController for demandChartData.
+ * narrative) plus the demand chart series are genuinely deferred
+ * (Inertia::defer()) — i.e. NOT present on the initial response, matching
+ * the pattern already established by App\Http\Controllers\ForecastController
+ * for demandChartData.
  */
 class DashboardControllerTest extends TestCase
 {
@@ -34,6 +36,8 @@ class DashboardControllerTest extends TestCase
                 ->missing('kpis')
                 ->missing('alertsFeed')
                 ->missing('narrative')
+                ->missing('demandChartData')
+                ->has('defaultActiveChartIndex')
             );
     }
 
@@ -51,6 +55,31 @@ class DashboardControllerTest extends TestCase
                     ->has('kpis', 4)
                     ->has('alertsFeed')
                     ->has('narrative')
+                )
+            );
+    }
+
+    /**
+     * The demand chart used to fall back to resources/js/data/dashboardData.js
+     * (mock figures) because the page passed it nothing. It must now receive
+     * the real series — one point per completed week — from
+     * App\Services\Forecasting\DemandChartSeriesBuilder.
+     */
+    public function test_the_demand_chart_series_resolves_with_one_point_per_week(): void
+    {
+        $company = Company::factory()->create();
+        $user = User::factory()->create(['company_id' => $company->id]);
+        Product::factory()->create(['company_id' => $company->id, 'actif' => true]);
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertInertia(fn ($page) => $page
+                ->component('Dashboard')
+                ->loadDeferredProps(fn ($page) => $page
+                    ->has('demandChartData', DemandChartSeriesBuilder::SEMAINES)
+                    ->has('demandChartData.0.date')
+                    ->has('demandChartData.0.ventesReelles')
+                    ->has('demandChartData.0.previsionsIA')
                 )
             );
     }

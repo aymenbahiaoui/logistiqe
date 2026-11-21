@@ -5,6 +5,10 @@ import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
+import { useLanguage, useT } from "../i18n/LanguageContext";
+import { dashboardDict } from "../i18n/dashboardDict";
+import { commonDict } from "../i18n/pages/common";
+import { vehiculesDict } from "../i18n/pages/catalog";
 
 /**
  * "Véhicules" page — /vehicules (App\Http\Controllers\VehicleController).
@@ -37,13 +41,16 @@ const secondaryButtonClass =
   "inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors";
 
 function ChampsVehicule({ form }) {
+  const t = useT(vehiculesDict);
+  const c = useT(commonDict);
+
   return (
     <>
       <div>
         <input
           value={form.data.nom}
           onChange={(e) => form.setData("nom", e.target.value)}
-          placeholder="Nom"
+          placeholder={c.name}
           className={`${inputClass} w-40`}
         />
         {form.errors.nom && <p className="text-[11px] text-red-500 mt-1">{form.errors.nom}</p>}
@@ -55,7 +62,7 @@ function ChampsVehicule({ form }) {
           min="0"
           value={form.data.capacite}
           onChange={(e) => form.setData("capacite", e.target.value)}
-          placeholder="Capacité"
+          placeholder={t.capacity}
           className={`${inputClass} w-32`}
         />
         {form.errors.capacite && <p className="text-[11px] text-red-500 mt-1">{form.errors.capacite}</p>}
@@ -64,7 +71,7 @@ function ChampsVehicule({ form }) {
         <input
           value={form.data.type}
           onChange={(e) => form.setData("type", e.target.value)}
-          placeholder="Type"
+          placeholder={t.type}
           className={`${inputClass} w-32`}
         />
         {form.errors.type && <p className="text-[11px] text-red-500 mt-1">{form.errors.type}</p>}
@@ -76,7 +83,7 @@ function ChampsVehicule({ form }) {
           min="0"
           value={form.data.cout_par_km_dh}
           onChange={(e) => form.setData("cout_par_km_dh", e.target.value)}
-          placeholder="Coût / km (DH)"
+          placeholder={t.costPerKm}
           className={`${inputClass} w-32`}
         />
         {form.errors.cout_par_km_dh && <p className="text-[11px] text-red-500 mt-1">{form.errors.cout_par_km_dh}</p>}
@@ -88,6 +95,9 @@ function ChampsVehicule({ form }) {
 export default function Vehicules({ vehicules }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [ajoutOuvert, setAjoutOuvert] = useState(false);
+  const t = useT(vehiculesDict);
+  const c = useT(commonDict);
+  const d = useT(dashboardDict);
 
   const ajoutForm = useForm({
     nom: "",
@@ -117,49 +127,47 @@ export default function Vehicules({ vehicules }) {
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={d.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <FlashBanner />
 
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Véhicules</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Flotte de véhicules de référence de votre entreprise.
-              </p>
+              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
             </div>
             <button
               onClick={() => setAjoutOuvert((o) => !o)}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-60 shrink-0"
             >
               <Plus className="h-3.5 w-3.5" />
-              Ajouter un véhicule
+              {t.add}
             </button>
           </div>
 
           {ajoutOuvert && (
             <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">Nouveau véhicule</h2>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">{t.newVehicle}</h2>
               <form onSubmit={soumettreAjout} className="flex flex-wrap items-start gap-2">
                 <ChampsVehicule form={ajoutForm} />
                 <div className="flex gap-2 pt-0.5">
                   <button type="submit" disabled={ajoutForm.processing} className={primaryButtonClass}>
-                    Créer
+                    {c.create}
                   </button>
                   <button type="button" onClick={() => setAjoutOuvert(false)} className={secondaryButtonClass}>
-                    Annuler
+                    {c.cancel}
                   </button>
                 </div>
               </form>
@@ -167,15 +175,15 @@ export default function Vehicules({ vehicules }) {
           )}
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Flotte de véhicules</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.fleet}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">Véhicule</th>
-                    <th className="pb-2 font-medium text-right">Capacité</th>
-                    <th className="pb-2 font-medium">Type</th>
-                    <th className="pb-2 font-medium text-right">Actions</th>
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <th className="pb-2 font-medium">{t.vehicle}</th>
+                    <th className="pb-2 font-medium text-end">{t.capacity}</th>
+                    <th className="pb-2 font-medium">{t.type}</th>
+                    <th className="pb-2 font-medium text-end">{c.actions}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -185,7 +193,7 @@ export default function Vehicules({ vehicules }) {
                   {vehicules.length === 0 && (
                     <tr>
                       <td colSpan={4} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucun véhicule pour le moment.
+                        {t.empty}
                       </td>
                     </tr>
                   )}
@@ -203,6 +211,9 @@ export default function Vehicules({ vehicules }) {
 
 function VehiculeRow({ vehicule }) {
   const [modifierOuvert, setModifierOuvert] = useState(false);
+  const t = useT(vehiculesDict);
+  const c = useT(commonDict);
+  const { locale } = useLanguage();
 
   const editForm = useForm({
     nom: vehicule.nom,
@@ -223,7 +234,7 @@ function VehiculeRow({ vehicule }) {
 
   const supprimer = (e) => {
     e.preventDefault();
-    if (window.confirm(`Supprimer le véhicule « ${vehicule.nom} » ?`)) {
+    if (window.confirm(c.confirmDelete(t.kind, vehicule.nom))) {
       deleteForm.delete(route("vehicules.destroy", vehicule.id), { preserveScroll: true });
     }
   };
@@ -236,10 +247,10 @@ function VehiculeRow({ vehicule }) {
             <ChampsVehicule form={editForm} />
             <div className="flex gap-2 pt-0.5">
               <button type="submit" disabled={editForm.processing} className={primaryButtonClass}>
-                Enregistrer
+                {c.save}
               </button>
               <button type="button" onClick={() => setModifierOuvert(false)} className={secondaryButtonClass}>
-                Annuler
+                {c.cancel}
               </button>
             </div>
           </form>
@@ -251,17 +262,17 @@ function VehiculeRow({ vehicule }) {
   return (
     <tr className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100">
       <td className="py-2.5 text-slate-700 dark:text-slate-200 font-medium whitespace-nowrap">{vehicule.nom}</td>
-      <td className="py-2.5 text-right text-slate-500 dark:text-slate-400 whitespace-nowrap">
-        {vehicule.capacite.toLocaleString("fr-FR")}
+      <td className="py-2.5 text-end text-slate-500 dark:text-slate-400 whitespace-nowrap">
+        {vehicule.capacite.toLocaleString(locale)}
       </td>
       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{vehicule.type}</td>
-      <td className="py-2.5 text-right">
+      <td className="py-2.5 text-end">
         <div className="flex justify-end gap-2">
           <button onClick={() => setModifierOuvert(true)} className={secondaryButtonClass}>
-            Modifier
+            {c.edit}
           </button>
           <button onClick={supprimer} disabled={deleteForm.processing} className={secondaryButtonClass}>
-            Supprimer
+            {c.delete}
           </button>
         </div>
       </td>

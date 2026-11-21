@@ -5,6 +5,10 @@ import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
+import { useLanguage, useT } from "../i18n/LanguageContext";
+import { dashboardDict } from "../i18n/dashboardDict";
+import { commonDict } from "../i18n/pages/common";
+import { produitsDict } from "../i18n/pages/catalog";
 
 /**
  * "Produits" page — /produits (App\Http\Controllers\ProductController).
@@ -28,13 +32,15 @@ const secondaryButtonClass =
   "inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors";
 
 function ChampsProduit({ form, fournisseurs }) {
+  const t = useT(produitsDict);
+
   return (
     <>
       <div>
         <input
           value={form.data.reference}
           onChange={(e) => form.setData("reference", e.target.value)}
-          placeholder="Référence"
+          placeholder={t.reference}
           className={`${inputClass} w-32`}
         />
         {form.errors.reference && <p className="text-[11px] text-red-500 mt-1">{form.errors.reference}</p>}
@@ -43,7 +49,7 @@ function ChampsProduit({ form, fournisseurs }) {
         <input
           value={form.data.designation}
           onChange={(e) => form.setData("designation", e.target.value)}
-          placeholder="Désignation"
+          placeholder={t.designation}
           className={`${inputClass} w-48`}
         />
         {form.errors.designation && <p className="text-[11px] text-red-500 mt-1">{form.errors.designation}</p>}
@@ -52,7 +58,7 @@ function ChampsProduit({ form, fournisseurs }) {
         <input
           value={form.data.gamme}
           onChange={(e) => form.setData("gamme", e.target.value)}
-          placeholder="Gamme"
+          placeholder={t.range}
           className={`${inputClass} w-32`}
         />
         {form.errors.gamme && <p className="text-[11px] text-red-500 mt-1">{form.errors.gamme}</p>}
@@ -61,7 +67,7 @@ function ChampsProduit({ form, fournisseurs }) {
         <input
           value={form.data.marque}
           onChange={(e) => form.setData("marque", e.target.value)}
-          placeholder="Marque"
+          placeholder={t.brand}
           className={`${inputClass} w-32`}
         />
         {form.errors.marque && <p className="text-[11px] text-red-500 mt-1">{form.errors.marque}</p>}
@@ -70,7 +76,7 @@ function ChampsProduit({ form, fournisseurs }) {
         <input
           value={form.data.unite}
           onChange={(e) => form.setData("unite", e.target.value)}
-          placeholder="Unité"
+          placeholder={t.unit}
           className={`${inputClass} w-24`}
         />
         {form.errors.unite && <p className="text-[11px] text-red-500 mt-1">{form.errors.unite}</p>}
@@ -82,7 +88,7 @@ function ChampsProduit({ form, fournisseurs }) {
           min="0"
           value={form.data.prix_achat}
           onChange={(e) => form.setData("prix_achat", e.target.value)}
-          placeholder="Prix achat"
+          placeholder={t.buyPrice}
           className={`${inputClass} w-28`}
         />
         {form.errors.prix_achat && <p className="text-[11px] text-red-500 mt-1">{form.errors.prix_achat}</p>}
@@ -94,7 +100,7 @@ function ChampsProduit({ form, fournisseurs }) {
           min="0"
           value={form.data.prix_vente}
           onChange={(e) => form.setData("prix_vente", e.target.value)}
-          placeholder="Prix vente"
+          placeholder={t.sellPrice}
           className={`${inputClass} w-28`}
         />
         {form.errors.prix_vente && <p className="text-[11px] text-red-500 mt-1">{form.errors.prix_vente}</p>}
@@ -105,7 +111,7 @@ function ChampsProduit({ form, fournisseurs }) {
           onChange={(e) => form.setData("supplier_id", e.target.value || "")}
           className={`${inputClass} w-40`}
         >
-          <option value="">Aucun fournisseur</option>
+          <option value="">{t.noSupplier}</option>
           {fournisseurs.map((f) => (
             <option key={f.id} value={f.id}>
               {f.nom}
@@ -121,6 +127,9 @@ function ChampsProduit({ form, fournisseurs }) {
 export default function Produits({ produits, fournisseurs }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [ajoutOuvert, setAjoutOuvert] = useState(false);
+  const t = useT(produitsDict);
+  const c = useT(commonDict);
+  const d = useT(dashboardDict);
 
   const ajoutForm = useForm({
     reference: "",
@@ -154,49 +163,47 @@ export default function Produits({ produits, fournisseurs }) {
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={d.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <FlashBanner />
 
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Produits</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Catalogue des produits de référence de votre entreprise.
-              </p>
+              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
             </div>
             <button
               onClick={() => setAjoutOuvert((o) => !o)}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-60 shrink-0"
             >
               <Plus className="h-3.5 w-3.5" />
-              Ajouter un produit
+              {t.add}
             </button>
           </div>
 
           {ajoutOuvert && (
             <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">Nouveau produit</h2>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">{t.newProduct}</h2>
               <form onSubmit={soumettreAjout} className="flex flex-wrap items-start gap-2">
                 <ChampsProduit form={ajoutForm} fournisseurs={fournisseurs} />
                 <div className="flex gap-2 pt-0.5">
                   <button type="submit" disabled={ajoutForm.processing} className={primaryButtonClass}>
-                    Créer
+                    {c.create}
                   </button>
                   <button type="button" onClick={() => setAjoutOuvert(false)} className={secondaryButtonClass}>
-                    Annuler
+                    {c.cancel}
                   </button>
                 </div>
               </form>
@@ -204,19 +211,19 @@ export default function Produits({ produits, fournisseurs }) {
           )}
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Catalogue produits</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.catalog}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">Référence</th>
-                    <th className="pb-2 font-medium">Désignation</th>
-                    <th className="pb-2 font-medium">Gamme / Marque</th>
-                    <th className="pb-2 font-medium text-right">Prix achat</th>
-                    <th className="pb-2 font-medium text-right">Prix vente</th>
-                    <th className="pb-2 font-medium">Fournisseur</th>
-                    <th className="pb-2 font-medium text-right">Statut</th>
-                    <th className="pb-2 font-medium text-right">Actions</th>
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <th className="pb-2 font-medium">{t.reference}</th>
+                    <th className="pb-2 font-medium">{t.designation}</th>
+                    <th className="pb-2 font-medium">{t.rangeBrand}</th>
+                    <th className="pb-2 font-medium text-end">{t.buyPrice}</th>
+                    <th className="pb-2 font-medium text-end">{t.sellPrice}</th>
+                    <th className="pb-2 font-medium">{c.supplier}</th>
+                    <th className="pb-2 font-medium text-end">{c.status}</th>
+                    <th className="pb-2 font-medium text-end">{c.actions}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -226,7 +233,7 @@ export default function Produits({ produits, fournisseurs }) {
                   {produits.length === 0 && (
                     <tr>
                       <td colSpan={8} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucun produit pour le moment.
+                        {t.empty}
                       </td>
                     </tr>
                   )}
@@ -244,6 +251,9 @@ export default function Produits({ produits, fournisseurs }) {
 
 function ProduitRow({ produit, fournisseurs }) {
   const [modifierOuvert, setModifierOuvert] = useState(false);
+  const t = useT(produitsDict);
+  const c = useT(commonDict);
+  const { locale } = useLanguage();
 
   const editForm = useForm({
     reference: produit.reference,
@@ -271,7 +281,7 @@ function ProduitRow({ produit, fournisseurs }) {
 
   const supprimer = (e) => {
     e.preventDefault();
-    if (window.confirm(`Supprimer le produit « ${produit.designation} » ?`)) {
+    if (window.confirm(c.confirmDelete(t.kind, produit.designation))) {
       deleteForm.delete(route("produits.destroy", produit.id), { preserveScroll: true });
     }
   };
@@ -289,14 +299,14 @@ function ProduitRow({ produit, fournisseurs }) {
                 onChange={(e) => editForm.setData("actif", e.target.checked)}
                 className="h-3.5 w-3.5 rounded border-slate-300 accent-brand-600 dark:border-white/20"
               />
-              Actif
+              {t.active}
             </label>
             <div className="flex gap-2 pt-0.5">
               <button type="submit" disabled={editForm.processing} className={primaryButtonClass}>
-                Enregistrer
+                {c.save}
               </button>
               <button type="button" onClick={() => setModifierOuvert(false)} className={secondaryButtonClass}>
-                Annuler
+                {c.cancel}
               </button>
             </div>
           </form>
@@ -312,14 +322,14 @@ function ProduitRow({ produit, fournisseurs }) {
       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">
         {produit.gamme} · {produit.marque}
       </td>
-      <td className="py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">
-        {produit.prixAchat.toLocaleString("fr-FR")} €
+      <td className="py-2.5 text-end text-slate-700 dark:text-slate-200 whitespace-nowrap">
+        {produit.prixAchat.toLocaleString(locale)} €
       </td>
-      <td className="py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">
-        {produit.prixVente.toLocaleString("fr-FR")} €
+      <td className="py-2.5 text-end text-slate-700 dark:text-slate-200 whitespace-nowrap">
+        {produit.prixVente.toLocaleString(locale)} €
       </td>
       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{produit.supplierNom || "—"}</td>
-      <td className="py-2.5 text-right">
+      <td className="py-2.5 text-end">
         <span
           className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${
             produit.actif
@@ -327,16 +337,16 @@ function ProduitRow({ produit, fournisseurs }) {
               : "bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300"
           }`}
         >
-          {produit.actif ? "Actif" : "Inactif"}
+          {produit.actif ? t.active : t.inactive}
         </span>
       </td>
-      <td className="py-2.5 text-right">
+      <td className="py-2.5 text-end">
         <div className="flex justify-end gap-2">
           <button onClick={() => setModifierOuvert(true)} className={secondaryButtonClass}>
-            Modifier
+            {c.edit}
           </button>
           <button onClick={supprimer} disabled={deleteForm.processing} className={secondaryButtonClass}>
-            Supprimer
+            {c.delete}
           </button>
         </div>
       </td>

@@ -14,7 +14,7 @@ import {
   ShieldAlert,
   UserCheck,
 } from "lucide-react";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 import TrendChart from "./TrendChart";
 import SegmentedBar from "./SegmentedBar";
 
@@ -31,7 +31,7 @@ const statusStyles = {
 const card = "rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none";
 
 export default function CompanyOverview() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const d = t.dashboard;
 
   return (

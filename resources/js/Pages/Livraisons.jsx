@@ -6,6 +6,9 @@ import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
 import KpiCard from "../components/logistics-dashboard/KpiCard";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
+import { useLanguage, useT } from "../i18n/LanguageContext";
+import { dashboardDict, tr } from "../i18n/dashboardDict";
+import { livraisonsDict } from "../i18n/pages/livraisons";
 
 /**
  * "Livraisons" page — /livraisons (App\Http\Controllers\DeliveryController).
@@ -87,12 +90,14 @@ export default function Livraisons({
   coutParZone,
 }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const t = useT(livraisonsDict);
+  const d = useT(dashboardDict);
 
   const planifierForm = useForm({ date_livraison: aujourdhui });
 
   const planifier = (e) => {
     e.preventDefault();
-    planifierForm.post(route("livraisons.planifier"), { preserveScroll: true });
+    planifierForm.post(route("livraisons.planifier"), { preserveScroll: true, preserveState: true });
   };
 
   return (
@@ -105,27 +110,25 @@ export default function Livraisons({
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={d.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <FlashBanner />
 
           <div>
-            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Livraisons</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Suivi en temps réel de toutes les livraisons en cours et passées.
-            </p>
+            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -135,7 +138,7 @@ export default function Livraisons({
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Toutes les livraisons</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.all}</h2>
             <ul className="divide-y divide-slate-100 dark:divide-white/5">
               {deliveriesFull.map((s) => (
                 <li key={s.ref} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
@@ -150,13 +153,13 @@ export default function Livraisons({
                   </div>
                   <span className={`flex shrink-0 items-center gap-1.5 text-xs font-medium ${textClass[s.statusColor]}`}>
                     <span className={`h-1.5 w-1.5 rounded-full ${dotClass[s.statusColor]}`} />
-                    {s.status}
+                    {tr(d, s.status)}
                   </span>
                 </li>
               ))}
               {deliveriesFull.length === 0 && (
                 <li className="py-10 text-center text-slate-400 dark:text-slate-500">
-                  Aucune livraison pour le moment.
+                  {t.none}
                 </li>
               )}
             </ul>
@@ -164,32 +167,30 @@ export default function Livraisons({
 
           {/* --- Planification (Agent Transport, version standard) --- */}
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-1">Planification des tournées</h2>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mb-4">
-              Commandes en attente de livraison, regroupées par zone (ville à défaut de zone renseignée).
-            </p>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-1">{t.planning}</h2>
+            <p className="text-[11px] text-slate-400 dark:text-slate-500 mb-4">{t.planningHint}</p>
 
             <div className="overflow-x-auto mb-4">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">Zone</th>
-                    <th className="pb-2 font-medium text-right">Commandes en attente</th>
-                    <th className="pb-2 font-medium text-right">Quantité totale</th>
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <th className="pb-2 font-medium">{t.zone}</th>
+                    <th className="pb-2 font-medium text-end">{t.pendingOrders}</th>
+                    <th className="pb-2 font-medium text-end">{t.totalQty}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {poolParZone.map((z) => (
                     <tr key={z.zone} className="border-t border-slate-100 dark:border-white/5">
                       <td className="py-2 text-slate-700 dark:text-slate-200">{z.zone}</td>
-                      <td className="py-2 text-right text-slate-500 dark:text-slate-400">{z.nombreCommandes}</td>
-                      <td className="py-2 text-right text-slate-500 dark:text-slate-400">{z.quantiteTotale}</td>
+                      <td className="py-2 text-end text-slate-500 dark:text-slate-400">{z.nombreCommandes}</td>
+                      <td className="py-2 text-end text-slate-500 dark:text-slate-400">{z.quantiteTotale}</td>
                     </tr>
                   ))}
                   {poolParZone.length === 0 && (
                     <tr>
                       <td colSpan={3} className="py-6 text-center text-slate-400 dark:text-slate-500">
-                        Aucune commande en attente de livraison.
+                        {t.noPending}
                       </td>
                     </tr>
                   )}
@@ -198,13 +199,13 @@ export default function Livraisons({
             </div>
 
             <p className="text-[11px] text-slate-400 dark:text-slate-500 mb-3">
-              {vehicules.length} véhicule(s) disponible(s) pour l'affectation.
+              {t.vehiclesAvail(vehicules.length)}
             </p>
 
             <form onSubmit={planifier} className="flex flex-wrap items-end gap-2">
               <div>
                 <label className="block text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
-                  Date de livraison
+                  {t.deliveryDate}
                 </label>
                 <input
                   type="date"
@@ -217,31 +218,28 @@ export default function Livraisons({
                 )}
               </div>
               <button type="submit" disabled={planifierForm.processing} className={primaryButtonClass}>
-                Planifier les tournées
+                {t.plan}
               </button>
             </form>
           </div>
 
           {/* --- Détail des tournées + suivi --- */}
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Détail des tournées</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.detail}</h2>
             <div className="space-y-4">
-              {tournees.map((t) => (
-                <Tournee key={t.id} tournee={t} deliveryLineStatusLabels={deliveryLineStatusLabels} />
+              {tournees.map((tn) => (
+                <Tournee key={tn.id} tournee={tn} deliveryLineStatusLabels={deliveryLineStatusLabels} />
               ))}
               {tournees.length === 0 && (
-                <p className="py-6 text-center text-slate-400 dark:text-slate-500">Aucune tournée pour le moment.</p>
+                <p className="py-6 text-center text-slate-400 dark:text-slate-500">{t.noRound}</p>
               )}
             </div>
           </div>
 
           {/* --- Coût par zone --- */}
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-1">Coût de livraison par zone</h2>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mb-4">
-              Estimation à vol d'oiseau (distance GPS entre arrêts × coût/km du véhicule), sur les 90 derniers jours —
-              non disponible sans coordonnées GPS client ni coût/km renseigné sur le véhicule.
-            </p>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-1">{t.costByZone}</h2>
+            <p className="text-[11px] text-slate-400 dark:text-slate-500 mb-4">{t.costHint}</p>
             <Deferred
               data="coutParZone"
               fallback={
@@ -264,30 +262,33 @@ export default function Livraisons({
 }
 
 function CoutParZone({ lignes }) {
+  const t = useT(livraisonsDict);
+  const { locale } = useLanguage();
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-            <th className="pb-2 font-medium">Zone</th>
-            <th className="pb-2 font-medium text-right">Livraisons</th>
-            <th className="pb-2 font-medium text-right">Coût total estimé</th>
-            <th className="pb-2 font-medium text-right">Coût moyen / livraison</th>
+          <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+            <th className="pb-2 font-medium">{t.zone}</th>
+            <th className="pb-2 font-medium text-end">{t.deliveries}</th>
+            <th className="pb-2 font-medium text-end">{t.totalCost}</th>
+            <th className="pb-2 font-medium text-end">{t.avgCost}</th>
           </tr>
         </thead>
         <tbody>
           {lignes.map((l) => (
             <tr key={l.zone} className="border-t border-slate-100 dark:border-white/5">
               <td className="py-2 text-slate-700 dark:text-slate-200">{l.zone}</td>
-              <td className="py-2 text-right text-slate-500 dark:text-slate-400">{l.nombreLivraisons}</td>
-              <td className="py-2 text-right text-slate-500 dark:text-slate-400">{l.coutTotalDh.toLocaleString("fr-FR")} DH</td>
-              <td className="py-2 text-right text-slate-500 dark:text-slate-400">{l.coutMoyenParLivraisonDh.toLocaleString("fr-FR")} DH</td>
+              <td className="py-2 text-end text-slate-500 dark:text-slate-400">{l.nombreLivraisons}</td>
+              <td className="py-2 text-end text-slate-500 dark:text-slate-400">{l.coutTotalDh.toLocaleString(locale)} {t.dh}</td>
+              <td className="py-2 text-end text-slate-500 dark:text-slate-400">{l.coutMoyenParLivraisonDh.toLocaleString(locale)} {t.dh}</td>
             </tr>
           ))}
           {lignes.length === 0 && (
             <tr>
               <td colSpan={4} className="py-6 text-center text-slate-400 dark:text-slate-500">
-                Aucun coût de livraison estimable pour le moment.
+                {t.noCost}
               </td>
             </tr>
           )}
@@ -298,48 +299,53 @@ function CoutParZone({ lignes }) {
 }
 
 function Tournee({ tournee, deliveryLineStatusLabels }) {
+  const t = useT(livraisonsDict);
+  const { locale } = useLanguage();
   const demarrerForm = useForm({});
   const terminerForm = useForm({});
 
-  const demarrer = () => demarrerForm.post(route("livraisons.picking.demarrer", tournee.id), { preserveScroll: true });
-  const terminer = () => terminerForm.post(route("livraisons.picking.terminer", tournee.id), { preserveScroll: true });
+  const demarrer = () => demarrerForm.post(route("livraisons.picking.demarrer", tournee.id), { preserveScroll: true, preserveState: true });
+  const terminer = () => terminerForm.post(route("livraisons.picking.terminer", tournee.id), { preserveScroll: true, preserveState: true });
 
   return (
     <div className="rounded-xl border border-slate-200 dark:border-white/10 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div className="text-sm font-medium text-slate-800 dark:text-slate-100">
           {tournee.ref} · {tournee.vehicleNom} · {tournee.zoneNom}
-          <span className="ml-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">{tournee.date}</span>
-          <span className="ml-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
-            Remplissage : {tournee.tauxRemplissage.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} % ({tournee.quantiteTotale} / {tournee.capacite})
+          <span className="ms-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">{tournee.date}</span>
+          <span className="ms-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
+            {t.fill} : {tournee.tauxRemplissage.toLocaleString(locale, { maximumFractionDigits: 1 })} % ({tournee.quantiteTotale} / {tournee.capacite})
           </span>
           {tournee.pickingEnCours && (
-            <span className="ml-2 inline-flex items-center gap-1 text-[11px] font-normal text-amber-600 dark:text-amber-400">
+            <span className="ms-2 inline-flex items-center gap-1 text-[11px] font-normal text-amber-600 dark:text-amber-400">
               <PackageSearch className="h-3 w-3" />
-              Préparation en cours
+              {t.pickingOn}
             </span>
           )}
           {!tournee.pickingEnCours && tournee.pickingDerniereDureeLabel && (
-            <span className="ml-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
-              Dernière préparation : {tournee.pickingDerniereDureeLabel}
+            <span className="ms-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
+              {t.lastPicking} : {tournee.pickingDerniereDureeLabel}
             </span>
           )}
-          <span className="ml-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
+          <span className="ms-2 text-[11px] font-normal text-slate-400 dark:text-slate-500">
             {tournee.coutDh !== null
-              ? `Coût estimé : ${tournee.coutDh.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} DH (${tournee.coutDistanceKm.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km)`
-              : "Coût estimé : non disponible"}
+              ? t.estCostValue(
+                  tournee.coutDh.toLocaleString(locale, { maximumFractionDigits: 0 }),
+                  tournee.coutDistanceKm.toLocaleString(locale, { maximumFractionDigits: 1 })
+                )
+              : t.estCostNA}
           </span>
         </div>
         <div className="flex items-center gap-2">
           {tournee.pickingEnCours ? (
             <button onClick={terminer} disabled={terminerForm.processing} className={secondaryButtonClass}>
               <PackageSearch className="h-3.5 w-3.5" />
-              Terminer la préparation
+              {t.endPicking}
             </button>
           ) : (
             <button onClick={demarrer} disabled={demarrerForm.processing} className={secondaryButtonClass}>
               <PackageSearch className="h-3.5 w-3.5" />
-              Démarrer la préparation
+              {t.startPicking}
             </button>
           )}
           <a
@@ -349,7 +355,7 @@ function Tournee({ tournee, deliveryLineStatusLabels }) {
             className={secondaryButtonClass}
           >
             <Printer className="h-3.5 w-3.5" />
-            Feuille de route
+            {t.routeSheet}
           </a>
         </div>
       </div>
@@ -357,13 +363,13 @@ function Tournee({ tournee, deliveryLineStatusLabels }) {
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-              <th className="pb-2 font-medium">Ordre</th>
-              <th className="pb-2 font-medium">Client</th>
-              <th className="pb-2 font-medium">Ville</th>
-              <th className="pb-2 font-medium text-right">Quantité</th>
-              <th className="pb-2 font-medium text-right">Statut</th>
-              <th className="pb-2 font-medium text-right">Actions</th>
+            <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+              <th className="pb-2 font-medium">{t.order}</th>
+              <th className="pb-2 font-medium">{t.customer}</th>
+              <th className="pb-2 font-medium">{t.city}</th>
+              <th className="pb-2 font-medium text-end">{t.qty}</th>
+              <th className="pb-2 font-medium text-end">{t.status}</th>
+              <th className="pb-2 font-medium text-end">{t.actions}</th>
             </tr>
           </thead>
           <tbody>
@@ -373,7 +379,7 @@ function Tournee({ tournee, deliveryLineStatusLabels }) {
             {tournee.lines.length === 0 && (
               <tr>
                 <td colSpan={6} className="py-6 text-center text-slate-400 dark:text-slate-500">
-                  Aucun arrêt.
+                  {t.noStop}
                 </td>
               </tr>
             )}
@@ -386,6 +392,8 @@ function Tournee({ tournee, deliveryLineStatusLabels }) {
 
 function LigneRow({ ligne, deliveryLineStatusLabels }) {
   const [motifOuvert, setMotifOuvert] = useState(null);
+  const t = useT(livraisonsDict);
+  const d = useT(dashboardDict);
 
   const marquerForm = useForm({ statut: "", motif: "" });
   const monterForm = useForm({});
@@ -401,13 +409,13 @@ function LigneRow({ ligne, deliveryLineStatusLabels }) {
 
     marquerForm.setData("statut", statut);
     marquerForm.post(route("livraisons.lignes.marquer", ligne.id), {
-      preserveScroll: true,
+      preserveScroll: true, preserveState: true,
       onSuccess: () => setMotifOuvert(null),
     });
   };
 
-  const monter = () => monterForm.post(route("livraisons.lignes.monter", ligne.id), { preserveScroll: true });
-  const descendre = () => descendreForm.post(route("livraisons.lignes.descendre", ligne.id), { preserveScroll: true });
+  const monter = () => monterForm.post(route("livraisons.lignes.monter", ligne.id), { preserveScroll: true, preserveState: true });
+  const descendre = () => descendreForm.post(route("livraisons.lignes.descendre", ligne.id), { preserveScroll: true, preserveState: true });
 
   return (
     <>
@@ -415,29 +423,29 @@ function LigneRow({ ligne, deliveryLineStatusLabels }) {
         <td className="py-2.5 text-slate-500 dark:text-slate-400">{ligne.ordre}</td>
         <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{ligne.customerNom}</td>
         <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{ligne.ville}</td>
-        <td className="py-2.5 text-right text-slate-500 dark:text-slate-400">{ligne.quantite ?? "—"}</td>
-        <td className="py-2.5 text-right">
+        <td className="py-2.5 text-end text-slate-500 dark:text-slate-400">{ligne.quantite ?? "—"}</td>
+        <td className="py-2.5 text-end">
           <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${ligneStatutStyles[ligne.statut]}`}>
-            {deliveryLineStatusLabels[ligne.statut]}
+            {tr(d, deliveryLineStatusLabels[ligne.statut])}
           </span>
           {ligne.motif && <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">{ligne.motif}</div>}
         </td>
-        <td className="py-2.5 text-right">
+        <td className="py-2.5 text-end">
           <div className="flex justify-end flex-wrap items-center gap-1.5">
-            <button onClick={monter} className={secondaryButtonClass} aria-label="Monter">
+            <button onClick={monter} className={secondaryButtonClass} aria-label={t.up}>
               <ChevronUp className="h-3.5 w-3.5" />
             </button>
-            <button onClick={descendre} className={secondaryButtonClass} aria-label="Descendre">
+            <button onClick={descendre} className={secondaryButtonClass} aria-label={t.down}>
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
             <button onClick={marquer("livree")} disabled={marquerForm.processing} className={primaryButtonClass}>
-              Livrée
+              {t.delivered}
             </button>
             <button onClick={marquer("non_livree")} className={secondaryButtonClass}>
-              Non livrée
+              {t.notDelivered}
             </button>
             <button onClick={marquer("reportee")} className={secondaryButtonClass}>
-              Reportée
+              {t.postponed}
             </button>
           </div>
         </td>
@@ -453,16 +461,16 @@ function LigneRow({ ligne, deliveryLineStatusLabels }) {
                 <input
                   value={marquerForm.data.motif}
                   onChange={(e) => marquerForm.setData("motif", e.target.value)}
-                  placeholder={motifOuvert === "non_livree" ? "Motif de non-livraison" : "Motif du report"}
+                  placeholder={motifOuvert === "non_livree" ? t.reasonNot : t.reasonPost}
                   className={`${inputClass} w-64`}
                 />
                 {marquerForm.errors.motif && <p className="text-[11px] text-red-500 mt-1">{marquerForm.errors.motif}</p>}
               </div>
               <button type="submit" disabled={marquerForm.processing} className={primaryButtonClass}>
-                Confirmer
+                {t.confirm}
               </button>
               <button type="button" onClick={() => setMotifOuvert(null)} className={secondaryButtonClass}>
-                Annuler
+                {t.cancel}
               </button>
             </form>
           </td>

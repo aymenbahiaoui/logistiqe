@@ -1,4 +1,5 @@
 import { Package } from "lucide-react";
+
 import KpiCard from "../KpiCard";
 import DemandChart from "../DemandChart";
 import { forecastPageStats, stockoutRisks } from "../../../data/dashboardData";

@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { dailyTasks } from "../../data/dashboardData";
+import { useT } from "../../i18n/LanguageContext";
+import { dashboardDict, tr } from "../../i18n/dashboardDict";
 
 export default function TasksPanel() {
+  const t = useT(dashboardDict);
   const [done, setDone] = useState({});
 
   const toggle = (id) => setDone((prev) => ({ ...prev, [id]: !prev[id] }));
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
-      <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">Tâches du jour</h2>
+      <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">{t.tasksTitle}</h2>
 
       <ul className="space-y-1">
         {dailyTasks.map((task) => {
@@ -19,7 +22,7 @@ export default function TasksPanel() {
               key={task.id}
               role="checkbox"
               aria-checked={checked}
-              aria-label={task.label}
+              aria-label={tr(t, task.label)}
               tabIndex={0}
               onClick={() => toggle(task.id)}
               onKeyDown={(e) => {
@@ -48,12 +51,12 @@ export default function TasksPanel() {
                     : "text-slate-700 dark:text-slate-200"
                 }`}
               >
-                {task.label}
+                {tr(t, task.label)}
               </span>
 
               {task.priority === "high" && !checked && (
                 <span className="shrink-0 rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold text-red-600 dark:text-red-400">
-                  Priorité haute
+                  {t.highPriority}
                 </span>
               )}
 

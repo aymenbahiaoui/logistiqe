@@ -11,7 +11,7 @@ import {
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const benefitIcons = [
   Gauge,
@@ -25,7 +25,7 @@ const benefitIcons = [
 ];
 
 export default function Benefits() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const benefits = t.benefits.items.map((label, i) => ({
     icon: benefitIcons[i],
     label,
@@ -39,6 +39,7 @@ export default function Benefits() {
           center
           eyebrow={t.benefits.eyebrow}
           title={t.benefits.title}
+          description={t.benefits.description}
         />
 
         <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-transparent divide-y divide-slate-200 dark:divide-white/10 sm:divide-y-0">

@@ -5,6 +5,9 @@ import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
+import { useT } from "../i18n/LanguageContext";
+import { dashboardDict } from "../i18n/dashboardDict";
+import { parametresDict } from "../i18n/pages/parametres";
 
 /**
  * "Paramètres" page — /parametres (App\Http\Controllers\SettingsController).
@@ -27,6 +30,8 @@ const label = "block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1
 
 export default function Parametres({ settingsProfile, plan, contraintesCommerciales, sessionsSupport }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const t = useT(parametresDict);
+  const d = useT(dashboardDict);
 
   return (
     <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950">
@@ -38,46 +43,44 @@ export default function Parametres({ settingsProfile, plan, contraintesCommercia
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={d.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <div>
-            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Paramètres</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Gérez votre profil, votre entreprise et vos préférences.
-            </p>
+            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
           </div>
 
-          <div className="max-w-2xl">
+          <div>
             <FlashBanner />
           </div>
 
           <ProfilForm profil={settingsProfile} />
 
-          <div className="max-w-2xl space-y-4">
+          <div className="space-y-4">
             <div className={card}>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Entreprise</h2>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.company}</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className={label}>Nom de l'entreprise</label>
+                  <label className={label}>{t.companyName}</label>
                   <input type="text" value={settingsProfile.company} disabled className={`${input} opacity-60 cursor-not-allowed`} />
                 </div>
                 <div>
-                  <label className={label}>Secteur</label>
+                  <label className={label}>{t.sector}</label>
                   <input
                     type="text"
-                    value={settingsProfile.sector ?? "non disponible"}
+                    value={settingsProfile.sector ?? t.unavailable}
                     disabled
                     className={`${input} opacity-60 cursor-not-allowed`}
                   />
@@ -88,7 +91,7 @@ export default function Parametres({ settingsProfile, plan, contraintesCommercia
             {plan && (
               <div className={card}>
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Plan actuel</h2>
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.plan}</h2>
                   <span className="inline-flex rounded-full border border-brand-300 dark:border-brand-500/40 px-3 py-1 text-xs font-medium text-brand-600 dark:text-brand-400">
                     {plan.label}
                   </span>
@@ -99,7 +102,7 @@ export default function Parametres({ settingsProfile, plan, contraintesCommercia
                       <div className="flex items-center justify-between text-sm mb-1">
                         <span className="text-slate-600 dark:text-slate-300">{q.label}</span>
                         <span className="font-medium text-slate-900 dark:text-white">
-                          {q.limite === null ? `${q.utilise} · Illimité` : `${q.utilise} / ${q.limite}`}
+                          {q.limite === null ? `${q.utilise} · ${t.unlimited}` : `${q.utilise} / ${q.limite}`}
                         </span>
                       </div>
                       {q.limite !== null && (
@@ -147,6 +150,7 @@ export default function Parametres({ settingsProfile, plan, contraintesCommercia
  */
 function ProfilForm({ profil }) {
   const [saved, setSaved] = useState(false);
+  const t = useT(parametresDict);
   const form = useForm({ name: profil.name, email: profil.email });
 
   const soumettre = (e) => {
@@ -161,22 +165,22 @@ function ProfilForm({ profil }) {
   };
 
   return (
-    <form onSubmit={soumettre} className="max-w-2xl">
+    <form onSubmit={soumettre}>
       <div className={card}>
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Profil</h2>
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.profile}</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label className={label}>Nom complet</label>
+            <label className={label}>{t.fullName}</label>
             <input type="text" value={form.data.name} onChange={(e) => form.setData("name", e.target.value)} className={input} />
             {form.errors.name && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.name}</p>}
           </div>
           <div>
-            <label className={label}>Rôle</label>
+            <label className={label}>{t.role}</label>
             <input type="text" value={profil.role} disabled className={`${input} opacity-60 cursor-not-allowed`} />
           </div>
         </div>
         <div>
-          <label className={label}>Email</label>
+          <label className={label}>{t.email}</label>
           <input type="email" value={form.data.email} onChange={(e) => form.setData("email", e.target.value)} className={input} />
           {form.errors.email && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{form.errors.email}</p>}
         </div>
@@ -186,7 +190,7 @@ function ProfilForm({ profil }) {
           className="inline-flex items-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition-colors disabled:opacity-60"
         >
           {saved && <Check className="h-4 w-4" />}
-          {saved ? "Enregistré" : "Enregistrer le profil"}
+          {saved ? t.saved : t.saveProfile}
         </button>
       </div>
     </form>
@@ -201,29 +205,28 @@ function ProfilForm({ profil }) {
  * jamais une nouvelle famille de style.
  */
 function SessionsSupportCard({ sessions }) {
+  const t = useT(parametresDict);
   const revoquerForm = useForm({});
 
   const revoquer = (id) => (e) => {
     e.preventDefault();
-    if (window.confirm("Terminer cette session de support maintenant ?")) {
+    if (window.confirm(t.confirmEnd)) {
       revoquerForm.post(route("parametres.sessions-support.revoquer", id), { preserveScroll: true });
     }
   };
 
   return (
     <div className={card}>
-      <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Sessions de support</h2>
-      <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2">
-        Historique des accès en lecture seule ouverts par l'éditeur pour vous assister.
-      </p>
+      <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.supportTitle}</h2>
+      <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2">{t.supportHint}</p>
       <div className="divide-y divide-slate-100 dark:divide-white/5">
         {sessions.map((s) => (
           <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
             <div>
               <p className="text-slate-700 dark:text-slate-200">{s.motif}</p>
               <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                Ouverte le {s.consommeLe}
-                {s.revoqueLe ? ` · terminée le ${s.revoqueLe}` : s.active ? " · en cours" : " · terminée"}
+                {t.openedOn(s.consommeLe)}
+                {s.revoqueLe ? t.endedOn(s.revoqueLe) : s.active ? t.inProgress : t.ended}
               </p>
             </div>
             {s.active && (
@@ -232,14 +235,14 @@ function SessionsSupportCard({ sessions }) {
                 disabled={revoquerForm.processing}
                 className="inline-flex items-center justify-center gap-1 rounded-full border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 dark:border-red-500/30 dark:text-red-400 dark:hover:bg-red-500/10"
               >
-                Terminer la session
+                {t.endSession}
               </button>
             )}
           </div>
         ))}
         {sessions.length === 0 && (
           <p className="py-4 text-center text-sm text-slate-400 dark:text-slate-500">
-            Aucune session de support pour le moment.
+            {t.noSession}
           </p>
         )}
       </div>
@@ -256,6 +259,7 @@ function SessionsSupportCard({ sessions }) {
  */
 function ContraintesCommercialesForm({ contraintes }) {
   const [saved, setSaved] = useState(false);
+  const t = useT(parametresDict);
   const form = useForm({
     marge_minimale_pourcentage: contraintes?.margeMinimalePourcentage ?? "",
     remise_maximale_pourcentage: contraintes?.remiseMaximalePourcentage ?? "",
@@ -279,16 +283,13 @@ function ContraintesCommercialesForm({ contraintes }) {
   if (!contraintes) return null;
 
   return (
-    <form onSubmit={soumettre} className="max-w-2xl">
+    <form onSubmit={soumettre}>
       <div className={card}>
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Contraintes commerciales</h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2">
-          Encadrent les recommandations de l'Agent Prévision (réductions tarifaires, budget promotionnel,
-          annotation d'absorption, niveaux d'autorisation manager/owner).
-        </p>
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.constraints}</h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2">{t.constraintsHint}</p>
         <div className="grid sm:grid-cols-3 gap-4">
           <div>
-            <label className={label}>Marge minimale (%)</label>
+            <label className={label}>{t.minMargin}</label>
             <input
               type="number"
               min="0"
@@ -303,7 +304,7 @@ function ContraintesCommercialesForm({ contraintes }) {
             )}
           </div>
           <div>
-            <label className={label}>Remise maximale (%)</label>
+            <label className={label}>{t.maxDiscount}</label>
             <input
               type="number"
               min="0"
@@ -318,7 +319,7 @@ function ContraintesCommercialesForm({ contraintes }) {
             )}
           </div>
           <div>
-            <label className={label}>Budget promotionnel / mois (DH)</label>
+            <label className={label}>{t.promoBudget}</label>
             <input
               type="number"
               min="0"
@@ -332,7 +333,7 @@ function ContraintesCommercialesForm({ contraintes }) {
             )}
           </div>
           <div>
-            <label className={label}>Seuil d'absorption (%)</label>
+            <label className={label}>{t.absorption}</label>
             <input
               type="number"
               min="0"
@@ -347,7 +348,7 @@ function ContraintesCommercialesForm({ contraintes }) {
             )}
           </div>
           <div>
-            <label className={label}>Seuil de remise — validation Manager (%)</label>
+            <label className={label}>{t.managerThreshold}</label>
             <input
               type="number"
               min="0"
@@ -362,7 +363,7 @@ function ContraintesCommercialesForm({ contraintes }) {
             )}
           </div>
           <div>
-            <label className={label}>Seuil de remise — validation Owner (%)</label>
+            <label className={label}>{t.ownerThreshold}</label>
             <input
               type="number"
               min="0"
@@ -383,7 +384,7 @@ function ContraintesCommercialesForm({ contraintes }) {
           className="inline-flex items-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition-colors disabled:opacity-60"
         >
           {saved && <Check className="h-4 w-4" />}
-          {saved ? "Enregistré" : "Enregistrer"}
+          {saved ? t.saved : t.save}
         </button>
       </div>
     </form>

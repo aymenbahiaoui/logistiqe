@@ -70,7 +70,7 @@ Toutes les sections sont des tableaux de chaînes/objets statiques dans `transla
 | `HeroGraphic.jsx` | `hero.chips.onTime`/`route` | `string` | `"98 % de livraisons à l'heure"` / `"Optimisation IA des itinéraires"` |
 | `About.jsx` | `about.eyebrow/title/description` | `string` | — |
 | `About.jsx` | `about.ecosystemLabel` | `string` | `"Notre écosystème"` |
-| `About.jsx` | `about.ecosystem` | `string[4]` (icônes codées en dur dans le composant, index 2 = actif) | `["Intelligence ERP","Intelligence RH","Intelligence Logistique","Futures solutions IA..."]` |
+| `About.jsx` | `about.ecosystem` | `string[4]` (icônes codées en dur dans le composant, index 2 = actif) | `["Intelligence Finance","Intelligence RH","Intelligence Logistique","Futures solutions IA..."]` |
 | `Challenge.jsx` | `challenge.problems` | `string[6]` | `"Processus logistiques manuels et tableurs"` |
 | `Challenge.jsx` | `challenge.results` | `string[4]` | `"Coûts plus élevés"` |
 | `Vision.jsx` | `vision.nodes` | `string[7]` (positionnés en cercle via angle calculé) | `"Inventaire"`, ... |
@@ -87,7 +87,7 @@ Toutes les sections sont des tableaux de chaînes/objets statiques dans `transla
 | `Roadmap.jsx` | `roadmap.phases` | `{phase,range,items:string[]}[4]` | `{phase:"Phase 1", range:"0 – 6 mois", items:[...]}` |
 | `Partnership.jsx` | `partnership.points` | `string[5]` | `"Expertise métier et connaissance du secteur"` |
 | `Partnership.jsx` | `partnership.quote` | `string` | citation |
-| `Ambition.jsx` | `ambition.journey` | `string[4]` | `["Maroc","Afrique","Moyen-Orient","Marché mondial"]` |
+| `Ambition.jsx` | `ambition.journey` | `string[5]` | `["Maroc","Afrique","Europe","Royaume-Uni","Asie"]` |
 | `Ambition.jsx` | `ambition.footerRights` | `string` (template `{year}` remplacé par `new Date().getFullYear()`) | `"© {year} Intelligence Agency. Tous droits réservés."` |
 
 ### 2.2 Login (`pages/Login.jsx`)

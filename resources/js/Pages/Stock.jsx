@@ -5,6 +5,10 @@ import TopBar from "../components/logistics-dashboard/TopBar";
 import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
 import KpiCard from "../components/logistics-dashboard/KpiCard";
+import { useLanguage, useT } from "../i18n/LanguageContext";
+import { dashboardDict, tr } from "../i18n/dashboardDict";
+import { commonDict } from "../i18n/pages/common";
+import { stockDict } from "../i18n/pages/stock";
 
 // Reuses the same 4 badge hues already established across this design
 // system (emerald/amber/red/blue — see the mock StockPage.jsx,
@@ -65,6 +69,9 @@ const selectClass =
 export default function Stock({ stockStats, stockItems, stockStatusLabels, filtres, filtreOptions }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const recalculerForm = useForm({});
+  const t = useT(stockDict);
+  const c = useT(commonDict);
+  const d = useT(dashboardDict);
 
   const appliquerFiltre = (cle, valeur) => {
     router.get(
@@ -89,33 +96,31 @@ export default function Stock({ stockStats, stockItems, stockStatusLabels, filtr
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={d.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Stocks</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Niveaux et santé des stocks dans tous les entrepôts.
-              </p>
+              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
             </div>
             <button
               onClick={recalculer}
               disabled={recalculerForm.processing}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-60 shrink-0"
             >
-              Recalculer le classement
+              {t.recalc}
             </button>
           </div>
 
@@ -136,7 +141,7 @@ export default function Stock({ stockStats, stockItems, stockStatusLabels, filtr
                       : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                   }`}
                 >
-                  Tous
+                  {c.all}
                 </button>
                 {filtreOptions.statuts.map((s) => (
                   <button
@@ -148,18 +153,18 @@ export default function Stock({ stockStats, stockItems, stockStatusLabels, filtr
                         : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                     }`}
                   >
-                    {s.label}
+                    {tr(d, s.label)}
                   </button>
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-2 lg:ml-auto">
+              <div className="flex flex-wrap gap-2 lg:ms-auto">
                 <select
                   value={filtres.gamme || ""}
                   onChange={(e) => appliquerFiltre("gamme", e.target.value)}
                   className={selectClass}
                 >
-                  <option value="">Toutes les gammes</option>
+                  <option value="">{t.allRanges}</option>
                   {filtreOptions.gammes.map((g) => (
                     <option key={g} value={g}>
                       {g}
@@ -172,7 +177,7 @@ export default function Stock({ stockStats, stockItems, stockStatusLabels, filtr
                   onChange={(e) => appliquerFiltre("fournisseur", e.target.value)}
                   className={selectClass}
                 >
-                  <option value="">Tous les fournisseurs</option>
+                  <option value="">{t.allSuppliers}</option>
                   {filtreOptions.fournisseurs.map((f) => (
                     <option key={f.id} value={f.id}>
                       {f.nom}
@@ -185,7 +190,7 @@ export default function Stock({ stockStats, stockItems, stockStatusLabels, filtr
                   onChange={(e) => appliquerFiltre("zone", e.target.value)}
                   className={selectClass}
                 >
-                  <option value="">Toutes les zones</option>
+                  <option value="">{t.allZones}</option>
                   {filtreOptions.zones.map((z) => (
                     <option key={z.id} value={z.id}>
                       {z.nom}
@@ -195,17 +200,17 @@ export default function Stock({ stockStats, stockItems, stockStatusLabels, filtr
               </div>
             </div>
 
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Inventaire détaillé</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.inventory}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
                     <th className="pb-2 font-medium">SKU</th>
-                    <th className="pb-2 font-medium">Produit</th>
-                    <th className="pb-2 font-medium">Entrepôt</th>
-                    <th className="pb-2 font-medium text-right">Stock</th>
-                    <th className="pb-2 font-medium text-right">Statut</th>
-                    <th className="pb-2 font-medium text-right">Proposition</th>
+                    <th className="pb-2 font-medium">{c.product}</th>
+                    <th className="pb-2 font-medium">{c.warehouse}</th>
+                    <th className="pb-2 font-medium text-end">{t.stock}</th>
+                    <th className="pb-2 font-medium text-end">{c.status}</th>
+                    <th className="pb-2 font-medium text-end">{t.proposal}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -215,7 +220,7 @@ export default function Stock({ stockStats, stockItems, stockStatusLabels, filtr
                   {stockItems.length === 0 && (
                     <tr>
                       <td colSpan={6} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucun produit ne correspond à ces filtres.
+                        {t.empty}
                       </td>
                     </tr>
                   )}
@@ -233,6 +238,9 @@ export default function Stock({ stockStats, stockItems, stockStatusLabels, filtr
 
 function StockRow({ item, stockStatusLabels }) {
   const form = useForm({});
+  const t = useT(stockDict);
+  const d = useT(dashboardDict);
+  const { locale } = useLanguage();
 
   const accepter = (e) => {
     e.preventDefault();
@@ -244,31 +252,31 @@ function StockRow({ item, stockStatusLabels }) {
       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{item.sku}</td>
       <td className="py-2.5 text-slate-700 dark:text-slate-200">{item.product}</td>
       <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{item.warehouse}</td>
-      <td className="py-2.5 text-right font-medium text-slate-900 dark:text-white whitespace-nowrap">
-        {item.stock.toLocaleString("fr-FR")}
+      <td className="py-2.5 text-end font-medium text-slate-900 dark:text-white whitespace-nowrap">
+        {item.stock.toLocaleString(locale)}
       </td>
-      <td className="py-2.5 text-right">
+      <td className="py-2.5 text-end">
         <span
           className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${statusStyles[item.status]}`}
         >
-          {stockStatusLabels[item.status]}
+          {tr(d, stockStatusLabels[item.status])}
         </span>
       </td>
-      <td className="py-2.5 text-right">
+      <td className="py-2.5 text-end">
         {item.proposition ? (
           <div className="flex flex-col items-end gap-1">
             <span className="text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
-              {item.proposition.quantiteSuggeree !== null ? item.proposition.quantiteSuggeree.toLocaleString("fr-FR") : "—"} u
-              {item.proposition.echeance ? ` avant le ${item.proposition.echeance}` : ""}
+              {item.proposition.quantiteSuggeree !== null ? item.proposition.quantiteSuggeree.toLocaleString(locale) : "—"} {t.unit}
+              {item.proposition.echeance ? t.before(item.proposition.echeance) : ""}
               {item.proposition.fournisseurNom ? ` · ${item.proposition.fournisseurNom}` : ""}
-              {item.proposition.coutEstime !== null ? ` · ${item.proposition.coutEstime.toLocaleString("fr-FR")} €` : ""}
+              {item.proposition.coutEstime !== null ? ` · ${item.proposition.coutEstime.toLocaleString(locale)} €` : ""}
             </span>
             <button
               onClick={accepter}
               disabled={form.processing}
               className="inline-flex items-center justify-center gap-1 rounded-full bg-brand-600 hover:bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors disabled:opacity-60"
             >
-              Accepter
+              {t.accept}
             </button>
           </div>
         ) : (

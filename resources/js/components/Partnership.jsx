@@ -1,11 +1,11 @@
-import { Handshake, Check } from "lucide-react";
+import { Handshake, Check, ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 export default function Partnership() {
-  const { t } = useLanguage();
+  const t = useSiteT();
 
   return (
     <section id="partnership" className="relative overflow-hidden bg-slate-50 dark:bg-navy-900 py-24 px-6">
@@ -33,10 +33,14 @@ export default function Partnership() {
                   ))}
                 </ul>
 
-                <div className="mt-8 rounded-xl bg-brand-50 dark:bg-brand-600/10 border border-brand-100 dark:border-brand-400/20 px-5 py-4">
-                  <p className="text-sm font-medium text-brand-700 dark:text-brand-300">
-                    {t.partnership.quote}
-                  </p>
+                <div className="mt-8 flex justify-center">
+                  <a
+                    href="https://intel-sigma.vercel.app/contact"
+                    className="inline-flex items-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 transition-colors px-6 py-3 text-sm font-semibold text-white"
+                  >
+                    {t.partnership.cta}
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
                 </div>
               </div>
             </div>

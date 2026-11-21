@@ -44,6 +44,20 @@ body {
   background-color: var(--color-navy-950);
 }
 
+/* Native form controls (select popups, date pickers, scrollbars) follow the theme. */
+.dark {
+  color-scheme: dark;
+}
+
+.dark select option,
+.dark select optgroup {
+  background-color: var(--color-navy-800);
+  color: #e2e8f0;
+}
+
+.dark select option:disabled {
+  color: #64748b;
+}
 ::selection {
   background: var(--color-brand-600);
   color: white;

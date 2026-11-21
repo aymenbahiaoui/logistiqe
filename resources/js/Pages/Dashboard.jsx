@@ -11,7 +11,13 @@ import LogisticsDashboard from "./LogisticsDashboard";
  * Logistique Console), so the toggle and its mock branch were removed. The
  * component files under components/dashboard/ are intentionally kept for
  * history, just no longer imported.
+ *
+ * Props are forwarded with a spread rather than listed one by one: this
+ * page is a pass-through, and an explicit list silently DROPS any prop
+ * DashboardController starts sending (that is exactly how demandChartData
+ * first reached LogisticsDashboard as undefined, leaving the demand chart
+ * blank even though the controller was serving a correct series).
  */
-export default function Dashboard({ kpis, revenueKpi, alertsFeed, narrative }) {
-  return <LogisticsDashboard kpis={kpis} revenueKpi={revenueKpi} alertsFeed={alertsFeed} narrative={narrative} />;
+export default function Dashboard(props) {
+  return <LogisticsDashboard {...props} />;
 }

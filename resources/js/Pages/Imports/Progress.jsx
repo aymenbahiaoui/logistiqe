@@ -1,19 +1,16 @@
 import { useEffect } from "react";
 import { Link, usePoll } from "@inertiajs/react";
 import { CheckCircle2, Clock3, XCircle } from "lucide-react";
+import { useT } from "../../i18n/LanguageContext";
+import { importsDict } from "../../i18n/pages/imports";
 
 // Card/progress styling copied from KpiCard.jsx (top accent bar, rounded
 // card) and StockPage.jsx status badge colors.
 const card = "rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]";
 
-const statutLabels = {
-  en_attente: "En attente",
-  en_cours: "Import en cours",
-  termine: "Import terminé",
-  echec: "Échec de l'import",
-};
-
 export default function Progress({ dataImport }) {
+  const t = useT(importsDict);
+  const statutLabels = t.status;
   const { stop } = usePoll(
     2000,
     { only: ["dataImport"] },
@@ -37,9 +34,9 @@ export default function Progress({ dataImport }) {
     <div className="min-h-screen bg-slate-50 dark:bg-navy-950 px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-2xl space-y-4">
         <div>
-          <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Import de « {dataImport.fichier} »</h1>
+          <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.progressTitle(dataImport.fichier)}</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Étape 4 sur 4 — {statutLabels[dataImport.statut] ?? dataImport.statut}.
+            {t.progressStep(statutLabels[dataImport.statut] ?? dataImport.statut)}
           </p>
         </div>
 
@@ -67,7 +64,7 @@ export default function Progress({ dataImport }) {
                 {statutLabels[dataImport.statut] ?? dataImport.statut}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {processed} ligne(s) traitée(s){total ? ` sur ${total}` : ""}
+                {t.processed(processed, total)}
               </p>
             </div>
           </div>
@@ -82,11 +79,11 @@ export default function Progress({ dataImport }) {
           <div className="mt-4 grid grid-cols-2 gap-4">
             <div>
               <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{dataImport.lignes_ok}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Lignes importées</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{t.imported}</p>
             </div>
             <div>
               <p className="text-2xl font-bold text-red-600 dark:text-red-400">{dataImport.lignes_ko}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Lignes rejetées</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{t.rejected}</p>
             </div>
           </div>
         </div>
@@ -96,7 +93,7 @@ export default function Progress({ dataImport }) {
             href={route("dashboard")}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition-colors"
           >
-            Retour au tableau de bord
+            {t.backDashboard}
           </Link>
         )}
       </div>

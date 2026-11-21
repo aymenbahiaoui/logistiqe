@@ -12,7 +12,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import Logo from "./Logo";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const nodeIcons = [
   Package,
@@ -25,7 +25,7 @@ const nodeIcons = [
 ];
 
 export default function Vision() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const nodes = t.vision.nodes.map((label, i) => ({
     icon: nodeIcons[i],
     label,

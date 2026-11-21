@@ -1,10 +1,10 @@
 import { Link, useForm } from "@inertiajs/react";
 import { Mail, ArrowRight, AlertCircle } from "lucide-react";
 import AuthLayout from "../../components/AuthLayout";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 
 export default function ForgotPassword({ status }) {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const form = useForm({ email: "" });
   const l = t.auth.login;
 

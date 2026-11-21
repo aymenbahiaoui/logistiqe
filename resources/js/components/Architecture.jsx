@@ -13,7 +13,7 @@ import {
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const row1Icons = [Users, Smartphone, ShieldCheck];
 const row2Icons = [Briefcase, Bot, Database];
@@ -29,7 +29,7 @@ function Node({ icon: Icon, label }) {
 }
 
 export default function Architecture() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const row1 = t.architecture.row1.map((label, i) => ({
     icon: row1Icons[i],
     label,

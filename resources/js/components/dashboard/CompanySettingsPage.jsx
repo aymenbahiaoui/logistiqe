@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Plug } from "lucide-react";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 
 function Toggle({ checked, onChange }) {
   return (
@@ -25,7 +25,7 @@ const card = "rounded-2xl border border-slate-200 bg-white shadow-sm dark:border
 const input = "w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 px-3 text-sm text-slate-900 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-brand-400/60 transition-colors";
 
 export default function CompanySettingsPage() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const p = t.dashboard.companySettings;
 
   const [companyName, setCompanyName] = useState("Atlas Studio");

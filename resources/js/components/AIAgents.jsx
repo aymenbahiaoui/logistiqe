@@ -13,7 +13,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import Logo from "./Logo";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const agentIcons = [
   Package,
@@ -27,7 +27,7 @@ const agentIcons = [
 ];
 
 export default function AIAgents() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const agents = t.aiAgents.agents.map((label, i) => ({
     icon: agentIcons[i],
     label,

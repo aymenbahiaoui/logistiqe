@@ -3,10 +3,10 @@ import { MapPin, ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import Logo from "./Logo";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 export default function Ambition() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const journey = t.ambition.journey;
 
   return (
@@ -24,6 +24,9 @@ export default function Ambition() {
               {t.ambition.titleBefore}
               <span className="text-gradient">{t.ambition.titleHighlight}</span>
             </h2>
+            <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+              {t.ambition.description}
+            </p>
           </Reveal>
 
           <Reveal delay={0.3} className="flex flex-col items-center lg:items-end gap-3 text-center lg:text-right">
@@ -74,11 +77,10 @@ export default function Ambition() {
         </Reveal>
       </div>
 
-      <div className="relative mt-20 border-t border-slate-200 dark:border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-6xl mx-auto text-xs text-slate-400 dark:text-slate-500">
+      <div className="relative mt-20 border-t border-slate-200 dark:border-white/10 pt-8 flex items-center justify-center gap-4 max-w-6xl mx-auto text-xs text-slate-400 dark:text-slate-500">
         <span>
           {t.ambition.footerRights.replace("{year}", new Date().getFullYear())}
         </span>
-        <span>{t.ambition.footerTag}</span>
       </div>
 
       <SlideNumber n="15" />

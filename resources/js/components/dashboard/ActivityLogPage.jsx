@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Building2, CreditCard, User } from "lucide-react";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 
 const typeIcons = { company: Building2, billing: CreditCard, user: User };
 const typeStyles = {
@@ -11,7 +11,7 @@ const typeStyles = {
 };
 
 export default function ActivityLogPage() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const s = t.dashboard.supervisor;
   const log = s.activityLog;
   const [filter, setFilter] = useState("all");

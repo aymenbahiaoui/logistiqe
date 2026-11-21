@@ -6,6 +6,9 @@ import Footer from "../components/logistics-dashboard/Footer";
 import KpiCard from "../components/logistics-dashboard/KpiCard";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
 import { X } from "lucide-react";
+import { useT } from "../i18n/LanguageContext";
+import { dashboardDict, tr } from "../i18n/dashboardDict";
+import { achatsDict } from "../i18n/pages/achats";
 
 /**
  * "Achats" page — /achats (App\Http\Controllers\AchatController).
@@ -65,6 +68,8 @@ const secondaryButtonClass =
 
 export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderStatusLabels, evolutionPrix }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const t = useT(achatsDict);
+  const d = useT(dashboardDict);
 
   return (
     <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950">
@@ -76,27 +81,25 @@ export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderS
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={d.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <FlashBanner />
 
           <div>
-            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Achats</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Commandes d'achat et dépenses auprès de vos fournisseurs.
-            </p>
+            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -106,17 +109,17 @@ export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderS
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Bons de commande</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.orders}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">N° commande</th>
-                    <th className="pb-2 font-medium">Fournisseur</th>
-                    <th className="pb-2 font-medium text-right">Montant</th>
-                    <th className="pb-2 font-medium text-right">Statut</th>
-                    <th className="pb-2 font-medium text-right">Date</th>
-                    <th className="pb-2 font-medium text-right">Actions</th>
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <th className="pb-2 font-medium">{t.orderNo}</th>
+                    <th className="pb-2 font-medium">{t.supplier}</th>
+                    <th className="pb-2 font-medium text-end">{t.amount}</th>
+                    <th className="pb-2 font-medium text-end">{t.status}</th>
+                    <th className="pb-2 font-medium text-end">{t.date}</th>
+                    <th className="pb-2 font-medium text-end">{t.actions}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -126,7 +129,7 @@ export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderS
                   {purchaseOrders.length === 0 && (
                     <tr>
                       <td colSpan={6} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucune commande d'achat pour le moment.
+                        {t.empty}
                       </td>
                     </tr>
                   )}
@@ -136,7 +139,7 @@ export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderS
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Évolution des prix</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.priceTrend}</h2>
             <Deferred
               data="evolutionPrix"
               fallback={<div className="h-16 animate-pulse rounded-lg bg-slate-100 dark:bg-white/5" />}
@@ -153,12 +156,10 @@ export default function Achats({ purchasingStats, purchaseOrders, purchaseOrderS
 }
 
 function EvolutionPrixListe({ produits }) {
+  const t = useT(achatsDict);
+
   if (produits.length === 0) {
-    return (
-      <p className="text-sm text-slate-400 dark:text-slate-500">
-        Aucune hausse de prix durable détectée pour le moment.
-      </p>
-    );
+    return <p className="text-sm text-slate-400 dark:text-slate-500">{t.noIncrease}</p>;
   }
 
   return (
@@ -178,6 +179,8 @@ function EvolutionPrixListe({ produits }) {
 function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
   const [receptionOuverte, setReceptionOuverte] = useState(false);
   const [prixOuvert, setPrixOuvert] = useState(false);
+  const t = useT(achatsDict);
+  const d = useT(dashboardDict);
 
   const envoyerForm = useForm({});
   const confirmerForm = useForm({});
@@ -188,10 +191,10 @@ function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
     // Blocage souple : le minimum non atteint n'empêche jamais l'envoi, mais
     // ne doit pas passer inaperçu — l'utilisateur passe outre sciemment.
     if (po.minimumAtteint === false) {
-      const manque = [po.montantManquantDh, po.quantiteManquante ? `${po.quantiteManquante} unité(s)` : null]
+      const manque = [po.montantManquantDh ? tr(d, po.montantManquantDh) : null, po.quantiteManquante ? t.unitsLabel(po.quantiteManquante) : null]
         .filter(Boolean)
         .join(" · ");
-      if (!window.confirm(`Le minimum de commande n'est pas atteint (manque ${manque}). Envoyer quand même ?`)) {
+      if (!window.confirm(t.confirmMin(manque))) {
         return;
       }
     }
@@ -205,7 +208,7 @@ function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
 
   const annuler = (e) => {
     e.preventDefault();
-    if (window.confirm(`Annuler la commande ${po.po} ?`)) {
+    if (window.confirm(t.confirmCancel(po.po))) {
       annulerForm.post(route("achats.annuler", po.id), { preserveScroll: true });
     }
   };
@@ -218,52 +221,52 @@ function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
       <tr className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100">
         <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{po.po}</td>
         <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{po.supplier}</td>
-        <td className="py-2.5 text-right font-medium text-slate-900 dark:text-white whitespace-nowrap">
-          {po.amount}
+        <td className="py-2.5 text-end font-medium text-slate-900 dark:text-white whitespace-nowrap">
+          {tr(d, po.amount)}
           {po.pourcentageMinimum !== null && (
             <div className="text-[11px] font-normal text-slate-400 dark:text-slate-500">
-              {po.pourcentageMinimum}% du minimum de commande
+              {t.pctMin(po.pourcentageMinimum)}
             </div>
           )}
           {po.minimumAtteint === false && (
             <div className="text-[11px] font-normal text-amber-600 dark:text-amber-400">
-              {po.montantManquantDh && `Manque ${po.montantManquantDh}`}
+              {po.montantManquantDh && t.missing(tr(d, po.montantManquantDh))}
               {po.montantManquantDh && po.quantiteManquante ? " · " : ""}
-              {po.quantiteManquante && `Manque ${po.quantiteManquante} unité(s)`}
+              {po.quantiteManquante && t.missingUnits(po.quantiteManquante)}
             </div>
           )}
         </td>
-        <td className="py-2.5 text-right">
+        <td className="py-2.5 text-end">
           <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${statusStyles[po.status]}`}>
-            {purchaseOrderStatusLabels[po.status]}
+            {tr(d, purchaseOrderStatusLabels[po.status])}
           </span>
         </td>
-        <td className="py-2.5 text-right text-slate-400 dark:text-slate-500 whitespace-nowrap">{po.date}</td>
-        <td className="py-2.5 text-right">
+        <td className="py-2.5 text-end text-slate-400 dark:text-slate-500 whitespace-nowrap">{po.date}</td>
+        <td className="py-2.5 text-end">
           <div className="flex justify-end flex-wrap gap-2">
             {po.status === "brouillon" && (
               <button onClick={envoyer} disabled={envoyerForm.processing} className={primaryButtonClass}>
-                Envoyer
+                {t.send}
               </button>
             )}
             {po.status === "brouillon" && (
               <button onClick={() => setPrixOuvert((o) => !o)} className={secondaryButtonClass}>
-                Modifier le prix
+                {t.editPrice}
               </button>
             )}
             {po.status === "envoyee" && (
               <button onClick={confirmer} disabled={confirmerForm.processing} className={primaryButtonClass}>
-                Confirmer
+                {t.confirm}
               </button>
             )}
             {peutReceptionner && (
               <button onClick={() => setReceptionOuverte((o) => !o)} className={secondaryButtonClass}>
-                Réceptionner
+                {t.receive}
               </button>
             )}
             {peutAnnuler && (
               <button onClick={annuler} disabled={annulerForm.processing} className={secondaryButtonClass}>
-                Annuler
+                {t.cancel}
               </button>
             )}
             {!peutAnnuler && !peutReceptionner && po.status !== "brouillon" && po.status !== "envoyee" && (
@@ -289,7 +292,7 @@ function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
       {po.minimumAtteint === false && po.produitsSuggeres.length > 0 && (
         <tr className="border-t border-slate-100 dark:border-white/5">
           <td colSpan={6} className="pb-2 text-[11px] text-slate-400 dark:text-slate-500">
-            Produits à ajouter pour atteindre le minimum (stock faible chez ce fournisseur) :{" "}
+            {t.suggested}{" "}
             {po.produitsSuggeres.map((p) => p.designation).join(", ")}
           </td>
         </tr>
@@ -299,6 +302,7 @@ function PurchaseOrderRow({ po, purchaseOrderStatusLabels }) {
 }
 
 function PrixForm({ po, onDone }) {
+  const t = useT(achatsDict);
   const form = useForm({
     lignes: po.lines.map((l) => ({
       purchase_order_line_id: l.id,
@@ -333,7 +337,7 @@ function PrixForm({ po, onDone }) {
               value={form.data.lignes[i].prix_unitaire_commande}
               onChange={(e) => setLigne(i, "prix_unitaire_commande", e.target.value)}
               className={`${inputClass} w-28`}
-              placeholder="Prix unitaire"
+              placeholder={t.unitPrice}
             />
             <input
               type="number"
@@ -343,17 +347,17 @@ function PrixForm({ po, onDone }) {
               value={form.data.lignes[i].remise_pourcentage}
               onChange={(e) => setLigne(i, "remise_pourcentage", e.target.value)}
               className={`${inputClass} w-24`}
-              placeholder="Remise %"
+              placeholder={t.discount}
             />
           </div>
         ))}
       </div>
       <div className="flex gap-2">
         <button type="submit" disabled={form.processing} className={primaryButtonClass}>
-          Enregistrer le prix
+          {t.savePrice}
         </button>
         <button type="button" onClick={onDone} className={secondaryButtonClass}>
-          Annuler
+          {t.cancel}
         </button>
       </div>
     </form>
@@ -361,6 +365,7 @@ function PrixForm({ po, onDone }) {
 }
 
 function ReceptionForm({ po, onDone }) {
+  const t = useT(achatsDict);
   const form = useForm({
     date_reception_reelle: new Date().toISOString().slice(0, 10),
     lignes: po.lines.map((l) => ({
@@ -389,7 +394,7 @@ function ReceptionForm({ po, onDone }) {
     <form onSubmit={soumettre} className="space-y-3 rounded-xl border border-slate-200 dark:border-white/10 p-3">
       <div>
         <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-          Date de réception réelle
+          {t.receptionDate}
         </label>
         <input
           type="date"
@@ -403,7 +408,7 @@ function ReceptionForm({ po, onDone }) {
           <div key={l.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 dark:border-white/10 p-2">
             <span className="text-xs text-slate-600 dark:text-slate-300 min-w-[140px]">{l.product}</span>
             <span className="text-[11px] text-slate-400 dark:text-slate-500">
-              Commandé : {l.quantiteCommandee} · Déjà reçu : {l.quantiteRecue}
+              {t.ordered(l.quantiteCommandee)} · {t.received(l.quantiteRecue)}
             </span>
             <input
               type="number"
@@ -412,7 +417,7 @@ function ReceptionForm({ po, onDone }) {
               value={form.data.lignes[i].quantite_recue}
               onChange={(e) => setLigne(i, "quantite_recue", e.target.value)}
               className={`${inputClass} w-28`}
-              placeholder="Qté reçue"
+              placeholder={t.qtyReceived}
             />
             <input
               type="number"
@@ -421,7 +426,7 @@ function ReceptionForm({ po, onDone }) {
               value={form.data.lignes[i].prix_unitaire_recu}
               onChange={(e) => setLigne(i, "prix_unitaire_recu", e.target.value)}
               className={`${inputClass} w-28`}
-              placeholder="Prix reçu"
+              placeholder={t.priceReceived}
             />
             <label className="flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
               <input
@@ -430,13 +435,13 @@ function ReceptionForm({ po, onDone }) {
                 onChange={(e) => setLigne(i, "incident", e.target.checked)}
                 className="h-3.5 w-3.5 rounded border-slate-300 accent-brand-600 dark:border-white/20"
               />
-              Incident
+              {t.incident}
             </label>
             {form.data.lignes[i].incident && (
               <input
                 value={form.data.lignes[i].motif_incident}
                 onChange={(e) => setLigne(i, "motif_incident", e.target.value)}
-                placeholder="Motif (ex. produit endommagé)"
+                placeholder={t.incidentReason}
                 className={`${inputClass} w-56`}
               />
             )}
@@ -445,10 +450,10 @@ function ReceptionForm({ po, onDone }) {
       </div>
       <div className="flex gap-2">
         <button type="submit" disabled={form.processing} className={primaryButtonClass}>
-          Enregistrer la réception
+          {t.saveReception}
         </button>
         <button type="button" onClick={onDone} className={secondaryButtonClass}>
-          Annuler
+          {t.cancel}
         </button>
       </div>
     </form>

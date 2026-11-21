@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 import { Package, Warehouse, Truck, ShoppingCart, Users, LineChart, ShieldAlert, UserCheck } from "lucide-react";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 
 const agentIcons = [Package, Warehouse, Truck, ShoppingCart, Users, LineChart, ShieldAlert, UserCheck];
 const agentStatuses = ["active", "active", "monitoring", "active", "monitoring", "active", "active", "monitoring"];
 
 export default function AIAgentsPage() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const d = t.dashboard;
   const p = d.aiAgentsPage;
 

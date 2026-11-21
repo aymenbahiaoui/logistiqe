@@ -6,6 +6,10 @@ import Footer from "../components/logistics-dashboard/Footer";
 import KpiCard from "../components/logistics-dashboard/KpiCard";
 import FlashBanner from "../components/logistics-dashboard/FlashBanner";
 import { X } from "lucide-react";
+import { useLanguage, useT } from "../i18n/LanguageContext";
+import { dashboardDict, tr } from "../i18n/dashboardDict";
+import { commonDict } from "../i18n/pages/common";
+import { objectifsDict } from "../i18n/pages/objectifs";
 
 /**
  * "Objectifs" page — /objectifs (App\Http\Controllers\SalesTargetController).
@@ -38,6 +42,9 @@ function tauxBadgeClass(taux) {
 export default function Objectifs({ objectifsStats, objectifs, scopes, gammes, marques, produits }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [formulaireOuvert, setFormulaireOuvert] = useState(false);
+  const t = useT(objectifsDict);
+  const c = useT(commonDict);
+  const d = useT(dashboardDict);
 
   return (
     <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950">
@@ -49,31 +56,29 @@ export default function Objectifs({ objectifsStats, objectifs, scopes, gammes, m
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={d.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <FlashBanner />
 
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Objectifs</h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Objectifs commerciaux du mois et taux d'atteinte, par portée.
-              </p>
+              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
             </div>
             <button onClick={() => setFormulaireOuvert((o) => !o)} className={primaryButtonClass}>
-              {formulaireOuvert ? "Annuler" : "Ajouter un objectif"}
+              {formulaireOuvert ? c.cancel : t.add}
             </button>
           </div>
 
@@ -94,17 +99,17 @@ export default function Objectifs({ objectifsStats, objectifs, scopes, gammes, m
           )}
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Objectifs du mois</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.monthTitle}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                    <th className="pb-2 font-medium">Portée</th>
-                    <th className="pb-2 font-medium">Référence</th>
-                    <th className="pb-2 font-medium text-right">Cible</th>
-                    <th className="pb-2 font-medium text-right">Réalisé</th>
-                    <th className="pb-2 font-medium text-right">Taux d'atteinte</th>
-                    <th className="pb-2 font-medium text-right">Actions</th>
+                  <tr className="text-start text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <th className="pb-2 font-medium">{t.scope}</th>
+                    <th className="pb-2 font-medium">{t.reference}</th>
+                    <th className="pb-2 font-medium text-end">{t.target}</th>
+                    <th className="pb-2 font-medium text-end">{t.achieved}</th>
+                    <th className="pb-2 font-medium text-end">{t.rate}</th>
+                    <th className="pb-2 font-medium text-end">{c.actions}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -114,7 +119,7 @@ export default function Objectifs({ objectifsStats, objectifs, scopes, gammes, m
                   {objectifs.length === 0 && (
                     <tr>
                       <td colSpan={6} className="py-10 text-center text-slate-400 dark:text-slate-500">
-                        Aucun objectif défini pour ce mois.
+                        {t.empty}
                       </td>
                     </tr>
                   )}
@@ -132,12 +137,16 @@ export default function Objectifs({ objectifsStats, objectifs, scopes, gammes, m
 
 function ObjectifRow({ objectif }) {
   const [editionOuverte, setEditionOuverte] = useState(false);
+  const t = useT(objectifsDict);
+  const c = useT(commonDict);
+  const d = useT(dashboardDict);
+  const { locale } = useLanguage();
 
   const destroyForm = useForm({});
 
   const supprimer = (e) => {
     e.preventDefault();
-    if (window.confirm(`Supprimer l'objectif ${objectif.porteeLabel} — ${objectif.porteeReference} ?`)) {
+    if (window.confirm(t.confirmDelete(tr(d, objectif.porteeLabel), objectif.porteeReference))) {
       destroyForm.delete(route("objectifs.destroy", objectif.id), { preserveScroll: true });
     }
   };
@@ -145,29 +154,29 @@ function ObjectifRow({ objectif }) {
   return (
     <>
       <tr className="border-t border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors duration-100">
-        <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{objectif.porteeLabel}</td>
+        <td className="py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">{tr(d, objectif.porteeLabel)}</td>
         <td className="py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">{objectif.porteeReference}</td>
-        <td className="py-2.5 text-right text-slate-900 dark:text-white whitespace-nowrap">
-          {objectif.montantCibleDh ?? "—"}
+        <td className="py-2.5 text-end text-slate-900 dark:text-white whitespace-nowrap">
+          {objectif.montantCibleDh ? tr(d, objectif.montantCibleDh) : "—"}
           {objectif.quantiteCible !== null && (
             <div className="text-[11px] font-normal text-slate-400 dark:text-slate-500">
-              {objectif.quantiteCible.toLocaleString("fr-FR")} unités
+              {objectif.quantiteCible.toLocaleString(locale)} {t.units}
             </div>
           )}
         </td>
-        <td className="py-2.5 text-right text-slate-500 dark:text-slate-400 whitespace-nowrap">{objectif.montantRealiseDh}</td>
-        <td className="py-2.5 text-right">
+        <td className="py-2.5 text-end text-slate-500 dark:text-slate-400 whitespace-nowrap">{tr(d, objectif.montantRealiseDh)}</td>
+        <td className="py-2.5 text-end">
           <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${tauxBadgeClass(objectif.tauxAtteintePourcentage)}`}>
-            {objectif.tauxAtteintePourcentage !== null ? `${objectif.tauxAtteintePourcentage}%` : "N/A"}
+            {objectif.tauxAtteintePourcentage !== null ? `${objectif.tauxAtteintePourcentage}%` : t.na}
           </span>
         </td>
-        <td className="py-2.5 text-right">
+        <td className="py-2.5 text-end">
           <div className="flex justify-end flex-wrap gap-2">
             <button onClick={() => setEditionOuverte((o) => !o)} className={secondaryButtonClass}>
-              Modifier
+              {c.edit}
             </button>
             <button onClick={supprimer} disabled={destroyForm.processing} className={secondaryButtonClass}>
-              Supprimer
+              {c.delete}
             </button>
           </div>
         </td>
@@ -184,6 +193,8 @@ function ObjectifRow({ objectif }) {
 }
 
 function EditionObjectifForm({ objectif, onDone }) {
+  const t = useT(objectifsDict);
+  const c = useT(commonDict);
   const form = useForm({
     quantite_cible: objectif.quantiteCible ?? "",
     montant_cible_dh: "",
@@ -200,7 +211,7 @@ function EditionObjectifForm({ objectif, onDone }) {
   return (
     <form onSubmit={soumettre} className="flex flex-wrap items-end gap-2 rounded-xl border border-slate-200 dark:border-white/10 p-3">
       <div>
-        <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">Quantité cible</label>
+        <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">{t.targetQty}</label>
         <input
           type="number"
           min="0"
@@ -211,7 +222,7 @@ function EditionObjectifForm({ objectif, onDone }) {
         />
       </div>
       <div>
-        <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">Montant cible (DH)</label>
+        <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">{t.targetAmount}</label>
         <input
           type="number"
           min="0"
@@ -222,10 +233,10 @@ function EditionObjectifForm({ objectif, onDone }) {
         />
       </div>
       <button type="submit" disabled={form.processing} className={primaryButtonClass}>
-        Enregistrer
+        {c.save}
       </button>
       <button type="button" onClick={onDone} className={secondaryButtonClass}>
-        Annuler
+        {c.cancel}
       </button>
       {(form.errors.quantite_cible || form.errors.montant_cible_dh) && (
         <p className="w-full text-xs text-red-600 dark:text-red-400">
@@ -237,6 +248,9 @@ function EditionObjectifForm({ objectif, onDone }) {
 }
 
 function NouvelObjectifForm({ scopes, gammes, marques, produits, onDone }) {
+  const t = useT(objectifsDict);
+  const c = useT(commonDict);
+  const d = useT(dashboardDict);
   const form = useForm({
     periode: new Date().toISOString().slice(0, 7) + "-01",
     portee: scopes?.[0]?.value ?? "global",
@@ -261,10 +275,10 @@ function NouvelObjectifForm({ scopes, gammes, marques, produits, onDone }) {
 
   return (
     <form onSubmit={soumettre} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03] space-y-3">
-      <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Nouvel objectif</h2>
+      <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t.newTarget}</h2>
       <div className="flex flex-wrap items-end gap-2">
         <div>
-          <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">Mois</label>
+          <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">{t.month}</label>
           <input
             type="month"
             value={form.data.periode.slice(0, 7)}
@@ -273,7 +287,7 @@ function NouvelObjectifForm({ scopes, gammes, marques, produits, onDone }) {
           />
         </div>
         <div>
-          <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">Portée</label>
+          <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">{t.scope}</label>
           <select
             value={form.data.portee}
             onChange={(e) => {
@@ -284,7 +298,7 @@ function NouvelObjectifForm({ scopes, gammes, marques, produits, onDone }) {
           >
             {scopes.map((s) => (
               <option key={s.value} value={s.value}>
-                {s.label}
+                {tr(d, s.label)}
               </option>
             ))}
           </select>
@@ -292,7 +306,7 @@ function NouvelObjectifForm({ scopes, gammes, marques, produits, onDone }) {
 
         {form.data.portee === "produit" && (
           <div>
-            <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">Produit</label>
+            <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">{c.product}</label>
             <select
               value={form.data.portee_reference}
               onChange={(e) => form.setData("portee_reference", e.target.value)}
@@ -311,7 +325,7 @@ function NouvelObjectifForm({ scopes, gammes, marques, produits, onDone }) {
         {(form.data.portee === "gamme" || form.data.portee === "marque") && (
           <div>
             <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              {form.data.portee === "gamme" ? "Gamme" : "Marque"}
+              {form.data.portee === "gamme" ? t.range : t.brand}
             </label>
             <input
               list="objectif-options-portee"
@@ -328,7 +342,7 @@ function NouvelObjectifForm({ scopes, gammes, marques, produits, onDone }) {
         )}
 
         <div>
-          <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">Quantité cible</label>
+          <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">{t.targetQty}</label>
           <input
             type="number"
             min="0"
@@ -339,7 +353,7 @@ function NouvelObjectifForm({ scopes, gammes, marques, produits, onDone }) {
           />
         </div>
         <div>
-          <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">Montant cible (DH)</label>
+          <label className="text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">{t.targetAmount}</label>
           <input
             type="number"
             min="0"
@@ -351,10 +365,10 @@ function NouvelObjectifForm({ scopes, gammes, marques, produits, onDone }) {
         </div>
 
         <button type="submit" disabled={form.processing} className={primaryButtonClass}>
-          Créer
+          {c.create}
         </button>
         <button type="button" onClick={onDone} className={secondaryButtonClass}>
-          Annuler
+          {c.cancel}
         </button>
       </div>
       {Object.values(form.errors).length > 0 && (

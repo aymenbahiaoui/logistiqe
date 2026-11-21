@@ -1,7 +1,7 @@
 import { Link, useForm } from "@inertiajs/react";
 import { Mail, Lock, ArrowRight, KeyRound, AlertCircle } from "lucide-react";
 import AuthLayout from "../../components/AuthLayout";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 
 // Kept only to pre-fill the demo hint block below (visual only) — the form
 // itself now authenticates against the real backend via Inertia's useForm.
@@ -11,7 +11,7 @@ const DEMO_ACCOUNT = {
 };
 
 export default function Login({ status, canResetPassword }) {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const form = useForm({
     email: "",
     password: "",

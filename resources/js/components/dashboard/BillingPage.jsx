@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { DollarSign, RefreshCcw, AlertOctagon } from "lucide-react";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { useSiteT } from "../../i18n/useSiteT";
 
 const statusStyles = {
   paid: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
@@ -11,7 +11,7 @@ const statusStyles = {
 const card = "rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none";
 
 export default function BillingPage() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const s = t.dashboard.supervisor;
   const b = s.billing;
 

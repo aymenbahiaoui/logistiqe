@@ -28,7 +28,7 @@ use Illuminate\Console\Command;
  * horizon overlap almost entirely, so daily cutoffs would multiply the
  * snapshot count ~7x for negligible additional signal — no requirement in
  * the spec pins the granularity, and weekly mirrors the cadence
- * ForecastController::buildDemandChartData() already uses for its own
+ * DemandChartSeriesBuilder::construire() already uses for its own
  * retrospective, no-lookahead mini-backtest.
  *
  * A (cutoff, horizon) pair is only written when its resulting `periode_fin`

@@ -1,5 +1,12 @@
 import { usePage } from "@inertiajs/react";
 import { ShieldAlert } from "lucide-react";
+import { useT } from "../i18n/LanguageContext";
+
+const DICT = {
+  fr: { text: "Session de support ouverte par l'éditeur — motif :", quit: "Quitter" },
+  en: { text: "Support session opened by the vendor — reason:", quit: "Exit" },
+  ar: { text: "جلسة دعم فتحها الناشر — السبب:", quit: "خروج" },
+};
 
 /**
  * Intelligence Logistique Console (back-office éditeur, dépôt séparé) —
@@ -17,6 +24,7 @@ import { ShieldAlert } from "lucide-react";
  */
 export default function SupportSessionBanner() {
   const { supportSession } = usePage().props;
+  const t = useT(DICT);
 
   if (!supportSession) {
     return null;
@@ -26,13 +34,13 @@ export default function SupportSessionBanner() {
     <div className="sticky top-0 z-[60] flex flex-wrap items-center justify-center gap-2 bg-red-600 px-4 py-2 text-center text-xs font-semibold text-white sm:text-sm">
       <ShieldAlert className="h-4 w-4 shrink-0" />
       <span>
-        Session de support ouverte par l'éditeur — motif : {supportSession.motif}
+        {t.text} {supportSession.motif}
       </span>
       <a
         href={route("support.quitter")}
-        className="ml-2 inline-flex items-center rounded-full border border-white/40 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+        className="ms-2 inline-flex items-center rounded-full border border-white/40 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-white/10"
       >
-        Quitter
+        {t.quit}
       </a>
     </div>
   );

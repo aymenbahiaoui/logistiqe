@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { Deferred } from "@inertiajs/react";
 import { TrendingUp, AlertTriangle, Sparkles, X } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
@@ -6,7 +6,14 @@ import SidebarNav from "../components/logistics-dashboard/SidebarNav";
 import Footer from "../components/logistics-dashboard/Footer";
 import KpiCard from "../components/logistics-dashboard/KpiCard";
 import KpiCardSkeleton from "../components/logistics-dashboard/KpiCardSkeleton";
-import ForecastChart from "../components/logistics-dashboard/ForecastChart";
+import { ForecastChartSkeleton } from "../components/logistics-dashboard/ChartSkeletons";
+import { useT } from "../i18n/LanguageContext";
+import { dashboardDict, tr } from "../i18n/dashboardDict";
+import { analysesDict } from "../i18n/pages/analytics";
+
+// recharts (~348 kB raw / ~103 kB gzipped) is code-split away from this
+// page's first paint; ForecastChartSkeleton holds its footprint meanwhile.
+const ForecastChart = lazy(() => import("../components/logistics-dashboard/ForecastChart"));
 
 /**
  * "Analyses" page — /analyses (App\Http\Controllers\AnalyticsController).
@@ -43,6 +50,8 @@ const barColors = ["bg-blue-800", "bg-blue-800/70", "bg-blue-800/50", "bg-blue-8
 
 export default function Analyses({ analyticsStats, categoryPerformance, analyticsInsights }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const t = useT(analysesDict);
+  const common = useT(dashboardDict);
 
   return (
     <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950">
@@ -54,25 +63,23 @@ export default function Analyses({ analyticsStats, categoryPerformance, analytic
         {mobileNavOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={common.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 space-y-4">
+        <main scroll-region="" className="flex-1 overflow-y-auto p-4 space-y-4">
           <div>
-            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">Analyses</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Performance globale, tendances par catégorie et insights générés par l'IA.
-            </p>
+            <h1 className="text-[22px] font-bold text-slate-900 dark:text-white">{t.title}</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{t.subtitle}</p>
           </div>
 
           <Deferred
@@ -94,13 +101,15 @@ export default function Analyses({ analyticsStats, categoryPerformance, analytic
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div className="lg:col-span-2">
-              <ForecastChart />
+              <Suspense fallback={<ForecastChartSkeleton />}>
+                <ForecastChart />
+              </Suspense>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white mb-4">
                 <Sparkles className="h-4 w-4 text-brand-500" />
-                Insights IA
+                {t.insights}
               </h2>
               <Deferred
                 data="analyticsInsights"
@@ -127,8 +136,8 @@ export default function Analyses({ analyticsStats, categoryPerformance, analytic
                           <Icon className="h-4.5 w-4.5" />
                         </span>
                         <div>
-                          <p className="text-[13px] font-medium text-slate-800 dark:text-slate-100">{insight.title}</p>
-                          <p className="text-[11px] text-slate-400 dark:text-slate-500">{insight.subtitle}</p>
+                          <p className="text-[13px] font-medium text-slate-800 dark:text-slate-100">{tr(common, insight.title)}</p>
+                          <p className="text-[11px] text-slate-400 dark:text-slate-500">{tr(common, insight.subtitle)}</p>
                         </div>
                       </li>
                     );
@@ -139,7 +148,7 @@ export default function Analyses({ analyticsStats, categoryPerformance, analytic
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Performance par zone</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">{t.byZone}</h2>
             <Deferred
               data="categoryPerformance"
               fallback={

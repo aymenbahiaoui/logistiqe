@@ -12,7 +12,7 @@ import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
-import { useLanguage } from "../i18n/LanguageContext";
+import { useSiteT } from "../i18n/useSiteT";
 
 const featureIcons = [
   Truck,
@@ -28,7 +28,7 @@ const chipIcons = [Route, Fuel, Bell];
 const chipPositions = ["top-2 left-6", "bottom-8 right-2", "bottom-2 left-8"];
 
 export default function Transportation() {
-  const { t } = useLanguage();
+  const t = useSiteT();
   const features = t.transportation.features.map((label, i) => ({
     icon: featureIcons[i],
     label,

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { Deferred } from "@inertiajs/react";
 import { X } from "lucide-react";
 import TopBar from "../components/logistics-dashboard/TopBar";
@@ -7,17 +7,29 @@ import Footer from "../components/logistics-dashboard/Footer";
 import KpiCard from "../components/logistics-dashboard/KpiCard";
 import KpiCardSkeleton from "../components/logistics-dashboard/KpiCardSkeleton";
 import RevenueKpiCard from "../components/logistics-dashboard/RevenueKpiCard";
-import DemandChart from "../components/logistics-dashboard/DemandChart";
-import StockDonut from "../components/logistics-dashboard/StockDonut";
 import TopProducts from "../components/logistics-dashboard/TopProducts";
 import SupplierTable from "../components/logistics-dashboard/SupplierTable";
 import LogisticsFlow from "../components/logistics-dashboard/LogisticsFlow";
-import ForecastChart from "../components/logistics-dashboard/ForecastChart";
 import AiRecommendations from "../components/logistics-dashboard/AiRecommendations";
+import {
+  DemandChartSkeleton,
+  DonutPanelSkeleton,
+  ForecastChartSkeleton,
+} from "../components/logistics-dashboard/ChartSkeletons";
 import AlertsPanel from "../components/logistics-dashboard/AlertsPanel";
 import TasksPanel from "../components/logistics-dashboard/TasksPanel";
 import ShipmentsPanel from "../components/logistics-dashboard/ShipmentsPanel";
 import { kpis as kpisMock } from "../data/dashboardData";
+import { useT } from "../i18n/LanguageContext";
+import { dashboardDict } from "../i18n/dashboardDict";
+
+// Every recharts-backed panel on this page is code-split: recharts is ~348 kB
+// raw / ~103 kB gzipped and used to be downloaded and parsed before the first
+// paint, even though all three panels sit below the fold. Each one now waits
+// behind a placeholder of its exact footprint (see ChartSkeletons.jsx).
+const DemandChart = lazy(() => import("../components/logistics-dashboard/DemandChart"));
+const StockDonut = lazy(() => import("../components/logistics-dashboard/StockDonut"));
+const ForecastChart = lazy(() => import("../components/logistics-dashboard/ForecastChart"));
 
 /**
  * This page is now dashboard-content-only. It used to also render 10 other
@@ -35,8 +47,16 @@ import { kpis as kpisMock } from "../data/dashboardData";
  * (DashboardHome's JSX/classes are untouched), it just no longer has an
  * unreachable alternate-content codepath.
  */
-export default function LogisticsDashboard({ kpis, revenueKpi, alertsFeed, narrative }) {
+export default function LogisticsDashboard({
+  kpis,
+  revenueKpi,
+  alertsFeed,
+  narrative,
+  demandChartData,
+  defaultActiveChartIndex,
+}) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const t = useT(dashboardDict);
 
   return (
     <div className="flex h-screen flex-col bg-slate-50 dark:bg-navy-950">
@@ -51,13 +71,13 @@ export default function LogisticsDashboard({ kpis, revenueKpi, alertsFeed, narra
               className="absolute inset-0 bg-black/50"
               onClick={() => setMobileNavOpen(false)}
             />
-            <div className="absolute inset-y-0 left-0">
+            <div className="absolute inset-y-0 start-0">
               <SidebarNav className="!flex h-full" />
             </div>
             <button
               onClick={() => setMobileNavOpen(false)}
-              aria-label="Fermer le menu"
-              className="absolute top-3 left-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
+              aria-label={t.closeMenu}
+              className="absolute top-3 start-[212px] rounded-lg bg-white p-2 text-slate-600 shadow-lg dark:bg-navy-800 dark:text-slate-300"
             >
               <X className="h-4 w-4" />
             </button>
@@ -66,10 +86,16 @@ export default function LogisticsDashboard({ kpis, revenueKpi, alertsFeed, narra
 
         <div className="flex flex-1 flex-col min-[1440px]:flex-row overflow-y-auto min-[1440px]:overflow-hidden">
           <main className="flex-1 min-[1440px]:overflow-y-auto p-4 space-y-4">
-            <DashboardHome kpis={kpis} revenueKpi={revenueKpi} narrative={narrative} />
+            <DashboardHome
+              kpis={kpis}
+              revenueKpi={revenueKpi}
+              narrative={narrative}
+              demandChartData={demandChartData}
+              defaultActiveChartIndex={defaultActiveChartIndex}
+            />
           </main>
 
-          <aside className="w-full min-[1440px]:w-[340px] shrink-0 border-t min-[1440px]:border-t-0 min-[1440px]:border-l border-slate-200 dark:border-white/10 p-4 min-[1440px]:overflow-y-auto space-y-4">
+          <aside className="w-full min-[1440px]:w-[340px] shrink-0 border-t min-[1440px]:border-t-0 min-[1440px]:border-s border-slate-200 dark:border-white/10 p-4 min-[1440px]:overflow-y-auto space-y-4">
             <Deferred
               data="alertsFeed"
               fallback={
@@ -106,7 +132,7 @@ export default function LogisticsDashboard({ kpis, revenueKpi, alertsFeed, narra
   );
 }
 
-function DashboardHome({ kpis = kpisMock, revenueKpi, narrative }) {
+function DashboardHome({ kpis = kpisMock, revenueKpi, narrative, demandChartData, defaultActiveChartIndex }) {
   return (
     <>
       <PageHeader narrative={narrative} />
@@ -132,9 +158,15 @@ function DashboardHome({ kpis = kpisMock, revenueKpi, narrative }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2">
-          <DemandChart />
+          <Suspense fallback={<DemandChartSkeleton />}>
+            <Deferred data="demandChartData" fallback={<DemandChartSkeleton />}>
+              <DemandChart data={demandChartData ?? []} activeIndex={defaultActiveChartIndex} />
+            </Deferred>
+          </Suspense>
         </div>
-        <StockDonut />
+        <Suspense fallback={<DonutPanelSkeleton />}>
+          <StockDonut />
+        </Suspense>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -146,7 +178,9 @@ function DashboardHome({ kpis = kpisMock, revenueKpi, narrative }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2">
-          <ForecastChart />
+          <Suspense fallback={<ForecastChartSkeleton />}>
+            <ForecastChart />
+          </Suspense>
         </div>
         <AiRecommendations />
       </div>
@@ -155,9 +189,10 @@ function DashboardHome({ kpis = kpisMock, revenueKpi, narrative }) {
 }
 
 function PageHeader({ narrative }) {
+  const t = useT(dashboardDict);
   return (
     <div>
-      <h1 className="text-[26px] font-bold text-slate-900 dark:text-white">Bonjour Ihab 👋</h1>
+      <h1 className="text-[26px] font-bold text-slate-900 dark:text-white">{t.greeting} Bahiaoui Aymen</h1>
       <Deferred
         data="narrative"
         fallback={
@@ -168,7 +203,7 @@ function PageHeader({ narrative }) {
         }
       >
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          {narrative ?? "Voici un aperçu global de votre chaîne logistique aujourd'hui."}
+          {narrative ?? t.overview}
         </p>
       </Deferred>
     </div>

@@ -8,49 +8,87 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { demandChartData, defaultActiveChartIndex } from "../../data/dashboardData";
+import { useLanguage, useT } from "../../i18n/LanguageContext";
+import { dashboardDict, tr } from "../../i18n/dashboardDict";
 
 function CustomTooltip({ active, payload, label }) {
+  const { locale } = useLanguage();
+  const t = useT(dashboardDict);
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-lg dark:border-white/10 dark:bg-navy-800">
-      <p className="mb-1.5 font-semibold text-slate-900 dark:text-white">{label}</p>
+      <p className="mb-1.5 font-semibold text-slate-900 dark:text-white">{tr(t, label)}</p>
       {payload.map((entry) => (
         <p key={entry.dataKey} className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
           <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
-          {entry.name} : {entry.value.toLocaleString("fr-FR")}
+          {entry.name} : {entry.value.toLocaleString(locale)}
         </p>
       ))}
     </div>
   );
 }
 
-export default function DemandChart({ data = demandChartData, activeIndex = defaultActiveChartIndex }) {
+// Y axis scale. The former rule (ceil the max to the next hundred, then
+// multiply by 5) always overshot: a 526-unit peak was plotted against a
+// 0-1000 axis, so the curve stayed squashed in the lower half. Instead,
+// pick a "nice" step — 1, 1.5, 2, 2.5, 3, 4, 5 or 7.5 times a power of ten,
+// the values that read well as axis labels — small enough that the largest
+// plotted value nearly fills the plot area. The number of gridlines
+// therefore varies with the data (4 to 6), which is what lets the ceiling
+// sit just above the peak instead of far above it.
+const INTERVALLES_CIBLE = 5;
+const PALIERS = [1, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10];
+// Headroom kept above the tallest point, so a peak that lands exactly on a
+// round value (1000 units, say) is not drawn flush against the top gridline
+// with its dot half outside the plot area.
+const MARGE_HAUTE = 0.1;
+
+function pasArrondi(valeurBrute) {
+  if (!(valeurBrute > 0)) return 1;
+  const magnitude = 10 ** Math.floor(Math.log10(valeurBrute));
+  const normalise = valeurBrute / magnitude;
+  const palier = PALIERS.find((p) => normalise <= p) ?? 10;
+  // Quantities are counted in units: never label an axis in fractions.
+  return Math.max(1, Math.round(palier * magnitude));
+}
+
+export default function DemandChart({ data: rawData = demandChartData, activeIndex = defaultActiveChartIndex }) {
+  const t = useT(dashboardDict);
+  // Day labels like "5 Mai": translate the month token (see dashboardDict).
+  const data = rawData.map((d) => ({
+    ...d,
+    date: String(d.date).split(" ").map((part) => tr(t, part)).join(" "),
+  }));
   const maxValue = Math.max(
     0,
     ...data.flatMap((d) => [d.ventesReelles ?? 0, d.previsionsIA ?? 0])
   );
-  // 5 evenly spaced ticks ending on a "round" ceiling above the largest
-  // value in the data, instead of the fixed 0-25000 scale the mock data
-  // happened to fit: real data (product/company sales volumes) can be a
-  // very different order of magnitude than the original mock figures.
-  const step = Math.ceil((maxValue || 25000) / 5 / 100) * 100 || 5000;
-  const domainMax = step * 5;
-  const ticks = [0, step, step * 2, step * 3, step * 4, domainMax];
+  // Evenly spaced ticks ending on the first "round" ceiling at or above the
+  // largest value in the data, instead of the fixed 0-25000 scale the mock
+  // data happened to fit: real data (product/company sales volumes) can be
+  // a very different order of magnitude than the original mock figures.
+  // An all-zero series (a company with no sales over the window) gets a
+  // plain 0-100 axis rather than a scale invented out of nothing.
+  const cible = maxValue * (1 + MARGE_HAUTE);
+  const step = cible > 0 ? pasArrondi(cible / INTERVALLES_CIBLE) : 20;
+  const paliers = cible > 0 ? Math.ceil(cible / step) : 5;
+  const domainMax = step * paliers;
+  const ticks = Array.from({ length: paliers + 1 }, (_, i) => i * step);
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-white/[0.03]">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-          Évolution de la demande et des ventes
+          {t.demandTitle}
         </h2>
         <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
           <span className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-brand-600" />
-            Ventes réelles
+            {t.realSales}
           </span>
           <span className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-blue-800" />
-            Prévisions IA
+            {t.aiForecast}
           </span>
         </div>
       </div>
@@ -90,7 +128,7 @@ export default function DemandChart({ data = demandChartData, activeIndex = defa
             <Line
               type="monotone"
               dataKey="ventesReelles"
-              name="Ventes réelles"
+              name={t.realSales}
               stroke="#2563eb"
               strokeWidth={2.5}
               dot={{ r: 3, fill: "#2563eb", strokeWidth: 0 }}
@@ -100,7 +138,7 @@ export default function DemandChart({ data = demandChartData, activeIndex = defa
             <Line
               type="monotone"
               dataKey="previsionsIA"
-              name="Prévisions IA"
+              name={t.aiForecast}
               stroke="#1e40af"
               strokeWidth={2}
               strokeDasharray="5 4"
