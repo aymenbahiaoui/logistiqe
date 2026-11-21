@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/measure-debt.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: da04f7ad18411954022d3050868dc4f72c8caf13 (working tree has uncommitted changes under resources/)
+- generated at HEAD: 73434788bb9083d9bc5eddb55b5322b70016978e (working tree has uncommitted changes under resources/)
 - excluded (landing): 
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs

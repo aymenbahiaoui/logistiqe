@@ -84,3 +84,5 @@ existing alert status logic, followed by `router.reload({ only:
 ['unreadAlertsCount', 'recentAlerts'] })`. The `/alertes` page stays the full
 history. Open question: which alert levels belong in the panel versus only in
 the journal.
+
+- **Landing RTL arrows** — `ArrowRight` in the Ambition journey and CTAs points the wrong way in ar. A one-class fix (`rtl:-scale-x-100`), deferred because it changes an icon's meaning in RTL, which needs a product call.

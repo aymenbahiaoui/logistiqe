@@ -65,3 +65,11 @@ Still needs a person, in order of risk:
 4. **Imports Mapping** (needs one real upload; seed data 500s, F1) and **Error page** (needs `APP_DEBUG=false`).
 5. **Browsers and devices:** Safari, Firefox, a real phone and tablet; 200% zoom; Windows text scaling; a screen reader pass on Stock and Livraisons.
 6. **Landing page** (out of scope) in Arabic: the font change reaches it; layout unchanged.
+
+## Landing page (L2–L5) — screens to review by eye
+
+- **Hero map** (`HeroGraphic.jsx`): now static. No truck animation and no pulsing chips; the vehicle sits on waypoint 4. Check it still reads as a route.
+- **Section index** (`SlideNumber`): small muted numbers, bottom-end corner, `aria-hidden`. Check they do not collide with content at 390px.
+- **Orbit diagram** sections: circles kept as diagram geometry; overlays and glows removed.
+- **Section rhythm:** every section is `py-16` and alternates surface/raised. Light mode has the lowest contrast between bands.
+- **Arabic:** heading weight comes from IBM Plex Sans Arabic; journey arrows (`ArrowRight`) do not flip in RTL (unchanged from before, logged as a candidate, not fixed).

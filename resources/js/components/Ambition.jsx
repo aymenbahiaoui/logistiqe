@@ -11,7 +11,6 @@ export default function Ambition() {
 
   return (
     <section className="relative overflow-hidden bg-surface pt-16 pb-16 px-6">
-
       <div className="relative mx-auto max-w-6xl">
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           <Reveal>
@@ -44,13 +43,7 @@ export default function Ambition() {
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
             {journey.map((step, i) => (
               <div key={step} className="flex items-center gap-3 sm:gap-5">
-                <div
-                 
-                 
-                 
-                 
-                  className="flex items-center gap-2 rounded-sm border border-line bg-raised px-4 py-3"
-                >
+                <div className="flex items-center gap-2 rounded-sm border border-line bg-raised px-4 py-3">
                   <MapPin className="h-4 w-4 text-accent-text" />
                   <span className="text-body font-medium text-fg whitespace-nowrap">
                     {step}

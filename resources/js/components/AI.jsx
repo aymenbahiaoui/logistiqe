@@ -60,8 +60,6 @@ export default function AI() {
 
           <Reveal delay={0.2} className="order-1 sm:order-2 flex justify-center">
             <div
-             
-             
               className="flex h-32 w-32 items-center justify-center rounded-lg border border-line bg-surface text-accent-text"
             >
               <Brain className="h-16 w-16" />
