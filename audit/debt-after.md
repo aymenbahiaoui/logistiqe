@@ -3,7 +3,7 @@
 - label: after
 - command: node audit/scripts/measure-debt.mjs --label after
 - baseline SHA: 01c484d0943425b031f2024d0a48c63979a1b78b
-- generated at HEAD: 4d7e35a16ea5310f585bc9d50b39570b95dfdc57
+- generated at HEAD: 44a427b064f6deab9c37bb675a3c4d145e5e6220 (working tree has uncommitted changes under resources/)
 - excluded (landing): Pages/Welcome.jsx, components/About.jsx, components/AI.jsx, components/AIAgents.jsx, components/Ambition.jsx, components/Architecture.jsx, components/Benefits.jsx, components/BusinessModel.jsx, components/Challenge.jsx, components/Customers.jsx, components/Hero.jsx, components/HeroGraphic.jsx, components/Modules.jsx, components/Navbar.jsx, components/Partnership.jsx, components/Reveal.jsx, components/Roadmap.jsx, components/SectionHeading.jsx, components/SlideNumber.jsx, components/Transportation.jsx, components/Vision.jsx
 - excluded (dead code): components/dashboard/, components/logistics-dashboard/pages/
 - exclusion list defined in: audit/scripts/scope.mjs
@@ -21,8 +21,8 @@
 | Grey shades (distinct colour values) | 34 ¹ | 25 | 25 | 11 neutral token steps |
 | Hues (distinct families) | — | 6 | 5 | 1 accent + 5 semantic |
 | Hues (distinct shade values) | 69 ¹ | 71 | 58 | — |
-| Hex colours in JS/JSX | 19 | 18 | 2 | 0 |
-| Hex colours in app.blade.php | — | 1 | — | 0 |
+| Hex colours in JS/JSX | 19 | 17 | 2 | 0 |
+| Hex colours in app.blade.php | — | 0 | — | 0 |
 | Inline `style={…}` | 23 | 15 | 8 | 0 except runtime-computed (listed) |
 | Arbitrary px values (distinct) | 19 | 18 | 4 | 0 |
 | Arbitrary px values (occurrences) | — | 218 | 27 | 0 |
@@ -79,7 +79,6 @@ Additional metrics (no Phase 1 figure):
 
 **Hex sites:**
 
-- `app.jsx:26 #2563eb`
 - `components/logistics-dashboard/DemandChart.jsx:101 #2563eb`
 - `components/logistics-dashboard/DemandChart.jsx:102 #2563eb`
 - `components/logistics-dashboard/DemandChart.jsx:132 #2563eb`
@@ -186,8 +185,8 @@ Additional metrics (no Phase 1 figure):
 
 ## Outside resources/js
 
-- `resources/views/app.blade.php`: hex `#050b16`; font CDN `fonts.bunny.net`, `fonts.bunny.net/css?family=figtree:400,500,600&display=swap`
-- `resources/js/index.css`: 17 hex values (token definitions live here by design; not a target)
+- `resources/views/app.blade.php`: hex none; font CDN none
+- `resources/js/index.css`: 94 hex values (token definitions live here by design; not a target)
 
 ## Excluded detail (context only)
 

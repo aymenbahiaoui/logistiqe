@@ -1,0 +1,8 @@
+{
+  "themeKey": "il-theme",
+  "defaultTheme": "dark",
+  "langKey": "il-lang",
+  "defaultLang": "fr",
+  "languages": ["fr", "ar", "en"],
+  "rtlLanguages": ["ar"]
+}

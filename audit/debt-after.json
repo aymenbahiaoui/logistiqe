@@ -60,14 +60,14 @@
     {
       "metric": "Hex colours in JS/JSX",
       "phase1": "19",
-      "inScope": 18,
+      "inScope": 17,
       "excluded": 2,
       "target": "0"
     },
     {
       "metric": "Hex colours in app.blade.php",
       "phase1": "—",
-      "inScope": 1,
+      "inScope": 0,
       "excluded": "—",
       "target": "0"
     },

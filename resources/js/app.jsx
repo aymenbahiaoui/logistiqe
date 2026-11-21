@@ -23,7 +23,8 @@ createInertiaApp({
     return { ...page, default: WrappedPage };
   },
   progress: {
-    color: '#2563eb',
+    // Accent token (index.css); NProgress injects this into a CSS rule.
+    color: 'var(--accent)',
     showSpinner: true,
   },
   setup({ el, App, props }) {

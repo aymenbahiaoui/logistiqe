@@ -1,0 +1,13 @@
+{
+  "auth": false,
+  "viewports": [[1440, 900]],
+  "shots": [
+    { "name": "login", "path": "/login", "langs": ["fr", "ar"], "themes": ["light", "dark"] },
+    { "name": "login-mobile", "path": "/login", "viewports": [[390, 844]], "langs": ["fr"], "themes": ["dark"] },
+    { "name": "register", "path": "/register", "langs": ["fr"], "themes": ["dark"] },
+    { "name": "forgot-password", "path": "/forgot-password", "langs": ["fr"], "themes": ["dark"] },
+    { "name": "reset-password", "path": "/reset-password/probe-token", "langs": ["fr"], "themes": ["dark"] },
+    { "name": "error-404", "path": "/this-route-does-not-exist", "langs": ["fr", "ar"], "themes": ["dark"] },
+    { "name": "landing", "path": "/", "langs": ["fr", "ar"], "themes": ["light", "dark"] }
+  ]
+}

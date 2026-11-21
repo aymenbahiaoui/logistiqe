@@ -45,3 +45,36 @@ keys, keys-used and literals. C6 changed visibility, not copy.
 `public.zip`, the three PDFs, `index.html`, `workflow.html` and
 `base-de-donnees.html` were not part of the WIP commit (they are not source).
 `public.zip` contains old builds with the demo credentials; see SECURITY.md.
+
+## Phase 2 — Tokens
+
+**D6 — Landing-only utilities keep their class names; their colours become `--landing-*` variables.**
+`text-gradient` and `grid-fade` are used by landing components (and `grid-fade` by AuthLayout until Phase 11). Renaming the classes would mean editing out-of-scope landing files. They now live in a marked "landing page (out of scope)" block in index.css, coloured by `--landing-grid-line`, `--landing-gradient-from` and `--landing-gradient-to`. The legacy Tailwind colours `navy-*` / `brand-*` stay under their own names for the same reason (landing class names use them). The sweep (Phase 12) deletes every legacy item with no remaining reference. `animate-float`, `animate-spin-slow`, `ink-900`, `navy-700` and `navy-850` already have none.
+
+**D7 — The pre-paint script also sets `<html lang dir>`.**
+The baseline capture showed CLS 0.91 on every Arabic page: `LanguageContext` set `dir` in an effect, so the first paint was left-to-right and then flipped. The script that applies the theme before first paint now applies the saved language and direction too. The flip is gone (CLS 0 on Stock and Livraisons in ar).
+
+**D8 — One preferences file, `resources/js/theme/ui-prefs.json`.**
+Storage keys (`il-theme`, `il-lang`), the defaults (dark, fr) and the RTL list are read by `app.blade.php` (PHP, for the pre-paint script), `ThemeContext.jsx` and `LanguageContext.jsx`. ThemeContext's default changes from light to dark as decided (§2.4). Existing users keep their saved choice.
+
+**D9 — Fonts are preloaded.**
+With `font-display: swap`, Inter arriving after first paint reflowed the TopBar on every page (CLS 0.002–0.023). The blade template now preloads the Inter latin file, and the Arabic weights only when the page is in Arabic, using `Vite::asset()` (CSS-referenced fonts are already in the Vite manifest, so `vite.config.js` is unchanged). The font-swap shifts are gone.
+
+**D10 — The type scale has its own utility names.**
+`text-label` 11, `text-meta` 12, `text-body` 13, `text-heading` 15, `text-title` 20, `text-display` 24. Redefining Tailwind's `text-xs/sm/base/lg/xl` instead would have resized the landing page, which is out of scope.
+
+**D11 — The semantic "neutral" state uses the neutral tokens.**
+success / warning / danger / info each have text, subtle-background and line tokens. "neutral" (draft, archived, no operational state) maps to `fg-secondary` / `hover` / `line`. A sixth hue would be a second grey.
+
+**D12 — Three token values were adjusted to pass contrast.**
+`audit/scripts/contrast.mjs` failed three pairs on the first draft: light `fg-muted` on `pressed` (4.41), light `line-strong` on `canvas` (2.83) and dark `accent-hover` under white text (4.29). The values were darkened until every pair passed in both themes (`audit/contrast.md`).
+
+**D13 — `body` paints `--canvas` everywhere, the landing page included.**
+The landing root paints its own background (`bg-white dark:bg-navy-950`), so nothing visible changes there. The inline `#050b16` is gone from the blade template.
+
+**D14 — Screenshot harness, and the local database restarted once.**
+`audit/scripts/shoot.mjs` drives headless Chrome over the DevTools protocol with Node's built-in WebSocket (no dependency). During Phase 2 the local XAMPP MySQL stopped (connection refused; not caused by this work). It was restarted as a background task of this session (`mysqld --standalone`), so screenshots could continue. Killing processes by name pattern was refused by the environment, so only processes this session started are stopped.
+
+**D15 — Screenshots are git-ignored.**
+`audit/screens/` is listed in `.gitignore`: each phase writes about 50 JPEGs. visual-risk.md and VERIFICATION.md record what they showed and the command that regenerates them.
+

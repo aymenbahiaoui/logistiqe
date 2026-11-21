@@ -1,15 +1,18 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+// Shared with the pre-paint script in resources/views/app.blade.php, which
+// applies the same theme before first paint so there is no flash.
+import uiPrefs from "./ui-prefs.json";
 
 const ThemeContext = createContext(null);
 
 function getInitialTheme() {
   try {
-    const saved = localStorage.getItem("il-theme");
+    const saved = localStorage.getItem(uiPrefs.themeKey);
     if (saved === "light" || saved === "dark") return saved;
   } catch {
     // ignore
   }
-  return "light";
+  return uiPrefs.defaultTheme;
 }
 
 export function ThemeProvider({ children }) {
@@ -17,7 +20,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("il-theme", theme);
+      localStorage.setItem(uiPrefs.themeKey, theme);
     } catch {
       // ignore
     }

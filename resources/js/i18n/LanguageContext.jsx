@@ -1,4 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+// Storage key, default and RTL list are shared with the pre-paint script in
+// resources/views/app.blade.php, which sets <html lang dir> before first
+// paint so an Arabic page never renders left-to-right first.
+import uiPrefs from "../theme/ui-prefs.json";
 
 const LanguageContext = createContext(null);
 
@@ -18,21 +22,21 @@ function isSupported(code) {
 
 function getInitialLang() {
   try {
-    const saved = localStorage.getItem("il-lang");
+    const saved = localStorage.getItem(uiPrefs.langKey);
     if (isSupported(saved)) return saved;
   } catch {
     // ignore
   }
-  return "fr";
+  return uiPrefs.defaultLang;
 }
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(getInitialLang);
-  const dir = lang === "ar" ? "rtl" : "ltr";
+  const dir = uiPrefs.rtlLanguages.includes(lang) ? "rtl" : "ltr";
 
   useEffect(() => {
     try {
-      localStorage.setItem("il-lang", lang);
+      localStorage.setItem(uiPrefs.langKey, lang);
     } catch {
       // ignore
     }
