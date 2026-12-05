@@ -1,8 +1,22 @@
-/**
- * Former scroll-reveal wrapper. The landing page renders instantly now (no
- * entrance animation, framer-motion removed), so this is a plain element.
- * The props stay accepted so every section keeps working unchanged.
- */
-export default function Reveal({ children, className = "", as: Tag = "div" }) {
-  return <Tag className={className}>{children}</Tag>;
+import { motion } from "framer-motion";
+
+export default function Reveal({
+  children,
+  delay = 0,
+  y = 24,
+  className = "",
+  as = "div",
+}) {
+  const MotionTag = motion[as] ?? motion.div;
+  return (
+    <MotionTag
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </MotionTag>
+  );
 }

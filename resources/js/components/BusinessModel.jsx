@@ -14,7 +14,8 @@ export default function BusinessModel() {
   }));
 
   return (
-    <section id="business" className="relative overflow-hidden bg-surface py-16 px-6">
+    <section id="business" className="relative overflow-hidden bg-white dark:bg-navy-950 py-24 px-6">
+      <div className="pointer-events-none absolute inset-0 grid-fade opacity-50" />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           center
@@ -26,12 +27,12 @@ export default function BusinessModel() {
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {plans.map(({ icon: Icon, title, desc }, i) => (
             <Reveal key={title} delay={i * 0.08}>
-              <div className="flex h-full flex-col items-center text-center gap-3 rounded-md border border-line p-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-accent-subtle text-accent-text">
+              <div className="flex h-full flex-col items-center text-center gap-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-gradient-to-b from-slate-50 dark:from-white/5 to-transparent p-6">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 dark:bg-brand-600/15 text-brand-600 dark:text-brand-400 ring-1 ring-brand-100 dark:ring-brand-500/30">
                   <Icon className="h-6 w-6" />
                 </div>
-                <h3 className="font-semibold text-fg text-body">{title}</h3>
-                <p className="text-meta text-fg-muted">{desc}</p>
+                <h3 className="font-semibold text-ink-900 dark:text-white text-sm">{title}</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{desc}</p>
               </div>
             </Reveal>
           ))}

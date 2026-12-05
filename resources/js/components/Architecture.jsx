@@ -21,9 +21,9 @@ const row3Icons = [LineChart, LayoutDashboard];
 
 function Node({ icon: Icon, label }) {
   return (
-    <div className="flex items-center gap-3 rounded-md border border-line bg-surface px-5 py-4 flex-1 min-w-40">
-      <Icon className="h-5 w-5 text-accent-text shrink-0" />
-      <span className="text-body font-medium text-fg-secondary">{label}</span>
+    <div className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 px-5 py-4 flex-1 min-w-[10rem]">
+      <Icon className="h-5 w-5 text-brand-600 dark:text-brand-400 shrink-0" />
+      <span className="text-sm font-medium text-slate-700 dark:text-slate-200">{label}</span>
     </div>
   );
 }
@@ -44,7 +44,8 @@ export default function Architecture() {
   }));
 
   return (
-    <section className="relative overflow-hidden bg-surface py-16 px-6">
+    <section className="relative overflow-hidden bg-white dark:bg-navy-950 py-24 px-6">
+      <div className="pointer-events-none absolute inset-0 grid-fade opacity-50" />
       <div className="relative mx-auto max-w-5xl">
         <SectionHeading
           center
@@ -60,7 +61,7 @@ export default function Architecture() {
                 <div key={n.label} className="flex items-center gap-4 flex-1 w-full sm:w-auto">
                   <Node {...n} />
                   {i < row1.length - 1 && (
-                    <ArrowRight className="hidden sm:block h-5 w-5 text-fg-muted shrink-0" />
+                    <ArrowRight className="hidden sm:block h-5 w-5 text-slate-500 shrink-0" />
                   )}
                 </div>
               ))}
@@ -68,7 +69,7 @@ export default function Architecture() {
           </Reveal>
 
           <Reveal delay={0.1} className="flex justify-center">
-            <ArrowDown className="h-5 w-5 text-fg-muted" />
+            <ArrowDown className="h-5 w-5 text-slate-500" />
           </Reveal>
 
           <Reveal delay={0.15}>
@@ -77,7 +78,7 @@ export default function Architecture() {
                 <div key={n.label} className="flex items-center gap-4 flex-1 w-full sm:w-auto">
                   <Node {...n} />
                   {i < row2.length - 1 && (
-                    <ArrowRight className="hidden sm:block h-5 w-5 text-fg-muted shrink-0" />
+                    <ArrowRight className="hidden sm:block h-5 w-5 text-slate-500 shrink-0" />
                   )}
                 </div>
               ))}
@@ -85,7 +86,7 @@ export default function Architecture() {
           </Reveal>
 
           <Reveal delay={0.2} className="flex justify-center">
-            <ArrowDown className="h-5 w-5 text-fg-muted" />
+            <ArrowDown className="h-5 w-5 text-slate-500" />
           </Reveal>
 
           <Reveal delay={0.25}>
@@ -94,7 +95,7 @@ export default function Architecture() {
                 <div key={n.label} className="flex items-center gap-4 flex-1 w-full sm:w-auto">
                   <Node {...n} />
                   {i < row3.length - 1 && (
-                    <ArrowRight className="hidden sm:block h-5 w-5 text-fg-muted shrink-0" />
+                    <ArrowRight className="hidden sm:block h-5 w-5 text-slate-500 shrink-0" />
                   )}
                 </div>
               ))}

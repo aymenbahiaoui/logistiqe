@@ -99,6 +99,19 @@
   /* 1440px: full layout with the dashboard's side column (brief §6). */
   --breakpoint-3xl: 90rem;
 
+  /* Landing page only (out of scope). No in-scope file references these
+     (checked in the sweep, Phase 12); they stay because the landing page's
+     class names use them. Unused ones were deleted. */
+  --color-navy-950: #050b16;
+  --color-navy-900: #081120;
+  --color-navy-800: #0c1c30;
+  --color-ink-900: #0b1220;
+  --color-brand-200: #bcd8ff;
+  --color-brand-300: #8fc0ff;
+  --color-brand-400: #5b9dff;
+  --color-brand-500: #3b7dfa;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
 }
 
 /* ---------------------------------------------------- theme (switching) --- */
@@ -204,6 +217,10 @@
   --seq-4: #3a73e4;
   --seq-5: #1a4fb8;
 
+  /* Landing page only (out of scope): colours behind .grid-fade / .text-gradient */
+  --landing-grid-line: rgba(11, 18, 32, 0.06);
+  --landing-gradient-from: #5b9dff;
+  --landing-gradient-to: #8fc0ff;
 }
 
 .dark {
@@ -254,6 +271,8 @@
   --seq-3: #2f5fb4;
   --seq-4: #4f86ef;
   --seq-5: #9dbdf8;
+
+  --landing-grid-line: rgba(255, 255, 255, 0.05);
 }
 
 /* ---------------------------------------------------------------- print --- */
@@ -326,7 +345,7 @@
     color: var(--accent-fg);
   }
 
-  /* Lucide icons at 1.5px stroke (app shell, auth screens and landing page). */
+  /* Lucide icons at 1.5px stroke in the authenticated app (landing unchanged). */
   .app-shell svg.lucide,
   #headlessui-portal-root svg.lucide {
     stroke-width: 1.5;
@@ -390,4 +409,20 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+/* --------------------------------------------- landing page (out of scope) --- */
+.grid-fade {
+  background-image:
+    linear-gradient(to right, var(--landing-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--landing-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--landing-gradient-from), var(--landing-gradient-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

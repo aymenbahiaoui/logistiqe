@@ -11,6 +11,7 @@ import {
   RefreshCw,
   Brain,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import SlideNumber from "./SlideNumber";
@@ -23,13 +24,13 @@ function Item({ icon: Icon, label, align }) {
   return (
     <div
       className={`flex items-center gap-3 ${
- align ==="right"?"sm:flex-row-reverse sm:text-right":""
- }`}
+        align === "right" ? "sm:flex-row-reverse sm:text-right" : ""
+      }`}
     >
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-accent-subtle text-accent-text">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-600/15 text-brand-600 dark:text-brand-400">
         <Icon className="h-5 w-5" />
       </div>
-      <span className="text-body font-medium text-fg-secondary">{label}</span>
+      <span className="text-sm font-medium text-slate-600 dark:text-slate-300">{label}</span>
     </div>
   );
 }
@@ -40,7 +41,7 @@ export default function AI() {
   const right = t.ai.right.map((label, i) => ({ icon: rightIcons[i], label }));
 
   return (
-    <section className="relative overflow-hidden bg-surface py-16 px-6">
+    <section className="relative overflow-hidden bg-white dark:bg-navy-950 py-24 px-6">
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           center
@@ -59,11 +60,13 @@ export default function AI() {
           </div>
 
           <Reveal delay={0.2} className="order-1 sm:order-2 flex justify-center">
-            <div
-              className="flex h-32 w-32 items-center justify-center rounded-lg border border-line bg-surface text-accent-text"
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="flex h-36 w-36 items-center justify-center rounded-full bg-gradient-to-br from-ink-900 to-navy-800 text-brand-400 shadow-xl shadow-brand-100"
             >
               <Brain className="h-16 w-16" />
-            </div>
+            </motion.div>
           </Reveal>
 
           <div className="space-y-6 order-3">

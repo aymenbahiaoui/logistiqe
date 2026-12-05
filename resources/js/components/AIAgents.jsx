@@ -8,6 +8,7 @@ import {
   ShieldAlert,
   UserCheck,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import Logo from "./Logo";
@@ -34,7 +35,7 @@ export default function AIAgents() {
   const radius = 42;
 
   return (
-    <section id="ai" className="relative overflow-hidden bg-raised py-16 px-6">
+    <section id="ai" className="relative overflow-hidden bg-slate-50 dark:bg-navy-900 py-24 px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           center
@@ -45,19 +46,25 @@ export default function AIAgents() {
 
         <Reveal delay={0.15} className="mt-16">
           <div className="relative mx-auto aspect-square w-full max-w-lg">
-            <div className="absolute inset-10 rounded-full border border-line" />
+            <div className="absolute inset-[12%] rounded-full border border-slate-200 dark:border-white/10" />
 
             <div className="absolute inset-0 flex items-center justify-center">
-              <div
-               
-               
-                className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-lg border border-line-strong bg-surface"
+              <motion.div
+                animate={{
+                  boxShadow: [
+                    "0 0 0px rgba(59,125,250,0.35)",
+                    "0 0 36px rgba(59,125,250,0.35)",
+                    "0 0 0px rgba(59,125,250,0.35)",
+                  ],
+                }}
+                transition={{ duration: 4, repeat: Infinity }}
+                className="flex flex-col h-24 w-24 items-center justify-center gap-1 rounded-full bg-white border border-brand-400/40 shadow-md"
               >
                 <Logo className="h-9 w-9" onLight />
-                <span className="text-label font-semibold text-accent-text">
+                <span className="text-[9px] font-semibold tracking-wider text-brand-600">
                   {t.aiAgents.orchestrator}
                 </span>
-              </div>
+              </motion.div>
             </div>
 
             {agents.map(({ icon: Icon, label }, i) => {
@@ -67,13 +74,13 @@ export default function AIAgents() {
               return (
                 <div
                   key={label}
-                  className="absolute flex flex-col items-center gap-2 -translate-x-1/2 -translate-y-1/2 w-24"
+                  className="absolute flex flex-col items-center gap-1.5 -translate-x-1/2 -translate-y-1/2 w-24"
                   style={{ left: `${x}%`, top: `${y}%` }}
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface text-accent-text">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white dark:bg-navy-800 shadow-md dark:shadow-none ring-1 ring-slate-200 dark:ring-white/10 text-brand-600 dark:text-brand-300">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="text-label font-medium text-fg-secondary text-center leading-tight">
+                  <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300 text-center leading-tight">
                     {label}
                   </span>
                 </div>
